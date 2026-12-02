@@ -348,6 +348,16 @@
   .pibg-ball-row{display:flex;align-items:center;gap:10px;}
   .pibg-seg{display:flex;gap:6px;}
   .pibg-seg button{flex:1;border:1px solid #ddd;border-radius:6px;padding:7px 4px;background:#fafafa;color:#888;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;cursor:pointer;font-family:'Barlow',sans-serif;}
+  .pibg-layer{border:1px solid #e3e3e3;border-radius:8px;padding:8px;margin-bottom:8px;background:#fcfcfc;}
+  .pibg-layer-top{display:flex;gap:4px;align-items:center;margin-bottom:6px;}
+  .pibg-layer-top select{flex:1;min-width:0;}
+  .pibg-layer-n{font-size:10px;font-weight:800;color:#fff;background:#EF4123;border-radius:50%;width:18px;height:18px;line-height:18px;text-align:center;flex-shrink:0;}
+  .pibg-layer button{border:1px solid #ddd;background:#fff;border-radius:5px;font-size:11px;cursor:pointer;padding:3px 6px;color:#666;flex-shrink:0;}
+  .pibg-layer button:hover{border-color:#EF4123;color:#EF4123;}
+  .pibg-layer-row{display:flex;gap:6px;margin-top:5px;align-items:flex-end;}
+  .pibg-layer-row label{flex:1;min-width:0;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#999;display:block;}
+  .pibg-layer-row select{width:100%;margin-top:2px;}
+  .pibg-layer-row input[type=range]{width:100%;margin-top:2px;}
   .pibg-seg-grid{display:grid;grid-template-columns:1fr 1fr;}
   .pibg-seg button.active{background:#EF4123;border-color:#EF4123;color:#fff;}
   .pibg-swatches{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
@@ -456,7 +466,7 @@
 <div id="appLayout">
 <div id="toolsPane">
 
-<div class="page-title">Pure It Bowling — Flyer Generator <span id="appVersion" title="Tool version" style="font-size:10px;font-weight:600;letter-spacing:.04em;color:#aaa;text-transform:none;margin-left:6px;">v2.3 · Oct 30, 2026</span></div>
+<div class="page-title">Pure It Bowling — Flyer Generator <span id="appVersion" title="Tool version" style="font-size:10px;font-weight:600;letter-spacing:.04em;color:#aaa;text-transform:none;margin-left:6px;">v2.4 · Dec 1, 2026</span></div>
 
 <div class="card collapsible" id="colorSection">
   <div class="card-header" onclick="this.parentElement.classList.toggle('collapsed')">
@@ -538,6 +548,7 @@
             <button type="button" data-v="shatter">Shatter</button>
             <button type="button" data-v="paint">Paint</button>
             <button type="button" data-v="electric">Electric</button>
+            <button type="button" data-v="layers" style="grid-column:1 / -1;">🎨 Layer Studio — stack effects &amp; pick where they go</button>
             <button type="button" data-v="ai" style="grid-column:1 / -1;">✨ AI Image (Hugging Face)</button>
           </div>
 
@@ -545,6 +556,15 @@
           <div class="pibg-seg" id="pibgLayoutSeg">
             <button type="button" data-v="corners" class="active">Corners</button>
             <button type="button" data-v="full">Full Background</button>
+          </div>
+
+          <div id="pibgLayerPanel" style="display:none;">
+            <span class="pibg-label">Start From A Recipe</span>
+            <select id="pibgLayerPreset"></select>
+            <span class="pibg-label">Layers <span style="text-transform:none;color:#aaa;font-weight:600;">(bottom layers are painted first)</span></span>
+            <div id="pibgLayerList"></div>
+            <button type="button" class="pibg-secondary" id="pibgLayerAdd" style="width:100%;margin-top:8px;">+ Add Layer</button>
+            <div class="ctrl-hint" style="margin-top:6px;">Each layer is one effect in one part of the page. Try stacking a texture over a pattern, or the same effect in two different places. <b>Zone Size</b> grows or shrinks every zone, and <b>Edge Blend</b> makes their edges hard or soft.</div>
           </div>
 
           <div id="pibgAiPanel" style="display:none;">
@@ -6345,7 +6365,7 @@ var PIBG = (function () {
     for (var si = 0; si < count; si++) {
       var x0 = 0, y0 = 0, tries = 0;
       do { x0 = rng.random() * W; y0 = rng.random() * H; tries++; } while (rng.random() > mask[(y0 | 0) * W + (x0 | 0)] && tries < 300);
-      var bw = rng.uniform(55, 190) * k, L = rng.uniform(550, 1500) * k;
+      var bw = rng.uniform(55, 190) * k * (o.size || 1), L = rng.uniform(550, 1500) * k * Math.sqrt(o.size || 1);
       var th = (rng.random() < 0.8 ? -Math.PI / 4 : Math.PI / 4) + rng.normal() * 0.38, bend = rng.uniform(-0.7, 0.7);
       var col = colors[rng.choice(o.weights || colors.map(function () { return 1 / colors.length; }))];
       var sd = seed0 + si * 101, sd2 = sd + 31, sd3 = sd + 57;
@@ -6413,7 +6433,7 @@ var PIBG = (function () {
       }
     }
   };
-  Flyer.prototype.band = function (s0, width, color, alpha, erode, tfade, sheen) {
+  Flyer.prototype.band = function (s0, width, color, alpha, erode, tfade, sheen, mask) {
     var soft = 0.002, A = new Float32Array(this.N_), useSheen = sheen > 0;
     var C = useSheen ? { R: new Float32Array(this.N_), G: new Float32Array(this.N_), B: new Float32Array(this.N_) } : null;
     for (var i = 0; i < this.N_; i++) {
@@ -6422,6 +6442,7 @@ var PIBG = (function () {
       var a = 1 - smoothstep(width / 2, width / 2 + soft, d);
       if (tfade) a *= smoothstep(tfade[0], tfade[1], this.t[i]);
       if (erode > 0) a *= smoothstep(erode - 0.1, erode + 0.1, this.grit[i]);
+      if (mask) a *= mask[i];
       A[i] = a * alpha;
       if (useSheen) {
         var g = clamp01((this.s[i] - (s0 - width / 2)) / width), m = 0.7 + sheen * g;
@@ -6430,12 +6451,13 @@ var PIBG = (function () {
     }
     this.over(useSheen ? C : color, A);
   };
-  Flyer.prototype.line = function (s0, color, widthPx, alpha, glowPx, tfade) {
+  Flyer.prototype.line = function (s0, color, widthPx, alpha, glowPx, tfade, mask) {
     var w = widthPx * this.k, g = glowPx * this.k, A = new Float32Array(this.N_), lim = (g * 4) / this.D;
     for (var i = 0; i < this.N_; i++) {
       var ds = Math.abs(this.s[i] - s0); if (ds > lim) continue;
       var d = ds * this.D, a = Math.exp(-Math.pow(d / (w / 2), 2)) + 0.35 * Math.exp(-Math.pow(d / g, 2));
       if (tfade) a *= smoothstep(tfade[0], tfade[1], this.t[i]);
+      if (mask) a *= mask[i];
       A[i] = a * alpha;
     }
     this.screen(color, A);
@@ -7184,6 +7206,309 @@ var PIBG = (function () {
     prog(0.92); F.finish(0.022, 0.34);
   }
 
+  // =====================================================================================
+  // LAYER STUDIO: stack several effects, each limited to a chosen part of the page.
+  // =====================================================================================
+  var ZONE_DEFS = {
+    tl: [['c', 0, 0]], tr: [['c', 1, 0]], bl: [['c', 0, 1]], br: [['c', 1, 1]],
+    diag1: [['c', 0, 0], ['c', 1, 1]], diag2: [['c', 1, 0], ['c', 0, 1]], corners4: [['c', 0, 0], ['c', 1, 0], ['c', 0, 1], ['c', 1, 1]],
+    top: [['e', 't']], bottom: [['e', 'b']], left: [['e', 'l']], right: [['e', 'r']],
+    topbottom: [['e', 't'], ['e', 'b']], leftright: [['e', 'l'], ['e', 'r']], frame: [['e', 't'], ['e', 'b'], ['e', 'l'], ['e', 'r']],
+    center: [['o']], ring: [['r']], band1: [['s']], band2: [['d']], all: [['a']]
+  };
+  // focal points for effects that radiate from somewhere (rings, rays, vortex)
+  Flyer.prototype.zoneAnchors = function (zone) {
+    var W = this.W, H = this.H, out = [];
+    (ZONE_DEFS[zone] || ZONE_DEFS.all).forEach(function (p) {
+      if (p[0] === 'c') out.push([p[1] * W, p[2] * H]);
+      else if (p[0] === 'e') out.push(p[1] === 't' ? [W / 2, 0] : (p[1] === 'b' ? [W / 2, H] : (p[1] === 'l' ? [0, H / 2] : [W, H / 2])));
+      else out.push([W / 2, H / 2]);
+    });
+    return out;
+  };
+  // Soft/hard-edged coverage mask for a zone. cov scales how far it reaches; g is the blend (edge softness) factor.
+  Flyer.prototype.zoneMask = function (zone, cov, g) {
+    var W = this.W, H = this.H, N = this.N_, out = new Float32Array(N), parts = ZONE_DEFS[zone] || ZONE_DEFS.all, wob = this.N.fbm(W / 2.4, 4, 0.5, 4);
+    var aspect = H / W, soft = 0.012 + 0.06 * g, rc = 0.52 * cov, rb = 0.30 * cov, wobAmp = 0.16 * cov, k;
+    for (var y = 0; y < H; y++) {
+      var py = y / W;
+      for (var x = 0; x < W; x++) {
+        var px = x / W, i = y * W + x, best = 0, w0 = (wob[i] - 0.5) * wobAmp;
+        for (k = 0; k < parts.length; k++) {
+          var p = parts[k], d, R;
+          if (p[0] === 'c') { d = Math.hypot(px - p[1], py - p[2] * aspect); R = rc; }
+          else if (p[0] === 'e') { d = p[1] === 't' ? py : (p[1] === 'b' ? aspect - py : (p[1] === 'l' ? px : 1 - px)); R = rb; }
+          else if (p[0] === 'o') { d = Math.hypot((px - 0.5) / 0.5, (py - aspect / 2) / (0.5 * aspect * 0.9)) * 0.5; R = 0.42 * cov; }
+          else if (p[0] === 'r') { d = Math.abs(Math.hypot((px - 0.5) / 0.5, (py - aspect / 2) / (0.5 * aspect * 0.9)) * 0.5 - 0.40 * cov); R = 0.11 * cov; }
+          else if (p[0] === 's') { d = Math.abs(this.s[i]) * 0.9; R = 0.22 * cov; }
+          else if (p[0] === 'd') { d = Math.abs(this.t[i]) * 0.9; R = 0.22 * cov; }
+          else { out[i] = 1; best = 1; break; }
+          var m = 1 - smoothstep(R - soft, R + soft * 0.6, d + w0);
+          if (m > best) best = m;
+        }
+        out[i] = best;
+      }
+    }
+    return out;
+  };
+  function layerColors(sel, cols) {
+    var c0 = cols[0], c1 = cols[1], c2 = cols[2];
+    function shades(c) { return [c, adj(c, { v: 0.55 }), mix(c, WHITE, 0.3)]; }
+    if (sel === 'c1') return shades(c0);
+    if (sel === 'c2') return shades(c1);
+    if (sel === 'c3') return shades(c2);
+    if (sel === 'light') return [mix(c0, WHITE, 0.62), mix(c1, WHITE, 0.45), mix(c0, WHITE, 0.3)];
+    if (sel === 'dark') return [adj(c0, { v: 0.32 }), adj(c1, { v: 0.28 }), [0.02, 0.02, 0.03]];
+    return [c0, c1, c2];
+  }
+  function maskWeight(mask, n) { var w = new Float32Array(n), i; for (i = 0; i < n; i++) w[i] = mask[i] * 0.9 + 0.01; return w; }
+  function newCanvasTrio(n) { return { R: new Float32Array(n), G: new Float32Array(n), B: new Float32Array(n) }; }
+  function drawTri(F, A, C, x0, y0, x1, y1, x2, y2, col, alpha) {
+    var W = F.W, H = F.H, minx = Math.max(0, Math.floor(Math.min(x0, x1, x2))), maxx = Math.min(W - 1, Math.ceil(Math.max(x0, x1, x2)));
+    var miny = Math.max(0, Math.floor(Math.min(y0, y1, y2))), maxy = Math.min(H - 1, Math.ceil(Math.max(y0, y1, y2)));
+    var den = (y1 - y2) * (x0 - x2) + (x2 - x1) * (y0 - y2); if (Math.abs(den) < 1e-6) return;
+    for (var y = miny; y <= maxy; y++) for (var x = minx; x <= maxx; x++) {
+      var a = ((y1 - y2) * (x + 0.5 - x2) + (x2 - x1) * (y + 0.5 - y2)) / den, b = ((y2 - y0) * (x + 0.5 - x2) + (x0 - x2) * (y + 0.5 - y2)) / den, c = 1 - a - b;
+      if (a < -0.01 || b < -0.01 || c < -0.01) continue;
+      var o = y * W + x; A[o] = alpha; C.R[o] = col[0]; C.G[o] = col[1]; C.B[o] = col[2];
+    }
+  }
+  var FX = {};
+  FX.marble = function (F, mask, cols, o) {
+    var n = F.N_, mk = new Float32Array(n), i;
+    for (i = 0; i < n; i++) mk[i] = smoothstep(0.3, 0.52, mask[i] + 0.22 * (F.grit[i] - 0.5)) * 0.97 * o.strength;
+    F.marble(mk, fluidStops(cols[0], null, cols[1], cols[2]), 1.1 + 0.3 * o.rng.random(), 0.3 * o.scale);
+  };
+  FX.brush = function (F, mask, cols, o) {
+    F.brushStrokes(mask, [cols[0], cols[1], cols[2], adj(cols[0], { v: 0.5 }), DARK], { count: Math.round(34 * o.strength), weights: [0.34, 0.24, 0.16, 0.16, 0.10], alpha: 0.95, size: o.scale });
+  };
+  FX.wash = function (F, mask, cols, o) {
+    var n = F.N_, W = F.W, H = F.H, i, fl = F.flowField(0.5, 7, 0.7), paper = F.N.fbm(5 * F.k, 2, 0.5);
+    for (var w = 0; w < 3; w++) {
+      var c = cols[w % 3], f0 = F.N.fbm(W * 0.34 * o.scale, 5, 0.55, 2), thr = o.rng.uniform(0.44, 0.58), soft = 0.05 + 0.1 * (1 - o.strength) + 0.04 * w;
+      var A = new Float32Array(n), CC = newCanvasTrio(n), dark = adj(c, { v: 0.5, s: 1.15 }), light = adj(c, { v: 0.94 });
+      for (i = 0; i < n; i++) {
+        var v = sampleBilinear(f0, W, H, fl.X[i], fl.Y[i], 'reflect') + (mask[i] - 0.5) * 0.8;
+        var m = smoothstep(thr, thr + soft, v), ring = Math.exp(-Math.pow((v - thr - soft * 0.5) / (soft * 0.8 + 0.01), 2)), q = clamp01(ring * 0.85);
+        var depth = smoothstep(thr, thr + 0.3, v), gran = 0.9 + 0.3 * paper[i];
+        CC.R[i] = light[0] + (dark[0] - light[0]) * q; CC.G[i] = light[1] + (dark[1] - light[1]) * q; CC.B[i] = light[2] + (dark[2] - light[2]) * q;
+        A[i] = m * clamp01(0.75 * (0.5 + 0.5 * depth) * gran + q * 0.3) * smoothstep(0.05, 0.5, mask[i]) * o.strength;
+      }
+      F.over(CC, A);
+    }
+  };
+  FX.smoke = function (F, mask, cols, o) {
+    var n = F.N_, W = F.W, H = F.H, i, p = cols[0], f = F.N.fbm(W * 0.34 * o.scale, 6, 0.56, 2), fl = F.flowField(0.45, 12, 1.1), f2 = F.N.fbm(W * 0.2, 4, 0.5, 2), cn = F.N.fbm(W * 0.5, 3, 0.5, 4);
+    var L1 = makeLUT([[0, DARK], [0.25, adj(p, { v: 0.3 })], [0.55, p], [0.82, mix(p, WHITE, 0.3)], [1, mix(p, WHITE, 0.7)]]);
+    var A = new Float32Array(n), C = newCanvasTrio(n);
+    for (i = 0; i < n; i++) {
+      var v = sampleBilinear(f, W, H, fl.X[i], fl.Y[i], 'reflect'), ridge = 1 - Math.abs(2 * v - 1), d = smoothstep(0.15, 0.85, Math.pow(ridge, 2.6)) * (0.4 + 0.6 * sampleBilinear(f2, W, H, fl.X[i], fl.Y[i], 'reflect'));
+      var q = Math.round(clamp01(d * 1.15) * 1023) * 3, r = L1[q], g = L1[q + 1], b = L1[q + 2], u = smoothstep(0.2, 0.8, cn[i]), c2 = u < 0.5 ? cols[1] : cols[2], k2 = Math.abs(u - 0.5) * 1.1;
+      r += (c2[0] * d - r) * k2; g += (c2[1] * d - g) * k2; b += (c2[2] * d - b) * k2;
+      C.R[i] = r; C.G[i] = g; C.B[i] = b; A[i] = clamp01(d * 1.25) * mask[i] * 0.92 * o.strength;
+    }
+    F.over(C, A);
+  };
+  FX.dots = function (F, mask, cols, o) {
+    var n = F.N_, i, ramp = new Float32Array(n), r2 = new Float32Array(n), r3 = new Float32Array(n);
+    for (i = 0; i < n; i++) { ramp[i] = clamp01(Math.pow(mask[i], 1.25) * 1.05 * (0.6 + 0.5 * o.strength)); r2[i] = ramp[i] * ramp[i] * 0.9; r3[i] = Math.max(0, ramp[i] - 0.55) * 1.6; }
+    F.halftone(ramp, cols[0], 30 * o.scale, 0.95); F.halftone(r2, cols[1], 62 * o.scale, 0.8); F.halftone(r3, mix(cols[0], WHITE, 0.35), 15 * o.scale, 0.9);
+  };
+  FX.lines = function (F, mask, cols, o) {
+    var n = F.N_, i, sp = 34 * F.k * o.scale, A = new Float32Array(n), A2 = new Float32Array(n), sp2 = 70 * F.k * o.scale;
+    for (i = 0; i < n; i++) {
+      var m = clamp01(Math.pow(mask[i], 1.25) * (0.6 + 0.5 * o.strength)); if (m <= 0.02) continue;
+      var d = Math.abs((((F.s[i] * F.D) % sp) + sp) % sp - sp / 2), r = sp * 0.5 * m * 1.05; A[i] = (1 - smoothstep(r - 1, r + 1, d)) * 0.95;
+      var d2 = Math.abs((((F.t[i] * F.D) % sp2) + sp2) % sp2 - sp2 / 2), r2 = sp2 * 0.5 * m * m * 0.9; A2[i] = (1 - smoothstep(r2 - 1, r2 + 1, d2)) * 0.5 * smoothstep(0.35, 0.8, m);
+    }
+    F.over(cols[0], A); F.over(cols[1], A2);
+  };
+  FX.topo = function (F, mask, cols, o) {
+    var n = F.N_, W = F.W, H = F.H, i, f = F.N.fbm(W * 0.55 * o.scale, 5, 0.5, 2), fl = F.flowField(0.5, 3, 0.35), g = new Float32Array(n), levels = 16, lw = Math.max(1, 2.1 * F.k);
+    for (i = 0; i < n; i++) g[i] = sampleBilinear(f, W, H, fl.X[i], fl.Y[i], 'reflect');
+    var A = new Float32Array(n), C = newCanvasTrio(n);
+    for (i = 0; i < n; i++) {
+      var x = i % W, y = (i - x) / W, xa = x > 0 ? i - 1 : i, xb = x < W - 1 ? i + 1 : i, ya = y > 0 ? i - W : i, yb = y < H - 1 ? i + W : i;
+      var gm = Math.hypot((g[xb] - g[xa]) / Math.max(1, xb - xa), (g[yb] - g[ya]) / Math.max(1, (yb - ya) / W)) * levels + 1e-6;
+      var val = g[i] * levels, id = Math.floor(val), fr = val - id, dpx = Math.min(fr, 1 - fr) / gm, major = (id % 4 === 0);
+      var line = 1 - smoothstep(lw * (major ? 0.9 : 0.5), lw * (major ? 1.9 : 1.3), dpx), c = mix(cols[0], cols[1], clamp01(g[i] * 1.2 - 0.1)), lt = major ? mix(c, WHITE, 0.45) : c;
+      C.R[i] = lt[0]; C.G[i] = lt[1]; C.B[i] = lt[2]; A[i] = line * smoothstep(0.08, 0.5, mask[i]) * (major ? 1 : 0.7) * o.strength;
+    }
+    F.over(C, A);
+  };
+  function voronoiFx(F, mask, cols, o, cracks) {
+    var n = F.N_, W = F.W, H = F.H, i, rng = o.rng, S = (cracks ? 190 : 150) * F.k * o.scale, gw = Math.ceil(W / S) + 3, gh = Math.ceil(H / S) + 3, seed = rng.int(1, 2147483647);
+    var fx = new Float32Array(gw * gh), fy = new Float32Array(gw * gh), ox = rng.random() * 0.7 * S, oy = rng.random() * 0.7 * S;
+    for (var gy = 0; gy < gh; gy++) for (var gx = 0; gx < gw; gx++) { fx[gy * gw + gx] = (gx - 1 + 0.15 + 0.7 * hash3(seed, gx, gy)) * S - ox; fy[gy * gw + gx] = (gy - 1 + 0.15 + 0.7 * hash3(seed + 5, gx, gy)) * S - oy; }
+    var C = newCanvasTrio(n), A = new Float32Array(n), Ln = new Float32Array(n), lw = Math.max(1, (cracks ? 2.6 : 2.0) * F.k), tone = [cols[0], cols[1], adj(cols[0], { v: 0.5 }), mix(cols[0], WHITE, 0.3), cols[2]];
+    for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) {
+      var cx = Math.floor((x + ox) / S) + 1, cy = Math.floor((y + oy) / S) + 1, d1 = 1e9, d2 = 1e9, ix = 0, iy = 0;
+      for (var jy = cy - 1; jy <= cy + 1; jy++) for (var jx = cx - 1; jx <= cx + 1; jx++) {
+        if (jx < 0 || jy < 0 || jx >= gw || jy >= gh) continue;
+        var q = jy * gw + jx, dx = x - fx[q], dy = y - fy[q], d = dx * dx + dy * dy;
+        if (d < d1) { d2 = d1; d1 = d; ix = jx; iy = jy; } else if (d < d2) d2 = d;
+      }
+      i = y * W + x;
+      var edge = (Math.sqrt(d2) - Math.sqrt(d1)) * 0.5, rv = mask[i], h1 = hash3(seed + 11, ix, iy), h2 = hash3(seed + 23, ix, iy), filled = rv > 0.1 + 0.8 * h1 * (1.3 - o.strength);
+      if (!cracks && filled) { var c = tone[Math.floor(h2 * 5) % 5], sh = 0.6 + 0.6 * hash3(seed + 31, ix, iy); C.R[i] = Math.min(1, c[0] * sh); C.G[i] = Math.min(1, c[1] * sh); C.B[i] = Math.min(1, c[2] * sh); A[i] = 0.8; }
+      Ln[i] = (1 - smoothstep(lw * 0.5, lw * 1.4, edge)) * (cracks ? smoothstep(0.05, 0.55, rv) * 0.95 : (filled ? 0.5 : (rv > 0.04 ? 0.35 : 0)));
+    }
+    if (!cracks) F.over(C, A);
+    F.screen(mix(cols[0], WHITE, cracks ? 0.35 : 0.5), Ln);
+    if (cracks) { var glow = gaussBlur(Ln, W, H, Math.max(2, 7 * F.k)); for (i = 0; i < n; i++) glow[i] = Math.min(1, glow[i] * 1.8); F.screen(hot(cols[0]), glow); }
+  }
+  FX.shards = function (F, mask, cols, o) { voronoiFx(F, mask, cols, o, false); };
+  FX.cracks = function (F, mask, cols, o) { voronoiFx(F, mask, cols, o, true); };
+  function latticeFx(F, mask, cols, o, mode) {    // mode: 'tri' | 'hex' | 'cube'
+    var n = F.N_, W = F.W, i, rng = o.rng, seed = rng.int(1, 2147483647), S = (mode === 'tri' ? 150 : 70) * F.k * o.scale, s3 = Math.sqrt(3), th = S * s3 / 2, lw = Math.max(1, 2.2 * F.k), ox = rng.random() * 1000, oy = rng.random() * 1000;
+    var C = newCanvasTrio(n), A = new Float32Array(n), Ln = new Float32Array(n), cl = [cols[0], cols[1], cols[2], adj(cols[0], { v: 0.5 }), adj(cols[1], { v: 0.5 })];
+    for (i = 0; i < n; i++) {
+      var x = i % W, y = (i - x) / W, xr = (x - y) / Math.SQRT2 + ox * S, yr = (x + y) / Math.SQRT2 + oy * S, idA, idB, cxr, cyr, ed, loc = 0.5, sector = 0;
+      if (mode !== 'tri') {
+        var hx = xr / S, hy = yr / S, a1x = hx - Math.round(hx / s3) * s3, a1y = hy - Math.round(hy), a2x = hx - (Math.floor(hx / s3) + 0.5) * s3, a2y = hy - (Math.floor(hy) + 0.5);
+        var u1 = (a1x * a1x + a1y * a1y) < (a2x * a2x + a2y * a2y), gx = u1 ? a1x : a2x, gy = u1 ? a1y : a2y;
+        cxr = (hx - gx) * S; cyr = (hy - gy) * S; idA = Math.round(cxr / S * 2); idB = Math.round(cyr / S * 2);
+        ed = (0.5 - Math.max(Math.abs(gy), Math.abs(gx) * s3 / 2 + Math.abs(gy) * 0.5)) * S; loc = gy + 0.5;
+        sector = Math.floor(((Math.atan2(gy, gx) + Math.PI) / (2 * Math.PI)) * 3 + 0.5) % 3;
+      } else {
+        var r = Math.floor(yr / th), fy = yr / th - r, odd = ((r % 2) + 2) % 2, u = xr / S + odd * 0.5, col = Math.floor(u), fu = u - col;
+        if (Math.abs(fu - 0.5) <= fy / 2) { idA = 2 * col + 1; ed = Math.min((1 - fy) * th, (fy / 2 - Math.abs(fu - 0.5)) * S * 0.866); cxr = (col + 0.5 - odd * 0.5) * S; cyr = (r + 2 / 3) * th; }
+        else { var cc = fu < 0.5 ? col : col + 1; idA = 2 * cc; ed = Math.min(fy * th, ((1 - fy) / 2 - Math.abs(u - cc)) * S * 0.866); cxr = (cc - odd * 0.5) * S; cyr = (r + 1 / 3) * th; }
+        idB = r; loc = fy;
+      }
+      var bx = cxr - ox * S, by = cyr - oy * S, ix = Math.round((bx + by) / Math.SQRT2), iy = Math.round((by - bx) / Math.SQRT2);
+      ix = ix < 0 ? 0 : (ix >= W ? W - 1 : ix); iy = iy < 0 ? 0 : (iy >= F.H ? F.H - 1 : iy);
+      var rv = mask[iy * W + ix], h1 = hash3(seed, idA, idB), h2 = hash3(seed + 7, idA, idB), h3 = hash3(seed + 13, idA, idB), filled = rv > 0.12 + 0.75 * h1 * (1.25 - o.strength), ghost = !filled && rv > 0.05 + 0.6 * h1;
+      if (filled) {
+        var c, sh;
+        if (mode === 'cube') { c = cl[Math.floor(h2 * 3) % 3]; sh = [1.0, 0.62, 0.34][sector] * (0.85 + 0.3 * h3); }
+        else { c = cl[h2 < 0.42 ? 0 : (h2 < 0.64 ? 1 : (h2 < 0.74 ? 2 : (h2 < 0.9 ? 3 : 4)))]; sh = (0.62 + 0.55 * h3) * (0.88 + 0.24 * loc); }
+        C.R[i] = Math.min(1, c[0] * sh); C.G[i] = Math.min(1, c[1] * sh); C.B[i] = Math.min(1, c[2] * sh); A[i] = 0.8 + 0.2 * h3;
+      }
+      if (filled || ghost) Ln[i] = (1 - smoothstep(lw * 0.5, lw * 1.2, ed)) * (filled ? 0.5 : 0.4);
+    }
+    F.over(C, A); F.screen(mix(cols[0], WHITE, 0.45), Ln);
+  }
+  FX.lowpoly = function (F, mask, cols, o) { latticeFx(F, mask, cols, o, 'tri'); };
+  FX.hex = function (F, mask, cols, o) { latticeFx(F, mask, cols, o, 'hex'); };
+  FX.cubes = function (F, mask, cols, o) { latticeFx(F, mask, cols, o, 'cube'); };
+  FX.streaks = function (F, mask, cols, o) {
+    var rng = o.rng, hotC = [hot(cols[0]), hot(cols[1]), mix(cols[2], WHITE, 0.35)], lines = Math.round(46 * o.strength);
+    for (var l = 0; l < lines; l++) {
+      var s0 = rng.uniform(-1, 1), t0 = rng.uniform(-0.55, 0.55), c = hotC[rng.int(0, 3)];
+      F.line(s0, c, rng.uniform(1.2, 4.5) * o.scale, rng.uniform(0.6, 1.0), rng.uniform(6, 22) * o.scale, [t0, t0 + rng.sign() * rng.uniform(0.3, 0.9)], mask);
+    }
+  };
+  FX.stripes = function (F, mask, cols, o) {
+    var rng = o.rng, tone = [cols[0], mix(cols[0], WHITE, 0.3), cols[1], adj(cols[0], { v: 0.45 }), cols[2]], s0 = rng.uniform(-1, -0.7), b = 0;
+    while (s0 < 1 && b < 14) {
+      var wd = rng.uniform(0.01, 0.1) * o.scale, gap = rng.uniform(0.012, 0.05) * o.scale, c = tone[b % 5];
+      s0 += wd / 2; F.band(s0, wd, c, rng.uniform(0.7, 0.95) * o.strength, rng.uniform(0.04, 0.2), null, c === tone[0] ? 0.4 : 0.15, mask); s0 += wd / 2 + gap; b++;
+    }
+  };
+  FX.rings = function (F, mask, cols, o) {
+    var n = F.N_, W = F.W, i, anchors = o.anchors, A = new Float32Array(n), C = newCanvasTrio(n), sp = 60 * F.k * o.scale, seed = o.rng.int(1, 2147483647);
+    var c0 = cols[0], c1 = cols[1];
+    for (i = 0; i < n; i++) {
+      var x = i % W, y = (i - x) / W, d = 1e9;
+      for (var a = 0; a < anchors.length; a++) { var dd = Math.hypot(x - anchors[a][0], y - anchors[a][1]); if (dd < d) d = dd; }
+      var ph = d / sp, id = Math.floor(ph), fr = ph - id, w = (1.2 + 3.2 * hash3(seed, id, 3)) * F.k, dist = Math.min(fr, 1 - fr) * sp, line = Math.exp(-Math.pow(dist / w, 2));
+      var fade = Math.pow(clamp01(1 - d / (W * 1.1)), 0.7), c = hash3(seed + 9, id, 5) < 0.55 ? c0 : c1, glow = 0.35 * Math.exp(-Math.pow(dist / (w * 5), 2));
+      A[i] = clamp01((line + glow) * fade * mask[i] * o.strength * 1.1); C.R[i] = c[0]; C.G[i] = c[1]; C.B[i] = c[2];
+    }
+    F.screen(c0, (function () { var Z = new Float32Array(n); return Z; })());
+    for (i = 0; i < n; i++) { var al = A[i]; if (al <= 0) continue; F.R[i] = 1 - (1 - F.R[i]) * (1 - C.R[i] * al); F.G[i] = 1 - (1 - F.G[i]) * (1 - C.G[i] * al); F.B[i] = 1 - (1 - F.B[i]) * (1 - C.B[i] * al); }
+  };
+  FX.rays = function (F, mask, cols, o) {
+    var n = F.N_, W = F.W, i, anchors = o.anchors, A = new Float32Array(n), C = newCanvasTrio(n), rn = F.N.fbm(W / 4, 3, 0.5, 4), cnt = (8 + 10 * o.rng.random()) / o.scale, ph = o.rng.random() * 6.28, diag = Math.hypot(W, F.H);
+    for (i = 0; i < n; i++) {
+      var x = i % W, y = (i - x) / W, best = 0, ci = 0;
+      for (var a = 0; a < anchors.length; a++) {
+        var dx = x - anchors[a][0], dy = y - anchors[a][1], dist = Math.sqrt(dx * dx + dy * dy) + 1, ang = Math.atan2(dy, dx);
+        var v = Math.sin(ang * cnt * (a % 2 ? 1.15 : 1) + ph + 3 * (rn[i] - 0.5)) * 0.5 + 0.5, al = smoothstep(0.5, 0.92, v) * Math.pow(clamp01(1 - dist / (diag * 0.8)), 1.5);
+        if (al > best) { best = al; ci = a; }
+      }
+      var c = mix(cols[ci % 2], hot(cols[ci % 2]), clamp01(best * 1.3)); A[i] = best * 0.8 * mask[i] * o.strength; C.R[i] = c[0]; C.G[i] = c[1]; C.B[i] = c[2];
+    }
+    F.over(C, A);
+    var glow = new Float32Array(n);
+    for (i = 0; i < n; i++) { var gx = i % W, gy = (i - gx) / W, gd = 1e9; for (var b = 0; b < anchors.length; b++) gd = Math.min(gd, Math.hypot(gx - anchors[b][0], gy - anchors[b][1])); glow[i] = 0.5 * Math.exp(-Math.pow(gd / (diag * 0.15), 1.5)) * mask[i] * o.strength; }
+    F.screen(hot(cols[0]), glow);
+  };
+  FX.vortex = function (F, mask, cols, o) {
+    var n = F.N_, W = F.W, i, an = o.anchors[0], A = new Float32Array(n), C = newCanvasTrio(n), arms = 3 + o.rng.int(0, 4), tw = (2.2 + 2 * o.rng.random()) * (o.rng.random() < 0.5 ? -1 : 1), vn = F.N.fbm(W / 5, 4, 0.5, 4), diag = Math.hypot(W, F.H), ph = o.rng.random() * 6.28;
+    for (i = 0; i < n; i++) {
+      var x = i % W, y = (i - x) / W, dx = x - an[0], dy = y - an[1], r = Math.sqrt(dx * dx + dy * dy) + 1, ang = Math.atan2(dy, dx);
+      var phase = arms * ang + tw * Math.log(r / (W * 0.04 * o.scale)) + 2.2 * (vn[i] - 0.5) + ph, v = Math.sin(phase) * 0.5 + 0.5, al = smoothstep(0.4, 0.92, v) * (1 - smoothstep(0.55, 1.0, r / (diag * 0.7)));
+      var t = clamp01(r / (diag * 0.6)), c = t < 0.5 ? mix(mix(cols[0], WHITE, 0.4), cols[0], t * 2) : mix(cols[0], cols[1], (t - 0.5) * 2);
+      A[i] = al * mask[i] * o.strength * 0.9; C.R[i] = c[0]; C.G[i] = c[1]; C.B[i] = c[2];
+    }
+    F.over(C, A);
+  };
+  FX.flow = function (F, mask, cols, o) {
+    var n = F.N_, W = F.W, i, fl = F.flowField(0.5, 8, 0.7), sp = 30 * F.k * o.scale, ang = -0.7854 + o.rng.uniform(-0.5, 0.5), ca = Math.cos(ang), sa = Math.sin(ang), A = new Float32Array(n), C = newCanvasTrio(n), cn = F.N.fbm(W * 0.5, 3, 0.5, 4);
+    for (i = 0; i < n; i++) {
+      var q = (fl.X[i] * sa + fl.Y[i] * ca) / sp, fr = q - Math.floor(q), d = Math.min(fr, 1 - fr) * sp, w = (1.1 + 1.8 * cn[i]) * F.k;
+      var line = 1 - smoothstep(w * 0.5, w * 1.5, d), c = cn[i] < 0.4 ? cols[0] : (cn[i] < 0.7 ? cols[1] : cols[2]);
+      A[i] = line * mask[i] * o.strength * 0.95; C.R[i] = c[0]; C.G[i] = c[1]; C.B[i] = c[2];
+    }
+    F.over(C, A);
+  };
+  FX.confetti = function (F, mask, cols, o) {
+    var n = F.N_, W = F.W, H = F.H, rng = o.rng, A = new Float32Array(n), C = newCanvasTrio(n), cnt = Math.round(420 * o.strength), cl = [cols[0], cols[1], cols[2], mix(cols[0], WHITE, 0.35), adj(cols[0], { v: 0.5 })];
+    for (var s = 0; s < cnt; s++) {
+      var x = 0, y = 0, t = 0; do { x = rng.random() * W; y = rng.random() * H; t++; } while (rng.random() > mask[(y | 0) * W + (x | 0)] && t < 200);
+      var sz = (14 + 90 * Math.pow(rng.random(), 2.2)) * F.k * o.scale, rot = rng.random() * 6.283, c = cl[rng.int(0, 5)], sh = 0.65 + 0.5 * rng.random(), col = [Math.min(1, c[0] * sh), Math.min(1, c[1] * sh), Math.min(1, c[2] * sh)];
+      var p = []; for (var k = 0; k < 3; k++) { var a2 = rot + k * 2.094 + rng.normal() * 0.35, rr = sz * (0.6 + 0.5 * rng.random()); p.push(x + Math.cos(a2) * rr, y + Math.sin(a2) * rr); }
+      drawTri(F, A, C, p[0], p[1], p[2], p[3], p[4], p[5], col, 0.9);
+      if (rng.random() < 0.5) { var a3 = rot + 3.1, q2 = [p[0] + Math.cos(a3) * sz, p[1] + Math.sin(a3) * sz]; drawTri(F, A, C, p[2], p[3], p[4], p[5], q2[0], q2[1], col, 0.9); }
+    }
+    F.over(C, A, o.strength);
+  };
+  FX.orbs = function (F, mask, cols, o) { F.orbs(mask, [cols[0], hot(cols[0]), mix(cols[0], WHITE, 0.45), cols[1], hot(cols[1]), cols[2]], { count: Math.round(70 * o.strength) }); };
+  FX.splatter = function (F, mask, cols, o) { F.splatter(maskWeight(mask, F.N_), [cols[0], DARK, mix(cols[0], WHITE, 0.3), cols[1], cols[2]], { clusters: Math.round(30 * o.strength), spray: Math.round(11000 * o.strength), alpha: 0.92 }); };
+  FX.glow = function (F, mask, cols, o) {
+    var W = F.W, H = F.H, rng = o.rng, R = F.R, G = F.G, B = F.B;
+    for (var b = 0; b < 8; b++) {
+      var x = 0, y = 0, t = 0; do { x = rng.random() * W; y = rng.random() * H; t++; } while (rng.random() > mask[(y | 0) * W + (x | 0)] && t < 300);
+      var sg = rng.uniform(220, 520) * F.k * o.scale, col = hot(cols[b % 3], 0.9), amp = rng.uniform(0.55, 1.0) * o.strength;
+      var x0 = Math.max(0, Math.floor(x - sg * 3)), x1 = Math.min(W - 1, Math.ceil(x + sg * 3)), y0 = Math.max(0, Math.floor(y - sg * 3)), y1 = Math.min(H - 1, Math.ceil(y + sg * 3));
+      for (var yy = y0; yy <= y1; yy++) for (var xx = x0; xx <= x1; xx++) {
+        var a = amp * Math.exp(-((xx - x) * (xx - x) + (yy - y) * (yy - y)) / (2 * sg * sg)) * (0.3 + 0.7 * mask[yy * W + xx]); if (a < 0.004) continue;
+        var o2 = yy * W + xx; R[o2] = 1 - (1 - R[o2]) * (1 - col[0] * a); G[o2] = 1 - (1 - G[o2]) * (1 - col[1] * a); B[o2] = 1 - (1 - B[o2]) * (1 - col[2] * a);
+      }
+    }
+  };
+  FX.scratches = function (F, mask, cols, o) {
+    var n = F.N_, W = F.W, H = F.H, rng = o.rng, A = new Float32Array(n), cnt = Math.round(160 * o.strength), k = F.k;
+    for (var s = 0; s < cnt; s++) {
+      var x = 0, y = 0, t = 0; do { x = rng.random() * W; y = rng.random() * H; t++; } while (rng.random() > mask[(y | 0) * W + (x | 0)] && t < 200);
+      var ang = rng.random() < 0.7 ? -0.78 + rng.normal() * 0.25 : rng.random() * 6.28, len = rng.uniform(80, 520) * k * o.scale, al = rng.uniform(0.25, 0.8), steps = Math.max(10, Math.round(len));
+      for (var st = 0; st < steps; st++) {
+        var px = Math.round(x + Math.cos(ang) * st), py = Math.round(y + Math.sin(ang) * st); if (px < 0 || py < 0 || px >= W || py >= H) break;
+        var f = Math.sin(st / steps * Math.PI), a = al * f; if (a > A[py * W + px]) A[py * W + px] = a;
+      }
+    }
+    for (var i = 0; i < n; i++) A[i] *= mask[i];
+    F.over(mix(cols[0], WHITE, 0.6), A, o.strength);
+  };
+  function recipeLayers(F, pal, o, prog) {
+    var cols = pickColors(pal), layers = o.layers || [], cov = 1 + (F.open - 1) * 1.5, g = F.bf(), baseRng = F.rng, baseN = F.N;
+    F.base(o.base, 0.5); prog(0.08);
+    F.grit = F.N.fbm(14 * F.k, 4, 0.62);
+    F.baseR = null;   // zones decide where artwork goes, so don't wipe the center afterwards
+    layers.forEach(function (L, idx) {
+      var fx = FX[L.fx]; if (!fx) return;
+      var seed = (((L.seed | 0) * 2654435761 + (o.seed | 0) * 40503 + idx * 7919) >>> 0) || 1, rng = new RNG(seed);
+      F.rng = rng; F.N = new Noise(F.H, F.W, rng);
+      var mask = F.zoneMask(L.zone || 'diag1', cov, g);
+      fx(F, mask, layerColors(L.color || 'mix', cols), { strength: L.strength == null ? 0.9 : L.strength, scale: L.scale || 1, anchors: F.zoneAnchors(L.zone || 'diag1'), rng: rng });
+      prog(0.1 + 0.8 * (idx + 1) / Math.max(1, layers.length));
+    });
+    F.rng = baseRng; F.N = baseN;
+    prog(0.95); F.finish(0.022, 0.3);
+  }
+
   // opts: {palette (hex form), accents?: [hex,...], style, fill, motif, base, hex, pop, seed, open, width, height}
   function render(opts, onProgress) {
     var prog = onProgress || function () {};
@@ -7204,6 +7529,7 @@ var PIBG = (function () {
     else if (opts.style === 'shatter') recipeShatter(F, pal, { base: opts.base || 'dark', sub: opts.sub || 'shards' }, prog);
     else if (opts.style === 'paint') recipePaint(F, pal, { base: opts.base || 'dark', sub: opts.sub || 'drips' }, prog);
     else if (opts.style === 'electric') recipeElectric(F, pal, { base: opts.base || 'dark', sub: opts.sub || 'plasma' }, prog);
+    else if (opts.style === 'layers') recipeLayers(F, pal, { base: opts.base || 'dark', layers: opts.layers || [], seed: opts.seed || 1 }, prog);
     else if (opts.style === 'watercolor') recipeWatercolor(F, pal, { base: opts.base || 'dark', sub: opts.sub || 'wash' }, prog);
     else if (opts.style === 'smoke') recipeSmoke(F, pal, { base: opts.base || 'dark', sub: opts.sub || 'smoke' }, prog);
     else if (opts.style === 'streaks') recipeStreaks(F, pal, { base: opts.base || 'dark', sub: opts.sub || 'trails' }, prog);
@@ -7249,7 +7575,7 @@ if (typeof module !== 'undefined') module.exports = PIBG;
   var FULL_W = 2550, FULL_H = 3300;            // 8.5 x 11 in at 300 dpi
   var PREV_W = 765, PREV_H = 990; // larger preview for the full-screen view
   var st = {
-    balls: [], palette: null, ballName: 'ball', seed: 1, style: 'grunge', fill: 'marble', motif: 'arcs', sub: '', blend: 0.3, ai: null, aiFade: true, aiEdited: false, aiRef: false,
+    balls: [], palette: null, ballName: 'ball', seed: 1, style: 'grunge', fill: 'marble', motif: 'arcs', sub: '', blend: 0.3, ai: null, aiFade: true, aiEdited: false, aiRef: false, layers: [],
     layout: 'corners', pattern: 'triangles', base: 'dark', baseColor: '#1c1c22', hex: false, pop: false, open: 1, colors: null, use: [true, true, false],
     jobId: 0, busy: false, lastFull: null
   };
@@ -7301,7 +7627,7 @@ if (typeof module !== 'undefined') module.exports = PIBG;
   function currentOpts(w, h) {
     var accents = null;
     if (st.colors) accents = st.colors.filter(function (c, i) { return c && (i === 0 || st.use[i]); });
-    return { palette: st.palette, accents: accents, balls: st.balls.length, style: st.style, layout: st.layout, pattern: st.pattern, fill: st.fill, motif: st.motif, sub: st.sub, blend: st.blend, base: st.base, baseColor: st.baseColor,
+    return { palette: st.palette, accents: accents, balls: st.balls.length, style: st.style, layout: st.layout, pattern: st.pattern, fill: st.fill, motif: st.motif, sub: st.sub, blend: st.blend, layers: st.layers, base: st.base, baseColor: st.baseColor,
              hex: st.hex, pop: st.pop, seed: st.seed, open: st.open, width: w, height: h };
   }
   function putRGBA(canvas, rgba, w, h) {
@@ -7451,6 +7777,66 @@ if (typeof module !== 'undefined') module.exports = PIBG;
       .then(function () { btn.disabled = false; btn.textContent = st.ai ? 'Generate Another' : 'Generate Background'; setBusy(false); });
   }
 
+  // ---------------------------------------------------------------- Layer Studio UI ----
+  var LAYER_PRESETS = [["Fluid Corners", [{"fx": "marble", "zone": "diag1", "color": "mix", "strength": 0.9, "scale": 1}, {"fx": "splatter", "zone": "diag1", "color": "mix", "strength": 0.6, "scale": 1}, {"fx": "scratches", "zone": "all", "color": "light", "strength": 0.4, "scale": 1}]], ["Paint Storm", [{"fx": "brush", "zone": "tl", "color": "mix", "strength": 0.9, "scale": 1}, {"fx": "brush", "zone": "br", "color": "mix", "strength": 0.9, "scale": 1}, {"fx": "splatter", "zone": "diag1", "color": "mix", "strength": 0.8, "scale": 1}, {"fx": "scratches", "zone": "all", "color": "light", "strength": 0.5, "scale": 1}]], ["Neon Vortex", [{"fx": "vortex", "zone": "ring", "color": "mix", "strength": 0.8, "scale": 1}, {"fx": "orbs", "zone": "diag1", "color": "light", "strength": 0.7, "scale": 1}, {"fx": "streaks", "zone": "all", "color": "light", "strength": 0.5, "scale": 1}]], ["Sunburst", [{"fx": "rays", "zone": "diag1", "color": "mix", "strength": 1.0, "scale": 1}, {"fx": "glow", "zone": "diag1", "color": "c1", "strength": 0.3, "scale": 1}, {"fx": "splatter", "zone": "diag1", "color": "light", "strength": 0.5, "scale": 1}]], ["Topographic", [{"fx": "topo", "zone": "frame", "color": "c1", "strength": 0.9, "scale": 1}, {"fx": "glow", "zone": "corners4", "color": "c2", "strength": 0.3, "scale": 1}, {"fx": "scratches", "zone": "all", "color": "light", "strength": 0.4, "scale": 1}]], ["Shattered Glass", [{"fx": "cracks", "zone": "frame", "color": "light", "strength": 0.9, "scale": 1}, {"fx": "shards", "zone": "corners4", "color": "mix", "strength": 0.6, "scale": 1}, {"fx": "glow", "zone": "diag2", "color": "c1", "strength": 0.5, "scale": 1}]], ["Cubes & Confetti", [{"fx": "cubes", "zone": "diag2", "color": "mix", "strength": 0.9, "scale": 1}, {"fx": "confetti", "zone": "diag1", "color": "mix", "strength": 0.9, "scale": 1}, {"fx": "streaks", "zone": "all", "color": "light", "strength": 0.4, "scale": 1}]], ["Watercolor Wash", [{"fx": "wash", "zone": "top", "color": "mix", "strength": 0.9, "scale": 1}, {"fx": "wash", "zone": "bottom", "color": "mix", "strength": 0.9, "scale": 1}, {"fx": "splatter", "zone": "topbottom", "color": "mix", "strength": 0.6, "scale": 1}, {"fx": "scratches", "zone": "all", "color": "light", "strength": 0.3, "scale": 1}]], ["Retro Halftone", [{"fx": "dots", "zone": "diag1", "color": "c1", "strength": 0.8, "scale": 1}, {"fx": "stripes", "zone": "band2", "color": "mix", "strength": 0.6, "scale": 1}, {"fx": "splatter", "zone": "diag1", "color": "mix", "strength": 0.6, "scale": 1}]], ["Flowing Ribbons", [{"fx": "flow", "zone": "diag1", "color": "mix", "strength": 0.9, "scale": 1}, {"fx": "smoke", "zone": "diag2", "color": "c2", "strength": 0.6, "scale": 1}, {"fx": "scratches", "zone": "all", "color": "light", "strength": 0.3, "scale": 1}]], ["Racing Stripes", [{"fx": "stripes", "zone": "band1", "color": "mix", "strength": 0.9, "scale": 1}, {"fx": "streaks", "zone": "all", "color": "light", "strength": 0.6, "scale": 1}, {"fx": "scratches", "zone": "all", "color": "light", "strength": 0.5, "scale": 1}]], ["Ripple Pool", [{"fx": "rings", "zone": "frame", "color": "c1", "strength": 0.9, "scale": 1}, {"fx": "orbs", "zone": "frame", "color": "light", "strength": 0.6, "scale": 1}, {"fx": "splatter", "zone": "frame", "color": "mix", "strength": 0.5, "scale": 1}]]];
+  var LAYER_FX = [
+    ['Fluid & paint', [['marble', 'Fluid Marble'], ['brush', 'Brush Strokes'], ['wash', 'Watercolor Wash'], ['smoke', 'Smoke'], ['splatter', 'Paint Splatter'], ['glow', 'Soft Glow']]],
+    ['Patterns', [['dots', 'Halftone Dots'], ['lines', 'Halftone Lines'], ['topo', 'Contour Lines'], ['flow', 'Flowing Lines'], ['stripes', 'Stripes'], ['hex', 'Hexagons'], ['lowpoly', 'Triangles'], ['cubes', 'Isometric Cubes'], ['shards', 'Glass Shards'], ['cracks', 'Glowing Cracks']]],
+    ['Light & motion', [['rays', 'Light Rays'], ['rings', 'Concentric Rings'], ['vortex', 'Vortex Spiral'], ['streaks', 'Light Trails'], ['orbs', 'Bokeh Orbs']]],
+    ['Texture & scatter', [['confetti', 'Confetti'], ['scratches', 'Scratches & Dust']]]
+  ];
+  var LAYER_ZONES = [
+    ['Corners', [['tl', 'Top-left corner'], ['tr', 'Top-right corner'], ['bl', 'Bottom-left corner'], ['br', 'Bottom-right corner'], ['diag1', 'Top-left + bottom-right'], ['diag2', 'Top-right + bottom-left'], ['corners4', 'All four corners']]],
+    ['Edges', [['top', 'Top edge'], ['bottom', 'Bottom edge'], ['left', 'Left edge'], ['right', 'Right edge'], ['topbottom', 'Top + bottom'], ['leftright', 'Left + right'], ['frame', 'Frame (all edges)']]],
+    ['Middle & bands', [['band1', 'Diagonal band ╱'], ['band2', 'Diagonal band ╲'], ['center', 'Center'], ['ring', 'Ring around center'], ['all', 'Whole page']]]
+  ];
+  var LAYER_COLORS = [['mix', 'All ball colors'], ['c1', 'Main color'], ['c2', 'Second color'], ['c3', 'Third color'], ['light', 'Light tints'], ['dark', 'Deep shades']];
+  function layerOpts(groups, sel) {
+    return groups.map(function (g) {
+      return '<optgroup label="' + g[0] + '">' + g[1].map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === sel ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</optgroup>';
+    }).join('');
+  }
+  function flatOpts(list, sel) { return list.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === sel ? ' selected' : '') + '>' + o[1] + '</option>'; }).join(''); }
+  function newSeed() { return 1 + Math.floor(Math.random() * 900000000); }
+  function applyLayerPreset(i) {
+    var p = LAYER_PRESETS[i]; if (!p) return;
+    st.layers = p[1].map(function (l) { return { fx: l.fx, zone: l.zone, color: l.color, strength: l.strength, scale: l.scale, seed: newSeed() }; });
+    renderLayerList(); schedulePreview();
+  }
+  function renderLayerList() {
+    var box = $('pibgLayerList'); box.innerHTML = '';
+    st.layers.forEach(function (L, i) {
+      var d = document.createElement('div'); d.className = 'pibg-layer';
+      d.innerHTML = '<div class="pibg-layer-top"><span class="pibg-layer-n">' + (i + 1) + '</span><select data-k="fx" data-i="' + i + '">' + layerOpts(LAYER_FX, L.fx) + '</select>' +
+        '<button type="button" data-act="up" data-i="' + i + '" title="Move up (paints later)">▲</button><button type="button" data-act="down" data-i="' + i + '" title="Move down (paints earlier)">▼</button><button type="button" data-act="del" data-i="' + i + '" title="Remove layer">✕</button></div>' +
+        '<div class="pibg-layer-row"><label>Where<select data-k="zone" data-i="' + i + '">' + layerOpts(LAYER_ZONES, L.zone) + '</select></label><label>Color<select data-k="color" data-i="' + i + '">' + flatOpts(LAYER_COLORS, L.color) + '</select></label></div>' +
+        '<div class="pibg-layer-row"><label>Strength<input type="range" data-k="strength" data-i="' + i + '" min="0.2" max="1" step="0.05" value="' + L.strength + '"/></label><label>Size<input type="range" data-k="scale" data-i="' + i + '" min="0.5" max="2" step="0.1" value="' + L.scale + '"/></label><button type="button" data-act="dice" data-i="' + i + '" title="New random look for this layer">🎲</button></div>';
+      box.appendChild(d);
+    });
+    $('pibgLayerAdd').style.display = st.layers.length >= 8 ? 'none' : '';
+  }
+  function initLayerStudio() {
+    $('pibgLayerPreset').innerHTML = LAYER_PRESETS.map(function (p, i) { return '<option value="' + i + '">' + p[0] + '</option>'; }).join('');
+    $('pibgLayerPreset').addEventListener('change', function (e) { applyLayerPreset(+e.target.value); });
+    $('pibgLayerAdd').addEventListener('click', function () {
+      if (st.layers.length >= 8) return;
+      st.layers.push({ fx: 'marble', zone: 'diag1', color: 'mix', strength: 0.9, scale: 1, seed: newSeed() }); renderLayerList(); schedulePreview();
+    });
+    $('pibgLayerList').addEventListener('input', function (e) {
+      var t = e.target, k = t.dataset && t.dataset.k, i = t.dataset && +t.dataset.i; if (!k || !st.layers[i]) return;
+      st.layers[i][k] = t.type === 'range' ? parseFloat(t.value) : t.value; schedulePreview();
+    });
+    $('pibgLayerList').addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button[data-act]') : null; if (!b) return;
+      var i = +b.dataset.i, a = b.dataset.act, L = st.layers;
+      if (a === 'del') L.splice(i, 1);
+      else if (a === 'up' && i > 0) { var t1 = L[i - 1]; L[i - 1] = L[i]; L[i] = t1; }
+      else if (a === 'down' && i < L.length - 1) { var t2 = L[i + 1]; L[i + 1] = L[i]; L[i] = t2; }
+      else if (a === 'dice') L[i].seed = newSeed();
+      renderLayerList(); schedulePreview();
+    });
+  }
+
   var previewTimer = null;
   function schedulePreview() {
     if (!st.palette) return;
@@ -7594,6 +7980,10 @@ if (typeof module !== 'undefined') module.exports = PIBG;
     $('pibgFillWrap').style.display = g ? '' : 'none';
     $('pibgMotifWrap').style.display = st.style === 'minimal' ? '' : 'none';
     $('pibgPatternWrap').style.display = st.style === 'geo' ? '' : 'none';
+    var lay = st.style === 'layers';
+    $('pibgLayerPanel').style.display = lay ? '' : 'none';
+    if (lay && !st.layers.length) applyLayerPreset(0);
+    $('pibgLayoutSeg').style.display = lay ? 'none' : ''; $('pibgLayoutSeg').previousElementSibling.style.display = lay ? 'none' : '';
     var ai = st.style === 'ai';
     $('pibgAiPanel').style.display = ai ? '' : 'none';
     if (ai) maybeFillAiPrompt();
@@ -7611,8 +8001,8 @@ if (typeof module !== 'undefined') module.exports = PIBG;
     $('pibgFillWrap').querySelector('.pibg-label').textContent = full ? 'Texture' : 'Corner Style';
     Array.prototype.forEach.call($('pibgStyleSeg').children, function (b) { b.classList.toggle('active', b.dataset.v === st.style); });
     Array.prototype.forEach.call($('pibgLayoutSeg').children, function (b) { b.classList.toggle('active', b.dataset.v === st.layout); });
-    $('pibgOpenLbl').textContent = full ? 'Center Fade' : 'Open Center';
-    var o = st.open, lbl = o === 1 ? 'Default' : (full ? (o > 1 ? 'Stronger' : 'Lighter') : (o > 1 ? 'Roomier' : 'Tighter'));
+    $('pibgOpenLbl').textContent = lay ? 'Zone Size' : (full ? 'Center Fade' : 'Open Center');
+    var o = st.open, lbl = o === 1 ? 'Default' : (lay ? (o > 1 ? 'Larger' : 'Smaller') : (full ? (o > 1 ? 'Stronger' : 'Lighter') : (o > 1 ? 'Roomier' : 'Tighter')));
     $('pibgOpenVal').textContent = lbl;
     var bl = st.blend; $('pibgBlendVal').textContent = Math.abs(bl - 0.3) < 0.01 ? 'Default' : (bl < 0.15 ? 'Hard' : (bl < 0.3 ? 'Crisper' : (bl < 0.6 ? 'Softer' : 'Very soft')));
   }
@@ -7666,6 +8056,7 @@ if (typeof module !== 'undefined') module.exports = PIBG;
     });
     $('pibgPattern').addEventListener('change', function (e) { st.pattern = e.target.value; schedulePreview(); });
     $('pibgFill').addEventListener('change', function (e) { st.fill = e.target.value; schedulePreview(); });
+    initLayerStudio();
     $('pibgAiBtn').addEventListener('click', runAiGenerate);
     $('pibgAiPrompt').addEventListener('input', function () { st.aiEdited = true; });
     $('pibgAiRef').addEventListener('change', function (e) {
