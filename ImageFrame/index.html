@@ -142,7 +142,7 @@
 </head>
 <body>
 <div class="page-title">Pure It Bowling — Card Generator</div>
-<div class="tool-version">Tool last updated: December 8, 2026 at 8:56 PM ET</div>
+<div class="tool-version">Tool last updated: December 8, 2026 at 9:15 PM ET</div>
 
 <!-- CONTROLS BAR -->
 <div class="controls-bar">
@@ -392,15 +392,15 @@
   </div>
   <div class="card-body">
     <div class="stat-row">
-      <label class="toggle"><input type="checkbox" id="show_avg" checked><span class="slider"></span></label>
-      <div class="stat-inputs single">
-        <div class="ig"><label>League Avg</label><input type="text" id="avg"/></div>
-      </div>
-    </div>
-    <div class="stat-row">
       <label class="toggle"><input type="checkbox" id="show_series" checked><span class="slider"></span></label>
       <div class="stat-inputs single">
         <div class="ig"><label>Series</label><input type="text" id="series"/></div>
+      </div>
+    </div>
+    <div class="stat-row">
+      <label class="toggle"><input type="checkbox" id="show_avg" checked><span class="slider"></span></label>
+      <div class="stat-inputs single">
+        <div class="ig"><label>League Avg</label><input type="text" id="avg"/></div>
       </div>
     </div>
     <div class="stat-row">
@@ -446,6 +446,12 @@
       <label class="toggle"><input type="checkbox" id="show_tHighGame" checked><span class="slider"></span></label>
       <div class="stat-inputs single">
         <div class="ig"><label>High Game</label><input type="text" id="tHighGame"/></div>
+      </div>
+    </div>
+    <div class="stat-row">
+      <label class="toggle"><input type="checkbox" id="show_tSeries" checked><span class="slider"></span></label>
+      <div class="stat-inputs single">
+        <div class="ig"><label>Series</label><input type="text" id="tSeries"/></div>
       </div>
     </div>
     <div class="stat-row">
@@ -986,8 +992,8 @@ function generateCard() {
   let botStats;
   if (mode === 'league') {
     botStats = [
-      { id: 'show_avg',        label: 'LEAGUE AVERAGE', raw: rawVal('avg') },
       { id: 'show_series',     label: 'SERIES',         raw: rawVal('series') },
+      { id: 'show_avg',        label: 'LEAGUE AVERAGE', raw: rawVal('avg') },
       { id: 'show_highGame',   label: 'HIGH GAME',      raw: rawVal('highGame') },
       { id: 'show_highSeries', label: 'HIGH SERIES',    raw: rawVal('highSeries') },
     ];
@@ -997,6 +1003,7 @@ function generateCard() {
       { id: 'show_plusMinus', label: '+/-',        raw: rawVal('plusMinus') },
       { id: 'show_tAvg',      label: 'AVERAGE',    raw: rawVal('tAvg') },
       { id: 'show_tHighGame', label: 'HIGH GAME',  raw: rawVal('tHighGame') },
+      { id: 'show_tSeries',   label: 'SERIES',     raw: rawVal('tSeries') },
       { id: 'show_totalPins', label: 'TOTAL PINS', raw: rawVal('totalPins') },
     ];
   } else {
