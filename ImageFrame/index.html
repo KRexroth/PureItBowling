@@ -4,12 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@500;700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@500;700&family=Anton&family=Inter:wght@400;500;600;700;800&family=Bowlby+One&family=Courier+Prime:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap');
   *{box-sizing:border-box;margin:0;padding:0;}
   body{font-family:'Barlow',sans-serif;background:#f0f0f0;padding:12px;max-width:680px;margin:0 auto;}
 
   /* Header */
-  .page-title{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#F07020;margin-bottom:12px;}
+  .page-title{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#F07020;margin-bottom:2px;}
+  .tool-version{font-size:11px;font-weight:500;color:#999;margin-bottom:12px;}
 
   /* Cards */
   .card{background:#fff;border-radius:10px;padding:14px;margin-bottom:10px;border:1px solid #e0e0e0;}
@@ -125,6 +126,7 @@
 </head>
 <body>
 <div class="page-title">Pure It Bowling — Card Generator</div>
+<div class="tool-version">Tool last updated: December 9, 2026</div>
 
 <!-- CONTROLS BAR -->
 <div class="controls-bar">
@@ -134,6 +136,16 @@
       <option value="league" selected>League</option>
       <option value="tournament">Tournament</option>
       <option value="newball">New Ball</option>
+    </select>
+  </div>
+  <div class="ctrl-sep"></div>
+  <div class="ctrl-group">
+    <label for="frameStyle">Frame Style</label>
+    <select id="frameStyle" onchange="onFrameStyleChange()">
+      <option value="original" selected>Original</option>
+      <option value="broadcast">Broadcast</option>
+      <option value="ticket">League Ticket</option>
+      <option value="pindeck">Pin Deck</option>
     </select>
   </div>
   <div class="ctrl-sep"></div>
@@ -302,6 +314,12 @@
       <label class="toggle"><input type="checkbox" id="show_avg" checked><span class="slider"></span></label>
       <div class="stat-inputs single">
         <div class="ig"><label>League Avg</label><input type="text" id="avg"/></div>
+      </div>
+    </div>
+    <div class="stat-row">
+      <label class="toggle"><input type="checkbox" id="show_series" checked><span class="slider"></span></label>
+      <div class="stat-inputs single">
+        <div class="ig"><label>Series</label><input type="text" id="series"/></div>
       </div>
     </div>
     <div class="stat-row">
@@ -686,6 +704,13 @@ function selectPlatform(el) {
   generateCard();
 }
 
+function onFrameStyleChange() {
+  // Only live-redraw if a card has already been generated once
+  if (document.getElementById('cardWrap').style.display !== 'none') {
+    generateCard();
+  }
+}
+
 function shareImage() {
   const canvas = document.getElementById('scoreCard');
   canvas.toBlob(async blob => {
@@ -791,6 +816,105 @@ function generateCard() {
     ctx.fillText(text, x, y);
   }
 
+  // LEFT BAR: up to 6 stats, filtered by toggle and Display Blanks
+  const showBlanks = document.getElementById('showBlanks').checked;
+
+  const allLeftStatDefs = mode === 'newball' ? [
+    { id: 'show_span',    label: 'SPAN',          pctRaw: rawVal('nb_span'),    madeRaw: '', attRaw: '', isAvg: true },
+    { id: 'show_pap',     label: 'PAP',           pctRaw: rawVal('nb_pap'),     madeRaw: '', attRaw: '', isAvg: true },
+    { id: 'show_tilt',    label: 'TILT',          pctRaw: rawVal('nb_tilt'),    madeRaw: '', attRaw: '', isAvg: true },
+    { id: 'show_axisrot', label: 'AXIS ROTATION', pctRaw: rawVal('nb_axisrot'), madeRaw: '', attRaw: '', isAvg: true },
+    { id: 'show_speed',   label: 'SPEED',         pctRaw: rawVal('nb_speed'),   madeRaw: '', attRaw: '', isAvg: true },
+    { id: 'show_revrate', label: 'REV RATE',      pctRaw: rawVal('nb_revrate'), madeRaw: '', attRaw: '', isAvg: true },
+  ] : [
+    { id: 'show_fba',    label: 'FIRST BALL AVG', pctRaw: rawVal('fba'),     madeRaw: '', attRaw: '', isAvg: true },
+    { id: 'show_strike', label: 'STRIKE %',       pctRaw: rawVal('strikeP'), madeRaw: rawVal('strikeMade'), attRaw: rawVal('strikeAtt') },
+    { id: 'show_spare',  label: 'MAKEABLE SPARE %',        pctRaw: rawVal('spareP'),  madeRaw: rawVal('spareMade'),  attRaw: rawVal('spareAtt') },
+    { id: 'show_single', label: 'SINGLE PIN %',   pctRaw: rawVal('singleP'), madeRaw: rawVal('singleMade'), attRaw: rawVal('singleAtt') },
+    { id: 'show_multi',  label: 'MULTI PIN %',    pctRaw: rawVal('multiP'),  madeRaw: rawVal('multiMade'),  attRaw: rawVal('multiAtt') },
+    { id: 'show_split',  label: 'SPLIT %',        pctRaw: rawVal('splitP'),  madeRaw: rawVal('splitMade'),  attRaw: rawVal('splitAtt') },
+  ];
+  const allLeftStats = allLeftStatDefs.map(s => {
+    // Apply Display Blanks logic
+    let pct, made, att;
+    if (s.isAvg) {
+      // First Ball Avg: hide if blank and showBlanks off
+      if (!showBlanks && !s.pctRaw) return null;
+      pct = s.pctRaw || '—';
+      made = ''; att = '';
+    } else {
+      const hasPct  = !!s.pctRaw;
+      const hasMade = !!s.madeRaw;
+      const hasAtt  = !!s.attRaw;
+      if (!showBlanks) {
+        // Hide entire stat if main value is blank
+        if (!hasPct) return null;
+        // If main is filled but both made & att are blank, hide fraction entirely
+        pct  = s.pctRaw + '%';
+        made = (hasMade || hasAtt) ? (hasMade ? s.madeRaw : '') : '';
+        att  = (hasMade || hasAtt) ? (hasAtt  ? s.attRaw  : '') : '';
+      } else {
+        pct  = (s.pctRaw  || '—') + '%';
+        made = s.madeRaw || '—';
+        att  = s.attRaw  || '—';
+      }
+    }
+    return { ...s, pct, made, att };
+  }).filter(s => s !== null && document.getElementById(s.id).checked);
+
+  const leftStats = allLeftStats;
+
+  // BOTTOM "BIG NUMBER" STATS — computed once, shared by every frame style
+  let botStats;
+  if (mode === 'league') {
+    botStats = [
+      { id: 'show_avg',        label: 'LEAGUE AVERAGE', raw: rawVal('avg') },
+      { id: 'show_series',     label: 'SERIES',         raw: rawVal('series') },
+      { id: 'show_highGame',   label: 'HIGH GAME',      raw: rawVal('highGame') },
+      { id: 'show_highSeries', label: 'HIGH SERIES',    raw: rawVal('highSeries') },
+    ];
+  } else if (mode === 'tournament') {
+    botStats = [
+      { id: 'show_position',  label: 'POSITION',   raw: rawVal('position') },
+      { id: 'show_plusMinus', label: '+/-',        raw: rawVal('plusMinus') },
+      { id: 'show_tAvg',      label: 'AVERAGE',    raw: rawVal('tAvg') },
+      { id: 'show_tHighGame', label: 'HIGH GAME',  raw: rawVal('tHighGame') },
+      { id: 'show_totalPins', label: 'TOTAL PINS', raw: rawVal('totalPins') },
+    ];
+  } else {
+    // New Ball — layout type determines which fields appear
+    const layout = document.getElementById('nb_layoutType').value;
+    if (layout === '2ls') {
+      botStats = [
+        { id: 'show_pinToPap',  label: 'PIN-TO-PAP',  raw: rawVal('nb_pinToPap') },
+        { id: 'show_psaToPap',  label: 'PSA-TO-PAP',  raw: rawVal('nb_psaToPap') },
+        { id: 'show_pinBuffer', label: 'PIN BUFFER',  raw: rawVal('nb_pinBuffer') },
+      ];
+    } else if (layout === 'dualangle_asym') {
+      botStats = [
+        { id: 'show_drillingAngle', label: 'DRILLING ANGLE', raw: rawVal('nb_drillingAngle') },
+        { id: 'show_daPinToPap',    label: 'PIN-TO-PAP',     raw: rawVal('nb_daPinToPap') },
+        { id: 'show_valAngle',      label: 'VAL ANGLE',      raw: rawVal('nb_valAngle') },
+      ];
+    } else if (layout === 'dualangle_sym') {
+      botStats = [
+        { id: 'show_symPinToPap',  label: 'PIN-TO-PAP', raw: rawVal('nb_symPinToPap') },
+        { id: 'show_symValAngle',  label: 'VAL ANGLE',  raw: rawVal('nb_symValAngle') },
+      ];
+    } else {
+      botStats = [
+        { id: 'show_vPinToPap',  label: 'PIN-TO-PAP',  raw: rawVal('nb_vPinToPap') },
+        { id: 'show_vPsaToPap',  label: 'PSA-TO-PAP',  raw: rawVal('nb_vPsaToPap') },
+        { id: 'show_vPinBuffer', label: 'PIN BUFFER',  raw: rawVal('nb_vPinBuffer') },
+      ];
+    }
+  }
+  botStats = botStats
+    .filter(s => document.getElementById(s.id).checked)
+    .filter(s => showBlanks || s.raw)
+    .map(s => ({ ...s, value: s.raw || '—' }));
+
+  function drawOriginalStyle() {
   // White background
   ctx.fillStyle = WHITE;
   ctx.fillRect(0, 0, W, H);
@@ -840,54 +964,6 @@ function generateCard() {
     // Vertical: right edge of image
     ctx.beginPath(); ctx.moveTo(W - half, TOP_H); ctx.lineTo(W - half, borderBottom); ctx.stroke();
   }
-
-  // LEFT BAR: up to 6 stats, filtered by toggle and Display Blanks
-  const showBlanks = document.getElementById('showBlanks').checked;
-
-  const allLeftStatDefs = mode === 'newball' ? [
-    { id: 'show_span',    label: 'SPAN',          pctRaw: rawVal('nb_span'),    madeRaw: '', attRaw: '', isAvg: true },
-    { id: 'show_pap',     label: 'PAP',           pctRaw: rawVal('nb_pap'),     madeRaw: '', attRaw: '', isAvg: true },
-    { id: 'show_tilt',    label: 'TILT',          pctRaw: rawVal('nb_tilt'),    madeRaw: '', attRaw: '', isAvg: true },
-    { id: 'show_axisrot', label: 'AXIS ROTATION', pctRaw: rawVal('nb_axisrot'), madeRaw: '', attRaw: '', isAvg: true },
-    { id: 'show_speed',   label: 'SPEED',         pctRaw: rawVal('nb_speed'),   madeRaw: '', attRaw: '', isAvg: true },
-    { id: 'show_revrate', label: 'REV RATE',      pctRaw: rawVal('nb_revrate'), madeRaw: '', attRaw: '', isAvg: true },
-  ] : [
-    { id: 'show_fba',    label: 'FIRST BALL AVG', pctRaw: rawVal('fba'),     madeRaw: '', attRaw: '', isAvg: true },
-    { id: 'show_strike', label: 'STRIKE %',       pctRaw: rawVal('strikeP'), madeRaw: rawVal('strikeMade'), attRaw: rawVal('strikeAtt') },
-    { id: 'show_spare',  label: 'MAKEABLE SPARE %',        pctRaw: rawVal('spareP'),  madeRaw: rawVal('spareMade'),  attRaw: rawVal('spareAtt') },
-    { id: 'show_single', label: 'SINGLE PIN %',   pctRaw: rawVal('singleP'), madeRaw: rawVal('singleMade'), attRaw: rawVal('singleAtt') },
-    { id: 'show_multi',  label: 'MULTI PIN %',    pctRaw: rawVal('multiP'),  madeRaw: rawVal('multiMade'),  attRaw: rawVal('multiAtt') },
-    { id: 'show_split',  label: 'SPLIT %',        pctRaw: rawVal('splitP'),  madeRaw: rawVal('splitMade'),  attRaw: rawVal('splitAtt') },
-  ];
-  const allLeftStats = allLeftStatDefs.map(s => {
-    // Apply Display Blanks logic
-    let pct, made, att;
-    if (s.isAvg) {
-      // First Ball Avg: hide if blank and showBlanks off
-      if (!showBlanks && !s.pctRaw) return null;
-      pct = s.pctRaw || '—';
-      made = ''; att = '';
-    } else {
-      const hasPct  = !!s.pctRaw;
-      const hasMade = !!s.madeRaw;
-      const hasAtt  = !!s.attRaw;
-      if (!showBlanks) {
-        // Hide entire stat if main value is blank
-        if (!hasPct) return null;
-        // If main is filled but both made & att are blank, hide fraction entirely
-        pct  = s.pctRaw + '%';
-        made = (hasMade || hasAtt) ? (hasMade ? s.madeRaw : '') : '';
-        att  = (hasMade || hasAtt) ? (hasAtt  ? s.attRaw  : '') : '';
-      } else {
-        pct  = (s.pctRaw  || '—') + '%';
-        made = s.madeRaw || '—';
-        att  = s.attRaw  || '—';
-      }
-    }
-    return { ...s, pct, made, att };
-  }).filter(s => s !== null && document.getElementById(s.id).checked);
-
-  const leftStats = allLeftStats;
 
   const statAreaH = H - FOOT_H - BOT_H - TOP_H;
   const statCount = leftStats.length;
@@ -975,54 +1051,6 @@ function generateCard() {
     if (lh > maxH) { lh = maxH; lw = lh * ar; }
     ctx.drawImage(logoImg, (LEFT_W - lw) / 2, botY + (BOT_H - lh) / 2, lw, lh);
   }
-
-  let botStats;
-  if (mode === 'league') {
-    botStats = [
-      { id: 'show_avg',        label: 'LEAGUE AVERAGE', raw: rawVal('avg') },
-      { id: 'show_highGame',   label: 'HIGH GAME',      raw: rawVal('highGame') },
-      { id: 'show_highSeries', label: 'HIGH SERIES',    raw: rawVal('highSeries') },
-    ];
-  } else if (mode === 'tournament') {
-    botStats = [
-      { id: 'show_position',  label: 'POSITION',   raw: rawVal('position') },
-      { id: 'show_plusMinus', label: '+/-',        raw: rawVal('plusMinus') },
-      { id: 'show_tAvg',      label: 'AVERAGE',    raw: rawVal('tAvg') },
-      { id: 'show_tHighGame', label: 'HIGH GAME',  raw: rawVal('tHighGame') },
-      { id: 'show_totalPins', label: 'TOTAL PINS', raw: rawVal('totalPins') },
-    ];
-  } else {
-    // New Ball — layout type determines which fields appear
-    const layout = document.getElementById('nb_layoutType').value;
-    if (layout === '2ls') {
-      botStats = [
-        { id: 'show_pinToPap',  label: 'PIN-TO-PAP',  raw: rawVal('nb_pinToPap') },
-        { id: 'show_psaToPap',  label: 'PSA-TO-PAP',  raw: rawVal('nb_psaToPap') },
-        { id: 'show_pinBuffer', label: 'PIN BUFFER',  raw: rawVal('nb_pinBuffer') },
-      ];
-    } else if (layout === 'dualangle_asym') {
-      botStats = [
-        { id: 'show_drillingAngle', label: 'DRILLING ANGLE', raw: rawVal('nb_drillingAngle') },
-        { id: 'show_daPinToPap',    label: 'PIN-TO-PAP',     raw: rawVal('nb_daPinToPap') },
-        { id: 'show_valAngle',      label: 'VAL ANGLE',      raw: rawVal('nb_valAngle') },
-      ];
-    } else if (layout === 'dualangle_sym') {
-      botStats = [
-        { id: 'show_symPinToPap',  label: 'PIN-TO-PAP', raw: rawVal('nb_symPinToPap') },
-        { id: 'show_symValAngle',  label: 'VAL ANGLE',  raw: rawVal('nb_symValAngle') },
-      ];
-    } else {
-      botStats = [
-        { id: 'show_vPinToPap',  label: 'PIN-TO-PAP',  raw: rawVal('nb_vPinToPap') },
-        { id: 'show_vPsaToPap',  label: 'PSA-TO-PAP',  raw: rawVal('nb_vPsaToPap') },
-        { id: 'show_vPinBuffer', label: 'PIN BUFFER',  raw: rawVal('nb_vPinBuffer') },
-      ];
-    }
-  }
-  botStats = botStats
-    .filter(s => document.getElementById(s.id).checked)
-    .filter(s => showBlanks || s.raw)
-    .map(s => ({ ...s, value: s.raw || '—' }));
 
   if (mode === 'newball') {
     const layout = document.getElementById('nb_layoutType').value;
@@ -1125,6 +1153,536 @@ function generateCard() {
     const cx = i * footSlotW + footSlotW / 2;
     fitText(txt, cx, footY + FOOT_H * 0.64, footSlotW - 16, "500 15px 'Barlow', sans-serif", 8);
   });
+  } // end drawOriginalStyle
+
+  function statFrac(s) {
+    if (s.isAvg) return '';
+    if (s.made && s.att) return s.made + ' / ' + s.att;
+    if (s.made) return s.made + ' made';
+    if (s.att) return s.att + ' att';
+    return '';
+  }
+
+  function roundRectPath(x, y, w, h, r) {
+    ctx.beginPath();
+    if (ctx.roundRect) { ctx.roundRect(x, y, w, h, r); return; }
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function skewStripe(rightX, width, height, opacity, color) {
+    const topY = -10, botY = topY + height;
+    const dx = height * Math.tan(24 * Math.PI / 180);
+    ctx.globalAlpha = opacity;
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(W - rightX, topY);
+    ctx.lineTo(W - rightX + width, topY);
+    ctx.lineTo(W - rightX + width - dx, botY);
+    ctx.lineTo(W - rightX - dx, botY);
+    ctx.closePath();
+    ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+
+  // ---------------------------------------------------------------
+  // STYLE B: BROADCAST — dark feed card, image left, stat slabs right
+  // ---------------------------------------------------------------
+  function drawBroadcastStyle() {
+    const CREAM = '#f5f0eb', DARK = '#0d0d0d', SLAB = '#1a1a1a', MUTED = '#d6cfc7';
+    ctx.fillStyle = DARK;
+    ctx.fillRect(0, 0, W, H);
+
+    const stripeH = isStory ? 380 : 240;
+    skewStripe(116, 46, stripeH, 1, ORANGE);
+    skewStripe(158, 18, stripeH, 0.55, ORANGE);
+    skewStripe(188, 8, stripeH, 0.3, ORANGE);
+
+    const padX = isStory ? 56 : 48, padTop = isStory ? 60 : 44, padBot = isStory ? 54 : 36;
+    const logoSize = 120;
+    let y = padTop;
+
+    if (logoImg.complete && logoImg.naturalWidth > 0) {
+      ctx.drawImage(logoImg, padX, y, logoSize, logoSize);
+    }
+    const badgeText = 'LEAGUE NIGHT';
+    ctx.font = "800 26px Inter, sans-serif";
+    const badgeTextW = ctx.measureText(badgeText).width;
+    const badgePadX = 18, badgeH = 46;
+    const badgeX = padX + logoSize + 24, badgeY = y + (logoSize - badgeH) / 2;
+    ctx.fillStyle = ORANGE;
+    ctx.fillRect(badgeX, badgeY, badgeTextW + badgePadX * 2, badgeH);
+    ctx.fillStyle = DARK;
+    ctx.textAlign = 'left';
+    ctx.fillText(badgeText, badgeX + badgePadX, badgeY + badgeH * 0.68);
+
+    y += logoSize;
+    if (showTop) {
+      y += 16;
+      ctx.fillStyle = MUTED;
+      ctx.textAlign = 'left';
+      fitText(topText, padX, y + 16, W - padX * 2, "600 24px Inter, sans-serif", 10);
+      y += 28;
+    }
+    y += isStory ? 46 : 26;
+
+    const footerH = isStory ? 46 : 40;
+    const bottomGridH = botStats.length > 0 ? (isStory ? 190 : 150) : 0;
+    const gapToGrid = botStats.length > 0 ? 20 : 0;
+    const gapToFooter = 20;
+    const mainTop = y;
+    const mainBottom = H - padBot - footerH - gapToFooter - bottomGridH - gapToGrid;
+    const mainH = Math.max(80, mainBottom - mainTop);
+
+    const imgColW = Math.round(W * 0.62) - padX;
+    const gapCol = 16;
+    const statsColX = padX + imgColW + gapCol;
+    const statsColW = W - padX - statsColX;
+
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(padX, mainTop, imgColW, mainH);
+    ctx.fillStyle = ORANGE;
+    ctx.fillRect(padX, mainTop, imgColW, 8);
+    if (uploadedImg) {
+      const imgAR = uploadedImg.naturalWidth / uploadedImg.naturalHeight;
+      const boxW = imgColW - 16, boxH = mainH - 24;
+      let dw, dh;
+      if (imgAR > boxW / boxH) { dw = boxW; dh = dw / imgAR; } else { dh = boxH; dw = dh * imgAR; }
+      ctx.drawImage(uploadedImg, padX + (imgColW - dw) / 2, mainTop + 8 + (mainH - 8 - dh) / 2, dw, dh);
+    } else {
+      ctx.fillStyle = '#ebebeb';
+      ctx.fillRect(padX + 8, mainTop + 16, imgColW - 16, mainH - 24);
+    }
+
+    const slabGap = 4;
+    const slabCount = leftStats.length;
+    if (slabCount > 0) {
+      const slabH = (mainH - slabGap * (slabCount - 1)) / slabCount;
+      leftStats.forEach((s, i) => {
+        const sy = mainTop + i * (slabH + slabGap);
+        ctx.fillStyle = SLAB;
+        ctx.fillRect(statsColX, sy, statsColW, slabH);
+        const padIn = 16;
+        const valFont = Math.max(20, Math.min(46, slabH * 0.42));
+        ctx.textAlign = 'left';
+        ctx.fillStyle = ORANGE;
+        fitText(s.pct, statsColX + padIn, sy + slabH * 0.46, statsColW * 0.62, `900 ${valFont}px Anton, Impact, sans-serif`, 14);
+        const frac = statFrac(s);
+        if (frac) {
+          ctx.fillStyle = MUTED;
+          ctx.textAlign = 'right';
+          fitText(frac, statsColX + statsColW - padIn, sy + slabH * 0.42, statsColW * 0.4, "600 22px Inter, sans-serif", 10);
+        }
+        ctx.textAlign = 'left';
+        ctx.fillStyle = CREAM;
+        fitText(s.label, statsColX + padIn, sy + slabH * 0.8, statsColW - padIn * 2, "600 22px Inter, sans-serif", 9);
+      });
+    }
+
+    if (botStats.length > 0) {
+      const gridY = mainBottom + gapToGrid;
+      const cols = botStats.length;
+      const colGap = 4;
+      const colW = (W - padX * 2 - colGap * (cols - 1)) / cols;
+      botStats.forEach((s, i) => {
+        const cx0 = padX + i * (colW + colGap);
+        ctx.fillStyle = CREAM;
+        ctx.fillRect(cx0, gridY, colW, bottomGridH);
+        ctx.textAlign = 'left';
+        ctx.fillStyle = DARK;
+        fitText(s.value, cx0 + 20, gridY + bottomGridH * 0.52, colW - 40, `900 ${isStory ? 76 : 86}px 'Anton', Impact, sans-serif`, 18);
+        ctx.fillStyle = ORANGE;
+        fitText(s.label, cx0 + 20, gridY + bottomGridH * 0.82, colW - 40, "800 24px Inter, sans-serif", 9);
+      });
+    }
+
+    const footY = H - padBot - footerH + footerH * 0.64;
+    ctx.font = "800 22px Inter, sans-serif";
+    ctx.fillStyle = ORANGE;
+    ctx.textAlign = 'left';
+    ctx.fillText('pureitbowling.com', padX, footY);
+    ctx.font = "500 22px Inter, sans-serif";
+    ctx.fillStyle = MUTED;
+    ctx.textAlign = 'center';
+    fitText('14D East Main Street  Ephrata, PA 17522', W / 2, footY, W * 0.4, "500 22px Inter, sans-serif", 10);
+    ctx.textAlign = 'right';
+    ctx.fillText('(717) 679-8225', W - padX, footY);
+    ctx.textAlign = 'left';
+  }
+
+  // ---------------------------------------------------------------
+  // STYLE C: LEAGUE TICKET — bordered ticket card, Bowlby One / Courier Prime
+  // ---------------------------------------------------------------
+  function drawTicketStyle() {
+    const OUTER = '#f5f0eb', CARD = '#fffaf3', INK = '#0d0d0d';
+    ctx.fillStyle = OUTER;
+    ctx.fillRect(0, 0, W, H);
+
+    const outerPad = isStory ? 44 : 40;
+    const cardX = outerPad, cardY = outerPad, cardW = W - outerPad * 2, cardH = H - outerPad * 2;
+    roundRectPath(cardX, cardY, cardW, cardH, 28);
+    ctx.save();
+    ctx.clip();
+    ctx.fillStyle = CARD;
+    ctx.fillRect(cardX, cardY, cardW, cardH);
+
+    // Header strip
+    const headerH = showTop ? 190 : 160;
+    ctx.fillStyle = INK;
+    ctx.fillRect(cardX, cardY, cardW, headerH);
+    const logoSize = 120;
+    if (logoImg.complete && logoImg.naturalWidth > 0) {
+      ctx.drawImage(logoImg, cardX + 32, cardY + (showTop ? 24 : (headerH - logoSize) / 2), logoSize, logoSize);
+    }
+    ctx.save();
+    ctx.font = "40px 'Bowlby One', sans-serif";
+    const badgeText = 'LEAGUE REPORT';
+    let btw = ctx.measureText(badgeText).width;
+    let badgeFontSize = 40;
+    const maxBadgeW = cardW * 0.42;
+    while (btw + 40 > maxBadgeW && badgeFontSize > 20) {
+      badgeFontSize -= 1;
+      ctx.font = `${badgeFontSize}px 'Bowlby One', sans-serif`;
+      btw = ctx.measureText(badgeText).width;
+    }
+    const bw = btw + 40, bh = 68;
+    const badgeCx = cardX + cardW - 32 - bw / 2, badgeCy = cardY + (showTop ? 24 : (headerH - logoSize) / 2) + logoSize / 2;
+    ctx.translate(badgeCx, badgeCy);
+    ctx.rotate(-6 * Math.PI / 180);
+    const bx = -bw / 2, by = -34;
+    ctx.strokeStyle = ORANGE;
+    ctx.lineWidth = 4;
+    roundRectPath(bx, by, bw, bh, 8);
+    ctx.stroke();
+    ctx.fillStyle = ORANGE;
+    ctx.textAlign = 'center';
+    ctx.fillText(badgeText, 0, 12);
+    ctx.restore();
+    if (showTop) {
+      ctx.fillStyle = CREAM_T();
+      ctx.textAlign = 'center';
+      fitText(topText, cardX + cardW / 2, cardY + headerH - 24, cardW - 220, "700 24px 'Courier Prime', 'Courier New', monospace", 10);
+    }
+
+    // Middle: image + stat list
+    const footerBlockH = isStory ? 200 : 180;
+    const midTop = cardY + headerH + (isStory ? 26 : 20);
+    const midBottom = cardY + cardH - footerBlockH;
+    const midH = Math.max(80, midBottom - midTop);
+    const midPadX = isStory ? 36 : 28;
+
+    let imgBottom = midTop;
+    let listTop = midTop;
+    if (isStory) {
+      // image centered above a 2-col stat grid
+      const imgBoxW = Math.min(820, cardW - midPadX * 2);
+      const imgBoxH = Math.round(midH * 0.42);
+      const imgBoxX = cardX + (cardW - imgBoxW) / 2;
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 3;
+      ctx.setLineDash([8, 7]);
+      roundRectPath(imgBoxX, midTop, imgBoxW, imgBoxH, 14);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.stroke();
+      ctx.setLineDash([]);
+      drawContainedImage(imgBoxX + 10, midTop + 10, imgBoxW - 20, imgBoxH - 20);
+      imgBottom = midTop + imgBoxH + 20;
+      listTop = imgBottom;
+      const listH = midBottom - listTop;
+      const cols = 2, rows = Math.ceil(leftStats.length / cols);
+      const colGap = 44, rowGap = 18;
+      const colW = (cardW - midPadX * 2 - colGap) / cols;
+      const rowH = rows > 0 ? (listH - rowGap * (rows - 1)) / rows : listH;
+      leftStats.forEach((s, i) => {
+        const col = i % cols, row = Math.floor(i / cols);
+        const lx = cardX + midPadX + col * (colW + colGap);
+        const ly = listTop + row * (rowH + rowGap);
+        drawTicketStatRow(s, lx, ly, colW, rowH);
+      });
+    } else {
+      const imgBoxW = Math.min(600, Math.round(cardW * 0.52));
+      const imgBoxH = midH;
+      const imgBoxX = cardX + midPadX;
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 3;
+      ctx.setLineDash([8, 7]);
+      roundRectPath(imgBoxX, midTop, imgBoxW, imgBoxH, 14);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.stroke();
+      ctx.setLineDash([]);
+      drawContainedImage(imgBoxX + 10, midTop + 10, imgBoxW - 20, imgBoxH - 20);
+
+      const listX = imgBoxX + imgBoxW + 22;
+      const listW = cardX + cardW - midPadX - listX;
+      const rows = leftStats.length;
+      const rowGap = 18;
+      const rowH = rows > 0 ? (midH - rowGap * (rows - 1)) / rows : midH;
+      leftStats.forEach((s, i) => {
+        const ly = midTop + i * (rowH + rowGap);
+        drawTicketStatRow(s, listX, ly, listW, rowH);
+      });
+    }
+
+    function drawContainedImage(bx, by, bw, bh) {
+      if (uploadedImg) {
+        const imgAR = uploadedImg.naturalWidth / uploadedImg.naturalHeight;
+        const boxAR = bw / bh;
+        let dw, dh;
+        if (imgAR > boxAR) { dw = bw; dh = dw / imgAR; } else { dh = bh; dw = dh * imgAR; }
+        ctx.drawImage(uploadedImg, bx + (bw - dw) / 2, by + (bh - dh) / 2, dw, dh);
+      } else {
+        ctx.fillStyle = '#ebebeb';
+        ctx.fillRect(bx, by, bw, bh);
+      }
+    }
+
+    function drawTicketStatRow(s, lx, ly, lw, lh) {
+      ctx.textAlign = 'left';
+      ctx.fillStyle = INK;
+      fitText(s.label, lx, ly + lh * 0.3, lw, "700 22px 'Courier Prime', 'Courier New', monospace", 9);
+      const valFont = "32px 'Bowlby One', sans-serif";
+      ctx.font = valFont;
+      ctx.fillStyle = ORANGE;
+      const valY = ly + lh * 0.3 + 38;
+      ctx.fillText(s.v !== undefined ? s.v : s.pct, lx, valY);
+      const valW = ctx.measureText(s.pct).width;
+      const frac = statFrac(s);
+      ctx.font = "700 22px 'Courier Prime', 'Courier New', monospace";
+      const fracW = frac ? ctx.measureText(frac).width : 0;
+      const dotX0 = lx + valW + 10, dotX1 = lx + lw - fracW - (frac ? 10 : 0);
+      if (dotX1 > dotX0) {
+        ctx.strokeStyle = INK;
+        ctx.lineWidth = 2;
+        ctx.setLineDash([2, 4]);
+        ctx.beginPath(); ctx.moveTo(dotX0, valY - 7); ctx.lineTo(dotX1, valY - 7); ctx.stroke();
+        ctx.setLineDash([]);
+      }
+      if (frac) {
+        ctx.fillStyle = INK;
+        ctx.fillText(frac, lx + lw - fracW, valY);
+      }
+    }
+
+    // Perforation divider
+    const perfY = midBottom + (isStory ? 10 : 8);
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 4;
+    ctx.setLineDash([10, 8]);
+    ctx.beginPath(); ctx.moveTo(cardX, perfY); ctx.lineTo(cardX + cardW, perfY); ctx.stroke();
+    ctx.setLineDash([]);
+    [cardX, cardX + cardW].forEach(px => {
+      ctx.beginPath();
+      ctx.arc(px, perfY, 22, 0, Math.PI * 2);
+      ctx.fillStyle = OUTER;
+      ctx.fill();
+      ctx.lineWidth = 6;
+      ctx.strokeStyle = INK;
+      ctx.stroke();
+    });
+
+    // Footer: botStats grid + address row
+    const footTop = perfY + (isStory ? 30 : 24);
+    const gridH = isStory ? 120 : 100;
+    if (botStats.length > 0) {
+      const cols = botStats.length;
+      const colW = (cardW - midPadX * 2) / cols;
+      botStats.forEach((s, i) => {
+        const cx = cardX + midPadX + i * colW + colW / 2;
+        if (i > 0) {
+          ctx.strokeStyle = INK;
+          ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(cardX + midPadX + i * colW, footTop + 8); ctx.lineTo(cardX + midPadX + i * colW, footTop + gridH - 8); ctx.stroke();
+        }
+        ctx.textAlign = 'center';
+        ctx.fillStyle = INK;
+        fitText(s.value, cx, footTop + gridH * 0.56, colW - 16, `${isStory ? 52 : 60}px 'Bowlby One', sans-serif`, 16);
+        ctx.fillStyle = ORANGE;
+        fitText(s.label, cx, footTop + gridH * 0.9, colW - 16, "700 22px 'Courier Prime', 'Courier New', monospace", 8);
+      });
+    }
+    const addrY = footTop + gridH + 24;
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(cardX + midPadX, addrY - 18); ctx.lineTo(cardX + cardW - midPadX, addrY - 18); ctx.stroke();
+    ctx.font = "700 20px 'Courier Prime', 'Courier New', monospace";
+    ctx.fillStyle = INK;
+    ctx.textAlign = 'left';
+    ctx.fillText('pureitbowling.com', cardX + midPadX, addrY);
+    ctx.textAlign = 'center';
+    fitText('114D E Main St, Ephrata PA', cardX + cardW / 2, addrY, cardW * 0.4, "700 20px 'Courier Prime', 'Courier New', monospace", 9);
+    ctx.textAlign = 'right';
+    ctx.fillText('(717) 679-8225', cardX + cardW - midPadX, addrY);
+    ctx.textAlign = 'left';
+
+    ctx.restore(); // clip
+  }
+  function CREAM_T() { return '#f5f0eb'; }
+
+  // ---------------------------------------------------------------
+  // STYLE D: PIN DECK — dark lane texture, Space Grotesk
+  // ---------------------------------------------------------------
+  function drawPinDeckStyle() {
+    const BG = '#16120f', CREAM = '#f5f0eb', MUTED = '#d6cfc7';
+    ctx.fillStyle = BG;
+    ctx.fillRect(0, 0, W, H);
+    ctx.save();
+    ctx.globalAlpha = 0.5;
+    ctx.strokeStyle = '#000000';
+    ctx.lineWidth = 2;
+    for (let x = 0; x < W; x += 28) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+    }
+    ctx.restore();
+
+    const padX = isStory ? 56 : 48, padTop = isStory ? 60 : 44, padBot = isStory ? 54 : 36;
+    const logoSize = 120;
+    let y = padTop;
+    if (logoImg.complete && logoImg.naturalWidth > 0) {
+      ctx.drawImage(logoImg, padX, y, logoSize, logoSize);
+    }
+    // Pin-rack dots, top right
+    const dotR = 11.5, dotGap = 7;
+    const rows = [4, 3, 2, 1];
+    let dotY = y + 4;
+    rows.forEach((count, ri) => {
+      const rowW = count * (dotR * 2) + (count - 1) * dotGap;
+      let dx = W - padX - rowW + dotR;
+      for (let i = 0; i < count; i++) {
+        ctx.beginPath();
+        ctx.arc(dx, dotY + dotR, dotR, 0, Math.PI * 2);
+        ctx.fillStyle = (ri === rows.length - 1) ? CREAM : ORANGE;
+        ctx.fill();
+        dx += dotR * 2 + dotGap;
+      }
+      dotY += dotR * 2 + dotGap;
+    });
+
+    y += logoSize;
+    if (showTop) {
+      y += 16;
+      ctx.fillStyle = MUTED;
+      ctx.textAlign = 'left';
+      fitText(topText, padX, y + 16, W - padX * 2, "500 24px 'Space Grotesk', sans-serif", 10);
+      y += 28;
+    }
+    y += isStory ? 46 : 26;
+
+    const footerH = isStory ? 46 : 40;
+    const gapToFooter = 20;
+    const bigGridH = botStats.length > 0 ? (isStory ? 150 : 130) : 0;
+    const gapToBigGrid = botStats.length > 0 ? 24 : 0;
+    const smallGridH = leftStats.length > 0 ? (isStory ? Math.ceil(leftStats.length / 3) * 110 : Math.ceil(leftStats.length / 3) * 100) : 0;
+    const gapToSmallGrid = leftStats.length > 0 ? 24 : 0;
+
+    const mainTop = y;
+    const mainBottom = H - padBot - footerH - gapToFooter - smallGridH - gapToSmallGrid - bigGridH - gapToBigGrid;
+    const mainH = Math.max(80, mainBottom - mainTop);
+
+    const imgColW = Math.round(W * 0.6) - padX;
+    const gapCol = 24;
+    const statsColX = padX + imgColW + gapCol;
+    const statsColW = W - padX - statsColX;
+
+    roundRectPath(padX, mainTop, imgColW, mainH, 18);
+    ctx.fillStyle = '#ffffff';
+    ctx.fill();
+    ctx.save();
+    roundRectPath(padX, mainTop, imgColW, mainH, 18);
+    ctx.clip();
+    if (uploadedImg) {
+      const imgAR = uploadedImg.naturalWidth / uploadedImg.naturalHeight;
+      const boxW = imgColW - 24, boxH = mainH - 24;
+      let dw, dh;
+      if (imgAR > boxW / boxH) { dw = boxW; dh = dw / imgAR; } else { dh = boxH; dw = dh * imgAR; }
+      ctx.drawImage(uploadedImg, padX + (imgColW - dw) / 2, mainTop + (mainH - dh) / 2, dw, dh);
+    } else {
+      ctx.fillStyle = '#ebebeb';
+      ctx.fillRect(padX + 12, mainTop + 12, imgColW - 24, mainH - 24);
+    }
+    ctx.restore();
+
+    if (botStats.length > 0) {
+      const n = botStats.length;
+      const rowH = (mainH - 18 * (n - 1)) / n;
+      botStats.forEach((s, i) => {
+        const sy = mainTop + i * (rowH + 18);
+        if (i > 0) {
+          ctx.strokeStyle = 'rgba(245,240,235,0.25)';
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(statsColX, sy - 9); ctx.lineTo(statsColX + statsColW, sy - 9); ctx.stroke();
+        }
+        ctx.textAlign = 'left';
+        ctx.fillStyle = CREAM;
+        const valFont = Math.max(28, Math.min(70, rowH * 0.56));
+        fitText(s.value, statsColX, sy + rowH * 0.5, statsColW, `700 ${valFont}px 'Space Grotesk', sans-serif`, 18);
+        ctx.fillStyle = ORANGE;
+        fitText(s.label, statsColX, sy + rowH * 0.5 + 30, statsColW, "500 24px 'Space Grotesk', sans-serif", 10);
+      });
+    }
+
+    if (leftStats.length > 0) {
+      const gridY = mainBottom + gapToSmallGrid;
+      const cols = 3, rows2 = Math.ceil(leftStats.length / cols);
+      const colGap = 12, rowGap = 12;
+      const colW = (W - padX * 2 - colGap * (cols - 1)) / cols;
+      const rowH = (smallGridH - rowGap * (rows2 - 1)) / rows2;
+      leftStats.forEach((s, i) => {
+        const col = i % cols, row = Math.floor(i / cols);
+        const cx = padX + col * (colW + colGap);
+        const cy = gridY + row * (rowH + rowGap);
+        roundRectPath(cx, cy, colW, rowH, 12);
+        ctx.fillStyle = 'rgba(255,255,255,0.07)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        const padIn = 16;
+        ctx.textAlign = 'left';
+        ctx.fillStyle = ORANGE;
+        fitText(s.pct, cx + padIn, cy + rowH * 0.46, colW * 0.62, "700 36px 'Space Grotesk', sans-serif", 14);
+        const frac = statFrac(s);
+        if (frac) {
+          ctx.fillStyle = MUTED;
+          ctx.textAlign = 'right';
+          fitText(frac, cx + colW - padIn, cy + rowH * 0.42, colW * 0.4, "500 20px 'Space Grotesk', sans-serif", 9);
+        }
+        ctx.textAlign = 'left';
+        ctx.fillStyle = CREAM;
+        fitText(s.label, cx + padIn, cy + rowH * 0.8, colW - padIn * 2, "500 20px 'Space Grotesk', sans-serif", 9);
+      });
+    }
+
+    const footY = H - padBot - footerH + footerH * 0.64;
+    ctx.font = "700 22px 'Space Grotesk', sans-serif";
+    ctx.fillStyle = ORANGE;
+    ctx.textAlign = 'left';
+    ctx.fillText('pureitbowling.com', padX, footY);
+    ctx.fillStyle = MUTED;
+    ctx.font = "500 22px 'Space Grotesk', sans-serif";
+    ctx.textAlign = 'center';
+    fitText('14D East Main Street  Ephrata, PA 17522', W / 2, footY, W * 0.4, "500 22px 'Space Grotesk', sans-serif", 10);
+    ctx.textAlign = 'right';
+    ctx.fillText('(717) 679-8225', W - padX, footY);
+    ctx.textAlign = 'left';
+  }
+
+  const frameStyleEl = document.getElementById('frameStyle');
+  const frameStyle = frameStyleEl ? frameStyleEl.value : 'original';
+  if (mode === 'newball' || frameStyle === 'original') {
+    drawOriginalStyle();
+  } else if (frameStyle === 'broadcast') {
+    drawBroadcastStyle();
+  } else if (frameStyle === 'ticket') {
+    drawTicketStyle();
+  } else if (frameStyle === 'pindeck') {
+    drawPinDeckStyle();
+  }
 
   document.getElementById('platformWrap').style.display = 'block';
   document.getElementById('cardWrap').style.display = 'block';
