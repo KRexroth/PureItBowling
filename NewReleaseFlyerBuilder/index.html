@@ -49,7 +49,7 @@
 
   <h2>2 · Ball &amp; Brand</h2>
   <div id="ballList"></div>
-  <button id="addBall">+ Add ball</button> <button id="reloadLogos">Reload brand logos</button>
+  <button id="addBall">+ Add ball</button> <button id="reloadLogos">Reload brand logos</button> <label class="btnlike" style="display:inline-block;cursor:pointer;margin-left:4px">Choose logo folder…<input type="file" id="logoFolder" webkitdirectory multiple style="display:none"></label>
   <div class="note" id="ballNote"></div>
   <label>Brand logo size</label><input type="range" id="brandScale" min="60" max="180" value="100">
 
@@ -93,7 +93,7 @@
 
 <script>
 'use strict';
-var VERSION = 'v0.14 · Dec 12, 2026, 2:57 PM EST';
+var VERSION = 'v0.16 · Dec 12, 2026, 3:11 PM EST';
 var $ = function (id) { return document.getElementById(id); };
 $('ver').textContent = VERSION;
 
@@ -175,8 +175,17 @@ function trim(c) {
   for (y = 0; y < h; y++) for (x = 0; x < w; x++) if (d[(y * w + x) * 4 + 3] > 24) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
   if (x1 <= x0) return c; var o = document.createElement('canvas'); o.width = x1 - x0 + 1; o.height = y1 - y0 + 1; o.getContext('2d').drawImage(c, x0, y0, o.width, o.height, 0, 0, o.width, o.height); return o;
 }
-function tinted(img, mode, accent) {   // returns a canvas with the logo recolored (white / accent) keeping its alpha
-  if (!img) return null; var w = img.width, h = img.height, c = document.createElement('canvas'); c.width = w; c.height = h; var x = c.getContext('2d'); x.drawImage(img, 0, 0);
+function logoBox(img) {
+  if (img._bb) return img._bb; var w = img.width, h = img.height, bb = { x: 0, y: 0, w: w, h: h };
+  try { var t = document.createElement('canvas'); t.width = w; t.height = h; var tx = t.getContext('2d'); tx.drawImage(img, 0, 0); var d = tx.getImageData(0, 0, w, h).data, x0 = w, y0 = h, x1 = -1, y1 = -1, cr = [d[0], d[1], d[2], d[3]];
+    var opaque = d[3] > 250 && d[(w - 1) * 4 + 3] > 250;
+    for (var yy = 0; yy < h; yy++) for (var xx = 0; xx < w; xx++) { var i = (yy * w + xx) * 4, on = opaque ? (Math.abs(d[i] - cr[0]) + Math.abs(d[i + 1] - cr[1]) + Math.abs(d[i + 2] - cr[2]) > 40) : d[i + 3] > 12; if (on) { if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; if (yy < y0) y0 = yy; if (yy > y1) y1 = yy; } }
+    if (x1 >= x0 && y1 >= y0) bb = { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 };
+  } catch (e) {}
+  img._bb = bb; return bb;
+}
+function tinted(img, mode, accent) {   // returns a canvas with the logo recolored (white / accent) keeping its alpha, trimmed to its visible bounds
+  if (!img) return null; var bb = logoBox(img), w = bb.w, h = bb.h, c = document.createElement('canvas'); c.width = w; c.height = h; var x = c.getContext('2d'); x.drawImage(img, bb.x, bb.y, w, h, 0, 0, w, h);
   if (mode === 'orig') return c; x.globalCompositeOperation = 'source-in'; x.fillStyle = mode === 'white' ? rgb2hex(INK.text) : rgb2hex(accent); x.fillRect(0, 0, w, h); return c;
 }
 function ballPalette(balls) {
@@ -274,7 +283,7 @@ function drawHeader(x, W, M, y, P, tc, brandImg, brandText) {
   font(x, 38, DISPLAY); spacing(x, 4); x.fillStyle = rgb2hex(tc); x.textBaseline = 'top'; x.textAlign = 'left'; x.fillText((S.eyebrow || '').toUpperCase(), M, y); spacing(x, 0);
   if (S.date && S.date.trim()) { font(x, 25, BODY, '600'); spacing(x, 3); x.fillStyle = T(0.78); x.fillText('RELEASES ' + S.date.trim().toUpperCase(), M, y + 48); spacing(x, 0); }
   x.fillStyle = rgb2hex(tc); x.fillRect(M, y + 84, 70, 4);
-  if (brandImg) { var bk = S.brandScale || 1, bh = 110 * bk, bw = Math.min(360 * bk, brandImg.width * bh / brandImg.height); bh = bw * brandImg.height / brandImg.width; x.drawImage(brandImg, W - M - bw, y + (84 - bh) / 2, bw, bh); }
+  if (brandImg) { var bk = S.brandScale || 1, bh = 130 * bk, bw = Math.min(520 * bk, brandImg.width * bh / brandImg.height); bh = bw * brandImg.height / brandImg.width; x.drawImage(brandImg, W - M - bw, y + (84 - bh) / 2, bw, bh); }
   else if (brandText) { font(x, 40, DISPLAY); spacing(x, 3); x.textAlign = 'right'; x.fillStyle = T(1); x.fillText(brandText.toUpperCase(), W - M, y + 20); x.textAlign = 'left'; spacing(x, 0); }
 }
 function footerHeight() { return 196; }
@@ -379,15 +388,16 @@ function makeCtx(x, fmt) {
   };
   return c;
 }
-function brandFor(b) { return b && b.brandImgData ? tinted(b.brandImgData, b.brandTint, INK.accent) : null; }
+function brandFor(b) { return b && b.brandImgData ? tinted(b.brandImgData, 'orig', INK.accent) : null; }
 function headerCommon(x, c) { var b = c.b0; drawHeader(x, c.W, c.M, c.topPad, c.P, c.tc, brandFor(b), b && !b.brandImgData ? b.brandText : ''); }
 function finishCommon(x, c) { if (c.promoH) drawPromos(x, c.PL, c.W, c.M, c.promoTop, c.P, c.tc); drawFooter(x, c.W, c.H, c.M, c.botPad, c.P, c.tc, footerLogo(c.P)); }
-function ballName(c) { return (c.b0 && c.b0.name || 'BALL NAME').toUpperCase(); }
+function ballName(c) { return (c.b0 && c.b0.name || '').trim().toUpperCase(); }
 function emptyBall(x, cx, cy) { x.fillStyle = T(0.3); font(x, 30, BODY, '600'); x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('Add a ball image', cx, cy); x.textAlign = 'left'; }
 
 function nameStack(x, name, maxW, maxPx, minPx, maxH) {
-  var words = name.split(/\s+/).filter(Boolean), lines = []; if (!words.length) words = ['BALL'];
+  var words = name.split(/\s+/).filter(Boolean), lines = []; 
   words.forEach(function (w) { var n = lines.length; if (n && w.length <= 3 && lines[n - 1].length + w.length + 1 <= 9) lines[n - 1] += ' ' + w; else lines.push(w); });
+  if (!lines.length) return { lines: [], ws: [], px: minPx, lh: minPx, h: 0 };
   var px = maxPx; spacing(x, 1);
   for (; px >= minPx; px -= 2) { font(x, px, DISPLAY); var wm = 0; lines.forEach(function (l) { wm = Math.max(wm, x.measureText(l).width); }); if (wm <= maxW && lines.length * px * 0.92 <= maxH) break; }
   font(x, px, DISPLAY); var ws = lines.map(function (l) { return x.measureText(l).width; }); spacing(x, 0); return { lines: lines, ws: ws, px: px, lh: px * 0.92, h: lines.length * px * 0.92 };
@@ -436,7 +446,7 @@ LAYOUTS.hero = function (x, c) {
   var ballZoneH = avail - (d.h ? d.h + GAP : 0), ballTop = c.zoneTop;
   c.bg({ x: W / 2, y: ballTop + ballZoneH * 0.46, r: Math.min(ballZoneH * 0.42, innerW * 0.4) });
   headerCommon(x, c);
-  if (b0 && b0.proc) {
+  if (b0 && b0.proc && name) {
     x.save(); var epx = fitFont(x, name, DISPLAY, 420, innerW * 1.02); spacing(x, 2); x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineWidth = 3; x.strokeStyle = T(0.13); x.strokeText(name, W / 2, ballTop + ballZoneH * 0.46); x.restore(); spacing(x, 0);
     var hbb = drawBallObj(x, b0.proc, W / 2, ballTop, innerW * 0.9, ballZoneH * 0.86, c.P, true); hbb.cx = W / 2; hbb.cy = hbb.t + hbb.h / 2;
   } else emptyBall(x, W / 2, ballTop + ballZoneH / 2);
@@ -651,7 +661,7 @@ function prettyName(f) { return f.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ')
 function encPath(p) { return p.split('/').map(encodeURIComponent).join('/'); }
 function loadBrandImg(L, cb) {
   function tryUrl(u, next) { var im = new Image(); im.crossOrigin = 'anonymous'; im.onload = function () { cb(im); }; im.onerror = function () { if (next) next(); else { BRAND_WARN = true; setBrandMsg('couldn’t load ' + L.name + ' (' + u + ')'); } }; im.src = u; }
-  tryUrl(L.rel, function () { tryUrl(L.raw, null); });
+  if (L.img) { cb(L.img); return; } tryUrl(L.rel, function () { tryUrl(L.raw, null); });
 }
 function brandOptions(sel) { return '<option value="">— none —</option>' + (BRAND_LIB || []).map(function (l) { return '<option value="' + esc(l.file) + '"' + (sel === l.file ? ' selected' : '') + '>' + esc(l.name) + '</option>'; }).join(''); }
 function setBrandMsg(t) { BRAND_MSG = t; Array.prototype.forEach.call(document.querySelectorAll('.brandMsg'), function (e) { e.textContent = t; e.className = 'brandMsg' + (BRAND_WARN ? ' warn' : ''); }); }
@@ -664,12 +674,12 @@ function fetchT(url, ms) {
 }
 function loadBrandLib() {
   BRAND_WARN = false; setBrandMsg('loading…');
-  function ok(items) { BRAND_LIB = items.sort(function (a, b) { return a.name.localeCompare(b.name); }); BRAND_MSG = BRAND_LIB.length + ' logos found'; try { sessionStorage.setItem('pibBrandLib2', JSON.stringify(BRAND_LIB)); } catch (e) {} fillBrandSelects(); }
+  function ok(items) { BRAND_LIB = items.sort(function (a, b) { return a.name.localeCompare(b.name); }); BRAND_MSG = BRAND_LIB.length + ' logos found'; try { sessionStorage.setItem('pibBrandLib2', JSON.stringify(BRAND_LIB.map(function(l){return {name:l.name,file:l.file,rel:l.rel,raw:l.raw};}))); } catch (e) {} fillBrandSelects(); }
   function fail(msg) { BRAND_LIB = BRAND_LIB || []; BRAND_WARN = true; BRAND_MSG = 'couldn’t load the logo folder: ' + msg; fillBrandSelects(); }
   try { var c = JSON.parse(sessionStorage.getItem('pibBrandLib2') || 'null'); if (c && c.length) { BRAND_LIB = c; BRAND_MSG = c.length + ' logos found'; fillBrandSelects(); return; } } catch (e) {}
   fetchT('https://api.github.com/repos/krexroth/PureItBowling/git/trees/HEAD?recursive=1', 8000).then(function (r) { if (!r.ok) throw new Error('GitHub answered ' + r.status + (r.status === 403 ? ' (rate limit; try again later)' : '')); return r.json(); }).then(function (j) {
-    var items = (j.tree || []).filter(function (t) { return t.type === 'blob' && t.path.toLowerCase().indexOf(BRAND_PREFIX) === 0 && /\.(png|jpe?g|svg|webp|gif)$/i.test(t.path); }).map(function (t) {
-      return { name: prettyName(t.path.split('/').pop()), file: t.path.substring(t.path.toLowerCase().indexOf('ball manufacturer logos/') + 24), rel: encPath(t.path.substring(BRAND_ROOT.length)), raw: RAW_BASE + encPath(t.path) };
+    var items = (j.tree || []).filter(function (t) { return t.type === 'blob' && t.path.toLowerCase().indexOf('manufacturer logos/') >= 0 && /\.(png|jpe?g|svg|webp|gif)$/i.test(t.path); }).map(function (t) {
+      return { name: prettyName(t.path.split('/').pop()), file: t.path.substring(t.path.toLowerCase().indexOf('ball manufacturer logos/') + 24), rel: t.path.indexOf(BRAND_ROOT) === 0 ? encPath(t.path.substring(BRAND_ROOT.length)) : encPath(t.path), raw: RAW_BASE + encPath(t.path) };
     });
     if (!items.length) throw new Error(j.truncated ? 'repo listing was truncated' : 'no image files found in NewReleaseFlyerBuilder/Images/Ball Manufacturer Logos');
     ok(items);
@@ -686,10 +696,10 @@ function renderBalls() {
       '<div class="row"><div><label>Ball image</label><input type="file" accept="image/*" data-f="img" data-i="' + i + '"></div><div><label>Ball name</label><input type="text" data-f="name" data-i="' + i + '" value="' + esc(b.name) + '" placeholder="e.g. PHAZE II"></div></div>' +
       '<div class="row"><div><label>Core image <span style="color:#8a8d99">(ball photo showing the core)</span></label><input type="file" accept="image/*" data-f="coreImg" data-i="' + i + '"></div></div>' +
       '<div class="row3"><div><label>Image background</label><select data-f="mode" data-i="' + i + '"><option value="auto">Auto</option><option value="circle">Circle crop</option><option value="remove">Remove it</option><option value="asis">Use as is</option></select></div><div><label>Edge tolerance</label><input type="range" min="8" max="110" value="' + b.tol + '" data-f="tol" data-i="' + i + '"></div></div>' +
-      '<div class="row"><div><label>Brand <span class="brandMsg note">' + esc(BRAND_MSG) + '</span></label><select data-f="brandLib" data-i="' + i + '">' + lib + '</select></div><div><label>Brand logo color</label><select data-f="brandTint" data-i="' + i + '"><option value="accent">Accent</option><option value="orig">Original</option><option value="white">Text color</option></select></div></div>' +
+      '<div class="row"><div><label>Brand <span class="brandMsg note">' + esc(BRAND_MSG) + '</span></label><select data-f="brandLib" data-i="' + i + '">' + lib + '</select></div></div>' +
       '<div class="row"><div><label>or upload a logo</label><input type="file" accept="image/*" data-f="brand" data-i="' + i + '"></div><div><label>or brand text</label><input type="text" data-f="brandText" data-i="' + i + '" value="' + esc(b.brandText) + '" placeholder="Storm"></div></div>';
     box.appendChild(d);
-    d.querySelector('[data-f=mode]').value = b.mode; d.querySelector('[data-f=brandTint]').value = b.brandTint;
+    d.querySelector('[data-f=mode]').value = b.mode; 
   });
   $('addBall').style.display = S.balls.length >= 4 ? 'none' : '';
   $('ballNote').textContent = !anyLineup() ? 'These layouts use Ball 1. Pick the Lineup layout to show up to 4.' : 'Lineup shows up to 4 balls (other layouts use Ball 1).';
@@ -706,6 +716,11 @@ $('ballList').addEventListener('input', function (e) {
 });
 $('ballList').addEventListener('click', function (e) { var d = e.target.dataset.del; if (d != null) { S.balls.splice(+d, 1); renderBalls(); redraw(); } });
 $('reloadLogos').addEventListener('click', function () { try { sessionStorage.removeItem('pibBrandLib2'); } catch (e) {} loadBrandLib(); });
+$('logoFolder').addEventListener('change', function (e) {
+  var fs = Array.prototype.filter.call(e.target.files, function (f) { return /\.(png|jpe?g|svg|webp|gif)$/i.test(f.name); }), items = [], n = 0;
+  if (!fs.length) { BRAND_WARN = true; BRAND_MSG = 'no image files in that folder'; fillBrandSelects(); return; }
+  fs.forEach(function (f) { var im = new Image(); im.onload = function () { items.push({ name: prettyName(f.name), file: f.name, img: im }); if (++n === fs.length) { BRAND_WARN = false; BRAND_LIB = items.sort(function (a, b) { return a.name.localeCompare(b.name); }); BRAND_MSG = BRAND_LIB.length + ' logos loaded from folder'; fillBrandSelects(); } }; im.onerror = function () { if (++n === fs.length) { BRAND_LIB = items; fillBrandSelects(); } }; im.src = URL.createObjectURL(f); });
+});
 $('brandScale').addEventListener('input', function (e) { S.brandScale = +e.target.value / 100; redraw(); });
 $('addBall').addEventListener('click', function () { if (S.balls.length < 4) { S.balls.push(newBall()); renderBalls(); loadBrandLib(); redraw(); } });
 
