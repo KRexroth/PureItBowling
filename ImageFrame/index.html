@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@500;700&family=Anton&family=Inter:wght@400;500;600;700;800&family=Bowlby+One&family=Courier+Prime:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@500;700&family=Anton&family=Inter:wght@300;400;500;600;700;800&family=Bowlby+One&family=Courier+Prime:wght@400;700&family=Space+Grotesk:wght@400;500;700&family=Share+Tech+Mono&family=Bungee&family=Monoton&family=Caveat:wght@600;700&display=swap');
   *{box-sizing:border-box;margin:0;padding:0;}
   body{font-family:'Barlow',sans-serif;background:#f0f0f0;padding:12px;max-width:680px;margin:0 auto;}
 
@@ -66,7 +66,7 @@
   .fsp-trigger:hover{border-color:#bbb;}
   .fsp-swatch{width:26px;height:20px;border-radius:3px;flex-shrink:0;border:1.5px solid #f07020;background:#fff;}
   .fsp-caret{font-size:9px;color:#999;margin-left:1px;}
-  .fsp-flyout{position:absolute;top:calc(100% + 8px);left:0;z-index:50;background:#fff;border:1px solid #e0e0e0;border-radius:12px;box-shadow:0 16px 40px rgba(0,0,0,.2);padding:16px;display:none;grid-template-columns:repeat(2,200px);gap:16px;max-height:80vh;overflow-y:auto;}
+  .fsp-flyout{position:absolute;top:calc(100% + 8px);left:0;z-index:50;background:#fff;border:1px solid #e0e0e0;border-radius:12px;box-shadow:0 16px 40px rgba(0,0,0,.2);padding:16px;display:none;grid-template-columns:repeat(2,190px);gap:14px;max-height:80vh;overflow-y:auto;}
   .fsp-option{cursor:pointer;border:2px solid transparent;border-radius:10px;padding:8px;text-align:center;}
   .fsp-option:hover{border-color:#ddd;}
   .fsp-option.selected{border-color:var(--accent,#F07020);background:#fff6ee;}
@@ -142,7 +142,7 @@
 </head>
 <body>
 <div class="page-title">Pure It Bowling — Card Generator</div>
-<div class="tool-version">Tool last updated: December 8, 2026 at 9:15 PM ET</div>
+<div class="tool-version">Tool last updated: December 11, 2026 at 9:02 PM ET</div>
 
 <!-- CONTROLS BAR -->
 <div class="controls-bar">
@@ -220,12 +220,94 @@
           </div>
           <div class="fsp-opt-label">Pin Deck</div>
         </div>
+        <div class="fsp-option" data-value="scoreboard" onclick="selectFrameStyle('scoreboard')">
+          <div class="fsp-thumb" style="background:#07080a;">
+            <div class="fsp-el" style="top:0;left:0;right:0;height:1px;background:rgba(255,255,255,.1);box-shadow:0 6px 0 rgba(255,255,255,.08),0 12px 0 rgba(255,255,255,.08),0 18px 0 rgba(255,255,255,.08),0 24px 0 rgba(255,255,255,.08);"></div>
+            <div class="fsp-el" style="top:8%;left:8%;width:14%;height:14%;border:2px solid var(--accent);"></div>
+            <div class="fsp-el" style="top:34%;left:8%;width:46%;height:42%;border:2px solid var(--accent);background:#111417;"></div>
+            <div class="fsp-el" style="top:34%;right:8%;width:30%;height:19%;background:#111417;border:1px solid rgba(255,255,255,.15);"></div>
+            <div class="fsp-el" style="top:57%;right:8%;width:30%;height:19%;background:#111417;border:1px solid rgba(255,255,255,.15);"></div>
+            <div class="fsp-el" style="bottom:7%;left:8%;width:26%;height:11%;border:2px solid var(--accent);"></div>
+            <div class="fsp-el" style="bottom:7%;left:38%;width:26%;height:11%;border:2px solid var(--accent);"></div>
+            <div class="fsp-el" style="bottom:7%;left:68%;width:26%;height:11%;border:2px solid var(--accent);"></div>
+          </div>
+          <div class="fsp-opt-label">Scoreboard</div>
+        </div>
+        <div class="fsp-option" data-value="lanegrain" onclick="selectFrameStyle('lanegrain')">
+          <div class="fsp-thumb" style="background:#c9924f;">
+            <div class="fsp-el" style="top:0;left:0;right:0;height:40%;background:repeating-linear-gradient(180deg,rgba(0,0,0,.08) 0 6px,transparent 6px 14px);"></div>
+            <div class="fsp-el" style="top:8%;right:14%;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:10px solid rgba(42,26,16,.5);"></div>
+            <div class="fsp-el" style="top:20%;right:10%;width:5%;height:5%;border-radius:50%;background:rgba(42,26,16,.5);"></div>
+            <div class="fsp-el" style="top:20%;right:17%;width:5%;height:5%;border-radius:50%;background:rgba(42,26,16,.5);"></div>
+            <div class="fsp-el" style="top:20%;right:24%;width:5%;height:5%;border-radius:50%;background:rgba(42,26,16,.5);"></div>
+            <div class="fsp-el" style="top:34%;left:8%;width:46%;height:42%;background:#fffaf0;border:3px solid #2a1a10;"></div>
+            <div class="fsp-el" style="top:34%;right:8%;width:30%;height:19%;background:#fffaf0;border:1px solid rgba(42,26,16,.3);"></div>
+            <div class="fsp-el" style="top:57%;right:8%;width:30%;height:19%;background:#fffaf0;border:1px solid rgba(42,26,16,.3);"></div>
+            <div class="fsp-el" style="bottom:7%;left:8%;width:84%;height:11%;background:#fffaf0;border:2px solid #2a1a10;"></div>
+          </div>
+          <div class="fsp-opt-label">Lane Grain</div>
+        </div>
+        <div class="fsp-option" data-value="varsity" onclick="selectFrameStyle('varsity')">
+          <div class="fsp-thumb" style="background:#132043;">
+            <div class="fsp-el" style="top:0;right:0;width:0;height:0;border-top:60px solid var(--accent);border-left:60px solid transparent;"></div>
+            <div class="fsp-el" style="top:8%;left:8%;width:14%;height:14%;border-radius:50%;background:rgba(247,243,234,.2);"></div>
+            <div class="fsp-el" style="top:34%;left:8%;width:46%;height:42%;background:#f7f3ea;border-radius:8px;"></div>
+            <div class="fsp-el" style="top:34%;right:8%;width:30%;height:19%;background:rgba(247,243,234,.12);border-radius:4px;"></div>
+            <div class="fsp-el" style="top:57%;right:8%;width:30%;height:19%;background:rgba(247,243,234,.12);border-radius:4px;"></div>
+            <div class="fsp-el" style="bottom:7%;left:8%;width:26%;height:11%;background:#f7f3ea;border-radius:4px;"></div>
+            <div class="fsp-el" style="bottom:7%;left:38%;width:26%;height:11%;background:#f7f3ea;border-radius:4px;"></div>
+            <div class="fsp-el" style="bottom:7%;left:68%;width:26%;height:11%;background:#f7f3ea;border-radius:4px;"></div>
+          </div>
+          <div class="fsp-opt-label">Varsity</div>
+        </div>
+        <div class="fsp-option" data-value="neon" onclick="selectFrameStyle('neon')">
+          <div class="fsp-thumb" style="background:linear-gradient(180deg,#1a0b2e,#0a0515);">
+            <div class="fsp-el" style="top:6%;right:14%;width:30%;height:30%;border-radius:50%;background:radial-gradient(circle,var(--accent),transparent 70%);opacity:.6;"></div>
+            <div class="fsp-el" style="top:34%;left:8%;width:46%;height:42%;border:2px solid var(--accent);box-shadow:0 0 6px var(--accent);"></div>
+            <div class="fsp-el" style="top:34%;right:8%;width:30%;height:19%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);"></div>
+            <div class="fsp-el" style="top:57%;right:8%;width:30%;height:19%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);"></div>
+            <div class="fsp-el" style="bottom:16%;left:0;right:0;height:1px;background:rgba(255,255,255,.3);"></div>
+            <div class="fsp-el" style="bottom:7%;left:8%;width:84%;height:11%;background:rgba(255,255,255,.06);border:1px solid var(--accent);"></div>
+          </div>
+          <div class="fsp-opt-label">Neon Alley</div>
+        </div>
+        <div class="fsp-option" data-value="chalkboard" onclick="selectFrameStyle('chalkboard')">
+          <div class="fsp-thumb" style="background:#1c2b22;">
+            <div class="fsp-el" style="top:8%;left:8%;width:30%;height:10%;background:transparent;color:#f2f2ea;font-size:11px;font-family:'Caveat',cursive;">League Night</div>
+            <div class="fsp-el" style="top:34%;left:10%;width:44%;height:40%;background:#ffffff;border:1px solid rgba(0,0,0,.2);transform:rotate(-2deg);"></div>
+            <div class="fsp-el" style="top:34%;right:8%;width:30%;height:19%;background:transparent;"></div>
+            <div class="fsp-el" style="top:57%;right:8%;width:30%;height:19%;background:transparent;"></div>
+            <div class="fsp-el" style="bottom:7%;left:8%;width:26%;height:11%;border-right:1px dashed rgba(242,242,234,.3);"></div>
+            <div class="fsp-el" style="bottom:7%;left:38%;width:26%;height:11%;border-right:1px dashed rgba(242,242,234,.3);"></div>
+            <div class="fsp-el" style="bottom:7%;left:68%;width:26%;height:11%;"></div>
+          </div>
+          <div class="fsp-opt-label">Chalkboard</div>
+        </div>
+        <div class="fsp-option" data-value="minimal" onclick="selectFrameStyle('minimal')">
+          <div class="fsp-thumb" style="background:#fafafa;">
+            <div class="fsp-el" style="top:8%;left:8%;width:18%;height:18%;background:#e8e8e8;border-radius:50%;"></div>
+            <div class="fsp-el" style="top:30%;left:8%;width:16%;height:2px;background:var(--accent);"></div>
+            <div class="fsp-el" style="top:40%;left:8%;width:40%;height:38%;border:1px solid #e2e2e2;"></div>
+            <div class="fsp-el" style="top:40%;right:8%;width:34%;height:1px;background:#e2e2e2;"></div>
+            <div class="fsp-el" style="top:50%;right:8%;width:30%;height:4%;background:var(--accent);"></div>
+            <div class="fsp-el" style="top:60%;right:8%;width:34%;height:1px;background:#e2e2e2;"></div>
+            <div class="fsp-el" style="top:70%;right:8%;width:30%;height:4%;background:var(--accent);"></div>
+            <div class="fsp-el" style="bottom:7%;left:8%;width:84%;height:1px;background:#e2e2e2;"></div>
+          </div>
+          <div class="fsp-opt-label">Minimal Mono</div>
+        </div>
       </div>
       <select id="frameStyle" style="display:none;">
         <option value="original" selected>Original</option>
         <option value="broadcast">Broadcast</option>
         <option value="ticket">League Ticket</option>
         <option value="pindeck">Pin Deck</option>
+        <option value="scoreboard">Scoreboard</option>
+        <option value="lanegrain">Lane Grain</option>
+        <option value="varsity">Varsity</option>
+        <option value="neon">Neon Alley</option>
+        <option value="chalkboard">Chalkboard</option>
+        <option value="minimal">Minimal Mono</option>
       </select>
     </div>
   </div>
@@ -806,8 +888,8 @@ function onFrameStyleChange() {
   }
 }
 
-const FRAME_STYLE_LABELS = { original: 'Original', broadcast: 'Broadcast', ticket: 'League Ticket', pindeck: 'Pin Deck' };
-const FRAME_STYLE_SWATCH_BG = { original: '#ffffff', broadcast: '#0d0d0d', ticket: '#f5f0eb', pindeck: '#16120f' };
+const FRAME_STYLE_LABELS = { original: 'Original', broadcast: 'Broadcast', ticket: 'League Ticket', pindeck: 'Pin Deck', scoreboard: 'Scoreboard', lanegrain: 'Lane Grain', varsity: 'Varsity', neon: 'Neon Alley', chalkboard: 'Chalkboard', minimal: 'Minimal Mono' };
+const FRAME_STYLE_SWATCH_BG = { original: '#ffffff', broadcast: '#0d0d0d', ticket: '#f5f0eb', pindeck: '#16120f', scoreboard: '#07080a', lanegrain: '#c9924f', varsity: '#132043', neon: '#1a0b2e', chalkboard: '#1c2b22', minimal: '#fafafa' };
 
 function toggleFrameStyleFlyout(e) {
   if (e) e.stopPropagation();
@@ -857,7 +939,27 @@ function fallbackCopy(canvas) {
   alert('Share not supported on this browser — the image has been downloaded instead.');
 }
 
-function generateCard() {
+// Canvas text doesn't auto-redraw when a lazily-loaded webfont finishes downloading,
+// so force every custom font we use to load (and wait for it) before the first draw —
+// otherwise a quick first click can render in the fallback font.
+const CARD_FONT_SPECS = [
+  "900 16px Anton", "16px 'Bowlby One'", "16px 'Courier Prime'", "16px 'Space Grotesk'",
+  "16px 'Share Tech Mono'", "16px 'Bungee'", "32px 'Monoton'", "700 16px 'Caveat'",
+  "16px 'Barlow Condensed'", "16px 'Barlow'", "16px 'Inter'", "300 16px 'Inter'",
+];
+let fontsLoadedPromise = null;
+function ensureCardFontsLoaded() {
+  if (!fontsLoadedPromise) {
+    fontsLoadedPromise = Promise.all(CARD_FONT_SPECS.map(f => {
+      try { return document.fonts.load(f); } catch (e) { return Promise.resolve(); }
+    })).catch(() => {});
+  }
+  return fontsLoadedPromise;
+}
+ensureCardFontsLoaded(); // kick off loading as soon as the page parses, not on first click
+
+async function generateCard() {
+  await ensureCardFontsLoaded();
   const mode = document.getElementById('cardMode').value;
   const showTopToggle = true;
   let topText, topParts;
@@ -1299,6 +1401,21 @@ function generateCard() {
     ctx.closePath();
   }
 
+  // Given a maximum available box (maxW x maxH) and an inner padding, returns the
+  // box dimensions that hug the uploaded photo with no letterboxing: whichever axis
+  // the photo doesn't fill gets tightened to the photo's actual rendered size, so
+  // callers can reclaim the freed space instead of leaving it as dead/empty area.
+  // With no photo uploaded yet, returns the full box (placeholder state).
+  function fitImageBox(maxW, maxH, pad) {
+    if (!uploadedImg) return { w: maxW, h: maxH, dw: null, dh: null };
+    const availW = maxW - pad * 2, availH = maxH - pad * 2;
+    const imgAR = uploadedImg.naturalWidth / uploadedImg.naturalHeight;
+    let dw, dh;
+    if (imgAR > availW / availH) { dw = availW; dh = dw / imgAR; }
+    else { dh = availH; dw = dh * imgAR; }
+    return { w: dw + pad * 2, h: dh + pad * 2, dw, dh };
+  }
+
   function skewStripe(rightX, width, height, opacity, color) {
     const topY = -10, botY = topY + height;
     const dx = height * Math.tan(24 * Math.PI / 180);
@@ -1363,24 +1480,23 @@ function generateCard() {
     const mainBottom = H - padBot - footerH - gapToFooter - bottomGridH - gapToGrid;
     const mainH = Math.max(80, mainBottom - mainTop);
 
-    const imgColW = Math.round(W * 0.62) - padX;
+    const imgColWMax = Math.round(W * 0.62) - padX;
     const gapCol = 16;
+    const imgFit = fitImageBox(imgColWMax, mainH - 8, 8);
+    const imgColW = imgFit.w;
+    const imgBoxH = imgFit.h + 8; // + orange accent bar
     const statsColX = padX + imgColW + gapCol;
     const statsColW = W - padX - statsColX;
 
     ctx.fillStyle = '#ffffff';
-    ctx.fillRect(padX, mainTop, imgColW, mainH);
+    ctx.fillRect(padX, mainTop, imgColW, imgBoxH);
     ctx.fillStyle = ORANGE;
     ctx.fillRect(padX, mainTop, imgColW, 8);
     if (uploadedImg) {
-      const imgAR = uploadedImg.naturalWidth / uploadedImg.naturalHeight;
-      const boxW = imgColW - 16, boxH = mainH - 24;
-      let dw, dh;
-      if (imgAR > boxW / boxH) { dw = boxW; dh = dw / imgAR; } else { dh = boxH; dw = dh * imgAR; }
-      ctx.drawImage(uploadedImg, padX + (imgColW - dw) / 2, mainTop + 8 + (mainH - 8 - dh) / 2, dw, dh);
+      ctx.drawImage(uploadedImg, padX + (imgColW - imgFit.dw) / 2, mainTop + 8 + (imgBoxH - 8 - imgFit.dh) / 2, imgFit.dw, imgFit.dh);
     } else {
       ctx.fillStyle = '#ebebeb';
-      ctx.fillRect(padX + 8, mainTop + 16, imgColW - 16, mainH - 24);
+      ctx.fillRect(padX + 8, mainTop + 16, imgColW - 16, imgBoxH - 24);
     }
 
     const slabGap = 4;
@@ -1504,8 +1620,10 @@ function generateCard() {
     let listTop = midTop;
     if (isStory) {
       // image centered above a 2-col stat grid
-      const imgBoxW = Math.min(820, cardW - midPadX * 2);
-      const imgBoxH = Math.round(midH * 0.42);
+      const imgBoxWMax = Math.min(820, cardW - midPadX * 2);
+      const imgBoxHMax = Math.round(midH * 0.42);
+      const imgFit = fitImageBox(imgBoxWMax, imgBoxHMax, 10);
+      const imgBoxW = imgFit.w, imgBoxH = imgFit.h;
       const imgBoxX = cardX + (cardW - imgBoxW) / 2;
       ctx.strokeStyle = INK;
       ctx.lineWidth = 3;
@@ -1515,7 +1633,12 @@ function generateCard() {
       ctx.fill();
       ctx.stroke();
       ctx.setLineDash([]);
-      drawContainedImage(imgBoxX + 10, midTop + 10, imgBoxW - 20, imgBoxH - 20);
+      if (uploadedImg) {
+        ctx.drawImage(uploadedImg, imgBoxX + (imgBoxW - imgFit.dw) / 2, midTop + (imgBoxH - imgFit.dh) / 2, imgFit.dw, imgFit.dh);
+      } else {
+        ctx.fillStyle = '#ebebeb';
+        ctx.fillRect(imgBoxX + 10, midTop + 10, imgBoxW - 20, imgBoxH - 20);
+      }
       imgBottom = midTop + imgBoxH + 20;
       listTop = imgBottom;
       const listH = midBottom - listTop;
@@ -1530,9 +1653,10 @@ function generateCard() {
         drawTicketStatRow(s, lx, ly, colW, rowH);
       });
     } else {
-      const imgBoxW = Math.min(600, Math.round(cardW * 0.52));
-      const imgBoxH = midH;
+      const imgBoxWMax = Math.min(600, Math.round(cardW * 0.52));
       const imgBoxX = cardX + midPadX;
+      const imgFit = fitImageBox(imgBoxWMax, midH, 10);
+      const imgBoxW = imgFit.w, imgBoxH = imgFit.h;
       ctx.strokeStyle = INK;
       ctx.lineWidth = 3;
       ctx.setLineDash([8, 7]);
@@ -1541,7 +1665,12 @@ function generateCard() {
       ctx.fill();
       ctx.stroke();
       ctx.setLineDash([]);
-      drawContainedImage(imgBoxX + 10, midTop + 10, imgBoxW - 20, imgBoxH - 20);
+      if (uploadedImg) {
+        ctx.drawImage(uploadedImg, imgBoxX + (imgBoxW - imgFit.dw) / 2, midTop + (imgBoxH - imgFit.dh) / 2, imgFit.dw, imgFit.dh);
+      } else {
+        ctx.fillStyle = '#ebebeb';
+        ctx.fillRect(imgBoxX + 10, midTop + 10, imgBoxW - 20, imgBoxH - 20);
+      }
 
       const listX = imgBoxX + imgBoxW + 22;
       const listW = cardX + cardW - midPadX - listX;
@@ -1552,19 +1681,6 @@ function generateCard() {
         const ly = midTop + i * (rowH + rowGap);
         drawTicketStatRow(s, listX, ly, listW, rowH);
       });
-    }
-
-    function drawContainedImage(bx, by, bw, bh) {
-      if (uploadedImg) {
-        const imgAR = uploadedImg.naturalWidth / uploadedImg.naturalHeight;
-        const boxAR = bw / bh;
-        let dw, dh;
-        if (imgAR > boxAR) { dw = bw; dh = dw / imgAR; } else { dh = bh; dw = dh * imgAR; }
-        ctx.drawImage(uploadedImg, bx + (bw - dw) / 2, by + (bh - dh) / 2, dw, dh);
-      } else {
-        ctx.fillStyle = '#ebebeb';
-        ctx.fillRect(bx, by, bw, bh);
-      }
     }
 
     function drawTicketStatRow(s, lx, ly, lw, lh) {
@@ -1671,13 +1787,15 @@ function generateCard() {
     if (logoImg.complete && logoImg.naturalWidth > 0) {
       ctx.drawImage(logoImg, padX, y, logoSize, logoSize);
     }
-    // Pin-rack dots, top right
+    // Pin-rack dots, top right — centered triangle (4-3-2-1), not right-stepped
     const dotR = 11.5, dotGap = 7;
     const rows = [4, 3, 2, 1];
+    const pinMaxRowW = rows[0] * (dotR * 2) + (rows[0] - 1) * dotGap;
+    const pinCenterX = W - padX - pinMaxRowW / 2;
     let dotY = y + 4;
     rows.forEach((count, ri) => {
       const rowW = count * (dotR * 2) + (count - 1) * dotGap;
-      let dx = W - padX - rowW + dotR;
+      let dx = pinCenterX - rowW / 2 + dotR;
       for (let i = 0; i < count; i++) {
         ctx.beginPath();
         ctx.arc(dx, dotY + dotR, dotR, 0, Math.PI * 2);
@@ -1709,26 +1827,24 @@ function generateCard() {
     const mainBottom = H - padBot - footerH - gapToFooter - smallGridH - gapToSmallGrid - bigGridH - gapToBigGrid;
     const mainH = Math.max(80, mainBottom - mainTop);
 
-    const imgColW = Math.round(W * 0.6) - padX;
+    const imgColWMax = Math.round(W * 0.6) - padX;
     const gapCol = 24;
+    const imgFit = fitImageBox(imgColWMax, mainH, 12);
+    const imgColW = imgFit.w;
     const statsColX = padX + imgColW + gapCol;
     const statsColW = W - padX - statsColX;
 
-    roundRectPath(padX, mainTop, imgColW, mainH, 18);
+    roundRectPath(padX, mainTop, imgColW, imgFit.h, 18);
     ctx.fillStyle = '#ffffff';
     ctx.fill();
     ctx.save();
-    roundRectPath(padX, mainTop, imgColW, mainH, 18);
+    roundRectPath(padX, mainTop, imgColW, imgFit.h, 18);
     ctx.clip();
     if (uploadedImg) {
-      const imgAR = uploadedImg.naturalWidth / uploadedImg.naturalHeight;
-      const boxW = imgColW - 24, boxH = mainH - 24;
-      let dw, dh;
-      if (imgAR > boxW / boxH) { dw = boxW; dh = dw / imgAR; } else { dh = boxH; dw = dh * imgAR; }
-      ctx.drawImage(uploadedImg, padX + (imgColW - dw) / 2, mainTop + (mainH - dh) / 2, dw, dh);
+      ctx.drawImage(uploadedImg, padX + (imgColW - imgFit.dw) / 2, mainTop + (imgFit.h - imgFit.dh) / 2, imgFit.dw, imgFit.dh);
     } else {
       ctx.fillStyle = '#ebebeb';
-      ctx.fillRect(padX + 12, mainTop + 12, imgColW - 24, mainH - 24);
+      ctx.fillRect(padX + 12, mainTop + 12, imgColW - 24, imgFit.h - 24);
     }
     ctx.restore();
 
@@ -1797,6 +1913,876 @@ function generateCard() {
     ctx.textAlign = 'left';
   }
 
+  // ---------------------------------------------------------------
+  // STYLE E: SCOREBOARD — dark arena jumbotron, digital/LED readouts
+  // ---------------------------------------------------------------
+  function drawScoreboardStyle() {
+    const BG = '#07080a', PANEL = '#111417', LINE = 'rgba(255,255,255,0.06)', MUTED = '#8a9199', CREAM = '#e8ebee';
+    ctx.fillStyle = BG;
+    ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = LINE;
+    ctx.lineWidth = 1;
+    for (let yy = 0; yy < H; yy += 6) {
+      ctx.beginPath(); ctx.moveTo(0, yy); ctx.lineTo(W, yy); ctx.stroke();
+    }
+
+    const padX = isStory ? 56 : 48, padTop = isStory ? 60 : 44, padBot = isStory ? 54 : 36;
+    const logoSize = 120;
+    let y = padTop;
+    if (logoImg.complete && logoImg.naturalWidth > 0) {
+      ctx.drawImage(logoImg, padX, y, logoSize, logoSize);
+    }
+    const badgeText = '● LIVE';
+    ctx.font = "700 24px 'Share Tech Mono', monospace";
+    const badgeTextW = ctx.measureText(badgeText).width;
+    const badgePadX = 16, badgeH = 42;
+    const badgeX = padX + logoSize + 22, badgeY = y + (logoSize - badgeH) / 2;
+    ctx.strokeStyle = ORANGE;
+    ctx.lineWidth = 2;
+    ctx.strokeRect(badgeX, badgeY, badgeTextW + badgePadX * 2, badgeH);
+    ctx.fillStyle = ORANGE;
+    ctx.textAlign = 'left';
+    ctx.fillText(badgeText, badgeX + badgePadX, badgeY + badgeH * 0.66);
+
+    y += logoSize;
+    if (showTop) {
+      y += 16;
+      ctx.fillStyle = MUTED;
+      ctx.textAlign = 'left';
+      fitText(topText.toUpperCase(), padX, y + 16, W - padX * 2, "700 22px 'Share Tech Mono', monospace", 10);
+      y += 28;
+    }
+    y += isStory ? 46 : 26;
+
+    const footerH = isStory ? 46 : 40;
+    const bottomGridH = botStats.length > 0 ? (isStory ? 200 : 160) : 0;
+    const gapToGrid = botStats.length > 0 ? 20 : 0;
+    const gapToFooter = 20;
+    const mainTop = y;
+    const mainBottom = H - padBot - footerH - gapToFooter - bottomGridH - gapToGrid;
+    const mainH = Math.max(80, mainBottom - mainTop);
+
+    const imgColWMax = Math.round(W * 0.6) - padX;
+    const gapCol = 16;
+    const imgFit = fitImageBox(imgColWMax, mainH, 6);
+    const imgColW = imgFit.w;
+    const statsColX = padX + imgColW + gapCol;
+    const statsColW = W - padX - statsColX;
+
+    ctx.strokeStyle = ORANGE;
+    ctx.lineWidth = 2;
+    ctx.strokeRect(padX, mainTop, imgColW, imgFit.h);
+    if (uploadedImg) {
+      ctx.drawImage(uploadedImg, padX + (imgColW - imgFit.dw) / 2, mainTop + (imgFit.h - imgFit.dh) / 2, imgFit.dw, imgFit.dh);
+    } else {
+      ctx.fillStyle = '#16191d';
+      ctx.fillRect(padX + 6, mainTop + 6, imgColW - 12, imgFit.h - 12);
+    }
+
+    const slabGap = 6;
+    const slabCount = leftStats.length;
+    if (slabCount > 0) {
+      const slabH = (mainH - slabGap * (slabCount - 1)) / slabCount;
+      leftStats.forEach((s, i) => {
+        const sy = mainTop + i * (slabH + slabGap);
+        ctx.fillStyle = PANEL;
+        ctx.fillRect(statsColX, sy, statsColW, slabH);
+        ctx.strokeStyle = LINE;
+        ctx.lineWidth = 1;
+        ctx.strokeRect(statsColX, sy, statsColW, slabH);
+        const padIn = 16;
+        const valFont = Math.max(20, Math.min(44, slabH * 0.4));
+        ctx.textAlign = 'left';
+        ctx.fillStyle = ORANGE;
+        fitText(s.pct, statsColX + padIn, sy + slabH * 0.46, statsColW * 0.62, `700 ${valFont}px 'Share Tech Mono', monospace`, 14);
+        const frac = statFrac(s);
+        if (frac) {
+          ctx.fillStyle = MUTED;
+          ctx.textAlign = 'right';
+          fitText(frac, statsColX + statsColW - padIn, sy + slabH * 0.42, statsColW * 0.4, "400 20px 'Share Tech Mono', monospace", 10);
+        }
+        ctx.textAlign = 'left';
+        ctx.fillStyle = MUTED;
+        fitText(s.label.toUpperCase(), statsColX + padIn, sy + slabH * 0.8, statsColW - padIn * 2, "400 20px 'Share Tech Mono', monospace", 9);
+      });
+    }
+
+    if (botStats.length > 0) {
+      const gridY = mainBottom + gapToGrid;
+      const cols = botStats.length;
+      const colGap = 6;
+      const colW = (W - padX * 2 - colGap * (cols - 1)) / cols;
+      botStats.forEach((s, i) => {
+        const cx0 = padX + i * (colW + colGap);
+        ctx.fillStyle = PANEL;
+        ctx.fillRect(cx0, gridY, colW, bottomGridH);
+        ctx.strokeStyle = ORANGE;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(cx0, gridY, colW, bottomGridH);
+        ctx.textAlign = 'left';
+        ctx.fillStyle = ORANGE;
+        fitText(s.value, cx0 + 18, gridY + bottomGridH * 0.55, colW - 36, `700 ${isStory ? 70 : 80}px 'Share Tech Mono', monospace`, 18);
+        ctx.fillStyle = MUTED;
+        fitText(s.label.toUpperCase(), cx0 + 18, gridY + bottomGridH * 0.82, colW - 36, "700 20px 'Share Tech Mono', monospace", 9);
+      });
+    }
+
+    const footY = H - padBot - footerH + footerH * 0.64;
+    ctx.font = "700 20px 'Share Tech Mono', monospace";
+    ctx.fillStyle = ORANGE;
+    ctx.textAlign = 'left';
+    ctx.fillText('pureitbowling.com', padX, footY);
+    ctx.font = "400 20px 'Share Tech Mono', monospace";
+    ctx.fillStyle = MUTED;
+    ctx.textAlign = 'center';
+    fitText('14D East Main Street  Ephrata, PA 17522', W / 2, footY, W * 0.4, "400 20px 'Share Tech Mono', monospace", 10);
+    ctx.textAlign = 'right';
+    ctx.fillText('(717) 679-8225', W - padX, footY);
+    ctx.textAlign = 'left';
+  }
+
+  // ---------------------------------------------------------------
+  // STYLE F: LANE GRAIN — warm wood-lane texture, approach dots & arrow
+  // ---------------------------------------------------------------
+  function drawLaneGrainStyle() {
+    const WOOD = '#c9924f', WOODDK = '#a9723a', INK = '#2a1a10', CREAM = '#fbf3e6', PANEL = '#fffaf0';
+    ctx.fillStyle = WOOD;
+    ctx.fillRect(0, 0, W, H);
+    ctx.save();
+    ctx.globalAlpha = 0.16;
+    ctx.strokeStyle = WOODDK;
+    ctx.lineWidth = 2;
+    for (let yy = 0; yy < H; yy += 34) {
+      ctx.beginPath(); ctx.moveTo(0, yy); ctx.lineTo(W, yy + 6); ctx.stroke();
+    }
+    ctx.restore();
+    ctx.save();
+    ctx.globalAlpha = 0.25;
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 3;
+    for (let yy = 0; yy < H; yy += 270) {
+      ctx.beginPath(); ctx.moveTo(0, yy); ctx.lineTo(W, yy); ctx.stroke();
+    }
+    ctx.restore();
+
+    const padX = isStory ? 56 : 48, padTop = isStory ? 60 : 44, padBot = isStory ? 54 : 36;
+    const logoSize = 110;
+    let y = padTop;
+    if (logoImg.complete && logoImg.naturalWidth > 0) {
+      ctx.drawImage(logoImg, padX, y, logoSize, logoSize);
+    }
+    // Approach arrow + dots motif, top right
+    const arrowCx = W - padX - 70, arrowTopY = y + 6;
+    ctx.fillStyle = INK;
+    ctx.globalAlpha = 0.55;
+    ctx.beginPath();
+    ctx.moveTo(arrowCx, arrowTopY);
+    ctx.lineTo(arrowCx - 22, arrowTopY + 34);
+    ctx.lineTo(arrowCx + 22, arrowTopY + 34);
+    ctx.closePath();
+    ctx.fill();
+    ctx.globalAlpha = 1;
+    for (let i = 0; i < 5; i++) {
+      ctx.beginPath();
+      ctx.arc(arrowCx - 88 + i * 44, arrowTopY + 70, 6, 0, Math.PI * 2);
+      ctx.fillStyle = INK;
+      ctx.globalAlpha = 0.5;
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+
+    y += logoSize;
+    if (showTop) {
+      y += 18;
+      ctx.fillStyle = INK;
+      ctx.textAlign = 'left';
+      fitText(topText, padX, y + 16, W - padX * 2, "700 24px 'Barlow Condensed', sans-serif", 10);
+      y += 30;
+    }
+    y += isStory ? 44 : 24;
+
+    const footerH = isStory ? 46 : 40;
+    const bottomGridH = botStats.length > 0 ? (isStory ? 190 : 150) : 0;
+    const gapToGrid = botStats.length > 0 ? 20 : 0;
+    const gapToFooter = 18;
+    const mainTop = y;
+    const mainBottom = H - padBot - footerH - gapToFooter - bottomGridH - gapToGrid;
+    const mainH = Math.max(80, mainBottom - mainTop);
+
+    const imgColWMax = Math.round(W * 0.6) - padX;
+    const gapCol = 20;
+    const imgFit = fitImageBox(imgColWMax, mainH, 10);
+    const imgColW = imgFit.w;
+    const statsColX = padX + imgColW + gapCol;
+    const statsColW = W - padX - statsColX;
+
+    ctx.fillStyle = PANEL;
+    ctx.fillRect(padX, mainTop, imgColW, imgFit.h);
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 4;
+    ctx.strokeRect(padX + 2, mainTop + 2, imgColW - 4, imgFit.h - 4);
+    if (uploadedImg) {
+      ctx.drawImage(uploadedImg, padX + (imgColW - imgFit.dw) / 2, mainTop + (imgFit.h - imgFit.dh) / 2, imgFit.dw, imgFit.dh);
+    } else {
+      ctx.fillStyle = '#ebebeb';
+      ctx.fillRect(padX + 10, mainTop + 10, imgColW - 20, imgFit.h - 20);
+    }
+
+    const slabGap = 10;
+    const slabCount = leftStats.length;
+    if (slabCount > 0) {
+      const slabH = (mainH - slabGap * (slabCount - 1)) / slabCount;
+      leftStats.forEach((s, i) => {
+        const sy = mainTop + i * (slabH + slabGap);
+        ctx.fillStyle = PANEL;
+        ctx.fillRect(statsColX, sy, statsColW, slabH);
+        ctx.strokeStyle = 'rgba(42,26,16,0.25)';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(statsColX, sy, statsColW, slabH);
+        const padIn = 16;
+        const valFont = Math.max(20, Math.min(42, slabH * 0.4));
+        ctx.textAlign = 'left';
+        ctx.fillStyle = ORANGE;
+        fitText(s.pct, statsColX + padIn, sy + slabH * 0.46, statsColW * 0.62, `900 ${valFont}px 'Barlow Condensed', sans-serif`, 14);
+        const frac = statFrac(s);
+        if (frac) {
+          ctx.fillStyle = INK;
+          ctx.globalAlpha = 0.6;
+          ctx.textAlign = 'right';
+          fitText(frac, statsColX + statsColW - padIn, sy + slabH * 0.42, statsColW * 0.4, "600 20px 'Barlow', sans-serif", 10);
+          ctx.globalAlpha = 1;
+        }
+        ctx.textAlign = 'left';
+        ctx.fillStyle = INK;
+        fitText(s.label, statsColX + padIn, sy + slabH * 0.8, statsColW - padIn * 2, "700 20px 'Barlow Condensed', sans-serif", 9);
+      });
+    }
+
+    if (botStats.length > 0) {
+      const gridY = mainBottom + gapToGrid;
+      const cols = botStats.length;
+      const colGap = 10;
+      const colW = (W - padX * 2 - colGap * (cols - 1)) / cols;
+      botStats.forEach((s, i) => {
+        const cx0 = padX + i * (colW + colGap);
+        ctx.fillStyle = PANEL;
+        ctx.fillRect(cx0, gridY, colW, bottomGridH);
+        ctx.strokeStyle = INK;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(cx0, gridY, colW, bottomGridH);
+        ctx.textAlign = 'left';
+        ctx.fillStyle = INK;
+        fitText(s.value, cx0 + 18, gridY + bottomGridH * 0.55, colW - 36, `900 ${isStory ? 68 : 78}px 'Barlow Condensed', sans-serif`, 18);
+        ctx.fillStyle = ORANGE;
+        fitText(s.label, cx0 + 18, gridY + bottomGridH * 0.84, colW - 36, "700 22px 'Barlow Condensed', sans-serif", 9);
+      });
+    }
+
+    const footY = H - padBot - footerH + footerH * 0.64;
+    ctx.font = "700 22px 'Barlow', sans-serif";
+    ctx.fillStyle = ORANGE;
+    ctx.textAlign = 'left';
+    ctx.fillText('pureitbowling.com', padX, footY);
+    ctx.font = "500 22px 'Barlow', sans-serif";
+    ctx.fillStyle = INK;
+    ctx.globalAlpha = 0.7;
+    ctx.textAlign = 'center';
+    fitText('14D East Main Street  Ephrata, PA 17522', W / 2, footY, W * 0.4, "500 22px 'Barlow', sans-serif", 10);
+    ctx.globalAlpha = 1;
+    ctx.textAlign = 'right';
+    ctx.fillStyle = INK;
+    ctx.fillText('(717) 679-8225', W - padX, footY);
+    ctx.textAlign = 'left';
+  }
+
+  // ---------------------------------------------------------------
+  // STYLE G: VARSITY — collegiate color-block, chenille numerals
+  // ---------------------------------------------------------------
+  function drawVarsityStyle() {
+    const BODY = '#132043', CREAM = '#f7f3ea', INK = '#0d1527';
+    ctx.fillStyle = BODY;
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = ORANGE;
+    ctx.globalAlpha = 0.9;
+    ctx.beginPath();
+    ctx.moveTo(W, 0);
+    ctx.lineTo(W, H * 0.34);
+    ctx.lineTo(W * 0.62, 0);
+    ctx.closePath();
+    ctx.fill();
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = CREAM;
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.moveTo(W, H * 0.34 + 10);
+    ctx.lineTo(W * 0.62 - 12, 0);
+    ctx.stroke();
+
+    const padX = isStory ? 56 : 48, padTop = isStory ? 60 : 44, padBot = isStory ? 54 : 36;
+    const logoSize = 120;
+    let y = padTop;
+    if (logoImg.complete && logoImg.naturalWidth > 0) {
+      ctx.drawImage(logoImg, padX, y, logoSize, logoSize);
+    }
+    const badgeText = 'LEAGUE NIGHT';
+    ctx.font = "26px 'Bungee', sans-serif";
+    const badgeTextW = ctx.measureText(badgeText).width;
+    const badgePadX = 18, badgeH = 48;
+    const badgeX = padX + logoSize + 22, badgeY = y + (logoSize - badgeH) / 2;
+    roundRectPath(badgeX, badgeY, badgeTextW + badgePadX * 2, badgeH, 24);
+    ctx.fillStyle = CREAM;
+    ctx.fill();
+    ctx.fillStyle = BODY;
+    ctx.textAlign = 'left';
+    ctx.fillText(badgeText, badgeX + badgePadX, badgeY + badgeH * 0.66);
+
+    y += logoSize;
+    if (showTop) {
+      y += 16;
+      ctx.fillStyle = CREAM;
+      ctx.globalAlpha = 0.85;
+      ctx.textAlign = 'left';
+      fitText(topText, padX, y + 16, W - padX * 2, "700 24px 'Barlow Condensed', sans-serif", 10);
+      ctx.globalAlpha = 1;
+      y += 28;
+    }
+    y += isStory ? 46 : 26;
+
+    const footerH = isStory ? 46 : 40;
+    const bottomGridH = botStats.length > 0 ? (isStory ? 200 : 160) : 0;
+    const gapToGrid = botStats.length > 0 ? 22 : 0;
+    const gapToFooter = 20;
+    const mainTop = y;
+    const mainBottom = H - padBot - footerH - gapToFooter - bottomGridH - gapToGrid;
+    const mainH = Math.max(80, mainBottom - mainTop);
+
+    const imgColWMax = Math.round(W * 0.6) - padX;
+    const gapCol = 20;
+    const imgFit = fitImageBox(imgColWMax, mainH, 10);
+    const imgColW = imgFit.w;
+    const statsColX = padX + imgColW + gapCol;
+    const statsColW = W - padX - statsColX;
+
+    roundRectPath(padX, mainTop, imgColW, imgFit.h, 16);
+    ctx.fillStyle = CREAM;
+    ctx.fill();
+    ctx.save();
+    roundRectPath(padX, mainTop, imgColW, imgFit.h, 16);
+    ctx.clip();
+    if (uploadedImg) {
+      ctx.drawImage(uploadedImg, padX + (imgColW - imgFit.dw) / 2, mainTop + (imgFit.h - imgFit.dh) / 2, imgFit.dw, imgFit.dh);
+    } else {
+      ctx.fillStyle = '#ebebeb';
+      ctx.fillRect(padX + 10, mainTop + 10, imgColW - 20, imgFit.h - 20);
+    }
+    ctx.restore();
+
+    const slabGap = 10;
+    const slabCount = leftStats.length;
+    if (slabCount > 0) {
+      const slabH = (mainH - slabGap * (slabCount - 1)) / slabCount;
+      leftStats.forEach((s, i) => {
+        const sy = mainTop + i * (slabH + slabGap);
+        roundRectPath(statsColX, sy, statsColW, slabH, 10);
+        ctx.fillStyle = 'rgba(247,243,234,0.1)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(247,243,234,0.3)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        const padIn = 16;
+        const valFont = Math.max(20, Math.min(40, slabH * 0.38));
+        ctx.textAlign = 'left';
+        ctx.fillStyle = ORANGE;
+        fitText(s.pct, statsColX + padIn, sy + slabH * 0.46, statsColW * 0.62, `900 ${valFont}px 'Barlow Condensed', sans-serif`, 14);
+        const frac = statFrac(s);
+        if (frac) {
+          ctx.fillStyle = CREAM;
+          ctx.globalAlpha = 0.7;
+          ctx.textAlign = 'right';
+          fitText(frac, statsColX + statsColW - padIn, sy + slabH * 0.42, statsColW * 0.4, "600 20px 'Barlow', sans-serif", 10);
+          ctx.globalAlpha = 1;
+        }
+        ctx.textAlign = 'left';
+        ctx.fillStyle = CREAM;
+        fitText(s.label, statsColX + padIn, sy + slabH * 0.8, statsColW - padIn * 2, "700 20px 'Barlow Condensed', sans-serif", 9);
+      });
+    }
+
+    if (botStats.length > 0) {
+      const gridY = mainBottom + gapToGrid;
+      const cols = botStats.length;
+      const colGap = 8;
+      const colW = (W - padX * 2 - colGap * (cols - 1)) / cols;
+      botStats.forEach((s, i) => {
+        const cx0 = padX + i * (colW + colGap);
+        roundRectPath(cx0, gridY, colW, bottomGridH, 12);
+        ctx.fillStyle = CREAM;
+        ctx.fill();
+        ctx.textAlign = 'left';
+        const bigFont = Math.max(28, Math.min(isStory ? 68 : 78, colW * 0.3));
+        // chenille stitch effect: offset shadow copy behind main text
+        ctx.fillStyle = 'rgba(19,32,67,0.25)';
+        fitText(s.value, cx0 + 20, gridY + bottomGridH * 0.55 + 2, colW - 40, `${bigFont}px 'Bungee', sans-serif`, 16);
+        ctx.fillStyle = BODY;
+        fitText(s.value, cx0 + 18, gridY + bottomGridH * 0.55, colW - 40, `${bigFont}px 'Bungee', sans-serif`, 16);
+        ctx.fillStyle = ORANGE;
+        fitText(s.label, cx0 + 18, gridY + bottomGridH * 0.84, colW - 40, "700 20px 'Barlow Condensed', sans-serif", 8);
+      });
+    }
+
+    const footY = H - padBot - footerH + footerH * 0.64;
+    ctx.font = "700 22px 'Barlow Condensed', sans-serif";
+    ctx.fillStyle = ORANGE;
+    ctx.textAlign = 'left';
+    ctx.fillText('pureitbowling.com', padX, footY);
+    ctx.font = "500 22px 'Barlow', sans-serif";
+    ctx.fillStyle = CREAM;
+    ctx.globalAlpha = 0.8;
+    ctx.textAlign = 'center';
+    fitText('14D East Main Street  Ephrata, PA 17522', W / 2, footY, W * 0.4, "500 22px 'Barlow', sans-serif", 10);
+    ctx.globalAlpha = 1;
+    ctx.textAlign = 'right';
+    ctx.fillStyle = CREAM;
+    ctx.fillText('(717) 679-8225', W - padX, footY);
+    ctx.textAlign = 'left';
+  }
+
+  // ---------------------------------------------------------------
+  // STYLE H: NEON ALLEY — synthwave glow, retro arcade night
+  // ---------------------------------------------------------------
+  function drawNeonAlleyStyle() {
+    const grad = ctx.createLinearGradient(0, 0, 0, H);
+    grad.addColorStop(0, '#1a0b2e');
+    grad.addColorStop(1, '#0a0515');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Glow sun arc behind logo area
+    ctx.save();
+    ctx.globalAlpha = 0.5;
+    const sunR = isStory ? 260 : 210;
+    const sunCx = W * 0.82, sunCy = isStory ? 150 : 120;
+    const sunGrad = ctx.createRadialGradient(sunCx, sunCy, 10, sunCx, sunCy, sunR);
+    sunGrad.addColorStop(0, ORANGE);
+    sunGrad.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = sunGrad;
+    ctx.beginPath();
+    ctx.arc(sunCx, sunCy, sunR, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // Perspective floor grid at bottom
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+    ctx.lineWidth = 1.5;
+    const vanishX = W / 2, vanishY = H * 0.55;
+    for (let i = -6; i <= 6; i++) {
+      ctx.beginPath();
+      ctx.moveTo(vanishX, vanishY);
+      ctx.lineTo(vanishX + i * 140, H);
+      ctx.stroke();
+    }
+    for (let yy = vanishY + 20; yy < H; yy += 26) {
+      const t = (yy - vanishY) / (H - vanishY);
+      ctx.globalAlpha = 0.25 * t;
+      ctx.beginPath(); ctx.moveTo(0, yy); ctx.lineTo(W, yy); ctx.stroke();
+    }
+    ctx.restore();
+
+    const padX = isStory ? 56 : 48, padTop = isStory ? 60 : 44, padBot = isStory ? 54 : 36;
+    const logoSize = 120;
+    let y = padTop;
+    ctx.save();
+    ctx.shadowColor = ORANGE;
+    ctx.shadowBlur = 18;
+    if (logoImg.complete && logoImg.naturalWidth > 0) {
+      ctx.drawImage(logoImg, padX, y, logoSize, logoSize);
+    }
+    ctx.restore();
+
+    ctx.save();
+    ctx.font = "32px 'Monoton', cursive";
+    ctx.fillStyle = ORANGE;
+    ctx.shadowColor = ORANGE;
+    ctx.shadowBlur = 14;
+    ctx.textAlign = 'left';
+    ctx.fillText('LEAGUE NIGHT', padX + logoSize + 22, y + logoSize / 2 + 10);
+    ctx.restore();
+
+    y += logoSize;
+    if (showTop) {
+      y += 16;
+      ctx.fillStyle = '#c9c3e8';
+      ctx.textAlign = 'left';
+      fitText(topText, padX, y + 16, W - padX * 2, "600 24px 'Space Grotesk', sans-serif", 10);
+      y += 28;
+    }
+    y += isStory ? 46 : 26;
+
+    const footerH = isStory ? 46 : 40;
+    const bottomGridH = botStats.length > 0 ? (isStory ? 200 : 160) : 0;
+    const gapToGrid = botStats.length > 0 ? 22 : 0;
+    const gapToFooter = 20;
+    const mainTop = y;
+    const mainBottom = H - padBot - footerH - gapToFooter - bottomGridH - gapToGrid;
+    const mainH = Math.max(80, mainBottom - mainTop);
+
+    const imgColWMax = Math.round(W * 0.6) - padX;
+    const gapCol = 18;
+    const imgFit = fitImageBox(imgColWMax, mainH, 8);
+    const imgColW = imgFit.w;
+    const statsColX = padX + imgColW + gapCol;
+    const statsColW = W - padX - statsColX;
+
+    ctx.save();
+    ctx.shadowColor = ORANGE;
+    ctx.shadowBlur = 16;
+    ctx.strokeStyle = ORANGE;
+    ctx.lineWidth = 3;
+    ctx.strokeRect(padX, mainTop, imgColW, imgFit.h);
+    ctx.restore();
+    if (uploadedImg) {
+      ctx.drawImage(uploadedImg, padX + (imgColW - imgFit.dw) / 2, mainTop + (imgFit.h - imgFit.dh) / 2, imgFit.dw, imgFit.dh);
+    } else {
+      ctx.fillStyle = 'rgba(255,255,255,0.06)';
+      ctx.fillRect(padX + 6, mainTop + 6, imgColW - 12, imgFit.h - 12);
+    }
+
+    const slabGap = 10;
+    const slabCount = leftStats.length;
+    if (slabCount > 0) {
+      const slabH = (mainH - slabGap * (slabCount - 1)) / slabCount;
+      leftStats.forEach((s, i) => {
+        const sy = mainTop + i * (slabH + slabGap);
+        ctx.fillStyle = 'rgba(255,255,255,0.05)';
+        ctx.fillRect(statsColX, sy, statsColW, slabH);
+        ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(statsColX, sy, statsColW, slabH);
+        const padIn = 16;
+        const valFont = Math.max(20, Math.min(42, slabH * 0.4));
+        ctx.textAlign = 'left';
+        ctx.save();
+        ctx.fillStyle = ORANGE;
+        ctx.shadowColor = ORANGE;
+        ctx.shadowBlur = 8;
+        fitText(s.pct, statsColX + padIn, sy + slabH * 0.46, statsColW * 0.62, `900 ${valFont}px Anton, Impact, sans-serif`, 14);
+        ctx.restore();
+        const frac = statFrac(s);
+        if (frac) {
+          ctx.fillStyle = '#c9c3e8';
+          ctx.textAlign = 'right';
+          fitText(frac, statsColX + statsColW - padIn, sy + slabH * 0.42, statsColW * 0.4, "600 22px 'Space Grotesk', sans-serif", 10);
+        }
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#e8e4f7';
+        fitText(s.label, statsColX + padIn, sy + slabH * 0.8, statsColW - padIn * 2, "600 22px 'Space Grotesk', sans-serif", 9);
+      });
+    }
+
+    if (botStats.length > 0) {
+      const gridY = mainBottom + gapToGrid;
+      const cols = botStats.length;
+      const colGap = 6;
+      const colW = (W - padX * 2 - colGap * (cols - 1)) / cols;
+      botStats.forEach((s, i) => {
+        const cx0 = padX + i * (colW + colGap);
+        ctx.fillStyle = 'rgba(255,255,255,0.05)';
+        ctx.fillRect(cx0, gridY, colW, bottomGridH);
+        ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(cx0, gridY, colW, bottomGridH);
+        ctx.textAlign = 'left';
+        ctx.save();
+        ctx.fillStyle = ORANGE;
+        ctx.shadowColor = ORANGE;
+        ctx.shadowBlur = 10;
+        fitText(s.value, cx0 + 20, gridY + bottomGridH * 0.55, colW - 40, `900 ${isStory ? 70 : 80}px 'Anton', Impact, sans-serif`, 18);
+        ctx.restore();
+        ctx.fillStyle = '#c9c3e8';
+        fitText(s.label, cx0 + 20, gridY + bottomGridH * 0.82, colW - 40, "700 22px 'Space Grotesk', sans-serif", 9);
+      });
+    }
+
+    const footY = H - padBot - footerH + footerH * 0.64;
+    ctx.font = "700 22px 'Space Grotesk', sans-serif";
+    ctx.fillStyle = ORANGE;
+    ctx.textAlign = 'left';
+    ctx.fillText('pureitbowling.com', padX, footY);
+    ctx.font = "500 22px 'Space Grotesk', sans-serif";
+    ctx.fillStyle = '#9b93c4';
+    ctx.textAlign = 'center';
+    fitText('14D East Main Street  Ephrata, PA 17522', W / 2, footY, W * 0.4, "500 22px 'Space Grotesk', sans-serif", 10);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = ORANGE;
+    ctx.fillText('(717) 679-8225', W - padX, footY);
+    ctx.textAlign = 'left';
+  }
+
+  // ---------------------------------------------------------------
+  // STYLE I: CHALKBOARD — handwritten chalk, casual pub-league look
+  // ---------------------------------------------------------------
+  function drawChalkboardStyle() {
+    const BG = '#1c2b22', BG2 = '#16211a', CHALK = '#f2f2ea';
+    const grad = ctx.createRadialGradient(W / 2, H / 2, H * 0.2, W / 2, H / 2, H * 0.75);
+    grad.addColorStop(0, BG);
+    grad.addColorStop(1, BG2);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    const padX = isStory ? 56 : 48, padTop = isStory ? 60 : 44, padBot = isStory ? 54 : 36;
+    const logoSize = 110;
+    let y = padTop;
+    if (logoImg.complete && logoImg.naturalWidth > 0) {
+      ctx.drawImage(logoImg, padX, y, logoSize, logoSize);
+    }
+    ctx.fillStyle = ORANGE;
+    ctx.textAlign = 'left';
+    fitText('League Night', padX + logoSize + 20, y + logoSize * 0.55, W - padX * 2 - logoSize - 20, "700 44px 'Caveat', cursive", 20);
+
+    y += logoSize;
+    if (showTop) {
+      y += 14;
+      ctx.fillStyle = CHALK;
+      ctx.globalAlpha = 0.85;
+      ctx.textAlign = 'left';
+      fitText(topText, padX, y + 16, W - padX * 2, "700 30px 'Caveat', cursive", 12);
+      ctx.globalAlpha = 1;
+      y += 26;
+    }
+    y += isStory ? 44 : 24;
+
+    const footerH = isStory ? 46 : 40;
+    const bottomGridH = botStats.length > 0 ? (isStory ? 200 : 160) : 0;
+    const gapToGrid = botStats.length > 0 ? 22 : 0;
+    const gapToFooter = 20;
+    const mainTop = y;
+    const mainBottom = H - padBot - footerH - gapToFooter - bottomGridH - gapToGrid;
+    const mainH = Math.max(80, mainBottom - mainTop);
+
+    const imgColWMax = Math.round(W * 0.58) - padX;
+    const gapCol = 24;
+    const imgFit = fitImageBox(imgColWMax, mainH - 14, 10);
+    const imgColW = imgFit.w;
+    const imgBoxH = imgFit.h;
+    const statsColX = padX + imgColW + gapCol;
+    const statsColW = W - padX - statsColX;
+
+    ctx.save();
+    ctx.translate(padX + imgColW / 2, mainTop + imgBoxH / 2 + 7);
+    ctx.rotate(-2 * Math.PI / 180);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(-imgColW / 2, -imgBoxH / 2, imgColW, imgBoxH);
+    ctx.strokeStyle = 'rgba(0,0,0,0.25)';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(-imgColW / 2, -imgBoxH / 2, imgColW, imgBoxH);
+    if (uploadedImg) {
+      ctx.drawImage(uploadedImg, -imgColW / 2 + (imgColW - imgFit.dw) / 2, -imgBoxH / 2 + (imgBoxH - imgFit.dh) / 2, imgFit.dw, imgFit.dh);
+    } else {
+      ctx.fillStyle = '#ebebeb';
+      ctx.fillRect(-imgColW / 2 + 10, -imgBoxH / 2 + 10, imgColW - 20, imgBoxH - 20);
+    }
+    ctx.restore();
+    // pin dot
+    ctx.beginPath();
+    ctx.arc(padX + imgColW / 2, mainTop, 7, 0, Math.PI * 2);
+    ctx.fillStyle = ORANGE;
+    ctx.fill();
+
+    const slabGap = 20;
+    const slabCount = leftStats.length;
+    if (slabCount > 0) {
+      const slabH = (mainH - slabGap * (slabCount - 1)) / slabCount;
+      leftStats.forEach((s, i) => {
+        const sy = mainTop + i * (slabH + slabGap);
+        const padIn = 4;
+        const valFont = Math.max(20, Math.min(42, slabH * 0.42));
+        ctx.textAlign = 'left';
+        ctx.fillStyle = ORANGE;
+        fitText(s.pct, statsColX + padIn, sy + slabH * 0.42, statsColW * 0.62, `900 ${valFont}px Anton, Impact, sans-serif`, 14);
+        const frac = statFrac(s);
+        if (frac) {
+          ctx.fillStyle = CHALK;
+          ctx.globalAlpha = 0.6;
+          ctx.textAlign = 'right';
+          fitText(frac, statsColX + statsColW - padIn, sy + slabH * 0.38, statsColW * 0.4, "600 20px 'Space Grotesk', sans-serif", 10);
+          ctx.globalAlpha = 1;
+        }
+        ctx.textAlign = 'left';
+        ctx.fillStyle = CHALK;
+        fitText(s.label, statsColX + padIn, sy + slabH * 0.8, statsColW - padIn * 2, "700 28px 'Caveat', cursive", 14);
+        if (i < slabCount - 1) {
+          ctx.strokeStyle = 'rgba(242,242,234,0.2)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(statsColX, sy + slabH + slabGap / 2);
+          ctx.lineTo(statsColX + statsColW, sy + slabH + slabGap / 2);
+          ctx.stroke();
+        }
+      });
+    }
+
+    if (botStats.length > 0) {
+      const gridY = mainBottom + gapToGrid;
+      const cols = botStats.length;
+      const colGap = 4;
+      const colW = (W - padX * 2 - colGap * (cols - 1)) / cols;
+      botStats.forEach((s, i) => {
+        const cx0 = padX + i * (colW + colGap);
+        if (i > 0) {
+          ctx.strokeStyle = 'rgba(242,242,234,0.25)';
+          ctx.lineWidth = 2;
+          ctx.setLineDash([2, 5]);
+          ctx.beginPath(); ctx.moveTo(cx0 - colGap / 2, gridY + 10); ctx.lineTo(cx0 - colGap / 2, gridY + bottomGridH - 10); ctx.stroke();
+          ctx.setLineDash([]);
+        }
+        ctx.textAlign = 'left';
+        ctx.fillStyle = CHALK;
+        fitText(s.value, cx0 + 14, gridY + bottomGridH * 0.56, colW - 28, `900 ${isStory ? 66 : 76}px 'Anton', Impact, sans-serif`, 18);
+        ctx.fillStyle = ORANGE;
+        fitText(s.label, cx0 + 14, gridY + bottomGridH * 0.86, colW - 28, "700 26px 'Caveat', cursive", 14);
+      });
+    }
+
+    const footY = H - padBot - footerH + footerH * 0.64;
+    ctx.font = "700 20px 'Space Grotesk', sans-serif";
+    ctx.fillStyle = ORANGE;
+    ctx.textAlign = 'left';
+    ctx.fillText('pureitbowling.com', padX, footY);
+    ctx.font = "500 20px 'Space Grotesk', sans-serif";
+    ctx.fillStyle = CHALK;
+    ctx.globalAlpha = 0.7;
+    ctx.textAlign = 'center';
+    fitText('14D East Main Street  Ephrata, PA 17522', W / 2, footY, W * 0.4, "500 20px 'Space Grotesk', sans-serif", 10);
+    ctx.globalAlpha = 1;
+    ctx.textAlign = 'right';
+    ctx.fillStyle = CHALK;
+    ctx.fillText('(717) 679-8225', W - padX, footY);
+    ctx.textAlign = 'left';
+  }
+
+  // ---------------------------------------------------------------
+  // STYLE J: MINIMAL MONO — clean whitespace, thin modern type
+  // ---------------------------------------------------------------
+  function drawMinimalMonoStyle() {
+    const BG = '#fafafa', INK = '#161616', MUTED = '#8a8a8a', HAIR = '#e2e2e2';
+    ctx.fillStyle = BG;
+    ctx.fillRect(0, 0, W, H);
+
+    const padX = isStory ? 64 : 56, padTop = isStory ? 64 : 50, padBot = isStory ? 54 : 40;
+    const logoSize = 90;
+    let y = padTop;
+    if (logoImg.complete && logoImg.naturalWidth > 0) {
+      ctx.drawImage(logoImg, padX, y, logoSize, logoSize);
+    }
+    ctx.fillStyle = INK;
+    ctx.textAlign = 'left';
+    fitText('PURE IT BOWLING', padX + logoSize + 20, y + logoSize * 0.42, W - padX * 2 - logoSize - 20, "300 30px Inter, sans-serif", 14);
+    ctx.fillStyle = MUTED;
+    fitText('LEAGUE REPORT', padX + logoSize + 20, y + logoSize * 0.42 + 30, W - padX * 2 - logoSize - 20, "500 18px Inter, sans-serif", 10);
+
+    y += logoSize + 20;
+    ctx.strokeStyle = ORANGE;
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(padX, y); ctx.lineTo(padX + 64, y); ctx.stroke();
+    y += 20;
+    if (showTop) {
+      ctx.fillStyle = MUTED;
+      ctx.textAlign = 'left';
+      fitText(topText, padX, y + 14, W - padX * 2, "400 22px Inter, sans-serif", 10);
+      y += 30;
+    }
+    y += isStory ? 40 : 22;
+
+    const footerH = isStory ? 46 : 40;
+    const bottomGridH = botStats.length > 0 ? (isStory ? 170 : 140) : 0;
+    const gapToGrid = botStats.length > 0 ? 30 : 0;
+    const gapToFooter = 24;
+    const mainTop = y;
+    const mainBottom = H - padBot - footerH - gapToFooter - bottomGridH - gapToGrid;
+    const mainH = Math.max(80, mainBottom - mainTop);
+
+    const imgColWMax = Math.round(W * 0.56) - padX;
+    const gapCol = 36;
+    const imgFit = fitImageBox(imgColWMax, mainH, 0);
+    const imgColW = imgFit.w;
+    const statsColX = padX + imgColW + gapCol;
+    const statsColW = W - padX - statsColX;
+
+    ctx.strokeStyle = HAIR;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(padX + 0.5, mainTop + 0.5, imgColW - 1, imgFit.h - 1);
+    if (uploadedImg) {
+      ctx.drawImage(uploadedImg, padX + (imgColW - imgFit.dw) / 2, mainTop + (imgFit.h - imgFit.dh) / 2, imgFit.dw, imgFit.dh);
+    } else {
+      ctx.fillStyle = '#f0f0f0';
+      ctx.fillRect(padX, mainTop, imgColW, imgFit.h);
+    }
+
+    const slabGap = 26;
+    const slabCount = leftStats.length;
+    if (slabCount > 0) {
+      const slabH = (mainH - slabGap * (slabCount - 1)) / slabCount;
+      leftStats.forEach((s, i) => {
+        const sy = mainTop + i * (slabH + slabGap);
+        const valFont = Math.max(20, Math.min(40, slabH * 0.44));
+        ctx.textAlign = 'left';
+        ctx.fillStyle = ORANGE;
+        fitText(s.pct, statsColX, sy + slabH * 0.42, statsColW * 0.62, `300 ${valFont}px Inter, sans-serif`, 14);
+        const frac = statFrac(s);
+        if (frac) {
+          ctx.fillStyle = MUTED;
+          ctx.textAlign = 'right';
+          fitText(frac, statsColX + statsColW, sy + slabH * 0.38, statsColW * 0.4, "400 18px Inter, sans-serif", 9);
+        }
+        ctx.textAlign = 'left';
+        ctx.fillStyle = INK;
+        fitText(s.label.toUpperCase(), statsColX, sy + slabH * 0.8, statsColW, "500 16px Inter, sans-serif", 8);
+        if (i < slabCount - 1) {
+          ctx.strokeStyle = HAIR;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(statsColX, sy + slabH + slabGap / 2);
+          ctx.lineTo(statsColX + statsColW, sy + slabH + slabGap / 2);
+          ctx.stroke();
+        }
+      });
+    }
+
+    if (botStats.length > 0) {
+      const gridY = mainBottom + gapToGrid;
+      const cols = botStats.length;
+      const colGap = 0;
+      const colW = (W - padX * 2) / cols;
+      botStats.forEach((s, i) => {
+        const cx0 = padX + i * colW;
+        if (i > 0) {
+          ctx.strokeStyle = HAIR;
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(cx0, gridY + 6); ctx.lineTo(cx0, gridY + bottomGridH - 6); ctx.stroke();
+        }
+        ctx.textAlign = 'left';
+        ctx.fillStyle = INK;
+        fitText(s.value, cx0 + (i === 0 ? 0 : 24), gridY + bottomGridH * 0.52, colW - 24, `300 ${isStory ? 58 : 66}px Inter, sans-serif`, 18);
+        ctx.fillStyle = MUTED;
+        fitText(s.label.toUpperCase(), cx0 + (i === 0 ? 0 : 24), gridY + bottomGridH * 0.8, colW - 24, "500 16px Inter, sans-serif", 8);
+      });
+    }
+
+    const footY = H - padBot - footerH + footerH * 0.64;
+    ctx.font = "400 18px Inter, sans-serif";
+    ctx.fillStyle = INK;
+    ctx.textAlign = 'left';
+    ctx.fillText('pureitbowling.com', padX, footY);
+    ctx.fillStyle = MUTED;
+    ctx.textAlign = 'center';
+    fitText('14D East Main Street  Ephrata, PA 17522', W / 2, footY, W * 0.4, "400 18px Inter, sans-serif", 9);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = INK;
+    ctx.fillText('(717) 679-8225', W - padX, footY);
+    ctx.textAlign = 'left';
+  }
+
   const frameStyleEl = document.getElementById('frameStyle');
   const frameStyle = frameStyleEl ? frameStyleEl.value : 'original';
   if (mode === 'newball' || frameStyle === 'original') {
@@ -1807,6 +2793,18 @@ function generateCard() {
     drawTicketStyle();
   } else if (frameStyle === 'pindeck') {
     drawPinDeckStyle();
+  } else if (frameStyle === 'scoreboard') {
+    drawScoreboardStyle();
+  } else if (frameStyle === 'lanegrain') {
+    drawLaneGrainStyle();
+  } else if (frameStyle === 'varsity') {
+    drawVarsityStyle();
+  } else if (frameStyle === 'neon') {
+    drawNeonAlleyStyle();
+  } else if (frameStyle === 'chalkboard') {
+    drawChalkboardStyle();
+  } else if (frameStyle === 'minimal') {
+    drawMinimalMonoStyle();
   }
 
   document.getElementById('platformWrap').style.display = 'block';
