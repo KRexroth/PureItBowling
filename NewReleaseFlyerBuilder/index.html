@@ -49,7 +49,7 @@
 
   <h2>2 · Ball &amp; Brand</h2>
   <div id="ballList"></div>
-  <button id="addBall">+ Add ball</button>
+  <button id="addBall">+ Add ball</button> <button id="reloadLogos">Reload brand logos</button>
   <div class="note" id="ballNote"></div>
 
   <h2>3 · Ball Text</h2>
@@ -65,10 +65,10 @@
     <button id="addPromo" style="margin-top:8px">Add &amp; select</button></div>
 
   <h2>5 · Layout &amp; Look</h2>
-  <div class="row"><div><label>Layout</label><select id="layout"><option value="hero">Spotlight (1 ball, centered)</option><option value="split">Split (ball bleeds off edge)</option><option value="poster">Poster (giant name)</option><option value="arch">Arch (window)</option><option value="lineup">Lineup (2–4 balls)</option></select></div>
+  <div class="row"><div><label>Layout</label><select id="layout"><option value="poster" selected>Poster (giant name)</option><option value="hero">Spotlight (1 ball, centered)</option><option value="split">Split (ball bleeds off edge)</option><option value="arch">Arch (window)</option><option value="lineup">Lineup (2–4 balls)</option></select></div>
   <div><label>Theme</label><select id="theme"><option value="flat">Flat Ink (clean)</option><option value="blocks">Diagonal Blocks</option><option value="glow">Midnight Glow</option><option value="spot">Studio Spotlight</option><option value="grid">Blueprint Grid</option></select></div></div>
   <label>Story safe margins</label>
-  <select id="safe"><option value="strict">Strict (Meta-recommended, most blank space)</option><option value="balanced" selected>Balanced</option><option value="tight">Tight (edge-to-edge; app buttons may cover it)</option></select>
+  <select id="safe"><option value="strict">Strict (Meta-recommended, most blank space)</option><option value="balanced">Balanced</option><option value="tight" selected>Tight (edge-to-edge; app buttons may cover it)</option></select>
 
   <h2>6 · Colors</h2>
   <div class="seg" id="colSeg"><button data-v="auto" class="on">Accents from ball</button><button data-v="manual">Pick accents</button></div>
@@ -92,13 +92,13 @@
 
 <script>
 'use strict';
-var VERSION = 'v0.9 · Dec 11, 2026, 11:39 PM EST';
+var VERSION = 'v0.11 · Dec 12, 2026, 2:30 PM EST';
 var $ = function (id) { return document.getElementById(id); };
 $('ver').textContent = VERSION;
 
 // ---------- state ----------
 var S = {
-  layout: 'hero', theme: 'flat', safe: 'balanced', autoInk: true, inkM: { text: '#ffffff', accent: '#ff6a2b', mark: '#f47321', logoText: '#ffffff' }, _inkAuto: null, eyebrow: 'NEW RELEASE', date: '', desc: '',
+  layout: 'poster', theme: 'flat', safe: 'tight', autoInk: true, inkM: { text: '#ffffff', accent: '#ff6a2b', mark: '#f47321', logoText: '#ffffff' }, _inkAuto: null, eyebrow: 'NEW RELEASE', date: '', desc: '',
   balls: [], promoLib: [],
   shop: { web: 'www.pureitbowling.com', phone: '(717) 679-8225', addr: '114 E Main St, Ephrata, PA 17522', logoData: null, logoMode: 'orig' },
   colorMode: 'auto', c1: '#ff6a2b', c2: '#7a5cff'
@@ -389,7 +389,7 @@ function nameStack(x, name, maxW, maxPx, minPx, maxH) {
   words.forEach(function (w) { var n = lines.length; if (n && w.length <= 3 && lines[n - 1].length + w.length + 1 <= 9) lines[n - 1] += ' ' + w; else lines.push(w); });
   var px = maxPx; spacing(x, 1);
   for (; px >= minPx; px -= 2) { font(x, px, DISPLAY); var wm = 0; lines.forEach(function (l) { wm = Math.max(wm, x.measureText(l).width); }); if (wm <= maxW && lines.length * px * 0.92 <= maxH) break; }
-  spacing(x, 0); return { lines: lines, px: px, lh: px * 0.92, h: lines.length * px * 0.92 };
+  font(x, px, DISPLAY); var ws = lines.map(function (l) { return x.measureText(l).width; }); spacing(x, 0); return { lines: lines, ws: ws, px: px, lh: px * 0.92, h: lines.length * px * 0.92 };
 }
 function drawNameStack(x, ns, left, top, align) {
   font(x, ns.px, DISPLAY); spacing(x, 1); x.textBaseline = 'top'; x.textAlign = align || 'left';
@@ -494,10 +494,17 @@ LAYOUTS.split = function (x, c) {
 // 4) Poster: oversized stacked name, ball overlapping it, text in a column
 LAYOUTS.poster = function (x, c) {
   var W = c.W, M = c.M, story = c.story, name = ballName(c), b0 = c.b0, ns = nameStack(x, name, c.innerW, story ? 340 : 260, 80, c.ZH * (story ? 0.32 : 0.36)), g = null, i;
-  var Ds = story ? [820, 740, 660, 600, 540] : [700, 640, 580, 520], ballTop = c.zoneTop + ns.h * 0.5;
+  var Ds = story ? [820, 740, 660, 600, 540] : [700, 640, 580, 520];
+  var rects = ns.ws.map(function (w, k) { return [M, c.zoneTop + k * ns.lh, M + w, c.zoneTop + (k + 1) * ns.lh]; });
+  function hits(cx, cy, r) { return rects.some(function (rc) { var dx = Math.max(rc[0] - cx, 0, cx - rc[2]), dy = Math.max(rc[1] - cy, 0, cy - rc[3]); return dx * dx + dy * dy < r * r; }); }
+  function placeBall(D0) {   // slide the ball down until it no longer covers the ball name
+    var t0 = c.zoneTop + ns.h * 0.5, D = D0, cx = W - D * 0.36;
+    for (var k = 0; k < 80; k++) { D = Math.min(D0, c.zoneBottom + 40 - t0); cx = W - D * 0.36; if (!(t0 < c.zoneTop + ns.h && hits(cx, t0 + D / 2, D / 2 * 0.9))) break; t0 += 10; }
+    return { D: D, cx: cx, cy: t0 + D / 2 };
+  }
   for (i = 0; i < Ds.length; i++) {
-    var D = Math.min(Ds[i], c.zoneBottom + 40 - ballTop), cx = W - D * 0.36, colW = cx - D / 2 - M - 18, cH = 0, dy = c.zoneTop + ns.h + 30 + cH, d = fitDescription(x, S.desc, Math.max(260, colW) - 22, c.zoneBottom - dy, story ? 32 : 28, 21);
-    g = { D: D, cx: cx, cy: ballTop + D / 2, colW: Math.max(260, colW), dy: dy, d: d, cH: cH }; if (!d.trimmed && d.px >= (story ? 28 : 24)) break;
+    var pb = placeBall(Ds[i]), D = pb.D, cx = pb.cx, colW = cx - D / 2 - M - 18, dy = c.zoneTop + ns.h + 30, d = fitDescription(x, S.desc, Math.max(260, colW) - 22, c.zoneBottom - dy, story ? 32 : 28, 21);
+    g = { D: D, cx: cx, cy: pb.cy, colW: Math.max(260, colW), dy: dy, d: d, cH: 0 }; if (!d.trimmed && d.px >= (story ? 28 : 24)) break;
   }
   c.bg({ x: g.cx, y: g.cy, r: g.D * 0.5 }); headerCommon(x, c);
   drawNameStack(x, ns, M, c.zoneTop);
@@ -549,31 +556,41 @@ function redraw() { clearTimeout(redrawT); redrawT = setTimeout(function () {
   if (S.autoInk) setInkUI();
 }, 90); }
 
-var BRAND_LIB = null, BRAND_ERR = false, BRAND_BASE = 'Images/Ball Manufacturer Logos/';
+var BRAND_LIB = null, BRAND_MSG = 'loading…', BRAND_WARN = false;
+var BRAND_PREFIX = 'newreleaseflyerbuilder/images/ball manufacturer logos/', BRAND_ROOT = 'NewReleaseFlyerBuilder/', RAW_BASE = 'https://raw.githubusercontent.com/krexroth/PureItBowling/HEAD/';
 function prettyName(f) { return f.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim(); }
+function encPath(p) { return p.split('/').map(encodeURIComponent).join('/'); }
 function loadBrandImg(L, cb) {
-  var im = new Image(); im.crossOrigin = 'anonymous'; var tried = 0;
-  im.onload = function () { cb(im); };
-  im.onerror = function () { if (!tried && L.raw) { tried = 1; var i2 = new Image(); i2.crossOrigin = 'anonymous'; i2.onload = function () { cb(i2); }; i2.src = L.raw; } };
-  im.src = BRAND_BASE + encodeURIComponent(L.file);
+  function tryUrl(u, next) { var im = new Image(); im.crossOrigin = 'anonymous'; im.onload = function () { cb(im); }; im.onerror = function () { if (next) next(); else { BRAND_WARN = true; setBrandMsg('couldn’t load ' + L.name + ' (' + u + ')'); } }; im.src = u; }
+  tryUrl(L.rel, function () { tryUrl(L.raw, null); });
 }
+function brandOptions(sel) { return '<option value="">— none —</option>' + (BRAND_LIB || []).map(function (l) { return '<option value="' + esc(l.file) + '"' + (sel === l.file ? ' selected' : '') + '>' + esc(l.name) + '</option>'; }).join(''); }
+function setBrandMsg(t) { BRAND_MSG = t; Array.prototype.forEach.call(document.querySelectorAll('.brandMsg'), function (e) { e.textContent = t; e.className = 'brandMsg' + (BRAND_WARN ? ' warn' : ''); }); }
+function fillBrandSelects() { Array.prototype.forEach.call(document.querySelectorAll('select[data-f=brandLib]'), function (s) { var b = S.balls[+s.dataset.i]; s.innerHTML = brandOptions(b && b.brandLib); }); setBrandMsg(BRAND_MSG); }
 function loadBrandLib() {
-  var url = 'https://api.github.com/repos/krexroth/PureItBowling/contents/NewReleaseFlyerBuilder/Images/Ball%20Manufacturer%20Logos';
-  function done(list) { BRAND_LIB = list.filter(function (f) { return f.type === 'file' && /\.(png|jpe?g|svg|webp|gif)$/i.test(f.name); }).map(function (f) { return { name: prettyName(f.name), file: f.name, raw: f.download_url }; }).sort(function (a, b) { return a.name.localeCompare(b.name); }); renderBalls(); }
-  try { var c = JSON.parse(sessionStorage.getItem('pibBrandLib') || 'null'); if (c) { done(c); return; } } catch (e) {}
-  fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (list) { try { sessionStorage.setItem('pibBrandLib', JSON.stringify(list)); } catch (e) {} done(list); }).catch(function () { BRAND_LIB = []; BRAND_ERR = true; renderBalls(); });
+  BRAND_WARN = false; setBrandMsg('loading…');
+  function ok(items) { BRAND_LIB = items.sort(function (a, b) { return a.name.localeCompare(b.name); }); BRAND_MSG = BRAND_LIB.length + ' logos found'; try { sessionStorage.setItem('pibBrandLib2', JSON.stringify(BRAND_LIB)); } catch (e) {} fillBrandSelects(); }
+  function fail(msg) { BRAND_LIB = BRAND_LIB || []; BRAND_WARN = true; BRAND_MSG = 'couldn’t load the logo folder: ' + msg; fillBrandSelects(); }
+  try { var c = JSON.parse(sessionStorage.getItem('pibBrandLib2') || 'null'); if (c && c.length) { BRAND_LIB = c; BRAND_MSG = c.length + ' logos found'; fillBrandSelects(); return; } } catch (e) {}
+  fetch('https://api.github.com/repos/krexroth/PureItBowling/git/trees/HEAD?recursive=1').then(function (r) { if (!r.ok) throw new Error('GitHub answered ' + r.status + (r.status === 403 ? ' (rate limit; try again later)' : '')); return r.json(); }).then(function (j) {
+    var items = (j.tree || []).filter(function (t) { return t.type === 'blob' && t.path.toLowerCase().indexOf(BRAND_PREFIX) === 0 && /\.(png|jpe?g|svg|webp|gif)$/i.test(t.path); }).map(function (t) {
+      return { name: prettyName(t.path.split('/').pop()), file: t.path.substring(t.path.toLowerCase().indexOf('ball manufacturer logos/') + 24), rel: encPath(t.path.substring(BRAND_ROOT.length)), raw: RAW_BASE + encPath(t.path) };
+    });
+    if (!items.length) throw new Error(j.truncated ? 'repo listing was truncated' : 'no image files found in NewReleaseFlyerBuilder/Images/Ball Manufacturer Logos');
+    ok(items);
+  }).catch(function (e) { fail(e.message || e); });
 }
 function newBall() { return { core: { src: null, proc: null, mode: 'auto', tol: 40 }, coreName: '', src: null, proc: null, name: '', brandText: '', brandImgData: null, brandTint: 'white', mode: 'auto', tol: 40 }; }
 function renderBalls() {
   var box = $('ballList'); box.innerHTML = '';
   S.balls.forEach(function (b, i) {
     var d = document.createElement('div'); d.className = 'card';
-    var lib = '<option value="">— none —</option>' + (BRAND_LIB || []).map(function (l) { return '<option value="' + esc(l.file) + '"' + (b.brandLib === l.file ? ' selected' : '') + '>' + esc(l.name) + '</option>'; }).join('');
+    var lib = brandOptions(b.brandLib);
     d.innerHTML = '<div class="hd"><span>Ball ' + (i + 1) + (S.layout !== 'lineup' && i > 0 ? ' (not used in this layout)' : '') + '</span>' + (S.balls.length > 1 ? '<button class="x" data-del="' + i + '">✕</button>' : '') + '</div>' +
       '<div class="row"><div><label>Ball image</label><input type="file" accept="image/*" data-f="img" data-i="' + i + '"></div><div><label>Ball name</label><input type="text" data-f="name" data-i="' + i + '" value="' + esc(b.name) + '" placeholder="e.g. PHAZE II"></div></div>' +
       '<div class="row"><div><label>Core image <span style="color:#8a8d99">(ball photo showing the core)</span></label><input type="file" accept="image/*" data-f="coreImg" data-i="' + i + '"></div></div>' +
       '<div class="row3"><div><label>Image background</label><select data-f="mode" data-i="' + i + '"><option value="auto">Auto</option><option value="remove">Remove it</option><option value="circle">Circle crop</option><option value="asis">Use as is</option></select></div><div><label>Edge tolerance</label><input type="range" min="8" max="110" value="' + b.tol + '" data-f="tol" data-i="' + i + '"></div></div>' +
-      '<div class="row"><div><label>Brand' + (BRAND_ERR ? ' <span class="warn">(couldn’t load the logo folder)</span>' : '') + '</label><select data-f="brandLib" data-i="' + i + '">' + lib + '</select></div><div><label>Brand logo color</label><select data-f="brandTint" data-i="' + i + '"><option value="white">Text color</option><option value="orig">Original</option><option value="accent">Accent</option></select></div></div>' +
+      '<div class="row"><div><label>Brand <span class="brandMsg note">' + esc(BRAND_MSG) + '</span></label><select data-f="brandLib" data-i="' + i + '">' + lib + '</select></div><div><label>Brand logo color</label><select data-f="brandTint" data-i="' + i + '"><option value="white">Text color</option><option value="orig">Original</option><option value="accent">Accent</option></select></div></div>' +
       '<div class="row"><div><label>or upload a logo</label><input type="file" accept="image/*" data-f="brand" data-i="' + i + '"></div><div><label>or brand text</label><input type="text" data-f="brandText" data-i="' + i + '" value="' + esc(b.brandText) + '" placeholder="Storm"></div></div>';
     box.appendChild(d);
     d.querySelector('[data-f=mode]').value = b.mode; d.querySelector('[data-f=brandTint]').value = b.brandTint;
@@ -592,6 +609,7 @@ $('ballList').addEventListener('input', function (e) {
   else if (f === 'brand' && t.files[0]) loadImage(t.files[0], function (im) { b.brandImgData = im; redraw(); });
 });
 $('ballList').addEventListener('click', function (e) { var d = e.target.dataset.del; if (d != null) { S.balls.splice(+d, 1); renderBalls(); redraw(); } });
+$('reloadLogos').addEventListener('click', function () { try { sessionStorage.removeItem('pibBrandLib2'); } catch (e) {} loadBrandLib(); });
 $('addBall').addEventListener('click', function () { if (S.balls.length < 4) { S.balls.push(newBall()); renderBalls(); loadBrandLib(); redraw(); } });
 
 function esc(s) { return String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
