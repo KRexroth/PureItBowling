@@ -66,7 +66,7 @@
     <button id="addPromo" style="margin-top:8px">Add &amp; select</button></div>
 
   <h2>5 · Layout &amp; Look</h2>
-  <div class="row"><div><label>Feed layout</label><select id="layoutFeed"><option value="card">Card (ball pops out of a color card)</option><option value="diagonal">Diagonal (slanted color band)</option><option value="lineup">Lineup (2–4 balls)</option><option value="mirror">Mirror (ball bleeds off the left)</option><option value="poster" selected>Poster (giant name)</option><option value="rise">Rise (giant ball rising from below)</option><option value="spec">Spec Sheet (numbered rows)</option><option value="split">Split (ball bleeds off the right)</option><option value="hero">Spotlight (1 ball, centered)</option><option value="vertical">Vertical (name up the side)</option></select></div><div><label>Story layout</label><select id="layoutStory"><option value="card">Card (ball pops out of a color card)</option><option value="diagonal">Diagonal (slanted color band)</option><option value="lineup">Lineup (2–4 balls)</option><option value="mirror">Mirror (ball bleeds off the left)</option><option value="poster">Poster (giant name)</option><option value="rise">Rise (giant ball rising from below)</option><option value="spec">Spec Sheet (numbered rows)</option><option value="split">Split (ball bleeds off the right)</option><option value="hero" selected>Spotlight (1 ball, centered)</option><option value="vertical">Vertical (name up the side)</option></select></div></div>
+  <div class="row"><div><label>Feed layout</label><select id="layoutFeed"><option value="card">Card (ball pops out of a color card)</option><option value="lineup">Lineup (2–4 balls)</option><option value="poster" selected>Poster (giant name)</option><option value="rise">Rise (giant ball rising from below)</option><option value="hero">Spotlight (1 ball, centered)</option><option value="vertical">Vertical (name up the side)</option></select></div><div><label>Story layout</label><select id="layoutStory"><option value="card">Card (ball pops out of a color card)</option><option value="lineup">Lineup (2–4 balls)</option><option value="poster">Poster (giant name)</option><option value="rise">Rise (giant ball rising from below)</option><option value="hero" selected>Spotlight (1 ball, centered)</option><option value="vertical">Vertical (name up the side)</option></select></div></div>
   <label>Theme</label><select id="theme"><option value="grid">Blueprint Grid</option><option value="blocks">Diagonal Blocks</option><option value="flat" selected>Flat Ink (clean)</option><option value="glow">Midnight Glow</option><option value="spot">Studio Spotlight</option></select>
   <label>Story safe margins</label>
   <select id="safe"><option value="balanced">Balanced</option><option value="strict">Strict (Meta-recommended, most blank space)</option><option value="tight" selected>Tight (edge-to-edge; app buttons may cover it)</option></select>
@@ -93,7 +93,7 @@
 
 <script>
 'use strict';
-var VERSION = 'v0.16 · Dec 12, 2026, 3:11 PM EST';
+var VERSION = 'v0.18 · Dec 12, 2026, 3:24 PM EST';
 var $ = function (id) { return document.getElementById(id); };
 $('ver').textContent = VERSION;
 
@@ -528,29 +528,6 @@ function drawRows(x, d, left, top, width) {
 }
 
 // split / mirror
-function splitLayout(x, c, flip) {
-  var W = c.W, M = c.M, story = c.story, name = ballName(c), b0 = c.b0, g = null, i;
-  if (!story) {
-    var Ds = [720, 660, 600, 540];
-    for (i = 0; i < Ds.length; i++) {
-      var D = Math.min(Ds[i], c.ZH * 0.96), cx = flip ? D * 0.28 : W - D * 0.28, colW = flip ? (W - M) - (cx + D * 0.55) - 14 : cx - D * 0.55 - M - 14, colLeft = flip ? W - M - colW : M;
-      var ns = nameStack(x, name, colW, 120, 56, c.ZH * 0.4), dy = c.zoneTop + ns.h + 34, d = fitDescription(x, S.desc, colW - 22, c.zoneBottom - dy, 28, 21);
-      g = { D: D, cx: cx, cy: c.zoneTop + c.ZH * 0.5, colW: colW, colLeft: colLeft, ns: ns, dy: dy, d: d }; if (!d.trimmed && d.px >= 24) break;
-    }
-  } else {
-    var d2 = fitDescription(x, S.desc, c.innerW - 22, c.ZH * 0.42, 34, 22), D2 = Math.min(940, c.ZH - d2.h - 60), cx2 = flip ? D2 * 0.3 : W - D2 * 0.3, ns2 = nameStack(x, name, W * 0.62, 200, 70, D2 * 0.55), dy2 = c.zoneBottom - d2.h;
-    g = { D: D2, cx: cx2, cy: c.zoneTop + D2 * 0.5, colW: c.innerW, colLeft: M, ns: ns2, dy: dy2, d: d2 };
-  }
-  c.bg({ x: g.cx, y: g.cy, r: g.D * 0.5 }); headerCommon(x, c);
-  x.fillStyle = rgb2hex(c.P.c1); x.beginPath(); x.arc(g.cx, g.cy, g.D * 0.55, 0, 6.2832); x.fill();
-  x.strokeStyle = T(0.35); x.lineWidth = 2; x.beginPath(); x.arc(g.cx, g.cy, g.D * 0.62, 0, 6.2832); x.stroke();
-  if (b0 && b0.proc) { drawBallObj(x, b0.proc, g.cx, g.cy - g.D * 0.5, g.D, g.D, c.P, true); placeCore(x, c, b0, g.cx, g.cy, g.D, 0.36, story ? (flip ? W - M : M) : (flip ? g.colLeft - 8 : M + g.colW + 14), flip); } else emptyBall(x, g.cx, g.cy);
-  if (!story) { drawNameStack(x, g.ns, g.colLeft, c.zoneTop); x.fillStyle = rgb2hex(c.tc); x.fillRect(g.colLeft, c.zoneTop + g.ns.h + 14, 70, 4); drawDescription(x, g.d, g.colLeft, g.dy, g.colW - 22, c.tc); }
-  else { x.save(); x.shadowColor = 'rgba(0,0,0,0.55)'; x.shadowBlur = 24; drawNameStack(x, g.ns, flip ? W - M : M, c.zoneTop + 10, flip ? 'right' : 'left'); x.restore(); x.fillStyle = rgb2hex(c.tc); x.fillRect(M, g.dy - 16, 70, 4); drawDescription(x, g.d, M, g.dy, c.innerW - 22, c.tc); }
-  finishCommon(x, c); return { px: g.d.px, trimmed: !!g.d.trimmed };
-}
-LAYOUTS.split = function (x, c) { return splitLayout(x, c, false); };
-LAYOUTS.mirror = function (x, c) { return splitLayout(x, c, true); };
 
 // card: ball pops out of a solid color card; name sits inside the card
 LAYOUTS.card = function (x, c) {
@@ -571,20 +548,6 @@ LAYOUTS.card = function (x, c) {
   finishCommon(x, c); return { px: g.d.px, trimmed: !!g.d.trimmed };
 };
 
-// diagonal: slanted color band, ball sits on it
-LAYOUTS.diagonal = function (x, c) {
-  var W = c.W, M = c.M, story = c.story, name = ballName(c), b0 = c.b0;
-  var d = fitDescription(x, S.desc, c.innerW - 30, c.ZH * (story ? 0.36 : 0.30), story ? 34 : 29, story ? 24 : 21), artH = c.ZH - (d.h ? d.h + 26 : 0);
-  var ns = nameStack(x, name, W * 0.56, story ? 230 : 190, 70, artH * 0.34), D = Math.min(artH * 0.80, story ? 760 : 600), cx = W - D * 0.40;
-  var yA = c.zoneTop + artH * 0.78, yB = c.zoneTop + artH * 0.5, bandH = artH * 0.24, cy = yA + (yB - yA) * cx / W;
-  c.bg({ x: cx, y: cy, r: D * 0.5 }); headerCommon(x, c);
-  x.fillStyle = rgb2hex(c.P.c1); x.beginPath(); x.moveTo(0, yA - bandH / 2); x.lineTo(W, yB - bandH / 2); x.lineTo(W, yB + bandH / 2); x.lineTo(0, yA + bandH / 2); x.closePath(); x.fill();
-  x.fillStyle = rgb2hex(c.P.c2); x.beginPath(); x.moveTo(0, yA + bandH / 2 + 14); x.lineTo(W, yB + bandH / 2 + 14); x.lineTo(W, yB + bandH / 2 + 24); x.lineTo(0, yA + bandH / 2 + 24); x.closePath(); x.fill();
-  drawNameStack(x, ns, M, c.zoneTop);
-  if (b0 && b0.proc) { drawBallObj(x, b0.proc, cx, cy - D / 2, D, D, c.P, true); placeCore(x, c, b0, cx, cy, D, 0.34, M); } else emptyBall(x, cx, cy);
-  if (d.h) drawDescription(x, d, M, c.zoneBottom - d.h, c.innerW - 30, c.tc);
-  finishCommon(x, c); return { px: d.px, trimmed: !!d.trimmed };
-};
 
 // rise: name and text on top, a giant ball rising from the bottom
 LAYOUTS.rise = function (x, c) {
@@ -600,17 +563,6 @@ LAYOUTS.rise = function (x, c) {
   finishCommon(x, c); return { px: d.px, trimmed: !!d.trimmed };
 };
 
-// spec sheet: name + ball on top, description broken into numbered rows
-LAYOUTS.spec = function (x, c) {
-  var W = c.W, M = c.M, story = c.story, name = ballName(c), b0 = c.b0, D = Math.min(story ? 540 : 410, c.ZH * 0.38), cx = W - M - D / 2 + 20;
-  var ns = nameStack(x, name, W - D - 2 * M - 10, story ? 180 : 150, 56, D * 0.95), topH = Math.max(ns.h, D * 0.92) + 26, items = splitSentences(S.desc);
-  var rows = fitRows(x, items, c.innerW, c.zoneBottom - (c.zoneTop + topH), story ? 32 : 27, 20);
-  c.bg({ x: cx, y: c.zoneTop + D / 2, r: D * 0.5 }); headerCommon(x, c);
-  drawNameStack(x, ns, M, c.zoneTop + 8);
-  if (b0 && b0.proc) { drawBallObj(x, b0.proc, cx, c.zoneTop, D, D, c.P, true); placeCore(x, c, b0, cx, c.zoneTop + D / 2, D, 0.30, M + ns.ws[0] * 0 + 0); } else emptyBall(x, cx, c.zoneTop + D / 2);
-  drawRows(x, rows, M, c.zoneTop + topH, c.innerW);
-  finishCommon(x, c); return { px: rows.px, trimmed: !!rows.trimmed };
-};
 
 // vertical: name runs up the left edge, ball and text on the right
 LAYOUTS.vertical = function (x, c) {
@@ -672,13 +624,15 @@ function fetchT(url, ms) {
     fetch(url).then(function (r) { clearTimeout(t); res(r); }, function (e) { clearTimeout(t); rej(e); });
   });
 }
+var BUILTIN_LOGOS = '900 Global - Dark.png|900 Global - Light.png|900 Global - Yellow.png|Brunswick - Dark.png|Brunswick - Light.png|DV8 - Dark.png|DV8 - Light.png|Ebonite - Dark.png|Hammer - Dark.png|Motiv - Dark.png|Motiv - Light.png|Radical - Dark.png|Radical - Light.png|Radical - Purple.png|Roto Grip - Dark.png|Roto Grip - Light.png|Roto Grip - Red.png|Storm - Dark.png|Storm - Light.png|Track - Dark.png|Track - Light.png|Track - Silver.png|Track - Yellow.png'.split('|');
+function builtinLib() { return BUILTIN_LOGOS.map(function (f) { var p = BRAND_PREFIX.replace('newreleaseflyerbuilder/images/ball manufacturer logos/', 'NewReleaseFlyerBuilder/Images/Ball Manufacturer Logos/') + f; return { name: prettyName(f), file: f, rel: encPath(p.substring(BRAND_ROOT.length)), raw: RAW_BASE + encPath(p) }; }); }
 function loadBrandLib() {
-  BRAND_WARN = false; setBrandMsg('loading…');
+  BRAND_WARN = false; BRAND_LIB = builtinLib(); BRAND_MSG = BRAND_LIB.length + ' logos (built-in list)'; fillBrandSelects();
   function ok(items) { BRAND_LIB = items.sort(function (a, b) { return a.name.localeCompare(b.name); }); BRAND_MSG = BRAND_LIB.length + ' logos found'; try { sessionStorage.setItem('pibBrandLib2', JSON.stringify(BRAND_LIB.map(function(l){return {name:l.name,file:l.file,rel:l.rel,raw:l.raw};}))); } catch (e) {} fillBrandSelects(); }
-  function fail(msg) { BRAND_LIB = BRAND_LIB || []; BRAND_WARN = true; BRAND_MSG = 'couldn’t load the logo folder: ' + msg; fillBrandSelects(); }
+  function fail(msg) { BRAND_MSG = BRAND_LIB.length + ' logos (built-in list; couldn’t check GitHub for new ones)'; fillBrandSelects(); }
   try { var c = JSON.parse(sessionStorage.getItem('pibBrandLib2') || 'null'); if (c && c.length) { BRAND_LIB = c; BRAND_MSG = c.length + ' logos found'; fillBrandSelects(); return; } } catch (e) {}
   fetchT('https://api.github.com/repos/krexroth/PureItBowling/git/trees/HEAD?recursive=1', 8000).then(function (r) { if (!r.ok) throw new Error('GitHub answered ' + r.status + (r.status === 403 ? ' (rate limit; try again later)' : '')); return r.json(); }).then(function (j) {
-    var items = (j.tree || []).filter(function (t) { return t.type === 'blob' && t.path.toLowerCase().indexOf('manufacturer logos/') >= 0 && /\.(png|jpe?g|svg|webp|gif)$/i.test(t.path); }).map(function (t) {
+    var items = (j.tree || []).filter(function (t) { return t.type === 'blob' && t.path.toLowerCase().indexOf(BRAND_PREFIX) === 0 && /\.(png|jpe?g|svg|webp|gif)$/i.test(t.path); }).map(function (t) {
       return { name: prettyName(t.path.split('/').pop()), file: t.path.substring(t.path.toLowerCase().indexOf('ball manufacturer logos/') + 24), rel: t.path.indexOf(BRAND_ROOT) === 0 ? encPath(t.path.substring(BRAND_ROOT.length)) : encPath(t.path), raw: RAW_BASE + encPath(t.path) };
     });
     if (!items.length) throw new Error(j.truncated ? 'repo listing was truncated' : 'no image files found in NewReleaseFlyerBuilder/Images/Ball Manufacturer Logos');
@@ -781,7 +735,7 @@ $('dlFeed').addEventListener('click', function () { dl($('feed'), baseName() + '
 $('dlStory').addEventListener('click', function () { dl($('story'), baseName() + '-story.png'); });
 $('dlBoth').addEventListener('click', function () { dl($('feed'), baseName() + '-feed.png'); setTimeout(function () { dl($('story'), baseName() + '-story.png'); }, 400); });
 
-S.balls.push(newBall()); renderBalls(); loadPromos(); renderPromos(); loadShop(); updLogoNote(); redraw();
+S.balls.push(newBall()); renderBalls(); loadBrandLib(); loadPromos(); renderPromos(); loadShop(); updLogoNote(); redraw();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(redraw);
 </script>
 </body>
