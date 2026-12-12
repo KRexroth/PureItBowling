@@ -45,7 +45,7 @@
   <div class="dlbar"><button class="pri" id="dlBoth">Download both</button><button id="dlFeed">Feed</button><button id="dlStory">Story</button></div>
 
   <h2>1 · Headline</h2>
-  <div class="row"><div><label>Eyebrow</label><input type="text" id="eyebrow" value="NEW RELEASE"></div><div><label>Date / tagline</label><input type="text" id="date" placeholder="RELEASES DEC 12"></div></div>
+  <div class="row"><div><label>Eyebrow</label><input type="text" id="eyebrow" value="NEW RELEASE"></div><div><label>Release date <span style="color:#8a8d99">(shows as “RELEASES …”)</span></label><input type="text" id="date" placeholder="DEC 12"></div></div>
 
   <h2>2 · Ball &amp; Brand</h2>
   <div id="ballList"></div>
@@ -92,7 +92,7 @@
 
 <script>
 'use strict';
-var VERSION = 'v0.8 · Dec 11, 2026, 11:11 PM EST';
+var VERSION = 'v0.9 · Dec 11, 2026, 11:39 PM EST';
 var $ = function (id) { return document.getElementById(id); };
 $('ver').textContent = VERSION;
 
@@ -271,7 +271,7 @@ function drawBallObj(x, img, cx, top, maxW, maxH, P, strong) {
 // ---------- footer, header, promos ----------
 function drawHeader(x, W, M, y, P, tc, brandImg, brandText) {
   font(x, 38, DISPLAY); spacing(x, 4); x.fillStyle = rgb2hex(tc); x.textBaseline = 'top'; x.textAlign = 'left'; x.fillText((S.eyebrow || '').toUpperCase(), M, y); spacing(x, 0);
-  if (S.date) { font(x, 25, BODY, '600'); spacing(x, 3); x.fillStyle = T(0.78); x.fillText(S.date.toUpperCase(), M, y + 48); spacing(x, 0); }
+  if (S.date && S.date.trim()) { font(x, 25, BODY, '600'); spacing(x, 3); x.fillStyle = T(0.78); x.fillText('RELEASES ' + S.date.trim().toUpperCase(), M, y + 48); spacing(x, 0); }
   x.fillStyle = rgb2hex(tc); x.fillRect(M, y + 84, 70, 4);
   if (brandImg) { var bh = 74, bw = Math.min(300, brandImg.width * bh / brandImg.height); bh = bw * brandImg.height / brandImg.width; x.drawImage(brandImg, W - M - bw, y + (84 - bh) / 2, bw, bh); }
   else if (brandText) { font(x, 40, DISPLAY); spacing(x, 3); x.textAlign = 'right'; x.fillStyle = T(1); x.fillText(brandText.toUpperCase(), W - M, y + 20); x.textAlign = 'left'; spacing(x, 0); }
@@ -410,24 +410,20 @@ function drawDescCols(x, d, left, top, center) {
   x.textAlign = 'left';
 }
 
-function coreOn(b) { return !!(b && ((b.core && b.core.proc) || (b.coreName && b.coreName.trim()))); }
-function drawCoreImg(x, core, cx, cy, size) {
-  x.fillStyle = 'rgba(0,0,0,0.35)'; x.beginPath(); x.arc(cx, cy, size / 2 + 6, 0, 6.2832); x.fill();
-  if (core && core.proc) { var s = Math.min(size / core.proc.width, size / core.proc.height), w = core.proc.width * s, hh = core.proc.height * s; x.drawImage(core.proc, cx - w / 2, cy - hh / 2, w, hh); }
-  x.strokeStyle = rgba(INK.accent, 0.75); x.lineWidth = 2; x.beginPath(); x.arc(cx, cy, size / 2 + 6, 0, 6.2832); x.stroke();
+function coreOn(b) { return !!(b && b.core && b.core.proc); }
+function drawCoreBadge(x, core, cx, cy, S) {
+  var r = S / 2;
+  x.save(); x.shadowColor = 'rgba(0,0,0,0.6)'; x.shadowBlur = 26; x.shadowOffsetY = 8; x.fillStyle = '#0a0a0d'; x.beginPath(); x.arc(cx, cy, r + 6, 0, 6.2832); x.fill(); x.restore();
+  var s = Math.min(S / core.proc.width, S / core.proc.height), w = core.proc.width * s, hh = core.proc.height * s;
+  x.drawImage(core.proc, cx - w / 2, cy - hh / 2, w, hh);
+  x.strokeStyle = T(0.95); x.lineWidth = 5; x.beginPath(); x.arc(cx, cy, r + 5, 0, 6.2832); x.stroke();
 }
-function drawCoreStack(x, b, cx, top, size) {   // image on top, label and name beneath, centered
-  drawCoreImg(x, b.core, cx, top + size / 2, size); x.textAlign = 'center'; x.textBaseline = 'top';
-  font(x, 20, BODY, '700'); spacing(x, 5); x.fillStyle = rgb2hex(INK.accent); x.fillText('CORE', cx + 2, top + size + 22); spacing(x, 0);
-  if (b.coreName && b.coreName.trim()) { var nm = b.coreName.toUpperCase(), px = fitFont(x, nm, DISPLAY, 34, size + 90); spacing(x, 1); x.fillStyle = T(1); x.fillText(nm, cx, top + size + 48); spacing(x, 0); }
-  x.textAlign = 'left';
+function placeCore(x, c, b, bx, by, D, fy, minLeft) {
+  if (!coreOn(b)) return; var S = Math.max(190, Math.min(270, D * 0.46)), cxB = bx - D * 0.40, cyB = by + D * fy;
+  cxB = Math.max(cxB, (minLeft || c.M) + S / 2); cyB = Math.min(cyB, c.zoneBottom - S / 2 - 8);
+  drawCoreBadge(x, b.core, cxB, cyB, S);
 }
-function drawCoreRow(x, b, left, top, w) {   // image at left, label and name at right
-  var size = 104; drawCoreImg(x, b.core, left + size / 2 + 6, top + size / 2 + 6, size); x.textAlign = 'left'; x.textBaseline = 'top';
-  var tx = left + size + 34; font(x, 20, BODY, '700'); spacing(x, 5); x.fillStyle = rgb2hex(INK.accent); x.fillText('CORE', tx, top + 22); spacing(x, 0);
-  if (b.coreName && b.coreName.trim()) { var nm = b.coreName.toUpperCase(), px = fitFont(x, nm, DISPLAY, 40, w - size - 40); spacing(x, 1); x.fillStyle = T(1); x.fillText(nm, tx, top + 52); spacing(x, 0); }
-}
-var CORE_ROW_H = 128;
+var CORE_ROW_H = 0;
 
 // 1) Spotlight: centered ball with name underneath
 LAYOUTS.hero = function (x, c) {
@@ -440,10 +436,10 @@ LAYOUTS.hero = function (x, c) {
   headerCommon(x, c);
   if (b0 && b0.proc) {
     x.save(); var epx = fitFont(x, name, DISPLAY, 420, innerW * 1.02); spacing(x, 2); x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineWidth = 3; x.strokeStyle = T(0.13); x.strokeText(name, W / 2, ballTop + ballZoneH * 0.46); x.restore(); spacing(x, 0);
-    var hmw = coreOn(b0) ? Math.min(innerW * 0.9, W - 2 * (M + 170)) : innerW * 0.9, hbb = drawBallObj(x, b0.proc, W / 2, ballTop, hmw, ballZoneH * 0.86, c.P, true);
-    if (coreOn(b0)) { var free = (W - hbb.w) / 2, sz = Math.min(160, free - 50); drawCoreStack(x, b0, free / 2, ballTop + ballZoneH * 0.28, sz); }
+    var hbb = drawBallObj(x, b0.proc, W / 2, ballTop, innerW * 0.9, ballZoneH * 0.86, c.P, true); hbb.cx = W / 2; hbb.cy = hbb.t + hbb.h / 2;
   } else emptyBall(x, W / 2, ballTop + ballZoneH / 2);
   x.textAlign = 'center'; x.textBaseline = 'middle'; fitFont(x, name, DISPLAY, 88, innerW); spacing(x, 3); x.fillStyle = T(1); x.fillText(name, W / 2, ballTop + ballZoneH + nameH / 2 - 4); spacing(x, 0); x.textAlign = 'left';
+  if (b0 && b0.proc) placeCore(x, c, b0, W / 2, ballTop + (b0.proc ? Math.min(innerW * 0.9 * b0.proc.height / b0.proc.width, ballZoneH * 0.86) / 2 : 0), Math.min(innerW * 0.9, ballZoneH * 0.86 * b0.proc.width / b0.proc.height), 0.3, M);
   if (d.h) drawDescription(x, d, M, c.zoneBottom - d.h, innerW - 30, c.tc);
   finishCommon(x, c); return { px: d.px, trimmed: !!d.trimmed };
 };
@@ -479,19 +475,19 @@ LAYOUTS.split = function (x, c) {
   if (!story) {
     var Ds = [720, 660, 600, 540];
     for (i = 0; i < Ds.length; i++) {
-      var D = Math.min(Ds[i], c.ZH * 0.96), cx = W - D * 0.28, colW = cx - D * 0.55 - M - 14, ns = nameStack(x, name, colW, 120, 56, c.ZH * 0.4), cH = coreOn(b0) ? CORE_ROW_H + 16 : 0, dy = c.zoneTop + ns.h + 34 + cH, d = fitDescription(x, S.desc, colW - 22, c.zoneBottom - dy, 28, 21);
+      var D = Math.min(Ds[i], c.ZH * 0.96), cx = W - D * 0.28, colW = cx - D * 0.55 - M - 14, ns = nameStack(x, name, colW, 120, 56, c.ZH * 0.4), cH = 0, dy = c.zoneTop + ns.h + 34 + cH, d = fitDescription(x, S.desc, colW - 22, c.zoneBottom - dy, 28, 21);
       g = { D: D, cx: cx, cy: c.zoneTop + c.ZH * 0.5, colW: colW, ns: ns, dy: dy, d: d, cH: cH }; if (!d.trimmed && d.px >= 24) break;
     }
   } else {
-    var cH2 = coreOn(b0) ? CORE_ROW_H + 16 : 0, d2 = fitDescription(x, S.desc, c.innerW - 22, c.ZH * 0.42, 34, 22), D2 = Math.min(940, c.ZH - d2.h - 60 - cH2), cx2 = W - D2 * 0.3, ns2 = nameStack(x, name, W * 0.62, 200, 70, D2 * 0.55), dy2 = c.zoneBottom - d2.h;
+    var cH2 = 0, d2 = fitDescription(x, S.desc, c.innerW - 22, c.ZH * 0.42, 34, 22), D2 = Math.min(940, c.ZH - d2.h - 60 - cH2), cx2 = W - D2 * 0.3, ns2 = nameStack(x, name, W * 0.62, 200, 70, D2 * 0.55), dy2 = c.zoneBottom - d2.h;
     g = { D: D2, cx: cx2, cy: c.zoneTop + D2 * 0.5, colW: c.innerW, ns: ns2, dy: dy2, d: d2, cH: cH2 };
   }
   c.bg({ x: g.cx, y: g.cy, r: g.D * 0.5 }); headerCommon(x, c);
   x.fillStyle = rgb2hex(c.P.c1); x.beginPath(); x.arc(g.cx, g.cy, g.D * 0.55, 0, 6.2832); x.fill();
   x.strokeStyle = T(0.35); x.lineWidth = 2; x.beginPath(); x.arc(g.cx, g.cy, g.D * 0.62, 0, 6.2832); x.stroke();
-  if (b0 && b0.proc) drawBallObj(x, b0.proc, g.cx, g.cy - g.D * 0.5, g.D, g.D, c.P, true); else emptyBall(x, g.cx, g.cy);
-  if (!story) { drawNameStack(x, g.ns, M, c.zoneTop); x.fillStyle = rgb2hex(c.tc); x.fillRect(M, c.zoneTop + g.ns.h + 14, 70, 4); if (g.cH) drawCoreRow(x, b0, M, c.zoneTop + g.ns.h + 30, g.colW); drawDescription(x, g.d, M, g.dy, g.colW - 22, c.tc); }
-  else { x.save(); x.shadowColor = 'rgba(0,0,0,0.55)'; x.shadowBlur = 24; drawNameStack(x, g.ns, M, c.zoneTop + 10); x.restore(); x.fillStyle = rgb2hex(c.tc); x.fillRect(M, g.dy - 16 - g.cH, 70, 4); if (g.cH) drawCoreRow(x, b0, M, g.dy - g.cH - 8, c.innerW); drawDescription(x, g.d, M, g.dy, c.innerW - 22, c.tc); }
+  if (b0 && b0.proc) { drawBallObj(x, b0.proc, g.cx, g.cy - g.D * 0.5, g.D, g.D, c.P, true); placeCore(x, c, b0, g.cx, g.cy, g.D, 0.36, story ? M : M + g.colW + 14); } else emptyBall(x, g.cx, g.cy);
+  if (!story) { drawNameStack(x, g.ns, M, c.zoneTop); x.fillStyle = rgb2hex(c.tc); x.fillRect(M, c.zoneTop + g.ns.h + 14, 70, 4); drawDescription(x, g.d, M, g.dy, g.colW - 22, c.tc); }
+  else { x.save(); x.shadowColor = 'rgba(0,0,0,0.55)'; x.shadowBlur = 24; drawNameStack(x, g.ns, M, c.zoneTop + 10); x.restore(); x.fillStyle = rgb2hex(c.tc); x.fillRect(M, g.dy - 16 - g.cH, 70, 4); drawDescription(x, g.d, M, g.dy, c.innerW - 22, c.tc); }
   finishCommon(x, c); return { px: g.d.px, trimmed: !!g.d.trimmed };
 };
 
@@ -500,13 +496,13 @@ LAYOUTS.poster = function (x, c) {
   var W = c.W, M = c.M, story = c.story, name = ballName(c), b0 = c.b0, ns = nameStack(x, name, c.innerW, story ? 340 : 260, 80, c.ZH * (story ? 0.32 : 0.36)), g = null, i;
   var Ds = story ? [820, 740, 660, 600, 540] : [700, 640, 580, 520], ballTop = c.zoneTop + ns.h * 0.5;
   for (i = 0; i < Ds.length; i++) {
-    var D = Math.min(Ds[i], c.zoneBottom + 40 - ballTop), cx = W - D * 0.36, colW = cx - D / 2 - M - 18, cH = coreOn(b0) ? CORE_ROW_H + 16 : 0, dy = c.zoneTop + ns.h + 30 + cH, d = fitDescription(x, S.desc, Math.max(260, colW) - 22, c.zoneBottom - dy, story ? 32 : 28, 21);
+    var D = Math.min(Ds[i], c.zoneBottom + 40 - ballTop), cx = W - D * 0.36, colW = cx - D / 2 - M - 18, cH = 0, dy = c.zoneTop + ns.h + 30 + cH, d = fitDescription(x, S.desc, Math.max(260, colW) - 22, c.zoneBottom - dy, story ? 32 : 28, 21);
     g = { D: D, cx: cx, cy: ballTop + D / 2, colW: Math.max(260, colW), dy: dy, d: d, cH: cH }; if (!d.trimmed && d.px >= (story ? 28 : 24)) break;
   }
   c.bg({ x: g.cx, y: g.cy, r: g.D * 0.5 }); headerCommon(x, c);
   drawNameStack(x, ns, M, c.zoneTop);
-  if (b0 && b0.proc) drawBallObj(x, b0.proc, g.cx, g.cy - g.D / 2, g.D, g.D, c.P, true); else emptyBall(x, g.cx, g.cy);
-  x.fillStyle = rgb2hex(c.tc); x.fillRect(M, c.zoneTop + ns.h + 14, 70, 4); if (g.cH) drawCoreRow(x, b0, M, c.zoneTop + ns.h + 30, g.colW); drawDescription(x, g.d, M, g.dy, g.colW - 22, c.tc);
+  if (b0 && b0.proc) { drawBallObj(x, b0.proc, g.cx, g.cy - g.D / 2, g.D, g.D, c.P, true); placeCore(x, c, b0, g.cx, g.cy, g.D, 0.36, M + g.colW + 14); } else emptyBall(x, g.cx, g.cy);
+  x.fillStyle = rgb2hex(c.tc); x.fillRect(M, c.zoneTop + ns.h + 14, 70, 4); drawDescription(x, g.d, M, g.dy, g.colW - 22, c.tc);
   finishCommon(x, c); return { px: g.d.px, trimmed: !!g.d.trimmed };
 };
 
@@ -514,7 +510,7 @@ LAYOUTS.poster = function (x, c) {
 LAYOUTS.arch = function (x, c) {
   var W = c.W, M = c.M, story = c.story, name = ballName(c), b0 = c.b0, fr = [0.58, 0.52, 0.46, 0.4], g = null, i, nameH = 96;
   for (i = 0; i < fr.length; i++) {
-    var AH = c.ZH * fr[i] + (story ? 40 : 0), aw = Math.min(coreOn(b0) ? W - 2 * (M + 170) : c.innerW - 60, 2 * (AH - 110)), D = Math.min(aw * 0.84, AH * 0.86), nameTop = c.zoneTop + AH + D * 0.1 + 18, dTop = nameTop + nameH + 6, avail = c.zoneBottom - dTop;
+    var AH = c.ZH * fr[i] + (story ? 40 : 0), aw = Math.min(c.innerW - 60, 2 * (AH - 110)), D = Math.min(aw * 0.84, AH * 0.86), nameTop = c.zoneTop + AH + D * 0.1 + 18, dTop = nameTop + nameH + 6, avail = c.zoneBottom - dTop;
     var cols = (S.desc || '').length > 210 ? 2 : 1, d = fitDescCols(x, S.desc, cols === 1 ? Math.min(c.innerW, 800) : c.innerW, avail, story ? 32 : 27, 20, cols);
     g = { AH: AH, aw: aw, D: D, nameTop: nameTop, dTop: dTop, d: d, cols: cols }; if (!d.trimmed) break;
   }
@@ -525,7 +521,7 @@ LAYOUTS.arch = function (x, c) {
   x.strokeStyle = T(0.4); x.lineWidth = 2; var o = 16; x.beginPath(); x.moveTo(al + o, at + g.AH); x.lineTo(al + o, at + g.aw / 2); x.arc(cx, at + g.aw / 2, g.aw / 2 - o, Math.PI, 0); x.lineTo(al + g.aw - o, at + g.AH); x.stroke();
   if (b0 && b0.proc) drawBallObj(x, b0.proc, cx, at + g.AH + g.D * 0.1 - g.D, g.D, g.D, c.P, true); else emptyBall(x, cx, at + g.AH * 0.6);
   x.textAlign = 'center'; x.textBaseline = 'middle'; fitFont(x, name, DISPLAY, 88, c.innerW); spacing(x, 3); x.fillStyle = T(1); x.fillText(name, cx, g.nameTop + nameH / 2 - 2); spacing(x, 0); x.textAlign = 'left';
-  if (coreOn(b0)) { var sz2 = Math.min(160, al - 40); drawCoreStack(x, b0, al / 2, at + g.AH * 0.42, sz2); }
+  if (coreOn(b0)) placeCore(x, c, b0, cx, at + g.AH + g.D * 0.1 - g.D / 2, g.D, 0.3, M);
   drawDescCols(x, g.d, g.cols === 1 ? cx - g.d.cw / 2 : M, g.dTop, g.cols === 1);
   finishCommon(x, c); return { px: g.d.px, trimmed: !!g.d.trimmed };
 };
@@ -553,18 +549,34 @@ function redraw() { clearTimeout(redrawT); redrawT = setTimeout(function () {
   if (S.autoInk) setInkUI();
 }, 90); }
 
+var BRAND_LIB = null, BRAND_ERR = false, BRAND_BASE = 'Images/Ball Manufacturer Logos/';
+function prettyName(f) { return f.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim(); }
+function loadBrandImg(L, cb) {
+  var im = new Image(); im.crossOrigin = 'anonymous'; var tried = 0;
+  im.onload = function () { cb(im); };
+  im.onerror = function () { if (!tried && L.raw) { tried = 1; var i2 = new Image(); i2.crossOrigin = 'anonymous'; i2.onload = function () { cb(i2); }; i2.src = L.raw; } };
+  im.src = BRAND_BASE + encodeURIComponent(L.file);
+}
+function loadBrandLib() {
+  var url = 'https://api.github.com/repos/krexroth/PureItBowling/contents/NewReleaseFlyerBuilder/Images/Ball%20Manufacturer%20Logos';
+  function done(list) { BRAND_LIB = list.filter(function (f) { return f.type === 'file' && /\.(png|jpe?g|svg|webp|gif)$/i.test(f.name); }).map(function (f) { return { name: prettyName(f.name), file: f.name, raw: f.download_url }; }).sort(function (a, b) { return a.name.localeCompare(b.name); }); renderBalls(); }
+  try { var c = JSON.parse(sessionStorage.getItem('pibBrandLib') || 'null'); if (c) { done(c); return; } } catch (e) {}
+  fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (list) { try { sessionStorage.setItem('pibBrandLib', JSON.stringify(list)); } catch (e) {} done(list); }).catch(function () { BRAND_LIB = []; BRAND_ERR = true; renderBalls(); });
+}
 function newBall() { return { core: { src: null, proc: null, mode: 'auto', tol: 40 }, coreName: '', src: null, proc: null, name: '', brandText: '', brandImgData: null, brandTint: 'white', mode: 'auto', tol: 40 }; }
 function renderBalls() {
   var box = $('ballList'); box.innerHTML = '';
   S.balls.forEach(function (b, i) {
     var d = document.createElement('div'); d.className = 'card';
+    var lib = '<option value="">— none —</option>' + (BRAND_LIB || []).map(function (l) { return '<option value="' + esc(l.file) + '"' + (b.brandLib === l.file ? ' selected' : '') + '>' + esc(l.name) + '</option>'; }).join('');
     d.innerHTML = '<div class="hd"><span>Ball ' + (i + 1) + (S.layout !== 'lineup' && i > 0 ? ' (not used in this layout)' : '') + '</span>' + (S.balls.length > 1 ? '<button class="x" data-del="' + i + '">✕</button>' : '') + '</div>' +
-      '<div class="row"><div><label>Ball image</label><input type="file" accept="image/*" data-f="img" data-i="' + i + '"></div><div><label>Ball name</label><input type="text" data-f="name" data-i="' + i + '" value="' + (b.name || '').replace(/"/g, '&quot;') + '" placeholder="e.g. PHAZE II"></div></div>' +
-      '<div class="row"><div><label>Brand logo</label><input type="file" accept="image/*" data-f="brand" data-i="' + i + '"></div><div><label>or brand text</label><input type="text" data-f="brandText" data-i="' + i + '" value="' + (b.brandText || '').replace(/"/g, '&quot;') + '" placeholder="Storm"></div></div>' +
-      '<div class="row3"><div><label>Core image <span style="color:#8a8d99">(optional)</span></label><input type="file" accept="image/*" data-f="coreImg" data-i="' + i + '"></div><div><label>Core name</label><input type="text" data-f="coreName" data-i="' + i + '" value="' + (b.coreName || '').replace(/"/g, '&quot;') + '" placeholder="e.g. Gyro core"></div><div><label>Core image bg</label><select data-f="coreMode" data-i="' + i + '"><option value="auto">Auto</option><option value="remove">Remove it</option><option value="circle">Circle crop</option><option value="asis">Use as is</option></select></div></div>' +
-      '<div class="row3"><div><label>Image background</label><select data-f="mode" data-i="' + i + '"><option value="auto">Auto</option><option value="remove">Remove it</option><option value="circle">Circle crop</option><option value="asis">Use as is</option></select></div><div><label>Edge tolerance</label><input type="range" min="8" max="110" value="' + b.tol + '" data-f="tol" data-i="' + i + '"></div><div><label>Brand logo color</label><select data-f="brandTint" data-i="' + i + '"><option value="white">Text color</option><option value="orig">Original</option><option value="accent">Accent</option></select></div></div>';
+      '<div class="row"><div><label>Ball image</label><input type="file" accept="image/*" data-f="img" data-i="' + i + '"></div><div><label>Ball name</label><input type="text" data-f="name" data-i="' + i + '" value="' + esc(b.name) + '" placeholder="e.g. PHAZE II"></div></div>' +
+      '<div class="row"><div><label>Core image <span style="color:#8a8d99">(ball photo showing the core)</span></label><input type="file" accept="image/*" data-f="coreImg" data-i="' + i + '"></div></div>' +
+      '<div class="row3"><div><label>Image background</label><select data-f="mode" data-i="' + i + '"><option value="auto">Auto</option><option value="remove">Remove it</option><option value="circle">Circle crop</option><option value="asis">Use as is</option></select></div><div><label>Edge tolerance</label><input type="range" min="8" max="110" value="' + b.tol + '" data-f="tol" data-i="' + i + '"></div></div>' +
+      '<div class="row"><div><label>Brand' + (BRAND_ERR ? ' <span class="warn">(couldn’t load the logo folder)</span>' : '') + '</label><select data-f="brandLib" data-i="' + i + '">' + lib + '</select></div><div><label>Brand logo color</label><select data-f="brandTint" data-i="' + i + '"><option value="white">Text color</option><option value="orig">Original</option><option value="accent">Accent</option></select></div></div>' +
+      '<div class="row"><div><label>or upload a logo</label><input type="file" accept="image/*" data-f="brand" data-i="' + i + '"></div><div><label>or brand text</label><input type="text" data-f="brandText" data-i="' + i + '" value="' + esc(b.brandText) + '" placeholder="Storm"></div></div>';
     box.appendChild(d);
-    d.querySelector('[data-f=mode]').value = b.mode; d.querySelector('[data-f=coreMode]').value = b.core.mode; d.querySelector('[data-f=brandTint]').value = b.brandTint;
+    d.querySelector('[data-f=mode]').value = b.mode; d.querySelector('[data-f=brandTint]').value = b.brandTint;
   });
   $('addBall').style.display = S.balls.length >= 4 ? 'none' : '';
   $('ballNote').textContent = S.layout !== 'lineup' ? 'This layout uses Ball 1. Switch to Lineup to show up to 4.' : 'Lineup shows up to 4 balls.';
@@ -574,14 +586,13 @@ $('ballList').addEventListener('input', function (e) {
   if (f === 'name' || f === 'brandText') { b[f] = t.value; redraw(); }
   else if (f === 'mode' || f === 'brandTint') { b[f] = t.value; if (f === 'mode') processBall(b); redraw(); }
   else if (f === 'tol') { b.tol = +t.value; clearTimeout(b._tt); b._tt = setTimeout(function () { processBall(b); redraw(); }, 120); }
-  else if (f === 'coreName') { b.coreName = t.value; redraw(); }
-  else if (f === 'coreMode') { b.core.mode = t.value; processBall(b.core); redraw(); }
+  else if (f === 'brandLib') { b.brandLib = t.value; if (!t.value) { b.brandImgData = null; redraw(); } else { var L = (BRAND_LIB || []).filter(function (l) { return l.file === t.value; })[0]; if (L) loadBrandImg(L, function (im) { b.brandImgData = im; redraw(); }); } }
   else if (f === 'coreImg' && t.files[0]) loadImage(t.files[0], function (im) { b.core.src = im; processBall(b.core); redraw(); });
   else if (f === 'img' && t.files[0]) loadImage(t.files[0], function (im) { b.src = im; processBall(b); redraw(); });
   else if (f === 'brand' && t.files[0]) loadImage(t.files[0], function (im) { b.brandImgData = im; redraw(); });
 });
 $('ballList').addEventListener('click', function (e) { var d = e.target.dataset.del; if (d != null) { S.balls.splice(+d, 1); renderBalls(); redraw(); } });
-$('addBall').addEventListener('click', function () { if (S.balls.length < 4) { S.balls.push(newBall()); renderBalls(); redraw(); } });
+$('addBall').addEventListener('click', function () { if (S.balls.length < 4) { S.balls.push(newBall()); renderBalls(); loadBrandLib(); redraw(); } });
 
 function esc(s) { return String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
 function savePromos() { try { localStorage.setItem('pibPromos4', JSON.stringify(S.promoLib.filter(function (p) { return !p.builtin && p.saved; }).map(function (p) { return { id: p.id, t: p.t, s: p.s }; }))); } catch (e) {} }
