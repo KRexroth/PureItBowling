@@ -51,6 +51,7 @@
   <div id="ballList"></div>
   <button id="addBall">+ Add ball</button> <button id="reloadLogos">Reload brand logos</button>
   <div class="note" id="ballNote"></div>
+  <label>Brand logo size</label><input type="range" id="brandScale" min="60" max="180" value="100">
 
   <h2>3 · Ball Text</h2>
   <textarea id="desc" placeholder="Describe the ball. Long text is fine; the layout makes room automatically."></textarea>
@@ -65,10 +66,10 @@
     <button id="addPromo" style="margin-top:8px">Add &amp; select</button></div>
 
   <h2>5 · Layout &amp; Look</h2>
-  <div class="row"><div><label>Layout</label><select id="layout"><option value="poster" selected>Poster (giant name)</option><option value="hero">Spotlight (1 ball, centered)</option><option value="split">Split (ball bleeds off edge)</option><option value="arch">Arch (window)</option><option value="lineup">Lineup (2–4 balls)</option></select></div>
-  <div><label>Theme</label><select id="theme"><option value="flat">Flat Ink (clean)</option><option value="blocks">Diagonal Blocks</option><option value="glow">Midnight Glow</option><option value="spot">Studio Spotlight</option><option value="grid">Blueprint Grid</option></select></div></div>
+  <div class="row"><div><label>Feed layout</label><select id="layoutFeed"><option value="card">Card (ball pops out of a color card)</option><option value="diagonal">Diagonal (slanted color band)</option><option value="lineup">Lineup (2–4 balls)</option><option value="mirror">Mirror (ball bleeds off the left)</option><option value="poster" selected>Poster (giant name)</option><option value="rise">Rise (giant ball rising from below)</option><option value="spec">Spec Sheet (numbered rows)</option><option value="split">Split (ball bleeds off the right)</option><option value="hero">Spotlight (1 ball, centered)</option><option value="vertical">Vertical (name up the side)</option></select></div><div><label>Story layout</label><select id="layoutStory"><option value="card">Card (ball pops out of a color card)</option><option value="diagonal">Diagonal (slanted color band)</option><option value="lineup">Lineup (2–4 balls)</option><option value="mirror">Mirror (ball bleeds off the left)</option><option value="poster">Poster (giant name)</option><option value="rise">Rise (giant ball rising from below)</option><option value="spec">Spec Sheet (numbered rows)</option><option value="split">Split (ball bleeds off the right)</option><option value="hero" selected>Spotlight (1 ball, centered)</option><option value="vertical">Vertical (name up the side)</option></select></div></div>
+  <label>Theme</label><select id="theme"><option value="grid">Blueprint Grid</option><option value="blocks">Diagonal Blocks</option><option value="flat" selected>Flat Ink (clean)</option><option value="glow">Midnight Glow</option><option value="spot">Studio Spotlight</option></select>
   <label>Story safe margins</label>
-  <select id="safe"><option value="strict">Strict (Meta-recommended, most blank space)</option><option value="balanced">Balanced</option><option value="tight" selected>Tight (edge-to-edge; app buttons may cover it)</option></select>
+  <select id="safe"><option value="balanced">Balanced</option><option value="strict">Strict (Meta-recommended, most blank space)</option><option value="tight" selected>Tight (edge-to-edge; app buttons may cover it)</option></select>
 
   <h2>6 · Colors</h2>
   <div class="seg" id="colSeg"><button data-v="auto" class="on">Accents from ball</button><button data-v="manual">Pick accents</button></div>
@@ -82,7 +83,7 @@
   <label>Address</label><input type="text" id="addr" placeholder="123 Main St, City, ST">
   <label>Pure It logo</label><div class="note" id="logoNote" style="margin:0 0 4px"></div>
   <div class="row"><div><input type="file" id="shopLogo" accept="image/*"></div><div style="flex:none"><button id="logoReset">Use built-in logo</button></div></div>
-  <label id="lblLogoMode">Custom logo colors</label><select id="shopLogoMode"><option value="orig">Original colors</option><option value="white">Text color</option><option value="accent">Accent color</option></select>
+  <label id="lblLogoMode">Custom logo colors</label><select id="shopLogoMode"><option value="accent">Accent color</option><option value="orig" selected>Original colors</option><option value="white">Text color</option></select>
 </aside>
 <main>
   <div class="pv"><div class="cap">Feed · 1080 × 1350</div><canvas id="feed" width="1080" height="1350" style="height:720px;width:576px"></canvas></div>
@@ -92,13 +93,13 @@
 
 <script>
 'use strict';
-var VERSION = 'v0.11 · Dec 12, 2026, 2:30 PM EST';
+var VERSION = 'v0.14 · Dec 12, 2026, 2:57 PM EST';
 var $ = function (id) { return document.getElementById(id); };
 $('ver').textContent = VERSION;
 
 // ---------- state ----------
 var S = {
-  layout: 'poster', theme: 'flat', safe: 'tight', autoInk: true, inkM: { text: '#ffffff', accent: '#ff6a2b', mark: '#f47321', logoText: '#ffffff' }, _inkAuto: null, eyebrow: 'NEW RELEASE', date: '', desc: '',
+  layoutFeed: 'poster', layoutStory: 'hero', theme: 'flat', safe: 'tight', brandScale: 1, autoInk: true, inkM: { text: '#ffffff', accent: '#ff6a2b', mark: '#f47321', logoText: '#ffffff' }, _inkAuto: null, eyebrow: 'NEW RELEASE', date: '', desc: '',
   balls: [], promoLib: [],
   shop: { web: 'www.pureitbowling.com', phone: '(717) 679-8225', addr: '114 E Main St, Ephrata, PA 17522', logoData: null, logoMode: 'orig' },
   colorMode: 'auto', c1: '#ff6a2b', c2: '#7a5cff'
@@ -273,7 +274,7 @@ function drawHeader(x, W, M, y, P, tc, brandImg, brandText) {
   font(x, 38, DISPLAY); spacing(x, 4); x.fillStyle = rgb2hex(tc); x.textBaseline = 'top'; x.textAlign = 'left'; x.fillText((S.eyebrow || '').toUpperCase(), M, y); spacing(x, 0);
   if (S.date && S.date.trim()) { font(x, 25, BODY, '600'); spacing(x, 3); x.fillStyle = T(0.78); x.fillText('RELEASES ' + S.date.trim().toUpperCase(), M, y + 48); spacing(x, 0); }
   x.fillStyle = rgb2hex(tc); x.fillRect(M, y + 84, 70, 4);
-  if (brandImg) { var bh = 74, bw = Math.min(300, brandImg.width * bh / brandImg.height); bh = bw * brandImg.height / brandImg.width; x.drawImage(brandImg, W - M - bw, y + (84 - bh) / 2, bw, bh); }
+  if (brandImg) { var bk = S.brandScale || 1, bh = 110 * bk, bw = Math.min(360 * bk, brandImg.width * bh / brandImg.height); bh = bw * brandImg.height / brandImg.width; x.drawImage(brandImg, W - M - bw, y + (84 - bh) / 2, bw, bh); }
   else if (brandText) { font(x, 40, DISPLAY); spacing(x, 3); x.textAlign = 'right'; x.fillStyle = T(1); x.fillText(brandText.toUpperCase(), W - M, y + 20); x.textAlign = 'left'; spacing(x, 0); }
 }
 function footerHeight() { return 196; }
@@ -364,7 +365,7 @@ function computeInk(x, c) {
 function makeCtx(x, fmt) {
   var c = { x: x, fmt: fmt, W: 1080, H: fmt === 'story' ? 1920 : 1350, M: 60, GAP: 22 }, SZ = SAFE[S.safe || 'balanced'];
   c.story = fmt === 'story'; c.topPad = c.story ? SZ[0] : 56; c.botPad = c.story ? SZ[1] : 46;
-  c.balls = S.layout === 'lineup' ? S.balls.slice(0, 4) : S.balls.slice(0, 1); c.P = palette(c.balls);
+  c.layout = c.story ? S.layoutStory : S.layoutFeed; c.balls = c.layout === 'lineup' ? S.balls.slice(0, 4) : S.balls.slice(0, 1); c.P = palette(c.balls);
   c.PL = promoLayout(x, c.W, c.M, fmt); c.promoH = c.PL.h;
   c.fh = footerHeight(); c.footTop = c.H - c.botPad - c.fh; c.promoTop = c.footTop - c.GAP - c.promoH;
   c.headerH = 90; c.zoneTop = c.topPad + c.headerH + c.GAP; c.zoneBottom = (c.promoH ? c.promoTop : c.footTop) - c.GAP; c.ZH = c.zoneBottom - c.zoneTop; c.innerW = c.W - 2 * c.M;
@@ -418,9 +419,10 @@ function drawCoreBadge(x, core, cx, cy, S) {
   x.drawImage(core.proc, cx - w / 2, cy - hh / 2, w, hh);
   x.strokeStyle = T(0.95); x.lineWidth = 5; x.beginPath(); x.arc(cx, cy, r + 5, 0, 6.2832); x.stroke();
 }
-function placeCore(x, c, b, bx, by, D, fy, minLeft) {
-  if (!coreOn(b)) return; var S = Math.max(190, Math.min(270, D * 0.46)), cxB = bx - D * 0.40, cyB = by + D * fy;
-  cxB = Math.max(cxB, (minLeft || c.M) + S / 2); cyB = Math.min(cyB, c.zoneBottom - S / 2 - 8);
+function placeCore(x, c, b, bx, by, D, fy, minLeft, flip) {
+  if (!coreOn(b)) return; var S = Math.max(190, Math.min(270, D * 0.46)), cxB = flip ? bx + D * 0.40 : bx - D * 0.40, cyB = by + D * fy;
+  if (flip) cxB = Math.min(cxB, (minLeft || (c.W - c.M)) - S / 2); else cxB = Math.max(cxB, (minLeft || c.M) + S / 2);
+  cyB = Math.min(cyB, c.zoneBottom - S / 2 - 8);
   drawCoreBadge(x, b.core, cxB, cyB, S);
 }
 var CORE_ROW_H = 0;
@@ -461,34 +463,12 @@ LAYOUTS.lineup = function (x, c) {
       var imgH = rowH - lineupNames - 40, mW = cellW * 0.92 * scale, mH = imgH * 0.94 * scale, bh0 = mH; if (b.proc) bh0 = Math.min(mH, mW * b.proc.height / b.proc.width);
       var y0 = cellTop + Math.max(0, (rowH - (bh0 + 44 + lineupNames)) / 2) + lift; if (b.proc) drawBallObj(x, b.proc, cx, y0, mW, mH, c.P, false);
       var ty = y0 + bh0 + 44; x.textAlign = 'center'; x.textBaseline = 'top'; var nm = (b.name || 'BALL ' + (idx + 1)).toUpperCase(), np = fitFont(x, nm, DISPLAY, 44, cellW - 24); spacing(x, 2); x.fillStyle = T(1); x.fillText(nm, cx, ty); spacing(x, 0);
-      var bi = brandFor(b); if (bi) { var bh = 46, bw = Math.min(cellW * 0.7, bi.width * bh / bi.height); bh = bw * bi.height / bi.width; x.drawImage(bi, cx - bw / 2, ty + np + 8, bw, bh); } else if (b.brandText) { font(x, 26, BODY, '700'); spacing(x, 2); x.fillStyle = rgb2hex(c.tc); x.fillText(b.brandText.toUpperCase(), cx, ty + np + 8); spacing(x, 0); }
+      var bi = brandFor(b); if (bi) { var bk2 = S.brandScale || 1, bh = 46 * bk2, bw = Math.min(cellW * 0.8, bi.width * bh / bi.height); bh = bw * bi.height / bi.width; x.drawImage(bi, cx - bw / 2, ty + np + 8, bw, bh); } else if (b.brandText) { font(x, 26, BODY, '700'); spacing(x, 2); x.fillStyle = rgb2hex(c.tc); x.fillText(b.brandText.toUpperCase(), cx, ty + np + 8); spacing(x, 0); }
       x.textAlign = 'left';
     }
   });
   if (d.h) drawDescription(x, d, M, c.zoneBottom - d.h, innerW - 30, c.tc);
   finishCommon(x, c); return { px: d.px, trimmed: !!d.trimmed };
-};
-
-// 3) Split: bold color disc and ball bleeding off the right edge, name + text in a left column
-LAYOUTS.split = function (x, c) {
-  var W = c.W, M = c.M, story = c.story, name = ballName(c), b0 = c.b0, g = null, i;
-  if (!story) {
-    var Ds = [720, 660, 600, 540];
-    for (i = 0; i < Ds.length; i++) {
-      var D = Math.min(Ds[i], c.ZH * 0.96), cx = W - D * 0.28, colW = cx - D * 0.55 - M - 14, ns = nameStack(x, name, colW, 120, 56, c.ZH * 0.4), cH = 0, dy = c.zoneTop + ns.h + 34 + cH, d = fitDescription(x, S.desc, colW - 22, c.zoneBottom - dy, 28, 21);
-      g = { D: D, cx: cx, cy: c.zoneTop + c.ZH * 0.5, colW: colW, ns: ns, dy: dy, d: d, cH: cH }; if (!d.trimmed && d.px >= 24) break;
-    }
-  } else {
-    var cH2 = 0, d2 = fitDescription(x, S.desc, c.innerW - 22, c.ZH * 0.42, 34, 22), D2 = Math.min(940, c.ZH - d2.h - 60 - cH2), cx2 = W - D2 * 0.3, ns2 = nameStack(x, name, W * 0.62, 200, 70, D2 * 0.55), dy2 = c.zoneBottom - d2.h;
-    g = { D: D2, cx: cx2, cy: c.zoneTop + D2 * 0.5, colW: c.innerW, ns: ns2, dy: dy2, d: d2, cH: cH2 };
-  }
-  c.bg({ x: g.cx, y: g.cy, r: g.D * 0.5 }); headerCommon(x, c);
-  x.fillStyle = rgb2hex(c.P.c1); x.beginPath(); x.arc(g.cx, g.cy, g.D * 0.55, 0, 6.2832); x.fill();
-  x.strokeStyle = T(0.35); x.lineWidth = 2; x.beginPath(); x.arc(g.cx, g.cy, g.D * 0.62, 0, 6.2832); x.stroke();
-  if (b0 && b0.proc) { drawBallObj(x, b0.proc, g.cx, g.cy - g.D * 0.5, g.D, g.D, c.P, true); placeCore(x, c, b0, g.cx, g.cy, g.D, 0.36, story ? M : M + g.colW + 14); } else emptyBall(x, g.cx, g.cy);
-  if (!story) { drawNameStack(x, g.ns, M, c.zoneTop); x.fillStyle = rgb2hex(c.tc); x.fillRect(M, c.zoneTop + g.ns.h + 14, 70, 4); drawDescription(x, g.d, M, g.dy, g.colW - 22, c.tc); }
-  else { x.save(); x.shadowColor = 'rgba(0,0,0,0.55)'; x.shadowBlur = 24; drawNameStack(x, g.ns, M, c.zoneTop + 10); x.restore(); x.fillStyle = rgb2hex(c.tc); x.fillRect(M, g.dy - 16 - g.cH, 70, 4); drawDescription(x, g.d, M, g.dy, c.innerW - 22, c.tc); }
-  finishCommon(x, c); return { px: g.d.px, trimmed: !!g.d.trimmed };
 };
 
 // 4) Poster: oversized stacked name, ball overlapping it, text in a column
@@ -513,29 +493,138 @@ LAYOUTS.poster = function (x, c) {
   finishCommon(x, c); return { px: g.d.px, trimmed: !!g.d.trimmed };
 };
 
-// 5) Arch: ball breaks out of an arched color window; name and two-column text below
-LAYOUTS.arch = function (x, c) {
-  var W = c.W, M = c.M, story = c.story, name = ballName(c), b0 = c.b0, fr = [0.58, 0.52, 0.46, 0.4], g = null, i, nameH = 96;
-  for (i = 0; i < fr.length; i++) {
-    var AH = c.ZH * fr[i] + (story ? 40 : 0), aw = Math.min(c.innerW - 60, 2 * (AH - 110)), D = Math.min(aw * 0.84, AH * 0.86), nameTop = c.zoneTop + AH + D * 0.1 + 18, dTop = nameTop + nameH + 6, avail = c.zoneBottom - dTop;
-    var cols = (S.desc || '').length > 210 ? 2 : 1, d = fitDescCols(x, S.desc, cols === 1 ? Math.min(c.innerW, 800) : c.innerW, avail, story ? 32 : 27, 20, cols);
-    g = { AH: AH, aw: aw, D: D, nameTop: nameTop, dTop: dTop, d: d, cols: cols }; if (!d.trimmed) break;
+function accentInk(rgb) { return lum(rgb) > 0.38 ? [14, 14, 14] : [255, 255, 255]; }
+function splitSentences(t) { var s = String(t || '').replace(/\s+/g, ' ').trim(); if (!s) return []; return (s.match(/[^.!?]+[.!?]+["')]*\s*|[^.!?]+$/g) || [s]).map(function (z) { return z.trim(); }).filter(Boolean); }
+function fitRows(x, items, width, availH, maxPx, minPx) {
+  if (!items.length) return { rows: [], h: 0, px: 0, trimmed: false };
+  var numW = 92;
+  for (var px = maxPx; px >= minPx; px--) {
+    font(x, px, BODY, '400'); var lh = Math.round(px * 1.4), rows = items.map(function (t) { return { lines: wrap(x, t, width - numW) }; }), tot = 0;
+    rows.forEach(function (r) { r.h = r.lines.length * lh + 30; tot += r.h; });
+    if (tot <= availH) return { rows: rows, h: tot, px: px, lh: lh, numW: numW, trimmed: false };
   }
-  var cx = W / 2, at = c.zoneTop, al = cx - g.aw / 2;
-  c.bg({ x: cx, y: at + g.AH * 0.55, r: g.aw * 0.4 }); headerCommon(x, c);
-  var gr = x.createLinearGradient(0, at, 0, at + g.AH); gr.addColorStop(0, rgb2hex(c.P.c1)); gr.addColorStop(1, rgb2hex(mix(c.P.c1, c.P.c2, 0.7).map(function (v) { return v * 0.8; })));
-  x.fillStyle = gr; x.beginPath(); x.moveTo(al, at + g.AH); x.lineTo(al, at + g.aw / 2); x.arc(cx, at + g.aw / 2, g.aw / 2, Math.PI, 0); x.lineTo(al + g.aw, at + g.AH); x.closePath(); x.fill();
-  x.strokeStyle = T(0.4); x.lineWidth = 2; var o = 16; x.beginPath(); x.moveTo(al + o, at + g.AH); x.lineTo(al + o, at + g.aw / 2); x.arc(cx, at + g.aw / 2, g.aw / 2 - o, Math.PI, 0); x.lineTo(al + g.aw - o, at + g.AH); x.stroke();
-  if (b0 && b0.proc) drawBallObj(x, b0.proc, cx, at + g.AH + g.D * 0.1 - g.D, g.D, g.D, c.P, true); else emptyBall(x, cx, at + g.AH * 0.6);
-  x.textAlign = 'center'; x.textBaseline = 'middle'; fitFont(x, name, DISPLAY, 88, c.innerW); spacing(x, 3); x.fillStyle = T(1); x.fillText(name, cx, g.nameTop + nameH / 2 - 2); spacing(x, 0); x.textAlign = 'left';
-  if (coreOn(b0)) placeCore(x, c, b0, cx, at + g.AH + g.D * 0.1 - g.D / 2, g.D, 0.3, M);
-  drawDescCols(x, g.d, g.cols === 1 ? cx - g.d.cw / 2 : M, g.dTop, g.cols === 1);
+  px = minPx; font(x, px, BODY, '400'); var lh2 = Math.round(px * 1.4), out = [], tot2 = 0, tr = false;
+  for (var i = 0; i < items.length; i++) { var ls = wrap(x, items[i], width - numW), h2 = ls.length * lh2 + 30; if (tot2 + h2 > availH) { tr = true; break; } out.push({ lines: ls, h: h2 }); tot2 += h2; }
+  return { rows: out, h: tot2, px: px, lh: lh2, numW: numW, trimmed: tr };
+}
+function drawRows(x, d, left, top, width) {
+  var y = top;
+  d.rows.forEach(function (r, i) {
+    x.fillStyle = T(0.25); x.fillRect(left, y, width, 2);
+    font(x, 46, DISPLAY); x.textBaseline = 'top'; x.textAlign = 'left'; spacing(x, 1); x.fillStyle = rgb2hex(INK.accent); x.fillText((i < 9 ? '0' : '') + (i + 1), left, y + 14); spacing(x, 0);
+    font(x, d.px, BODY, '400'); x.fillStyle = T(0.92); r.lines.forEach(function (l, k) { x.fillText(l, left + d.numW, y + 14 + k * d.lh); });
+    y += r.h;
+  });
+}
+
+// split / mirror
+function splitLayout(x, c, flip) {
+  var W = c.W, M = c.M, story = c.story, name = ballName(c), b0 = c.b0, g = null, i;
+  if (!story) {
+    var Ds = [720, 660, 600, 540];
+    for (i = 0; i < Ds.length; i++) {
+      var D = Math.min(Ds[i], c.ZH * 0.96), cx = flip ? D * 0.28 : W - D * 0.28, colW = flip ? (W - M) - (cx + D * 0.55) - 14 : cx - D * 0.55 - M - 14, colLeft = flip ? W - M - colW : M;
+      var ns = nameStack(x, name, colW, 120, 56, c.ZH * 0.4), dy = c.zoneTop + ns.h + 34, d = fitDescription(x, S.desc, colW - 22, c.zoneBottom - dy, 28, 21);
+      g = { D: D, cx: cx, cy: c.zoneTop + c.ZH * 0.5, colW: colW, colLeft: colLeft, ns: ns, dy: dy, d: d }; if (!d.trimmed && d.px >= 24) break;
+    }
+  } else {
+    var d2 = fitDescription(x, S.desc, c.innerW - 22, c.ZH * 0.42, 34, 22), D2 = Math.min(940, c.ZH - d2.h - 60), cx2 = flip ? D2 * 0.3 : W - D2 * 0.3, ns2 = nameStack(x, name, W * 0.62, 200, 70, D2 * 0.55), dy2 = c.zoneBottom - d2.h;
+    g = { D: D2, cx: cx2, cy: c.zoneTop + D2 * 0.5, colW: c.innerW, colLeft: M, ns: ns2, dy: dy2, d: d2 };
+  }
+  c.bg({ x: g.cx, y: g.cy, r: g.D * 0.5 }); headerCommon(x, c);
+  x.fillStyle = rgb2hex(c.P.c1); x.beginPath(); x.arc(g.cx, g.cy, g.D * 0.55, 0, 6.2832); x.fill();
+  x.strokeStyle = T(0.35); x.lineWidth = 2; x.beginPath(); x.arc(g.cx, g.cy, g.D * 0.62, 0, 6.2832); x.stroke();
+  if (b0 && b0.proc) { drawBallObj(x, b0.proc, g.cx, g.cy - g.D * 0.5, g.D, g.D, c.P, true); placeCore(x, c, b0, g.cx, g.cy, g.D, 0.36, story ? (flip ? W - M : M) : (flip ? g.colLeft - 8 : M + g.colW + 14), flip); } else emptyBall(x, g.cx, g.cy);
+  if (!story) { drawNameStack(x, g.ns, g.colLeft, c.zoneTop); x.fillStyle = rgb2hex(c.tc); x.fillRect(g.colLeft, c.zoneTop + g.ns.h + 14, 70, 4); drawDescription(x, g.d, g.colLeft, g.dy, g.colW - 22, c.tc); }
+  else { x.save(); x.shadowColor = 'rgba(0,0,0,0.55)'; x.shadowBlur = 24; drawNameStack(x, g.ns, flip ? W - M : M, c.zoneTop + 10, flip ? 'right' : 'left'); x.restore(); x.fillStyle = rgb2hex(c.tc); x.fillRect(M, g.dy - 16, 70, 4); drawDescription(x, g.d, M, g.dy, c.innerW - 22, c.tc); }
+  finishCommon(x, c); return { px: g.d.px, trimmed: !!g.d.trimmed };
+}
+LAYOUTS.split = function (x, c) { return splitLayout(x, c, false); };
+LAYOUTS.mirror = function (x, c) { return splitLayout(x, c, true); };
+
+// card: ball pops out of a solid color card; name sits inside the card
+LAYOUTS.card = function (x, c) {
+  var W = c.W, M = c.M, story = c.story, name = ballName(c), b0 = c.b0, g = null, i, fr = [0.52, 0.46, 0.40, 0.34];
+  for (i = 0; i < fr.length; i++) {
+    var cardH = c.ZH * fr[i], cardTop = c.zoneTop + c.ZH * 0.12, descTop = cardTop + cardH + 24, d = fitDescription(x, S.desc, c.innerW - 30, c.zoneBottom - descTop, story ? 34 : 29, 21);
+    g = { cardH: cardH, cardTop: cardTop, descTop: descTop, d: d }; if (!d.trimmed && d.px >= (story ? 26 : 23)) break;
+  }
+  var D = Math.min(g.cardH * 1.22, story ? 800 : 640), cx = W - M - D * 0.42 + 24, cy = g.cardTop + g.cardH * 0.55, ink = accentInk(c.P.c1);
+  var ns = nameStack(x, name, cx - D / 2 - M - 56, story ? 170 : 150, 56, g.cardH * 0.66);
+  c.bg({ x: cx, y: cy, r: D * 0.5 }); headerCommon(x, c);
+  var gr = x.createLinearGradient(M, g.cardTop, M + c.innerW, g.cardTop + g.cardH); gr.addColorStop(0, rgb2hex(c.P.c1)); gr.addColorStop(1, rgb2hex(mix(c.P.c1, c.P.c2, 0.55)));
+  x.fillStyle = gr; rr(x, M, g.cardTop, c.innerW, g.cardH, 26); x.fill();
+  if (b0 && b0.proc) { drawBallObj(x, b0.proc, cx, cy - D / 2, D, D, c.P, true); if (coreOn(b0)) { var CS = Math.max(190, Math.min(250, D * 0.4)); drawCoreBadge(x, b0.core, Math.max(cx - D * 0.5 - CS * 0.35, M + CS / 2), g.cardTop - CS * 0.10, CS); } } else emptyBall(x, cx, cy);
+  font(x, ns.px, DISPLAY); spacing(x, 1); x.textBaseline = 'top'; x.textAlign = 'left'; x.fillStyle = rgb2hex(ink);
+  ns.lines.forEach(function (l, k) { x.fillText(l, M + 34, g.cardTop + g.cardH - ns.h - 34 + k * ns.lh - ns.px * 0.06); }); spacing(x, 0);
+  drawDescription(x, g.d, M, g.descTop, c.innerW - 30, c.tc);
+  finishCommon(x, c); return { px: g.d.px, trimmed: !!g.d.trimmed };
+};
+
+// diagonal: slanted color band, ball sits on it
+LAYOUTS.diagonal = function (x, c) {
+  var W = c.W, M = c.M, story = c.story, name = ballName(c), b0 = c.b0;
+  var d = fitDescription(x, S.desc, c.innerW - 30, c.ZH * (story ? 0.36 : 0.30), story ? 34 : 29, story ? 24 : 21), artH = c.ZH - (d.h ? d.h + 26 : 0);
+  var ns = nameStack(x, name, W * 0.56, story ? 230 : 190, 70, artH * 0.34), D = Math.min(artH * 0.80, story ? 760 : 600), cx = W - D * 0.40;
+  var yA = c.zoneTop + artH * 0.78, yB = c.zoneTop + artH * 0.5, bandH = artH * 0.24, cy = yA + (yB - yA) * cx / W;
+  c.bg({ x: cx, y: cy, r: D * 0.5 }); headerCommon(x, c);
+  x.fillStyle = rgb2hex(c.P.c1); x.beginPath(); x.moveTo(0, yA - bandH / 2); x.lineTo(W, yB - bandH / 2); x.lineTo(W, yB + bandH / 2); x.lineTo(0, yA + bandH / 2); x.closePath(); x.fill();
+  x.fillStyle = rgb2hex(c.P.c2); x.beginPath(); x.moveTo(0, yA + bandH / 2 + 14); x.lineTo(W, yB + bandH / 2 + 14); x.lineTo(W, yB + bandH / 2 + 24); x.lineTo(0, yA + bandH / 2 + 24); x.closePath(); x.fill();
+  drawNameStack(x, ns, M, c.zoneTop);
+  if (b0 && b0.proc) { drawBallObj(x, b0.proc, cx, cy - D / 2, D, D, c.P, true); placeCore(x, c, b0, cx, cy, D, 0.34, M); } else emptyBall(x, cx, cy);
+  if (d.h) drawDescription(x, d, M, c.zoneBottom - d.h, c.innerW - 30, c.tc);
+  finishCommon(x, c); return { px: d.px, trimmed: !!d.trimmed };
+};
+
+// rise: name and text on top, a giant ball rising from the bottom
+LAYOUTS.rise = function (x, c) {
+  var W = c.W, M = c.M, story = c.story, name = ballName(c), b0 = c.b0, ns = nameStack(x, name, c.innerW, story ? 250 : 200, 70, c.ZH * 0.22);
+  var d = fitDescCols(x, S.desc, 820, c.ZH * (story ? 0.28 : 0.26), story ? 32 : 27, 21, 1), dTop = c.zoneTop + ns.h + 22, bTop = dTop + d.h + 26, hA = c.zoneBottom + 30 - bTop;
+  var D = Math.max(420, Math.min(W * 1.12, hA / 0.62)), cx = W / 2, cy = bTop + D / 2;
+  c.bg({ x: cx, y: cy, r: D * 0.5 }); headerCommon(x, c);
+  drawNameStack(x, ns, W / 2, c.zoneTop, 'center');
+  if (d.h) drawDescCols(x, d, W / 2 - d.cw / 2, dTop, true);
+  x.save(); x.beginPath(); x.rect(0, 0, W, c.zoneBottom + 30); x.clip();
+  if (b0 && b0.proc) { drawBallObj(x, b0.proc, cx, cy - D / 2, D, D, c.P, true); placeCore(x, c, b0, cx, cy, D, -0.30, M); } else emptyBall(x, cx, cy);
+  x.restore();
+  finishCommon(x, c); return { px: d.px, trimmed: !!d.trimmed };
+};
+
+// spec sheet: name + ball on top, description broken into numbered rows
+LAYOUTS.spec = function (x, c) {
+  var W = c.W, M = c.M, story = c.story, name = ballName(c), b0 = c.b0, D = Math.min(story ? 540 : 410, c.ZH * 0.38), cx = W - M - D / 2 + 20;
+  var ns = nameStack(x, name, W - D - 2 * M - 10, story ? 180 : 150, 56, D * 0.95), topH = Math.max(ns.h, D * 0.92) + 26, items = splitSentences(S.desc);
+  var rows = fitRows(x, items, c.innerW, c.zoneBottom - (c.zoneTop + topH), story ? 32 : 27, 20);
+  c.bg({ x: cx, y: c.zoneTop + D / 2, r: D * 0.5 }); headerCommon(x, c);
+  drawNameStack(x, ns, M, c.zoneTop + 8);
+  if (b0 && b0.proc) { drawBallObj(x, b0.proc, cx, c.zoneTop, D, D, c.P, true); placeCore(x, c, b0, cx, c.zoneTop + D / 2, D, 0.30, M + ns.ws[0] * 0 + 0); } else emptyBall(x, cx, c.zoneTop + D / 2);
+  drawRows(x, rows, M, c.zoneTop + topH, c.innerW);
+  finishCommon(x, c); return { px: rows.px, trimmed: !!rows.trimmed };
+};
+
+// vertical: name runs up the left edge, ball and text on the right
+LAYOUTS.vertical = function (x, c) {
+  var W = c.W, M = c.M, story = c.story, name = ballName(c), b0 = c.b0, length = c.ZH * 0.98, px = story ? 250 : 220, words = name.split(/\s+/).filter(Boolean);
+  spacing(x, 2); for (; px >= 60; px -= 2) { font(x, px, DISPLAY); if (x.measureText(name).width <= length) break; } spacing(x, 0);
+  var stripW = px * 0.95, x0 = M + stripW + 30, wR = W - x0 - M, g = null, i, Ds = [1.0, 0.9, 0.8, 0.7, 0.6];
+  for (i = 0; i < Ds.length; i++) {
+    var D = Math.min(wR * Ds[i] * 1.1, c.ZH * 0.62 * Ds[i] / 0.9), dTop = c.zoneTop + D + 26, d = fitDescription(x, S.desc, wR - 22, c.zoneBottom - dTop, story ? 32 : 28, 21);
+    g = { D: D, dTop: dTop, d: d }; if (!d.trimmed && d.px >= (story ? 27 : 23)) break;
+  }
+  var cx = x0 + wR / 2, cy = c.zoneTop + g.D / 2;
+  c.bg({ x: cx, y: cy, r: g.D * 0.5 }); headerCommon(x, c);
+  x.save(); x.translate(M + px * 0.5, c.zoneTop + length); x.rotate(-Math.PI / 2); font(x, px, DISPLAY); spacing(x, 2); x.textBaseline = 'middle'; x.textAlign = 'left';
+  var pos = 0; words.forEach(function (w, k) { var seg = w + (k < words.length - 1 ? ' ' : ''); x.fillStyle = (words.length > 1 && k === words.length - 1) ? rgb2hex(INK.accent) : T(1); x.fillText(seg, pos, 0); pos += x.measureText(seg).width; });
+  spacing(x, 0); x.restore();
+  x.fillStyle = T(0.25); x.fillRect(x0 - 15, c.zoneTop, 2, c.ZH);
+  if (b0 && b0.proc) { drawBallObj(x, b0.proc, cx, c.zoneTop, g.D, g.D, c.P, true); placeCore(x, c, b0, cx, cy, g.D, 0.30, x0); } else emptyBall(x, cx, cy);
+  drawDescription(x, g.d, x0, g.dTop, wR - 22, c.tc);
   finishCommon(x, c); return { px: g.d.px, trimmed: !!g.d.trimmed };
 };
 
 function render(canvas, fmt) {
   var x = canvas.getContext('2d'); x.clearRect(0, 0, canvas.width, canvas.height);
-  var c = makeCtx(x, fmt), info = (LAYOUTS[S.layout] || LAYOUTS.hero)(x, c); info.fmt = fmt; return info;
+  var c = makeCtx(x, fmt), info = (LAYOUTS[c.layout] || LAYOUTS.hero)(x, c); info.fmt = fmt; return info;
 }
 
 var lastPal = null;
@@ -567,12 +656,18 @@ function loadBrandImg(L, cb) {
 function brandOptions(sel) { return '<option value="">— none —</option>' + (BRAND_LIB || []).map(function (l) { return '<option value="' + esc(l.file) + '"' + (sel === l.file ? ' selected' : '') + '>' + esc(l.name) + '</option>'; }).join(''); }
 function setBrandMsg(t) { BRAND_MSG = t; Array.prototype.forEach.call(document.querySelectorAll('.brandMsg'), function (e) { e.textContent = t; e.className = 'brandMsg' + (BRAND_WARN ? ' warn' : ''); }); }
 function fillBrandSelects() { Array.prototype.forEach.call(document.querySelectorAll('select[data-f=brandLib]'), function (s) { var b = S.balls[+s.dataset.i]; s.innerHTML = brandOptions(b && b.brandLib); }); setBrandMsg(BRAND_MSG); }
+function fetchT(url, ms) {
+  return new Promise(function (res, rej) {
+    var t = setTimeout(function () { rej(new Error('no response from GitHub. The logo list only loads on the live site (or any normal browser with internet), not in the Claude preview. You can still upload a logo.')); }, ms);
+    fetch(url).then(function (r) { clearTimeout(t); res(r); }, function (e) { clearTimeout(t); rej(e); });
+  });
+}
 function loadBrandLib() {
   BRAND_WARN = false; setBrandMsg('loading…');
   function ok(items) { BRAND_LIB = items.sort(function (a, b) { return a.name.localeCompare(b.name); }); BRAND_MSG = BRAND_LIB.length + ' logos found'; try { sessionStorage.setItem('pibBrandLib2', JSON.stringify(BRAND_LIB)); } catch (e) {} fillBrandSelects(); }
   function fail(msg) { BRAND_LIB = BRAND_LIB || []; BRAND_WARN = true; BRAND_MSG = 'couldn’t load the logo folder: ' + msg; fillBrandSelects(); }
   try { var c = JSON.parse(sessionStorage.getItem('pibBrandLib2') || 'null'); if (c && c.length) { BRAND_LIB = c; BRAND_MSG = c.length + ' logos found'; fillBrandSelects(); return; } } catch (e) {}
-  fetch('https://api.github.com/repos/krexroth/PureItBowling/git/trees/HEAD?recursive=1').then(function (r) { if (!r.ok) throw new Error('GitHub answered ' + r.status + (r.status === 403 ? ' (rate limit; try again later)' : '')); return r.json(); }).then(function (j) {
+  fetchT('https://api.github.com/repos/krexroth/PureItBowling/git/trees/HEAD?recursive=1', 8000).then(function (r) { if (!r.ok) throw new Error('GitHub answered ' + r.status + (r.status === 403 ? ' (rate limit; try again later)' : '')); return r.json(); }).then(function (j) {
     var items = (j.tree || []).filter(function (t) { return t.type === 'blob' && t.path.toLowerCase().indexOf(BRAND_PREFIX) === 0 && /\.(png|jpe?g|svg|webp|gif)$/i.test(t.path); }).map(function (t) {
       return { name: prettyName(t.path.split('/').pop()), file: t.path.substring(t.path.toLowerCase().indexOf('ball manufacturer logos/') + 24), rel: encPath(t.path.substring(BRAND_ROOT.length)), raw: RAW_BASE + encPath(t.path) };
     });
@@ -581,22 +676,23 @@ function loadBrandLib() {
   }).catch(function (e) { fail(e.message || e); });
 }
 function newBall() { return { core: { src: null, proc: null, mode: 'auto', tol: 40 }, coreName: '', src: null, proc: null, name: '', brandText: '', brandImgData: null, brandTint: 'white', mode: 'auto', tol: 40 }; }
+function anyLineup() { return S.layoutFeed === 'lineup' || S.layoutStory === 'lineup'; }
 function renderBalls() {
   var box = $('ballList'); box.innerHTML = '';
   S.balls.forEach(function (b, i) {
     var d = document.createElement('div'); d.className = 'card';
     var lib = brandOptions(b.brandLib);
-    d.innerHTML = '<div class="hd"><span>Ball ' + (i + 1) + (S.layout !== 'lineup' && i > 0 ? ' (not used in this layout)' : '') + '</span>' + (S.balls.length > 1 ? '<button class="x" data-del="' + i + '">✕</button>' : '') + '</div>' +
+    d.innerHTML = '<div class="hd"><span>Ball ' + (i + 1) + (!anyLineup() && i > 0 ? ' (not used in these layouts)' : '') + '</span>' + (S.balls.length > 1 ? '<button class="x" data-del="' + i + '">✕</button>' : '') + '</div>' +
       '<div class="row"><div><label>Ball image</label><input type="file" accept="image/*" data-f="img" data-i="' + i + '"></div><div><label>Ball name</label><input type="text" data-f="name" data-i="' + i + '" value="' + esc(b.name) + '" placeholder="e.g. PHAZE II"></div></div>' +
       '<div class="row"><div><label>Core image <span style="color:#8a8d99">(ball photo showing the core)</span></label><input type="file" accept="image/*" data-f="coreImg" data-i="' + i + '"></div></div>' +
-      '<div class="row3"><div><label>Image background</label><select data-f="mode" data-i="' + i + '"><option value="auto">Auto</option><option value="remove">Remove it</option><option value="circle">Circle crop</option><option value="asis">Use as is</option></select></div><div><label>Edge tolerance</label><input type="range" min="8" max="110" value="' + b.tol + '" data-f="tol" data-i="' + i + '"></div></div>' +
-      '<div class="row"><div><label>Brand <span class="brandMsg note">' + esc(BRAND_MSG) + '</span></label><select data-f="brandLib" data-i="' + i + '">' + lib + '</select></div><div><label>Brand logo color</label><select data-f="brandTint" data-i="' + i + '"><option value="white">Text color</option><option value="orig">Original</option><option value="accent">Accent</option></select></div></div>' +
+      '<div class="row3"><div><label>Image background</label><select data-f="mode" data-i="' + i + '"><option value="auto">Auto</option><option value="circle">Circle crop</option><option value="remove">Remove it</option><option value="asis">Use as is</option></select></div><div><label>Edge tolerance</label><input type="range" min="8" max="110" value="' + b.tol + '" data-f="tol" data-i="' + i + '"></div></div>' +
+      '<div class="row"><div><label>Brand <span class="brandMsg note">' + esc(BRAND_MSG) + '</span></label><select data-f="brandLib" data-i="' + i + '">' + lib + '</select></div><div><label>Brand logo color</label><select data-f="brandTint" data-i="' + i + '"><option value="accent">Accent</option><option value="orig">Original</option><option value="white">Text color</option></select></div></div>' +
       '<div class="row"><div><label>or upload a logo</label><input type="file" accept="image/*" data-f="brand" data-i="' + i + '"></div><div><label>or brand text</label><input type="text" data-f="brandText" data-i="' + i + '" value="' + esc(b.brandText) + '" placeholder="Storm"></div></div>';
     box.appendChild(d);
     d.querySelector('[data-f=mode]').value = b.mode; d.querySelector('[data-f=brandTint]').value = b.brandTint;
   });
   $('addBall').style.display = S.balls.length >= 4 ? 'none' : '';
-  $('ballNote').textContent = S.layout !== 'lineup' ? 'This layout uses Ball 1. Switch to Lineup to show up to 4.' : 'Lineup shows up to 4 balls.';
+  $('ballNote').textContent = !anyLineup() ? 'These layouts use Ball 1. Pick the Lineup layout to show up to 4.' : 'Lineup shows up to 4 balls (other layouts use Ball 1).';
 }
 $('ballList').addEventListener('input', function (e) {
   var t = e.target, f = t.dataset.f, i = +t.dataset.i; if (!f) return; var b = S.balls[i];
@@ -610,6 +706,7 @@ $('ballList').addEventListener('input', function (e) {
 });
 $('ballList').addEventListener('click', function (e) { var d = e.target.dataset.del; if (d != null) { S.balls.splice(+d, 1); renderBalls(); redraw(); } });
 $('reloadLogos').addEventListener('click', function () { try { sessionStorage.removeItem('pibBrandLib2'); } catch (e) {} loadBrandLib(); });
+$('brandScale').addEventListener('input', function (e) { S.brandScale = +e.target.value / 100; redraw(); });
 $('addBall').addEventListener('click', function () { if (S.balls.length < 4) { S.balls.push(newBall()); renderBalls(); loadBrandLib(); redraw(); } });
 
 function esc(s) { return String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
@@ -637,7 +734,8 @@ $('addPromo').addEventListener('click', function () {
   $('npT').value = ''; $('npS').value = ''; renderPromos(); redraw();
 });
 
-$('layout').addEventListener('change', function (e) { S.layout = e.target.value; renderBalls(); redraw(); });
+$('layoutFeed').addEventListener('change', function (e) { S.layoutFeed = e.target.value; renderBalls(); redraw(); });
+$('layoutStory').addEventListener('change', function (e) { S.layoutStory = e.target.value; renderBalls(); redraw(); });
 function setInkUI() { var o = INK; $('ik_text').value = rgb2hex(o.text); $('ik_accent').value = rgb2hex(o.accent); $('ik_mark').value = rgb2hex(o.mark); $('ik_logoText').value = rgb2hex(o.logoText); }
 $('autoInk').addEventListener('click', function () { S.autoInk = true; $('autoInkKeep').checked = true; S._inkAuto = null; redraw(); });
 $('autoInkKeep').addEventListener('change', function (e) { S.autoInk = e.target.checked; if (!S.autoInk) { S.inkM = { text: rgb2hex(INK.text), accent: rgb2hex(INK.accent), mark: rgb2hex(INK.mark), logoText: rgb2hex(INK.logoText) }; } redraw(); });
