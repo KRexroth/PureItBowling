@@ -11,7 +11,7 @@
   header.top h1 { margin: 0; font-size: 16px; letter-spacing: .08em; text-transform: uppercase; color: #fff; }
   #ver { font-size: 12px; color: #f58220; font-weight: 700; letter-spacing: .03em; }
   .wrap { display: flex; align-items: flex-start; gap: 0; min-height: calc(100vh - 49px); }
-  aside { width: 400px; flex: none; padding: 16px; background: #1b1c21; border-right: 1px solid #2a2c33; overflow-y: auto; height: calc(100vh - 49px); position: sticky; top: 0; }
+  aside { width: 470px; flex: none; padding: 16px; background: #1b1c21; border-right: 1px solid #2a2c33; overflow-y: auto; height: calc(100vh - 49px); position: sticky; top: 0; }
   main { flex: 1; padding: 20px; display: flex; gap: 28px; justify-content: center; flex-wrap: wrap; align-items: flex-start; }
   h2 { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #f58220; margin: 18px 0 8px; }
   h2:first-child { margin-top: 0; }
@@ -32,62 +32,57 @@
   .warn { color: #ffb74d; }
   .seg { display: flex; gap: 6px; } .seg button { flex: 1; } .seg button.on { background: #f58220; color: #111; border-color: #f58220; font-weight: 700; }
   .sw { display: flex; align-items: center; gap: 8px; } .sw input[type=color] { width: 42px; height: 30px; padding: 0; border: 1px solid #33353d; border-radius: 6px; background: none; }
-  .dl { display: flex; gap: 8px; margin-top: 10px; }
+  .dlbar { display: flex; gap: 8px; position: sticky; top: -16px; margin: -16px -16px 6px; padding: 10px 16px; background: #1b1c21; border-bottom: 1px solid #2a2c33; z-index: 5; } .dlbar .pri { flex: 1; }
+  .row3 { display: flex; gap: 8px; } .row3 > * { flex: 1; min-width: 0; }
+  .row4 { display: flex; gap: 8px; } .row4 > * { flex: 1; min-width: 0; }
+  .sw2 { display: flex; flex-direction: column; align-items: center; gap: 3px; } .sw2 input[type=color] { width: 100%; height: 30px; padding: 0; border: 1px solid #33353d; border-radius: 6px; background: none; }
 </style>
 </head>
 <body>
 <header class="top"><h1>Pure It Bowling — Release Post Builder</h1><span id="ver"></span></header>
 <div class="wrap">
 <aside>
-  <h2>Layout &amp; Theme</h2>
-  <label>Layout</label><select id="layout"><option value="hero">Spotlight (1 ball, centered)</option><option value="split">Split (ball bleeds off the edge)</option><option value="poster">Poster (giant name, ball overlaps)</option><option value="arch">Arch (ball breaks out of a window)</option><option value="lineup">Lineup (2–4 balls)</option></select>
-  <label>Theme</label>
-  <select id="theme"><option value="flat">Flat Ink (clean, solid)</option><option value="blocks">Diagonal Blocks</option><option value="glow">Midnight Glow</option><option value="spot">Studio Spotlight</option><option value="grid">Blueprint Grid</option></select>
+  <div class="dlbar"><button class="pri" id="dlBoth">Download both</button><button id="dlFeed">Feed</button><button id="dlStory">Story</button></div>
 
-  <label>Story safe margins</label>
-  <select id="safe"><option value="strict">Strict (Meta-recommended, most blank space)</option><option value="balanced" selected>Balanced</option><option value="tight">Tight (edge-to-edge; app buttons may cover it)</option></select>
-
-  <h2>Headline</h2>
+  <h2>1 · Headline</h2>
   <div class="row"><div><label>Eyebrow</label><input type="text" id="eyebrow" value="NEW RELEASE"></div><div><label>Date / tagline</label><input type="text" id="date" placeholder="RELEASES DEC 12"></div></div>
 
-  <h2>Balls</h2>
+  <h2>2 · Ball &amp; Brand</h2>
   <div id="ballList"></div>
   <button id="addBall">+ Add ball</button>
   <div class="note" id="ballNote"></div>
 
-  <h2>Ball Text</h2>
+  <h2>3 · Ball Text</h2>
   <textarea id="desc" placeholder="Describe the ball. Long text is fine; the layout makes room automatically."></textarea>
   <div class="note" id="fitNote"></div>
 
-  <h2>Promos</h2>
+  <h2>4 · Promos</h2>
   <div class="note" style="margin:-2px 0 6px">Tick any promos to show on the post. None are selected by default.</div>
   <div id="promoList"></div>
   <div class="card"><div class="hd"><span>Add a new promo</span></div>
-    <label>Title</label><input type="text" id="npT" placeholder="e.g. FREE SHIPPING">
-    <label>Details</label><textarea id="npS" style="min-height:70px" placeholder="Optional details"></textarea>
-    <label style="display:flex;gap:8px;align-items:center;color:#ccd"><input type="checkbox" id="npSave" checked> Save for future use</label>
+    <div class="row"><div><label>Title</label><input type="text" id="npT" placeholder="e.g. FREE SHIPPING"></div><div><label>&nbsp;</label><label style="display:flex;gap:8px;align-items:center;color:#ccd;margin:0;height:31px"><input type="checkbox" id="npSave" checked> Save for future use</label></div></div>
+    <label>Details</label><textarea id="npS" style="min-height:60px" placeholder="Optional details"></textarea>
     <button id="addPromo" style="margin-top:8px">Add &amp; select</button></div>
 
-  <h2>Shop Info</h2>
-  <label>Pure It logo</label><div class="note" id="logoNote" style="margin:0 0 4px"></div><input type="file" id="shopLogo" accept="image/*"><button id="logoReset" style="margin-top:6px">Use built-in logo</button>
-  <label id="lblLogoMode">Custom logo colors</label><select id="shopLogoMode"><option value="orig">Original colors</option><option value="white">Text color</option><option value="accent">Accent color</option></select>
-  <label>Website</label><input type="text" id="web" placeholder="www.example.com">
-  <label>Phone</label><input type="text" id="phone" placeholder="(555) 555-5555">
-  <label>Address</label><input type="text" id="addr" placeholder="123 Main St, City, ST">
-  <div class="note">Shop info and logo are remembered on this computer.</div>
+  <h2>5 · Layout &amp; Look</h2>
+  <div class="row"><div><label>Layout</label><select id="layout"><option value="hero">Spotlight (1 ball, centered)</option><option value="split">Split (ball bleeds off edge)</option><option value="poster">Poster (giant name)</option><option value="arch">Arch (window)</option><option value="lineup">Lineup (2–4 balls)</option></select></div>
+  <div><label>Theme</label><select id="theme"><option value="flat">Flat Ink (clean)</option><option value="blocks">Diagonal Blocks</option><option value="glow">Midnight Glow</option><option value="spot">Studio Spotlight</option><option value="grid">Blueprint Grid</option></select></div></div>
+  <label>Story safe margins</label>
+  <select id="safe"><option value="strict">Strict (Meta-recommended, most blank space)</option><option value="balanced" selected>Balanced</option><option value="tight">Tight (edge-to-edge; app buttons may cover it)</option></select>
 
-  <h2>Colors</h2>
-  <div class="seg" id="colSeg"><button data-v="auto" class="on">From ball</button><button data-v="manual">Manual</button></div>
-  <div class="row" style="margin-top:8px"><div class="sw"><input type="color" id="c1" value="#ff6a2b"><span class="note">Accent 1</span></div><div class="sw"><input type="color" id="c2" value="#7a5cff"><span class="note">Accent 2</span></div></div>
-
-  <h2>Text &amp; Logo Colors</h2>
-  <button class="pri" id="autoInk" style="width:100%">Auto-colorize text &amp; logo</button>
+  <h2>6 · Colors</h2>
+  <div class="seg" id="colSeg"><button data-v="auto" class="on">Accents from ball</button><button data-v="manual">Pick accents</button></div>
+  <div class="row4" style="margin-top:8px"><div class="sw2"><input type="color" id="c1" value="#ff6a2b"><span class="note">Accent 1</span></div><div class="sw2"><input type="color" id="c2" value="#7a5cff"><span class="note">Accent 2</span></div></div>
+  <button class="pri" id="autoInk" style="width:100%;margin-top:10px">Auto-colorize text &amp; logo</button>
   <label style="display:flex;gap:8px;align-items:center;color:#ccd"><input type="checkbox" id="autoInkKeep" checked> Keep auto-colorizing as things change</label>
-  <div class="row" style="margin-top:6px"><div class="sw"><input type="color" id="ik_text" value="#ffffff"><span class="note">Text</span></div><div class="sw"><input type="color" id="ik_accent" value="#ff6a2b"><span class="note">Accent</span></div></div>
-  <div class="row" style="margin-top:6px"><div class="sw"><input type="color" id="ik_mark" value="#f47321"><span class="note">Logo mark</span></div><div class="sw"><input type="color" id="ik_logoText" value="#ffffff"><span class="note">Logo text</span></div></div>
+  <div class="row4" style="margin-top:6px"><div class="sw2"><input type="color" id="ik_text" value="#ffffff"><span class="note">Text</span></div><div class="sw2"><input type="color" id="ik_accent" value="#ff6a2b"><span class="note">Accent</span></div><div class="sw2"><input type="color" id="ik_mark" value="#f47321"><span class="note">Logo mark</span></div><div class="sw2"><input type="color" id="ik_logoText" value="#ffffff"><span class="note">Logo text</span></div></div>
 
-  <h2>Download</h2>
-  <div class="dl"><button class="pri" id="dlBoth">Download both</button><button id="dlFeed">Feed</button><button id="dlStory">Story</button></div>
+  <h2>7 · Shop Info <span style="text-transform:none;letter-spacing:0;color:#8a8d99;font-weight:400">(remembered)</span></h2>
+  <div class="row"><div><label>Website</label><input type="text" id="web" placeholder="www.example.com"></div><div><label>Phone</label><input type="text" id="phone" placeholder="(555) 555-5555"></div></div>
+  <label>Address</label><input type="text" id="addr" placeholder="123 Main St, City, ST">
+  <label>Pure It logo</label><div class="note" id="logoNote" style="margin:0 0 4px"></div>
+  <div class="row"><div><input type="file" id="shopLogo" accept="image/*"></div><div style="flex:none"><button id="logoReset">Use built-in logo</button></div></div>
+  <label id="lblLogoMode">Custom logo colors</label><select id="shopLogoMode"><option value="orig">Original colors</option><option value="white">Text color</option><option value="accent">Accent color</option></select>
 </aside>
 <main>
   <div class="pv"><div class="cap">Feed · 1080 × 1350</div><canvas id="feed" width="1080" height="1350" style="height:720px;width:576px"></canvas></div>
@@ -97,7 +92,7 @@
 
 <script>
 'use strict';
-var VERSION = 'v0.6 · Dec 11, 2026, 10:52 PM EST';
+var VERSION = 'v0.8 · Dec 11, 2026, 11:11 PM EST';
 var $ = function (id) { return document.getElementById(id); };
 $('ver').textContent = VERSION;
 
@@ -415,6 +410,25 @@ function drawDescCols(x, d, left, top, center) {
   x.textAlign = 'left';
 }
 
+function coreOn(b) { return !!(b && ((b.core && b.core.proc) || (b.coreName && b.coreName.trim()))); }
+function drawCoreImg(x, core, cx, cy, size) {
+  x.fillStyle = 'rgba(0,0,0,0.35)'; x.beginPath(); x.arc(cx, cy, size / 2 + 6, 0, 6.2832); x.fill();
+  if (core && core.proc) { var s = Math.min(size / core.proc.width, size / core.proc.height), w = core.proc.width * s, hh = core.proc.height * s; x.drawImage(core.proc, cx - w / 2, cy - hh / 2, w, hh); }
+  x.strokeStyle = rgba(INK.accent, 0.75); x.lineWidth = 2; x.beginPath(); x.arc(cx, cy, size / 2 + 6, 0, 6.2832); x.stroke();
+}
+function drawCoreStack(x, b, cx, top, size) {   // image on top, label and name beneath, centered
+  drawCoreImg(x, b.core, cx, top + size / 2, size); x.textAlign = 'center'; x.textBaseline = 'top';
+  font(x, 20, BODY, '700'); spacing(x, 5); x.fillStyle = rgb2hex(INK.accent); x.fillText('CORE', cx + 2, top + size + 22); spacing(x, 0);
+  if (b.coreName && b.coreName.trim()) { var nm = b.coreName.toUpperCase(), px = fitFont(x, nm, DISPLAY, 34, size + 90); spacing(x, 1); x.fillStyle = T(1); x.fillText(nm, cx, top + size + 48); spacing(x, 0); }
+  x.textAlign = 'left';
+}
+function drawCoreRow(x, b, left, top, w) {   // image at left, label and name at right
+  var size = 104; drawCoreImg(x, b.core, left + size / 2 + 6, top + size / 2 + 6, size); x.textAlign = 'left'; x.textBaseline = 'top';
+  var tx = left + size + 34; font(x, 20, BODY, '700'); spacing(x, 5); x.fillStyle = rgb2hex(INK.accent); x.fillText('CORE', tx, top + 22); spacing(x, 0);
+  if (b.coreName && b.coreName.trim()) { var nm = b.coreName.toUpperCase(), px = fitFont(x, nm, DISPLAY, 40, w - size - 40); spacing(x, 1); x.fillStyle = T(1); x.fillText(nm, tx, top + 52); spacing(x, 0); }
+}
+var CORE_ROW_H = 128;
+
 // 1) Spotlight: centered ball with name underneath
 LAYOUTS.hero = function (x, c) {
   var W = c.W, M = c.M, GAP = c.GAP, innerW = c.innerW, story = c.story, nameH = 92, name = ballName(c), b0 = c.b0;
@@ -426,7 +440,8 @@ LAYOUTS.hero = function (x, c) {
   headerCommon(x, c);
   if (b0 && b0.proc) {
     x.save(); var epx = fitFont(x, name, DISPLAY, 420, innerW * 1.02); spacing(x, 2); x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineWidth = 3; x.strokeStyle = T(0.13); x.strokeText(name, W / 2, ballTop + ballZoneH * 0.46); x.restore(); spacing(x, 0);
-    drawBallObj(x, b0.proc, W / 2, ballTop, innerW * 0.9, ballZoneH * 0.86, c.P, true);
+    var hmw = coreOn(b0) ? Math.min(innerW * 0.9, W - 2 * (M + 170)) : innerW * 0.9, hbb = drawBallObj(x, b0.proc, W / 2, ballTop, hmw, ballZoneH * 0.86, c.P, true);
+    if (coreOn(b0)) { var free = (W - hbb.w) / 2, sz = Math.min(160, free - 50); drawCoreStack(x, b0, free / 2, ballTop + ballZoneH * 0.28, sz); }
   } else emptyBall(x, W / 2, ballTop + ballZoneH / 2);
   x.textAlign = 'center'; x.textBaseline = 'middle'; fitFont(x, name, DISPLAY, 88, innerW); spacing(x, 3); x.fillStyle = T(1); x.fillText(name, W / 2, ballTop + ballZoneH + nameH / 2 - 4); spacing(x, 0); x.textAlign = 'left';
   if (d.h) drawDescription(x, d, M, c.zoneBottom - d.h, innerW - 30, c.tc);
@@ -464,19 +479,19 @@ LAYOUTS.split = function (x, c) {
   if (!story) {
     var Ds = [720, 660, 600, 540];
     for (i = 0; i < Ds.length; i++) {
-      var D = Math.min(Ds[i], c.ZH * 0.96), cx = W - D * 0.28, colW = cx - D * 0.55 - M - 14, ns = nameStack(x, name, colW, 120, 56, c.ZH * 0.4), dy = c.zoneTop + ns.h + 34, d = fitDescription(x, S.desc, colW - 22, c.zoneBottom - dy, 28, 21);
-      g = { D: D, cx: cx, cy: c.zoneTop + c.ZH * 0.5, colW: colW, ns: ns, dy: dy, d: d }; if (!d.trimmed && d.px >= 24) break;
+      var D = Math.min(Ds[i], c.ZH * 0.96), cx = W - D * 0.28, colW = cx - D * 0.55 - M - 14, ns = nameStack(x, name, colW, 120, 56, c.ZH * 0.4), cH = coreOn(b0) ? CORE_ROW_H + 16 : 0, dy = c.zoneTop + ns.h + 34 + cH, d = fitDescription(x, S.desc, colW - 22, c.zoneBottom - dy, 28, 21);
+      g = { D: D, cx: cx, cy: c.zoneTop + c.ZH * 0.5, colW: colW, ns: ns, dy: dy, d: d, cH: cH }; if (!d.trimmed && d.px >= 24) break;
     }
   } else {
-    var d2 = fitDescription(x, S.desc, c.innerW - 22, c.ZH * 0.42, 34, 22), D2 = Math.min(940, c.ZH - d2.h - 60), cx2 = W - D2 * 0.3, ns2 = nameStack(x, name, W * 0.62, 200, 70, D2 * 0.55), dy2 = c.zoneBottom - d2.h;
-    g = { D: D2, cx: cx2, cy: c.zoneTop + D2 * 0.5, colW: c.innerW, ns: ns2, dy: dy2, d: d2 };
+    var cH2 = coreOn(b0) ? CORE_ROW_H + 16 : 0, d2 = fitDescription(x, S.desc, c.innerW - 22, c.ZH * 0.42, 34, 22), D2 = Math.min(940, c.ZH - d2.h - 60 - cH2), cx2 = W - D2 * 0.3, ns2 = nameStack(x, name, W * 0.62, 200, 70, D2 * 0.55), dy2 = c.zoneBottom - d2.h;
+    g = { D: D2, cx: cx2, cy: c.zoneTop + D2 * 0.5, colW: c.innerW, ns: ns2, dy: dy2, d: d2, cH: cH2 };
   }
   c.bg({ x: g.cx, y: g.cy, r: g.D * 0.5 }); headerCommon(x, c);
   x.fillStyle = rgb2hex(c.P.c1); x.beginPath(); x.arc(g.cx, g.cy, g.D * 0.55, 0, 6.2832); x.fill();
   x.strokeStyle = T(0.35); x.lineWidth = 2; x.beginPath(); x.arc(g.cx, g.cy, g.D * 0.62, 0, 6.2832); x.stroke();
   if (b0 && b0.proc) drawBallObj(x, b0.proc, g.cx, g.cy - g.D * 0.5, g.D, g.D, c.P, true); else emptyBall(x, g.cx, g.cy);
-  if (!story) { drawNameStack(x, g.ns, M, c.zoneTop); x.fillStyle = rgb2hex(c.tc); x.fillRect(M, c.zoneTop + g.ns.h + 14, 70, 4); drawDescription(x, g.d, M, g.dy, g.colW - 22, c.tc); }
-  else { x.save(); x.shadowColor = 'rgba(0,0,0,0.55)'; x.shadowBlur = 24; drawNameStack(x, g.ns, M, c.zoneTop + 10); x.restore(); x.fillStyle = rgb2hex(c.tc); x.fillRect(M, g.dy - 16, 70, 4); drawDescription(x, g.d, M, g.dy, c.innerW - 22, c.tc); }
+  if (!story) { drawNameStack(x, g.ns, M, c.zoneTop); x.fillStyle = rgb2hex(c.tc); x.fillRect(M, c.zoneTop + g.ns.h + 14, 70, 4); if (g.cH) drawCoreRow(x, b0, M, c.zoneTop + g.ns.h + 30, g.colW); drawDescription(x, g.d, M, g.dy, g.colW - 22, c.tc); }
+  else { x.save(); x.shadowColor = 'rgba(0,0,0,0.55)'; x.shadowBlur = 24; drawNameStack(x, g.ns, M, c.zoneTop + 10); x.restore(); x.fillStyle = rgb2hex(c.tc); x.fillRect(M, g.dy - 16 - g.cH, 70, 4); if (g.cH) drawCoreRow(x, b0, M, g.dy - g.cH - 8, c.innerW); drawDescription(x, g.d, M, g.dy, c.innerW - 22, c.tc); }
   finishCommon(x, c); return { px: g.d.px, trimmed: !!g.d.trimmed };
 };
 
@@ -485,13 +500,13 @@ LAYOUTS.poster = function (x, c) {
   var W = c.W, M = c.M, story = c.story, name = ballName(c), b0 = c.b0, ns = nameStack(x, name, c.innerW, story ? 340 : 260, 80, c.ZH * (story ? 0.32 : 0.36)), g = null, i;
   var Ds = story ? [820, 740, 660, 600, 540] : [700, 640, 580, 520], ballTop = c.zoneTop + ns.h * 0.5;
   for (i = 0; i < Ds.length; i++) {
-    var D = Math.min(Ds[i], c.zoneBottom + 40 - ballTop), cx = W - D * 0.36, colW = cx - D / 2 - M - 18, dy = c.zoneTop + ns.h + 30, d = fitDescription(x, S.desc, Math.max(260, colW) - 22, c.zoneBottom - dy, story ? 32 : 28, 21);
-    g = { D: D, cx: cx, cy: ballTop + D / 2, colW: Math.max(260, colW), dy: dy, d: d }; if (!d.trimmed && d.px >= (story ? 28 : 24)) break;
+    var D = Math.min(Ds[i], c.zoneBottom + 40 - ballTop), cx = W - D * 0.36, colW = cx - D / 2 - M - 18, cH = coreOn(b0) ? CORE_ROW_H + 16 : 0, dy = c.zoneTop + ns.h + 30 + cH, d = fitDescription(x, S.desc, Math.max(260, colW) - 22, c.zoneBottom - dy, story ? 32 : 28, 21);
+    g = { D: D, cx: cx, cy: ballTop + D / 2, colW: Math.max(260, colW), dy: dy, d: d, cH: cH }; if (!d.trimmed && d.px >= (story ? 28 : 24)) break;
   }
   c.bg({ x: g.cx, y: g.cy, r: g.D * 0.5 }); headerCommon(x, c);
   drawNameStack(x, ns, M, c.zoneTop);
   if (b0 && b0.proc) drawBallObj(x, b0.proc, g.cx, g.cy - g.D / 2, g.D, g.D, c.P, true); else emptyBall(x, g.cx, g.cy);
-  x.fillStyle = rgb2hex(c.tc); x.fillRect(M, g.dy - 14, 70, 4); drawDescription(x, g.d, M, g.dy, g.colW - 22, c.tc);
+  x.fillStyle = rgb2hex(c.tc); x.fillRect(M, c.zoneTop + ns.h + 14, 70, 4); if (g.cH) drawCoreRow(x, b0, M, c.zoneTop + ns.h + 30, g.colW); drawDescription(x, g.d, M, g.dy, g.colW - 22, c.tc);
   finishCommon(x, c); return { px: g.d.px, trimmed: !!g.d.trimmed };
 };
 
@@ -499,7 +514,7 @@ LAYOUTS.poster = function (x, c) {
 LAYOUTS.arch = function (x, c) {
   var W = c.W, M = c.M, story = c.story, name = ballName(c), b0 = c.b0, fr = [0.58, 0.52, 0.46, 0.4], g = null, i, nameH = 96;
   for (i = 0; i < fr.length; i++) {
-    var AH = c.ZH * fr[i] + (story ? 40 : 0), aw = Math.min(c.innerW - 60, 2 * (AH - 110)), D = Math.min(aw * 0.84, AH * 0.86), nameTop = c.zoneTop + AH + D * 0.1 + 18, dTop = nameTop + nameH + 6, avail = c.zoneBottom - dTop;
+    var AH = c.ZH * fr[i] + (story ? 40 : 0), aw = Math.min(coreOn(b0) ? W - 2 * (M + 170) : c.innerW - 60, 2 * (AH - 110)), D = Math.min(aw * 0.84, AH * 0.86), nameTop = c.zoneTop + AH + D * 0.1 + 18, dTop = nameTop + nameH + 6, avail = c.zoneBottom - dTop;
     var cols = (S.desc || '').length > 210 ? 2 : 1, d = fitDescCols(x, S.desc, cols === 1 ? Math.min(c.innerW, 800) : c.innerW, avail, story ? 32 : 27, 20, cols);
     g = { AH: AH, aw: aw, D: D, nameTop: nameTop, dTop: dTop, d: d, cols: cols }; if (!d.trimmed) break;
   }
@@ -510,6 +525,7 @@ LAYOUTS.arch = function (x, c) {
   x.strokeStyle = T(0.4); x.lineWidth = 2; var o = 16; x.beginPath(); x.moveTo(al + o, at + g.AH); x.lineTo(al + o, at + g.aw / 2); x.arc(cx, at + g.aw / 2, g.aw / 2 - o, Math.PI, 0); x.lineTo(al + g.aw - o, at + g.AH); x.stroke();
   if (b0 && b0.proc) drawBallObj(x, b0.proc, cx, at + g.AH + g.D * 0.1 - g.D, g.D, g.D, c.P, true); else emptyBall(x, cx, at + g.AH * 0.6);
   x.textAlign = 'center'; x.textBaseline = 'middle'; fitFont(x, name, DISPLAY, 88, c.innerW); spacing(x, 3); x.fillStyle = T(1); x.fillText(name, cx, g.nameTop + nameH / 2 - 2); spacing(x, 0); x.textAlign = 'left';
+  if (coreOn(b0)) { var sz2 = Math.min(160, al - 40); drawCoreStack(x, b0, al / 2, at + g.AH * 0.42, sz2); }
   drawDescCols(x, g.d, g.cols === 1 ? cx - g.d.cw / 2 : M, g.dTop, g.cols === 1);
   finishCommon(x, c); return { px: g.d.px, trimmed: !!g.d.trimmed };
 };
@@ -537,19 +553,18 @@ function redraw() { clearTimeout(redrawT); redrawT = setTimeout(function () {
   if (S.autoInk) setInkUI();
 }, 90); }
 
-function newBall() { return { src: null, proc: null, name: '', brandText: '', brandImgData: null, brandTint: 'white', mode: 'auto', tol: 40 }; }
+function newBall() { return { core: { src: null, proc: null, mode: 'auto', tol: 40 }, coreName: '', src: null, proc: null, name: '', brandText: '', brandImgData: null, brandTint: 'white', mode: 'auto', tol: 40 }; }
 function renderBalls() {
   var box = $('ballList'); box.innerHTML = '';
   S.balls.forEach(function (b, i) {
     var d = document.createElement('div'); d.className = 'card';
     d.innerHTML = '<div class="hd"><span>Ball ' + (i + 1) + (S.layout !== 'lineup' && i > 0 ? ' (not used in this layout)' : '') + '</span>' + (S.balls.length > 1 ? '<button class="x" data-del="' + i + '">✕</button>' : '') + '</div>' +
-      '<label>Ball image</label><input type="file" accept="image/*" data-f="img" data-i="' + i + '">' +
-      '<div class="row"><div><label>Background</label><select data-f="mode" data-i="' + i + '"><option value="auto">Auto</option><option value="remove">Remove background</option><option value="circle">Circle crop</option><option value="asis">Use as is</option></select></div><div><label>Edge tolerance</label><input type="range" min="8" max="110" value="' + b.tol + '" data-f="tol" data-i="' + i + '"></div></div>' +
-      '<label>Ball name</label><input type="text" data-f="name" data-i="' + i + '" value="' + (b.name || '').replace(/"/g, '&quot;') + '" placeholder="e.g. PHAZE II">' +
-      '<label>Brand logo</label><input type="file" accept="image/*" data-f="brand" data-i="' + i + '">' +
-      '<div class="row"><div><label>Logo color</label><select data-f="brandTint" data-i="' + i + '"><option value="white">Force white</option><option value="orig">Original colors</option><option value="accent">Force accent</option></select></div><div><label>or brand text</label><input type="text" data-f="brandText" data-i="' + i + '" value="' + (b.brandText || '').replace(/"/g, '&quot;') + '" placeholder="Storm"></div></div>';
+      '<div class="row"><div><label>Ball image</label><input type="file" accept="image/*" data-f="img" data-i="' + i + '"></div><div><label>Ball name</label><input type="text" data-f="name" data-i="' + i + '" value="' + (b.name || '').replace(/"/g, '&quot;') + '" placeholder="e.g. PHAZE II"></div></div>' +
+      '<div class="row"><div><label>Brand logo</label><input type="file" accept="image/*" data-f="brand" data-i="' + i + '"></div><div><label>or brand text</label><input type="text" data-f="brandText" data-i="' + i + '" value="' + (b.brandText || '').replace(/"/g, '&quot;') + '" placeholder="Storm"></div></div>' +
+      '<div class="row3"><div><label>Core image <span style="color:#8a8d99">(optional)</span></label><input type="file" accept="image/*" data-f="coreImg" data-i="' + i + '"></div><div><label>Core name</label><input type="text" data-f="coreName" data-i="' + i + '" value="' + (b.coreName || '').replace(/"/g, '&quot;') + '" placeholder="e.g. Gyro core"></div><div><label>Core image bg</label><select data-f="coreMode" data-i="' + i + '"><option value="auto">Auto</option><option value="remove">Remove it</option><option value="circle">Circle crop</option><option value="asis">Use as is</option></select></div></div>' +
+      '<div class="row3"><div><label>Image background</label><select data-f="mode" data-i="' + i + '"><option value="auto">Auto</option><option value="remove">Remove it</option><option value="circle">Circle crop</option><option value="asis">Use as is</option></select></div><div><label>Edge tolerance</label><input type="range" min="8" max="110" value="' + b.tol + '" data-f="tol" data-i="' + i + '"></div><div><label>Brand logo color</label><select data-f="brandTint" data-i="' + i + '"><option value="white">Text color</option><option value="orig">Original</option><option value="accent">Accent</option></select></div></div>';
     box.appendChild(d);
-    d.querySelector('[data-f=mode]').value = b.mode; d.querySelector('[data-f=brandTint]').value = b.brandTint;
+    d.querySelector('[data-f=mode]').value = b.mode; d.querySelector('[data-f=coreMode]').value = b.core.mode; d.querySelector('[data-f=brandTint]').value = b.brandTint;
   });
   $('addBall').style.display = S.balls.length >= 4 ? 'none' : '';
   $('ballNote').textContent = S.layout !== 'lineup' ? 'This layout uses Ball 1. Switch to Lineup to show up to 4.' : 'Lineup shows up to 4 balls.';
@@ -559,6 +574,9 @@ $('ballList').addEventListener('input', function (e) {
   if (f === 'name' || f === 'brandText') { b[f] = t.value; redraw(); }
   else if (f === 'mode' || f === 'brandTint') { b[f] = t.value; if (f === 'mode') processBall(b); redraw(); }
   else if (f === 'tol') { b.tol = +t.value; clearTimeout(b._tt); b._tt = setTimeout(function () { processBall(b); redraw(); }, 120); }
+  else if (f === 'coreName') { b.coreName = t.value; redraw(); }
+  else if (f === 'coreMode') { b.core.mode = t.value; processBall(b.core); redraw(); }
+  else if (f === 'coreImg' && t.files[0]) loadImage(t.files[0], function (im) { b.core.src = im; processBall(b.core); redraw(); });
   else if (f === 'img' && t.files[0]) loadImage(t.files[0], function (im) { b.src = im; processBall(b); redraw(); });
   else if (f === 'brand' && t.files[0]) loadImage(t.files[0], function (im) { b.brandImgData = im; redraw(); });
 });
