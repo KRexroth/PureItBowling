@@ -96,7 +96,7 @@
 
 <script>
 'use strict';
-var VERSION = 'v0.20 · Dec 13, 2026, 1:33 PM EST';
+var VERSION = 'v2.0 · Dec 13, 2026, 2:10 PM EST';
 var $ = function (id) { return document.getElementById(id); };
 $('ver').textContent = VERSION;
 
@@ -282,10 +282,10 @@ function drawBallObj(x, img, cx, top, maxW, maxH, P, strong) {
 }
 
 // ---------- footer, header, promos ----------
-function drawHeader(x, W, M, y, P, tc, brandImg, brandText) {
+function drawHeader(x, W, M, y, P, tc, brandImg, brandText, noBar) {
   font(x, 38, DISPLAY); spacing(x, 4); x.fillStyle = rgb2hex(tc); x.textBaseline = 'top'; x.textAlign = 'left'; x.fillText((S.eyebrow || '').toUpperCase(), M, y); spacing(x, 0);
   if (S.date && S.date.trim()) { font(x, 25, BODY, '600'); spacing(x, 3); x.fillStyle = T(0.78); x.fillText('RELEASES ' + S.date.trim().toUpperCase(), M, y + 48); spacing(x, 0); }
-  x.fillStyle = rgb2hex(tc); x.fillRect(M, y + 84, 70, 4);
+  if (!noBar) { x.fillStyle = rgb2hex(tc); x.fillRect(M, y + 84, 70, 4); }
   if (brandImg) { var bk = S.brandScale || 1, ar = brandImg.width / brandImg.height, maxW = Math.min(520 * bk, W - 2 * M - 380), maxH = Math.min(100 * bk, 118), bw = Math.min(maxW, maxH * ar), bh = bw / ar; x.drawImage(brandImg, W - M - bw, Math.max(y - 10, y + (84 - bh) / 2), bw, bh); }
   else if (brandText) { font(x, 40, DISPLAY); spacing(x, 3); x.textAlign = 'right'; x.fillStyle = T(1); x.fillText(brandText.toUpperCase(), W - M, y + 20); x.textAlign = 'left'; spacing(x, 0); }
 }
@@ -392,7 +392,7 @@ function makeCtx(x, fmt) {
   return c;
 }
 function brandFor(b) { return b && b.brandImgData ? tinted(b.brandImgData, 'orig', INK.accent) : null; }
-function headerCommon(x, c) { var b = c.b0; drawHeader(x, c.W, c.M, c.topPad, c.P, c.tc, brandFor(b), b && !b.brandImgData ? b.brandText : ''); }
+function headerCommon(x, c, noBar) { var b = c.b0; drawHeader(x, c.W, c.M, c.topPad, c.P, c.tc, brandFor(b), b && !b.brandImgData ? b.brandText : '', noBar); }
 function finishCommon(x, c) { if (c.promoH) drawPromos(x, c.PL, c.W, c.M, c.promoTop, c.P, c.tc); drawFooter(x, c.W, c.H, c.M, c.botPad, c.P, c.tc, footerLogo(c.P)); }
 function ballName(c) { return (c.b0 && c.b0.name || '').trim().toUpperCase(); }
 function emptyBall(x, cx, cy) { x.fillStyle = T(0.3); font(x, 30, BODY, '600'); x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('Add a ball image', cx, cy); x.textAlign = 'left'; }
@@ -499,10 +499,10 @@ LAYOUTS.poster = function (x, c) {
     var pb = placeBall(Ds[i]), D = pb.D, cx = pb.cx, colW = cx - D / 2 - M - 18, dy = c.zoneTop + ns.h + 30, d = fitDescription(x, S.desc, Math.max(260, colW) - 22, c.zoneBottom - dy, story ? 32 : 28, 21);
     g = { D: D, cx: cx, cy: pb.cy, colW: Math.max(260, colW), dy: dy, d: d, cH: 0 }; if (!d.trimmed && d.px >= (story ? 28 : 24)) break;
   }
-  c.bg({ x: g.cx, y: g.cy, r: g.D * 0.5 }); headerCommon(x, c);
+  c.bg({ x: g.cx, y: g.cy, r: g.D * 0.5 }); headerCommon(x, c, !name);   // no ball name: skip the bars that frame the name area
   drawNameStack(x, ns, M, c.zoneTop);
   if (b0 && b0.proc) { drawBallObj(x, b0.proc, g.cx, g.cy - g.D / 2, g.D, g.D, c.P, true); placeCore(x, c, b0, g.cx, g.cy, g.D, 0.36, M + g.colW + 14); } else emptyBall(x, g.cx, g.cy);
-  x.fillStyle = rgb2hex(c.tc); x.fillRect(M, c.zoneTop + ns.h + 14, 70, 4); drawDescription(x, g.d, M, g.dy, g.colW - 22, c.tc);
+  if (name) { x.fillStyle = rgb2hex(c.tc); x.fillRect(M, c.zoneTop + ns.h + 14, 70, 4); } drawDescription(x, g.d, M, g.dy, g.colW - 22, c.tc);
   finishCommon(x, c); return { px: g.d.px, trimmed: !!g.d.trimmed };
 };
 
