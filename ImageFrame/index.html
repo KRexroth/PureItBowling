@@ -129,7 +129,7 @@
 <body>
 <header class="top">
   <h1 class="page-title">Pure It Bowling — Card Generator</h1>
-  <div class="tool-version">Version 2.8 · Tool last updated: December 13, 2026 at 3:43 PM ET</div>
+  <div class="tool-version">Version 2.9 · Tool last updated: December 13, 2026 at 3:44 PM ET</div>
 </header>
 <div class="wrap">
 <aside class="controls" id="controls">
@@ -968,6 +968,14 @@ async function generateCard(opts = {}) {
     ctx.fillText(text, x, y);
   }
 
+  // Max width for the centered footer address so it keeps a clear gap from the website (left) and phone (right)
+  function footerAddrMaxW(padX, webFont, phoneFont) {
+    ctx.font = webFont;   const webW = ctx.measureText('www.PureItBowling.com').width;
+    ctx.font = phoneFont; const phoneW = ctx.measureText('(717) 679-8225').width;
+    const room = 2 * Math.min(W / 2 - padX - webW, (W - padX - phoneW) - W / 2) - 56;
+    return Math.max(120, Math.min(W * 0.4, room));
+  }
+
   // Returns fontStr shrunk (by px) until text fits maxW — same rule as fitText, without drawing.
   function fittedFont(text, maxW, fontStr, minSize) {
     const match = fontStr.match(/(\d+(?:\.\d+)?)px/);
@@ -1527,7 +1535,7 @@ async function generateCard(opts = {}) {
     ctx.font = "500 22px Inter, sans-serif";
     ctx.fillStyle = MUTED;
     ctx.textAlign = 'center';
-    fitText('114D East Main Street  Ephrata, PA 17522', W / 2, footY, W * 0.4, "500 22px Inter, sans-serif", 10);
+    fitText('114D East Main Street  Ephrata, PA 17522', W / 2, footY, footerAddrMaxW(padX, "800 22px Inter, sans-serif", "500 22px Inter, sans-serif"), "500 22px Inter, sans-serif", 10);
     ctx.textAlign = 'right';
     ctx.fillText('(717) 679-8225', W - padX, footY);
     ctx.textAlign = 'left';
@@ -1882,7 +1890,7 @@ async function generateCard(opts = {}) {
     ctx.fillStyle = MUTED;
     ctx.font = "500 22px 'Space Grotesk', sans-serif";
     ctx.textAlign = 'center';
-    fitText('114D East Main Street  Ephrata, PA 17522', W / 2, footY, W * 0.4, "500 22px 'Space Grotesk', sans-serif", 10);
+    fitText('114D East Main Street  Ephrata, PA 17522', W / 2, footY, footerAddrMaxW(padX, "700 22px 'Space Grotesk', sans-serif", "500 22px 'Space Grotesk', sans-serif"), "500 22px 'Space Grotesk', sans-serif", 10);
     ctx.textAlign = 'right';
     ctx.fillText('(717) 679-8225', W - padX, footY);
     ctx.textAlign = 'left';
@@ -2014,7 +2022,7 @@ async function generateCard(opts = {}) {
     ctx.font = "400 20px 'Share Tech Mono', monospace";
     ctx.fillStyle = MUTED;
     ctx.textAlign = 'center';
-    fitText('114D East Main Street  Ephrata, PA 17522', W / 2, footY, W * 0.4, "400 20px 'Share Tech Mono', monospace", 10);
+    fitText('114D East Main Street  Ephrata, PA 17522', W / 2, footY, footerAddrMaxW(padX, "700 20px 'Share Tech Mono', monospace", "400 20px 'Share Tech Mono', monospace"), "400 20px 'Share Tech Mono', monospace", 10);
     ctx.textAlign = 'right';
     ctx.fillText('(717) 679-8225', W - padX, footY);
     ctx.textAlign = 'left';
