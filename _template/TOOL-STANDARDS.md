@@ -1,0 +1,80 @@
+# Pure It Bowling Tools - Standards (read before building or changing any tool)
+
+Repo: `KRexroth/PureItBowling` (GitHub Pages: https://krexroth.github.io/PureItBowling/).
+Local project folders: `D:\Claude Projects\Pure It Bowling\<Tool>` (one per tool) plus `shared`.
+Shared shell version: **1.0.0** (Dec 13, 2026).
+
+## 1. The shared shell (one source for the look)
+Every image tool links two files, and does not copy their rules into itself:
+
+```html
+<link rel="stylesheet" href="../shared/pureit-shell.css">   <!-- in <head>, before the tool's <style> -->
+<script src="../shared/pureit-shell.js"></script>           <!-- before the tool's own <script> -->
+```
+
+`shared/pureit-shell.css` owns: page layout, header bar, version line, Pure It Tools dropdown,
+data panel (width, padding, colors, scrolling), preview area and captions, sticky download bar,
+narrow-window stacking, and the opt-in `pit-` field classes. Colors are the `--pit-*` variables.
+
+`shared/pureit-shell.js` gives `PIT.initToolsMenu({ current: '<ToolFolder>/', onOpen })`,
+`PIT.fitPreviews(area, [canvases])`, `PIT.saveCanvas(canvas, name)`, `PIT.SHOP`, `PIT.SIZES`.
+
+To change the look of every tool at once (header height, panel width, a color), edit the shared
+files, bump the shell version in both file headers and here, and check every tool (section 6).
+GitHub Pages caches these files for about 10 minutes, so a change can take that long to show.
+A tool never edits or overrides shell rules for itself. If a tool truly needs something
+different, it gets added to the shell for everyone, or Kevin decides.
+
+## 2. Required page structure
+Start every new tool from `_template/index.html`. Keep this skeleton:
+
+```
+header.top > h1 + .tool-version + nav.toolsNav#toolsNav (#toolsBtn, #toolsMenu)
+.wrap > aside (data panel, starts with .dlbar) + main (one .pv per output: .cap + canvas)
+```
+
+## 3. Fixed values (from the shell; do not restate them in a tool)
+| Item | Value |
+|---|---|
+| Header Bar | 52px tall, padding 12px 20px, #0e0f12, 1px #2a2c33 bottom border |
+| Title | 16px, 700, .08em letter spacing, uppercase, white |
+| Version Line | 12px, 700, .03em, #f58220 |
+| Data Panel | 470px wide, 16px padding, #1b1c21, 1px #2a2c33 right border, scrolls on its own |
+| Download Bar | sticky top, padding 10px 16px; Download Both (orange, #111 text, fills the row) + one button per size |
+| Section Heading | 11px, 700, .12em, uppercase, #f58220, padding 6px 0, margin 10px 0 8px, bottom border #2a2c33 |
+| Labels | 12px #aab, 8px above / 3px below |
+| Fields | #101115, 1px #33353d, 6px radius, 7px 9px padding, 13px; orange border on focus |
+| Boxes | #14151a, 1px #2c2e36, 8px radius, 10px padding, 10px apart |
+| Preview | 20px padding, 28px gap, captions 12px uppercase #aab 6px above; all previews share one height that fits the window |
+| UI Orange | #f58220 always; a card theme color never recolors the panel or header |
+| Font | "Segoe UI", Tahoma, Arial, sans-serif for the tool UI |
+
+## 4. Text and naming rules
+- Title Case for headings, labels, buttons and column headers.
+- No em dashes anywhere (tab title, header, UI, image text, comments): use a regular hyphen.
+- Tab title and header: `Pure It Bowling - <Tool Name>`.
+- Output sizes: **Feed** 1080x1350 and **Story** 1080x1920 (`PIT.SIZES`); download files
+  `pure-it-bowling-feed.png` / `pure-it-bowling-story.png` (`PIT.saveCanvas`).
+- Shop info exactly as `PIT.SHOP`: www.PureItBowling.com, (717) 679-8225, 114D East Main Street, Ephrata, PA 17522.
+- Live preview: no Generate button; every field updates the preview (debounced ~90ms).
+  Downloads always save a fresh render.
+
+## 5. Versions, backups and shipping
+- Version line format: `v<major.minor.patch> · Mon D, YYYY, H:MM AM/PM EST` (e.g. `v2.0.2 · Dec 13, 2026, 3:45 PM EST`),
+  as static text in `<div class="tool-version">` (the Tools Menu reads it from the page source).
+  Time from `TZ=America/New_York date "+%b %-d, %Y, %-I:%M %p %Z"`.
+- Claude picks the bump: major = redesign, minor = new features or noticeable layout changes, patch = small fixes and text.
+- Every shipped change: bump version + timestamp, push live via the GitHub REST API with the
+  token in that project folder's `.env` (never print or commit it), read the file back and confirm
+  it matches, save a timestamped copy in that project's `Backups/`, then show Kevin a screenshot
+  of the tool with the preview filled in.
+- Each project pushes only its own folder. The shared project pushes only `shared/` and `_template/`.
+- A new tool goes live in three steps: its folder (from the template), one `<a>` in the top-level
+  Tools Menu `.menu` (with `.tool-name`, `.tool-meta` and `data-version-src`), then it shows up in
+  every tool's Pure It Tools dropdown automatically.
+
+## 6. Checking for drift
+`shared/dev-tools/check_shell.py` loads every tool in a headless browser and compares the header,
+title, version line, Tools button, panel, download bar and previews against section 3. It also
+checks that each tool links the shared files and has no copied shell rules. Run it after any
+shell change and before shipping a new tool; a tool ships only when it passes.
