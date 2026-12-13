@@ -145,7 +145,7 @@
 <body>
 <header class="top">
   <h1 class="page-title">Pure It Bowling — Card Generator</h1>
-  <div class="tool-version">v2.12.0 · Dec 13, 2026, 4:35 PM EST</div>
+  <div class="tool-version">v2.12.1 · Dec 13, 2026, 4:42 PM EST</div>
 </header>
 <div class="wrap">
 <aside class="controls" id="controls">
@@ -1312,7 +1312,12 @@ async function generateCard(opts = {}) {
       y += 16;
       ctx.fillStyle = MUTED;
       ctx.textAlign = 'left';
-      fitText(topText, padX, y + 16, W - padX * 2, "600 24px Inter, sans-serif", 10);
+      // Stop the line short of the diagonal stripes: the leftmost stripe (skewStripe 188) starts at
+      // W - 188 at the top and leans left by tan(24deg) per pixel down; measured at the text's cap height.
+      const textTopY = y + 16 - 22;
+      const stripeLeftX = (textTopY < stripeH - 10) ? (W - 188 - (textTopY + 10) * Math.tan(24 * Math.PI / 180)) : W - padX;
+      const topMaxW = Math.max(200, Math.min(W - padX * 2, stripeLeftX - 28 - padX));
+      fitText(topText, padX, y + 16, topMaxW, "600 24px Inter, sans-serif", 10);
       y += 28;
     }
     y += isStory ? 46 : 26;
