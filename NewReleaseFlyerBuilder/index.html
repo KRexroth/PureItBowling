@@ -8,7 +8,7 @@
 <style>
   /* Header bar, version line, Pure It Tools dropdown, panel/preview layout, preview captions and
      download bar come from ../shared/pureit-shell.css (shared by every Pure It tool). Do not copy them back here. */
-  h2 { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #f58220; margin: 18px 0 8px; }
+  h2 { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--pit-accent); margin: 18px 0 8px; }
   h2:first-child { margin-top: 0; }
   h2.sec { cursor: pointer; user-select: none; display: flex; align-items: center; gap: 6px; padding: 6px 0; border-bottom: 1px solid #2a2c33; margin: 10px 0 8px; }
   h2.sec::before { content: '▾'; font-size: 12px; color: #8a8d99; width: 12px; } h2.sec.shut::before { content: '▸'; }
@@ -22,11 +22,11 @@
   .card { background: #14151a; border: 1px solid #2c2e36; border-radius: 8px; padding: 10px; margin-bottom: 10px; }
   .card .hd { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; color: #ddd; }
   button { background: #2a2c33; color: #eee; border: 1px solid #3b3e47; border-radius: 6px; padding: 7px 12px; font: inherit; font-size: 12px; cursor: pointer; }
-  button:hover { background: #343741; } button.pri { background: #f58220; border-color: #f58220; color: #111; font-weight: 700; }
+  button:hover { background: #343741; } button.pri { background: var(--pit-accent); border-color: var(--pit-accent); color: var(--pit-on-accent); font-weight: 700; }
   button.x { padding: 2px 8px; }
   .note { font-size: 11px; color: #8a8d99; margin-top: 4px; }
   .warn { color: #ffb74d; }
-  .seg { display: flex; gap: 6px; } .seg button { flex: 1; } .seg button.on { background: #f58220; color: #111; border-color: #f58220; font-weight: 700; }
+  .seg { display: flex; gap: 6px; } .seg button { flex: 1; } .seg button.on { background: var(--pit-accent); color: var(--pit-on-accent); border-color: var(--pit-accent); font-weight: 700; }
   .sw { display: flex; align-items: center; gap: 8px; } .sw input[type=color] { width: 42px; height: 30px; padding: 0; border: 1px solid #33353d; border-radius: 6px; background: none; }
   .row3 { display: flex; gap: 8px; } .row3 > * { flex: 1; min-width: 0; }
   .row4 { display: flex; gap: 8px; } .row4 > * { flex: 1; min-width: 0; }
@@ -91,7 +91,7 @@
 <script src="../shared/pureit-shell.js"></script>
 <script>
 'use strict';
-var VERSION = 'v2.3.0 · Dec 13, 2026, 5:54 PM EST';
+var VERSION = 'v2.4.0 · Dec 13, 2026, 5:59 PM EST';
 var $ = function (id) { return document.getElementById(id); };
 $('ver').textContent = VERSION;
 
