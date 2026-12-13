@@ -123,7 +123,7 @@
 <body>
 <header class="top">
   <h1 class="page-title">Image Frame Builder</h1>
-  <div class="tool-version">v2.17.0 · Dec 13, 2026, 6:24 PM EST</div>
+  <div class="tool-version">v2.17.1 · Dec 13, 2026, 6:27 PM EST</div>
   <nav class="toolsNav" id="toolsNav"><button type="button" id="toolsBtn" aria-haspopup="true" aria-expanded="false">Pure It Tools<span class="car">▾</span></button><div class="toolsMenu" id="toolsMenu" role="menu"></div></nav>
 </header>
 <div class="wrap">
@@ -1607,7 +1607,7 @@ async function generateCard(opts = {}) {
     ctx.strokeStyle = INK;
     ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(cardX + midPadX, addrY - 18); ctx.lineTo(cardX + cardW - midPadX, addrY - 18); ctx.stroke();
-    drawShopFooter(cardX + midPadX, cardX + cardW - midPadX, addrY + 4, light ? deepen(ORANGE, 0.28) : ORANGE, INK);
+    drawShopFooter(cardX + midPadX, cardX + cardW - midPadX, addrY + 9, light ? deepen(ORANGE, 0.28) : ORANGE, INK);
 
     ctx.restore(); // clip
   }
