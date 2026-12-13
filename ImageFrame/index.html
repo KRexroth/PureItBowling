@@ -161,7 +161,7 @@
 <body>
 <header class="top">
   <h1 class="page-title">Pure It Bowling - Card Generator</h1>
-  <div class="tool-version">v2.13.0 · Dec 13, 2026, 5:41 PM EST</div>
+  <div class="tool-version">v2.13.1 · Dec 13, 2026, 5:42 PM EST</div>
   <nav class="toolsNav" id="toolsNav"><button type="button" id="toolsBtn" aria-haspopup="true" aria-expanded="false">Pure It Tools<span class="car">▾</span></button><div class="toolsMenu" id="toolsMenu" role="menu"></div></nav>
 </header>
 <div class="wrap">
@@ -353,7 +353,7 @@
   <div class="card-body">
     <div class="panel-box stat-table">
       <div class="st-head"></div><div class="st-head">Stat</div><div class="st-head">Value</div><div class="st-head">Made</div><div class="st-head">Attempts</div>
-      <label class="toggle"><input type="checkbox" id="show_fba" checked><span class="slider"></span></label><label class="st-name" for="fba">First Ball Avg</label><input type="text" id="fba"/><div class="st-na">—</div><div class="st-na">—</div>
+      <label class="toggle"><input type="checkbox" id="show_fba" checked><span class="slider"></span></label><label class="st-name" for="fba">First Ball Avg</label><input type="text" id="fba"/><div class="st-na">-</div><div class="st-na">-</div>
       <label class="toggle"><input type="checkbox" id="show_strike" checked><span class="slider"></span></label><label class="st-name" for="strikeP">Strike %</label><input type="text" id="strikeP"/><input type="text" id="strikeMade"/><input type="text" id="strikeAtt"/>
       <label class="toggle"><input type="checkbox" id="show_spare" checked><span class="slider"></span></label><label class="st-name" for="spareP">Makeable Spare %</label><input type="text" id="spareP"/><input type="text" id="spareMade"/><input type="text" id="spareAtt"/>
       <label class="toggle"><input type="checkbox" id="show_single" checked><span class="slider"></span></label><label class="st-name" for="singleP">Single Pin %</label><input type="text" id="singleP"/><input type="text" id="singleMade"/><input type="text" id="singleAtt"/>
@@ -483,7 +483,7 @@ function currentUploadedImg() { return uploadedImg; }
 // Sample values used ONLY by the Frame Style picker thumbnails, for any field that is still blank,
 // so every thumbnail shows a filled-in card. The real preview and downloads never use these.
 const PREVIEW_SAMPLE = {
-  // Matches the sample score sheet below: 2025-26 Commercial League, Jay Lanes (Douglassville, PA), 3/4/26 — games 300, 219, 220
+  // Matches the sample score sheet below: 2025-26 Commercial League, Jay Lanes (Douglassville, PA), 3/4/26 - games 300, 219, 220
   topBarName: '2025-26 Commercial League', topBarCity: 'Douglassville', topBarState: 'PA', cardDate: '2026-03-04',
   fba: '9.4', strikeP: '69', strikeMade: '24', strikeAtt: '35', spareP: '90', spareMade: '9', spareAtt: '10',
   singleP: '83', singleMade: '5', singleAtt: '6', multiP: '100', multiMade: '4', multiAtt: '4',
@@ -731,11 +731,11 @@ function fallbackCopy(canvas) {
   link.download = 'pure-it-bowling-score.png';
   link.href = canvas.toDataURL('image/png');
   link.click();
-  alert('Share not supported on this browser — the image has been downloaded instead.');
+  alert('Share not supported on this browser - the image has been downloaded instead.');
 }
 
 // Canvas text doesn't auto-redraw when a lazily-loaded webfont finishes downloading,
-// so force every custom font we use to load (and wait for it) before the first draw —
+// so force every custom font we use to load (and wait for it) before the first draw -
 // otherwise a quick first click can render in the fallback font.
 const CARD_FONT_SPECS = [
   "900 16px Anton", "16px 'Bowlby One'", "16px 'Courier Prime'", "16px 'Space Grotesk'",
@@ -776,7 +776,7 @@ async function generateCard(opts = {}) {
     if (brandVal)  topParts.push(brandVal);
     if (ballName)  topParts.push(ballName);
     if (weightVal) topParts.push(weightVal + ' lbs.');
-    topText = topParts.join('  —  ');
+    topText = topParts.join('  -  ');
   } else {
     // Gather top bar data first so we can check if anything is filled
     let nameVal, cityVal, stateVal, oilVal;
@@ -797,7 +797,7 @@ async function generateCard(opts = {}) {
       const [y, m, d] = dateRaw.split('-');
       topParts.push(m + '/' + d + '/' + y);
     }
-    topText = topParts.join('  —  ');
+    topText = topParts.join('  -  ');
   }
   const showTop = showTopToggle && topParts.length > 0;
   // Fixed design constants
@@ -817,7 +817,7 @@ async function generateCard(opts = {}) {
   const isPortrait = TGT_H / TGT_W > DESIGN_H / DESIGN_W;
   const scale = isPortrait ? TGT_W / DESIGN_W : TGT_H / DESIGN_H;
 
-  // W/H are design coordinates — image area absorbs leftover space
+  // W/H are design coordinates - image area absorbs leftover space
   const W = isPortrait ? DESIGN_W : Math.round(TGT_W / scale);
   const H = isPortrait ? Math.round(TGT_H / scale) : DESIGN_H;
   const ORANGE = accentColor;
@@ -855,7 +855,7 @@ async function generateCard(opts = {}) {
     return Math.max(120, Math.min(W * 0.4, room));
   }
 
-  // Returns fontStr shrunk (by px) until text fits maxW — same rule as fitText, without drawing.
+  // Returns fontStr shrunk (by px) until text fits maxW - same rule as fitText, without drawing.
   function fittedFont(text, maxW, fontStr, minSize) {
     const match = fontStr.match(/(\d+(?:\.\d+)?)px/);
     if (!match) return fontStr;
@@ -918,7 +918,7 @@ async function generateCard(opts = {}) {
     if (s.isAvg) {
       // First Ball Avg: hide if blank and showBlanks off
       if (!showBlanks && !s.pctRaw) return null;
-      pct = s.pctRaw || '—';
+      pct = s.pctRaw || '-';
       made = ''; att = '';
     } else {
       const hasPct  = !!s.pctRaw;
@@ -932,9 +932,9 @@ async function generateCard(opts = {}) {
         made = (hasMade || hasAtt) ? (hasMade ? s.madeRaw : '') : '';
         att  = (hasMade || hasAtt) ? (hasAtt  ? s.attRaw  : '') : '';
       } else {
-        pct  = (s.pctRaw  || '—') + '%';
-        made = s.madeRaw || '—';
-        att  = s.attRaw  || '—';
+        pct  = (s.pctRaw  || '-') + '%';
+        made = s.madeRaw || '-';
+        att  = s.attRaw  || '-';
       }
     }
     return { ...s, pct, made, att };
@@ -942,7 +942,7 @@ async function generateCard(opts = {}) {
 
   const leftStats = allLeftStats;
 
-  // BOTTOM "BIG NUMBER" STATS — computed once, shared by every frame style
+  // BOTTOM "BIG NUMBER" STATS - computed once, shared by every frame style
   let botStats;
   if (mode === 'league') {
     botStats = [
@@ -961,7 +961,7 @@ async function generateCard(opts = {}) {
       { id: 'show_totalPins', label: 'TOTAL PINS', raw: rawVal('totalPins') },
     ];
   } else {
-    // New Ball — layout type determines which fields appear
+    // New Ball - layout type determines which fields appear
     const layout = document.getElementById('nb_layoutType').value;
     if (layout === '2ls') {
       botStats = [
@@ -991,7 +991,7 @@ async function generateCard(opts = {}) {
   botStats = botStats
     .filter(s => document.getElementById(s.id).checked)
     .filter(s => showBlanks || s.raw)
-    .map(s => ({ ...s, value: s.raw || '—' }));
+    .map(s => ({ ...s, value: s.raw || '-' }));
 
   function drawOriginalStyle(light) {
   // (Dark) = black bars, (Light) = light-gray bars; the photo area is white in both
@@ -1034,7 +1034,7 @@ async function generateCard(opts = {}) {
     ctx.fillRect(scoreX, scoreY, scoreW, scoreH);
   }
 
-  // Orange borders — drawn after image, shifted inward by half lineWidth so they
+  // Orange borders - drawn after image, shifted inward by half lineWidth so they
   // don't bleed outside their intended edge
   const lw = 5;
   ctx.strokeStyle = ORANGE;
@@ -1081,7 +1081,7 @@ async function generateCard(opts = {}) {
     ctx.font = lblFont;
     const lblTopY = lblY1 - (ctx.measureText(s.label).actualBoundingBoxAscent || 19);
 
-    // Made/Attempts fraction — vertically centered in the gap between the value and the label
+    // Made/Attempts fraction - vertically centered in the gap between the value and the label
     if (hasFrac) {
       let fraction;
       if (s.made && s.att) {
@@ -1152,7 +1152,7 @@ async function generateCard(opts = {}) {
       { id: 'show_intdiff',    label: 'INT. DIFF',  raw: rawVal('nb_intdiff') },
     ].filter(s => document.getElementById(s.id).checked)
      .filter(s => showBlanks || s.raw)
-     .map(s => ({ ...s, value: s.raw || '—' }));
+     .map(s => ({ ...s, value: s.raw || '-' }));
 
     const hasLayout = showLayout && botStats.length > 0;
     const hasSpecs  = specStats.length > 0;
@@ -1289,7 +1289,7 @@ async function generateCard(opts = {}) {
   }
 
   // ---------------------------------------------------------------
-  // STYLE B: BROADCAST — dark feed card, image left, stat slabs right
+  // STYLE B: BROADCAST - dark feed card, image left, stat slabs right
   // ---------------------------------------------------------------
   function drawBroadcastStyle(light) {
     const CREAM = '#f5f0eb', DARK = '#0d0d0d';
@@ -1426,7 +1426,7 @@ async function generateCard(opts = {}) {
   }
 
   // ---------------------------------------------------------------
-  // STYLE C: LEAGUE TICKET — bordered ticket card, Bowlby One / Courier Prime
+  // STYLE C: LEAGUE TICKET - bordered ticket card, Bowlby One / Courier Prime
   // ---------------------------------------------------------------
   function drawTicketStyle(light) {
     // (Light) = cream ticket with black ink; (Dark) = charcoal ticket with cream ink. Header strip is black in both.
@@ -1638,7 +1638,7 @@ async function generateCard(opts = {}) {
   function CREAM_T() { return '#f5f0eb'; }
 
   // ---------------------------------------------------------------
-  // STYLE D: PIN DECK — dark lane texture, Space Grotesk
+  // STYLE D: PIN DECK - dark lane texture, Space Grotesk
   // ---------------------------------------------------------------
   function drawPinDeckStyle(light) {
     // (Dark) = dark walnut lane; (Light) = pale maple lane. CREAM is the main text color.
@@ -1661,7 +1661,7 @@ async function generateCard(opts = {}) {
     if (LOGO) {
       ctx.drawImage(LOGO, padX, y, logoSize, logoSize);
     }
-    // Pin-rack dots, top right — centered triangle (4-3-2-1), not right-stepped
+    // Pin-rack dots, top right - centered triangle (4-3-2-1), not right-stepped
     const dotR = 11.5, dotGap = 7;
     const rows = [4, 3, 2, 1];
     const pinMaxRowW = rows[0] * (dotR * 2) + (rows[0] - 1) * dotGap;
@@ -1781,7 +1781,7 @@ async function generateCard(opts = {}) {
   }
 
   // ---------------------------------------------------------------
-  // STYLE E: SCOREBOARD — dark arena jumbotron, digital/LED readouts
+  // STYLE E: SCOREBOARD - dark arena jumbotron, digital/LED readouts
   // ---------------------------------------------------------------
   function drawScoreboardStyle(light) {
     // (Dark) = arena jumbotron; (Light) = daylight scoreboard
