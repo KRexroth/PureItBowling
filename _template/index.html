@@ -4,12 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- STARTER FILE for a new Pure It image tool. Copy this folder to <ToolName>/index.html, then:
-     1. Set the <title>, the <h1>, the version line and PIT.initToolsMenu({ current: '<ToolName>/' }).
+     1. Every tool needs a name (e.g. "Image Frame Builder"). Put the exact same name in <title>, <h1> and
+        the Tools Menu .tool-name (no "Pure It Bowling - " prefix; the header logo shows the brand).
+        Set the version line and PIT.initToolsMenu({ current: '<ToolFolder>/' }).
      2. Replace the sample sections and drawPost() with the tool's own fields and drawing.
      3. Add the tool to the top-level Tools Menu (index.html) as one <a> in .menu.
      Leave the header, panel, download bar and preview markup alone: their look comes from
      ../shared/pureit-shell.css and ../shared/pureit-shell.js. Rules: _template/TOOL-STANDARDS.md. -->
-<title>Pure It Bowling - New Tool</title>
+<title>Tool Name</title>
 <link rel="stylesheet" href="../shared/pureit-shell.css">
 <style>
   /* Tool-specific styles only. Use the --pit-* colors from the shared shell. */
@@ -17,8 +19,8 @@
 </head>
 <body>
 <header class="top">
-  <h1>Pure It Bowling - New Tool</h1>
-  <div class="tool-version">v1.1.0 · Dec 13, 2026, 5:59 PM EST</div>
+  <h1>Tool Name</h1>
+  <div class="tool-version">v1.2.0 · Dec 13, 2026, 6:11 PM EST</div>
   <nav class="toolsNav" id="toolsNav"><button type="button" id="toolsBtn" aria-haspopup="true" aria-expanded="false">Pure It Tools<span class="car">▾</span></button><div class="toolsMenu" id="toolsMenu" role="menu"></div></nav>
 </header>
 <div class="wrap">
