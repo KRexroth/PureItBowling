@@ -6,22 +6,38 @@
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@500;700&family=Anton&family=Inter:wght@300;400;500;600;700;800&family=Bowlby+One&family=Courier+Prime:wght@400;700&family=Space+Grotesk:wght@400;500;700&family=Share+Tech+Mono&family=Bungee&family=Monoton&family=Caveat:wght@600;700&display=swap');
   *{box-sizing:border-box;margin:0;padding:0;}
-  body{font-family:'Barlow',sans-serif;background:#f0f0f0;padding:12px;max-width:680px;margin:0 auto;}
+  :root{color-scheme:dark;--accent:#F07020;--bg:#15161a;--panel:#1b1c21;--panel2:#14151a;--line:#2a2c33;--line2:#33353d;--field:#101115;--text:#e8e8ec;--muted:#aab;--dim:#8a8d99;}
+  html,body{height:100%;}
+  body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);overflow:hidden;}
 
   /* Header */
-  .page-title{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#F07020;margin-bottom:2px;}
-  .tool-version{font-size:11px;font-weight:500;color:#999;margin-bottom:12px;}
+  header.top{display:flex;align-items:center;gap:14px;padding:12px 20px;height:49px;background:#0e0f12;border-bottom:1px solid var(--line);}
+  .page-title{margin:0;font-size:16px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;white-space:nowrap;}
+  .tool-version{font-size:12px;font-weight:700;letter-spacing:.03em;color:var(--accent);white-space:nowrap;}
 
-  /* Cards */
-  .card{background:#fff;border-radius:10px;padding:14px;margin-bottom:10px;border:1px solid #e0e0e0;}
-  .card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:0;}
-  .card-title{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#888;}
-  .card-body{margin-top:12px;}
+  /* Two-pane layout: controls left, live preview right */
+  .wrap{display:flex;align-items:stretch;height:calc(100vh - 49px);}
+  aside.controls{width:520px;flex:none;padding:0 16px 24px;background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;}
+  main.preview{flex:1;min-width:0;padding:20px;display:flex;gap:28px;justify-content:center;align-items:flex-start;overflow:auto;}
+  .pv{text-align:center;flex:none;}
+  .pv .cap{font-size:12px;color:var(--muted);margin-bottom:8px;letter-spacing:.06em;text-transform:uppercase;}
+  .pv canvas{display:block;background:#000;border-radius:6px;box-shadow:0 8px 30px rgba(0,0,0,.5);}
 
-  /* Collapsible */
+  /* Sticky download bar at the top of the controls */
+  .dlbar{display:flex;gap:8px;position:sticky;top:0;margin:0 -16px 6px;padding:12px 16px;background:var(--panel);border-bottom:1px solid var(--line);z-index:20;}
+  .dlbar button{background:#2a2c33;color:#eee;border:1px solid #3b3e47;border-radius:6px;padding:8px 12px;font:inherit;font-size:12px;cursor:pointer;}
+  .dlbar button:hover{background:#343741;}
+  .dlbar button.pri{flex:1;background:var(--accent);border-color:var(--accent);color:#111;font-weight:700;}
+  .dlbar button.pri:hover{filter:brightness(1.08);}
+
+  /* Sections (collapsible) */
+  .card{margin-bottom:6px;}
+  .card-header{display:flex;align-items:center;gap:6px;padding:8px 0 6px;border-bottom:1px solid var(--line);margin-bottom:0;}
+  .card-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);}
+  .card-body{margin-top:10px;}
   .collapsible .card-header{cursor:pointer;user-select:none;}
-  .collapsible .card-header::after{content:'▾';font-size:14px;color:#bbb;transition:.2s;}
-  .collapsible.collapsed .card-header::after{content:'▸';}
+  .collapsible .card-header::before{content:'▾';font-size:12px;color:var(--dim);width:12px;order:-1;}
+  .collapsible.collapsed .card-header::before{content:'▸';}
   .collapsible.collapsed .card-body{display:none;}
 
   /* Inline grid for compact rows */
@@ -31,121 +47,105 @@
   .row.cols-3{grid-template-columns:1fr 1fr 1fr;}
   .row.cols-4{grid-template-columns:1fr 1fr 1fr 1fr;}
 
-  /* Stat row: label+toggle on top, inputs below */
-  .stat-row{background:#f8f8f8;border-radius:7px;padding:8px 10px;margin-bottom:8px;border:1px solid #ebebeb;display:flex;align-items:center;gap:8px;}
+  /* Stat row: toggle + inputs */
+  .stat-row{background:var(--panel2);border-radius:8px;padding:8px 10px;margin-bottom:8px;border:1px solid #2c2e36;display:flex;align-items:center;gap:10px;}
   .stat-row:last-child{margin-bottom:0;}
   .stat-row .toggle{flex-shrink:0;}
   .stat-inputs{display:grid;gap:8px;flex:1;}
   .stat-inputs.single{grid-template-columns:1fr 1fr;}
   .stat-inputs.triple{grid-template-columns:1fr 1fr 1fr;}
-  .stat-inputs.triple .ig-pct{}
   .stat-inputs.triple .ig-sub{display:contents;}
 
   /* Input groups */
-  .ig{display:flex;flex-direction:column;gap:3px;}
-  .ig label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:#aaa;}
-  .ig input,.ig select{border:1px solid #ddd;border-radius:5px;padding:7px 8px;font-size:14px;font-family:'Barlow',sans-serif;background:#fff;color:#111;width:100%;}
-  .ig input:focus,.ig select:focus{outline:none;border-color:var(--accent, #F07020);}
+  .ig{display:flex;flex-direction:column;gap:3px;min-width:0;}
+  .ig label{font-size:12px;color:var(--muted);}
+  .ig input,.ig select{border:1px solid var(--line2);border-radius:6px;padding:7px 9px;font:inherit;font-size:13px;background:var(--field);color:#eee;width:100%;}
+  .ig input:focus,.ig select:focus{outline:none;border-color:var(--accent);}
 
   /* Toggle switch */
   .toggle{position:relative;display:inline-block;width:36px;height:20px;flex-shrink:0;}
   .toggle input{opacity:0;width:0;height:0;}
-  .slider{position:absolute;cursor:pointer;inset:0;background:#ddd;border-radius:20px;transition:.25s;}
+  .slider{position:absolute;cursor:pointer;inset:0;background:#3b3e47;border-radius:20px;transition:.25s;}
   .slider:before{position:absolute;content:"";height:14px;width:14px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:.25s;}
-  input:checked+.slider{background:var(--accent, #F07020);}
+  input:checked+.slider{background:var(--accent);}
   input:checked+.slider:before{transform:translateX(16px);}
 
-  /* Top controls bar */
-  .controls-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:#fff;border-radius:10px;padding:12px 14px;margin-bottom:10px;border:1px solid #e0e0e0;}
-  .ctrl-group{display:flex;align-items:center;gap:7px;}
-  .ctrl-group label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:#888;white-space:nowrap;}
-  .ctrl-group select{border:1px solid #ddd;border-radius:5px;padding:5px 8px;font-size:13px;font-family:'Barlow',sans-serif;background:#fff;color:#111;cursor:pointer;}
-  .ctrl-sep{width:1px;height:22px;background:#e8e8e8;}
-  .fsp-wrap{position:relative;}
-  .fsp-trigger{display:flex;align-items:center;gap:7px;border:1px solid #ddd;border-radius:5px;padding:5px 9px 5px 7px;font-size:13px;font-family:'Barlow',sans-serif;background:#fff;color:#111;cursor:pointer;}
-  .fsp-trigger:hover{border-color:#bbb;}
-  .fsp-swatch{width:26px;height:20px;border-radius:3px;flex-shrink:0;border:1.5px solid #f07020;background:#fff;}
-  .fsp-caret{font-size:9px;color:#999;margin-left:1px;}
-  .fsp-flyout{position:absolute;top:calc(100% + 8px);left:0;z-index:50;background:#fff;border:1px solid #e0e0e0;border-radius:12px;box-shadow:0 16px 40px rgba(0,0,0,.2);padding:16px;display:none;grid-template-columns:repeat(2,190px);gap:14px;max-height:80vh;overflow-y:auto;}
+  /* Card setup controls */
+  .controls-bar{display:grid;grid-template-columns:auto 1fr;gap:10px 12px;align-items:center;padding:10px 0 4px;}
+  .ctrl-group{display:contents;}
+  .ctrl-group > label:first-child{font-size:12px;color:var(--muted);white-space:nowrap;}
+  .ctrl-group select{justify-self:start;border:1px solid var(--line2);border-radius:6px;padding:6px 9px;font:inherit;font-size:13px;background:var(--field);color:#eee;cursor:pointer;min-width:180px;}
+  .ctrl-group .toggle{justify-self:start;}
+  .ctrl-sep{display:none;}
+  .fsp-wrap{position:relative;justify-self:start;}
+  .fsp-trigger{display:flex;align-items:center;gap:8px;border:1px solid var(--line2);border-radius:6px;padding:5px 10px 5px 7px;font:inherit;font-size:13px;background:var(--field);color:#eee;cursor:pointer;min-width:180px;}
+  .fsp-trigger:hover{border-color:#4a4d57;}
+  .fsp-swatch{width:26px;height:20px;border-radius:3px;flex-shrink:0;border:1.5px solid var(--accent);background:#fff;}
+  .fsp-caret{font-size:9px;color:var(--dim);margin-left:auto;}
+  /* Flyout opens over the preview area (position set in toggleFrameStyleFlyout) */
+  .fsp-flyout{position:fixed;z-index:50;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 40px rgba(0,0,0,.55);padding:16px;display:none;grid-template-columns:repeat(3,190px);gap:14px;overflow-y:auto;}
   .fsp-option{cursor:pointer;border:2px solid transparent;border-radius:10px;padding:8px;text-align:center;}
-  .fsp-option:hover{border-color:#ddd;}
-  .fsp-option.selected{border-color:var(--accent,#F07020);background:#fff6ee;}
-  .fsp-opt-label{font-size:13px;font-weight:700;color:#444;margin-top:8px;line-height:1.2;}
-  .fsp-thumb{position:relative;width:100%;aspect-ratio:4/5;border-radius:8px;overflow:hidden;border:1px solid #ddd;}
+  .fsp-option:hover{border-color:#3b3e47;}
+  .fsp-option.selected{border-color:var(--accent);background:rgba(240,112,32,.08);}
+  .fsp-opt-label{font-size:13px;font-weight:700;color:#ddd;margin-top:8px;line-height:1.2;}
+  .fsp-thumb{position:relative;width:100%;aspect-ratio:4/5;border-radius:8px;overflow:hidden;border:1px solid var(--line2);}
   .fsp-el{position:absolute;}
-  @media (max-width:640px){
-    .fsp-flyout{grid-template-columns:1fr;left:0;right:0;width:auto;max-height:70vh;padding:14px;gap:14px;}
-    .fsp-thumb{max-width:320px;margin:0 auto;}
-  }
 
   /* Upload zone */
-  .upload-zone{border:2px dashed #ddd;border-radius:8px;padding:14px;text-align:center;cursor:pointer;background:#fafafa;margin-bottom:10px;position:relative;}
-  .upload-zone:hover{border-color:var(--accent, #F07020);}
+  .upload-zone{border:2px dashed #3b3e47;border-radius:8px;padding:14px;text-align:center;cursor:pointer;background:var(--panel2);margin:10px 0;position:relative;}
+  .upload-zone:hover{border-color:var(--accent);}
   .upload-zone input[type="file"]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
-  .upload-label{font-size:13px;color:#999;pointer-events:none;}
-  .upload-label span{color:#F07020;font-weight:700;}
+  .upload-label{font-size:13px;color:var(--muted);pointer-events:none;}
+  .upload-label span{color:var(--accent);font-weight:700;}
   .preview-thumb{max-height:50px;border-radius:4px;display:block;margin:0 auto 6px;}
 
-  /* Button */
-  .btn{background:#F07020;color:#fff;border:none;border-radius:8px;padding:14px;font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;width:100%;margin-bottom:14px;}
-  .btn:hover{background:#D95F10;}
-
-  /* Canvas / output */
-  canvas{width:100%;height:auto;border-radius:10px;display:block;max-width:100%;}
-  #cardWrap{display:none;max-width:720px;margin:0 auto;overflow:hidden;}
-  .platform-bar{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px;}
-  .plat-btn{flex:1;min-width:0;border:2px solid #ddd;border-radius:7px;padding:7px 6px;background:#fff;cursor:pointer;text-align:center;font-family:'Barlow',sans-serif;transition:.15s;}
-  .plat-btn:hover{border-color:var(--accent,#F07020);}
-  .plat-btn.active{border-color:var(--accent,#F07020);background:var(--accent,#F07020);color:#fff;}
-  .plat-btn .plat-name{display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;}
-  .share-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;}
-  .share-btn{border:none;border-radius:7px;padding:0;height:42px;font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;line-height:1;box-sizing:border-box;width:100%;}
-  .share-btn.download{background:#111;color:#fff;}
-  .share-btn.download:hover{background:#333;}
-  .share-btn.share{background:var(--accent,#F07020);color:#fff;}
-  .share-btn.share:hover{filter:brightness(.88);}
-
   /* Color theme swatches */
-  .swatch-wrap{display:flex;gap:5px;align-items:center;flex-wrap:wrap;}
+  .swatch-wrap{display:flex;gap:6px;align-items:center;flex-wrap:wrap;}
   .swatch{width:20px;height:20px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:.15s;flex-shrink:0;}
-  .swatch.active,.swatch:hover{border-color:#333;transform:scale(1.15);}
-  .swatch-custom{width:20px;height:20px;border-radius:50%;cursor:pointer;border:2px solid #ccc;flex-shrink:0;overflow:hidden;position:relative;transition:.15s;}
-  .swatch-custom:hover{border-color:#333;transform:scale(1.15);}
-  .swatch-custom.active{border-color:#333;transform:scale(1.15);}
+  .swatch.active,.swatch:hover{border-color:#fff;transform:scale(1.15);}
+  .swatch-custom{width:20px;height:20px;border-radius:50%;cursor:pointer;border:2px solid #555;flex-shrink:0;overflow:hidden;position:relative;transition:.15s;}
+  .swatch-custom:hover,.swatch-custom.active{border-color:#fff;transform:scale(1.15);}
   .swatch-custom input[type="color"]{position:absolute;inset:-4px;width:calc(100% + 8px);height:calc(100% + 8px);border:none;padding:0;cursor:pointer;opacity:0;}
 
   .bot-stat-ig{display:flex;flex-direction:column;gap:3px;}
   .bot-stat-ig .lbl-row{display:flex;align-items:center;justify-content:space-between;gap:4px;}
-  .bot-stat-ig .lbl-row label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:#aaa;}
+  .bot-stat-ig .lbl-row label{font-size:12px;color:var(--muted);}
 
-  /* Responsive fixes for mobile */
+  /* Narrow windows (rare): stack controls above the preview */
+  @media (max-width: 1000px) {
+    body{overflow:auto;}
+    .wrap{flex-direction:column;height:auto;}
+    aside.controls{width:auto;border-right:none;overflow:visible;}
+    main.preview{flex-wrap:wrap;overflow:visible;}
+  }
   @media (max-width: 520px) {
-    /* Bottom bar: stack stats vertically */
-    #bottomBarLeague .row, #bottomBarTournament .row{grid-template-columns:1fr;}
-    /* Top bar info rows */
     .row.cols-4{grid-template-columns:1fr 1fr;}
-    /* Controls bar */
-    .controls-bar{gap:8px;}
-    .ctrl-sep{display:none;}
-    /* Triple stat rows: all fields same width (2-col grid, % no longer full-width) */
     .stat-inputs.triple{grid-template-columns:1fr 1fr;}
     .stat-inputs.triple .ig-pct{grid-column:1;}
     .stat-inputs.triple .ig:nth-child(2){grid-column:1;}
-    .stat-inputs.single{grid-template-columns:1fr 1fr;}
-  }
-  @media (max-width: 360px) {
-    .row.cols-2,.row.cols-4{grid-template-columns:1fr;}
-    .stat-inputs.single{grid-template-columns:1fr;}
-    .stat-inputs.triple{grid-template-columns:1fr 1fr;}
   }
 </style>
 </head>
 <body>
-<div class="page-title">Pure It Bowling — Card Generator</div>
-<div class="tool-version">Version 2.0 · Tool last updated: December 13, 2026 at 2:38 PM ET</div>
+<header class="top">
+  <h1 class="page-title">Pure It Bowling — Card Generator</h1>
+  <div class="tool-version">Version 2.1 · Tool last updated: December 13, 2026 at 2:46 PM ET</div>
+</header>
+<div class="wrap">
+<aside class="controls" id="controls">
+<div class="dlbar">
+  <button type="button" class="pri" onclick="downloadBoth()">Download Both</button>
+  <button type="button" onclick="downloadOne('post')">Social Post</button>
+  <button type="button" onclick="downloadOne('story')">Story</button>
+</div>
+
+<div class="card collapsible" id="cardSetup">
+  <div class="card-header" onclick="this.parentElement.classList.toggle('collapsed')">
+    <span class="card-title">Card Setup</span>
+  </div>
 
 <!-- CONTROLS BAR -->
-<div class="controls-bar">
+<div class="controls-bar card-body">
   <div class="ctrl-group">
     <label for="cardMode">Type</label>
     <select id="cardMode" onchange="updateMode()">
@@ -332,6 +332,7 @@
       </div>
     </div>
   </div>
+</div>
 </div>
 
 <!-- TOP BAR INFO -->
@@ -611,7 +612,7 @@
   <div class="card-body">
 
     <!-- Layout Type selector -->
-    <div style="background:#f8f8f8;border-radius:7px;border:1px solid #ebebeb;padding:8px 10px;margin-bottom:8px;">
+    <div style="background:var(--panel2);border-radius:8px;border:1px solid #2c2e36;padding:8px 10px;margin-bottom:8px;">
       <div style="display:flex;align-items:center;gap:8px;">
         <label class="toggle" style="flex-shrink:0;"><input type="checkbox" id="show_layoutType" checked onchange="updateNewBallLayout()"><span class="slider"></span></label>
         <div class="stat-inputs single" style="flex:1;">
@@ -627,7 +628,7 @@
           </div>
         </div>
       </div>
-      <div id="nb_layoutFields" style="margin-top:6px;padding-left:16px;border-left:3px solid #e0e0e0;display:none;">
+      <div id="nb_layoutFields" style="margin-top:6px;padding-left:16px;border-left:3px solid var(--line2);display:none;">
 
     <!-- 2LS / Vector fields -->
     <div id="nb_layout_2ls">
@@ -751,27 +752,13 @@
   </div>
 </div>
 
-<button class="btn" onclick="generateCard()">Generate Card</button>
+</aside>
 
-<!-- Platform selector (shown once card is generated) -->
-<div id="platformWrap" style="display:none;max-width:720px;margin:0 auto 10px;">
-  <div class="platform-bar">
-    <button class="plat-btn active" data-w="1080" data-h="1350" data-name="Social Post" onclick="selectPlatform(this)">
-      <span class="plat-name">Social Post</span>
-      <span style="display:block;font-size:9px;opacity:.7;margin-top:2px;">4:5</span>
-    </button>
-    <button class="plat-btn" data-w="1080" data-h="1920" data-name="Story" onclick="selectPlatform(this)">
-      <span class="plat-name">Story</span>
-      <span style="display:block;font-size:9px;opacity:.7;margin-top:2px;">9:16</span>
-    </button>
-  </div>
-</div>
-
-<div id="cardWrap" style="display:none;max-width:720px;margin:0 auto;">
-  <canvas id="scoreCard"></canvas>
-  <div style="margin-top:10px;">
-    <a id="dlBtn" class="share-btn download" href="#" onclick="event.preventDefault(); downloadBoth();" style="width:100%;display:flex;align-items:center;justify-content:center;height:42px;">Download Both</a>
-  </div>
+<!-- LIVE PREVIEW (updates as you type) -->
+<main class="preview" id="previewArea">
+  <div class="pv"><div class="cap">Social Post · 1080 × 1350</div><canvas id="scoreCard" width="1080" height="1350"></canvas></div>
+  <div class="pv"><div class="cap">Story · 1080 × 1920</div><canvas id="scoreCardStory" width="1080" height="1920"></canvas></div>
+</main>
 </div>
 
 <script>
@@ -788,6 +775,7 @@ function handleUpload(e) {
     const img = new Image();
     img.onload = () => {
       uploadedImg = img;
+      scheduleRender();
       const zone = document.getElementById('uploadZone');
       const label = document.getElementById('uploadLabel');
       const ex = zone.querySelector('.preview-thumb');
@@ -818,12 +806,11 @@ function setTheme(el) {
   document.querySelectorAll('.slider').forEach(s => {
     s.style.setProperty('--sw-color', accentColor);
   });
-  document.querySelector('.page-title').style.color = accentColor;
-  document.querySelector('.btn').style.background = accentColor;
   const fsEl = document.getElementById('frameStyle');
   if (fsEl && fsEl.value === 'original') {
     document.getElementById('fspSwatch').style.borderColor = accentColor;
   }
+  scheduleRender();
 }
 
 function setCustomTheme(color) {
@@ -835,12 +822,11 @@ function setCustomTheme(color) {
   document.querySelectorAll('.slider').forEach(s => {
     s.style.setProperty('--sw-color', accentColor);
   });
-  document.querySelector('.page-title').style.color = accentColor;
-  document.querySelector('.btn').style.background = accentColor;
   const fsEl2 = document.getElementById('frameStyle');
   if (fsEl2 && fsEl2.value === 'original') {
     document.getElementById('fspSwatch').style.borderColor = accentColor;
   }
+  scheduleRender();
 }
 
 function updateVisibility() {
@@ -872,20 +858,14 @@ function updateMode() {
   updateVisibility();
 }
 
-let currentPlatform = { w: 1080, h: 1350, name: 'Social Post' };
-
-function selectPlatform(el) {
-  document.querySelectorAll('.plat-btn').forEach(b => b.classList.remove('active'));
-  el.classList.add('active');
-  currentPlatform = { w: +el.dataset.w, h: +el.dataset.h, name: el.dataset.name };
-  generateCard();
-}
+const PLATFORMS = {
+  post:  { w: 1080, h: 1350, name: 'Social Post' },
+  story: { w: 1080, h: 1920, name: 'Story' }
+};
+let currentPlatform = PLATFORMS.post; // default target when generateCard() is called with no options
 
 function onFrameStyleChange() {
-  // Only live-redraw if a card has already been generated once
-  if (document.getElementById('cardWrap').style.display !== 'none') {
-    generateCard();
-  }
+  scheduleRender();
 }
 
 const FRAME_STYLE_LABELS = { original: 'Original', broadcast: 'Broadcast', ticket: 'League Ticket', pindeck: 'Pin Deck', scoreboard: 'Scoreboard', lanegrain: 'Lane Grain', varsity: 'Varsity', neon: 'Neon Alley', chalkboard: 'Chalkboard', minimal: 'Minimal Mono' };
@@ -895,7 +875,20 @@ function toggleFrameStyleFlyout(e) {
   if (e) e.stopPropagation();
   const fly = document.getElementById('fspFlyout');
   const isOpen = fly.style.display === 'grid';
-  fly.style.display = isOpen ? 'none' : 'grid';
+  if (isOpen) { fly.style.display = 'none'; return; }
+  const trig = document.getElementById('fspTrigger').getBoundingClientRect();
+  const aside = document.getElementById('controls').getBoundingClientRect();
+  const stacked = window.innerWidth <= 1000;
+  const left = stacked ? 12 : aside.right + 16;
+  const top = stacked ? Math.max(12, trig.bottom + 8) : 61;
+  fly.style.left = left + 'px';
+  fly.style.top = top + 'px';
+  const room = window.innerWidth - left - 12;
+  const cols = Math.max(1, Math.min(5, Math.floor((room - 32 + 14) / 204)));
+  fly.style.gridTemplateColumns = 'repeat(' + cols + ', 190px)';
+  fly.style.maxWidth = room + 'px';
+  fly.style.maxHeight = (window.innerHeight - top - 12) + 'px';
+  fly.style.display = 'grid';
 }
 
 function selectFrameStyle(val) {
@@ -958,7 +951,8 @@ function ensureCardFontsLoaded() {
 }
 ensureCardFontsLoaded(); // kick off loading as soon as the page parses, not on first click
 
-async function generateCard() {
+async function generateCard(opts = {}) {
+  const plat = opts.platform || currentPlatform;
   await ensureCardFontsLoaded();
   const mode = document.getElementById('cardMode').value;
   const showTopToggle = true;
@@ -997,15 +991,15 @@ async function generateCard() {
   const showTop = showTopToggle && topParts.length > 0;
   // Fixed design constants
   const TOP_H = showTop ? 60 : 0;
-  const isStory = currentPlatform.name === 'Story';
+  const isStory = plat.name === 'Story';
   const LEFT_W = isStory ? 180 : 280;
   const BOT_H = 170;
   const FOOT_H = 46;
   const DESIGN_W = 1080;
   const DESIGN_H = 900 + TOP_H + FOOT_H;
 
-  const TGT_W = currentPlatform.w;
-  const TGT_H = currentPlatform.h;
+  const TGT_W = plat.w;
+  const TGT_H = plat.h;
 
   // For portrait targets, scale by width so design fills horizontally
   // and the image area grows taller. For landscape/square, scale by height.
@@ -1020,7 +1014,7 @@ async function generateCard() {
   const WHITE = '#FFFFFF';
   const GRAY = '#AAAAAA';
 
-  const canvas = document.getElementById('scoreCard');
+  const canvas = opts.canvas || document.getElementById('scoreCard');
   canvas.width = TGT_W; canvas.height = TGT_H;
   const ctx = canvas.getContext('2d');
 
@@ -1370,7 +1364,7 @@ async function generateCard() {
   // Three info items spaced evenly across footer
   const footItems = [
     'https://pureitbowling.com/',
-    '14D East Main Street  Ephrata, PA 17522',
+    '114D East Main Street  Ephrata, PA 17522',
     '(717) 679-8225'
   ];
   const footSlotW = W / footItems.length;
@@ -1549,7 +1543,7 @@ async function generateCard() {
     ctx.font = "500 22px Inter, sans-serif";
     ctx.fillStyle = MUTED;
     ctx.textAlign = 'center';
-    fitText('14D East Main Street  Ephrata, PA 17522', W / 2, footY, W * 0.4, "500 22px Inter, sans-serif", 10);
+    fitText('114D East Main Street  Ephrata, PA 17522', W / 2, footY, W * 0.4, "500 22px Inter, sans-serif", 10);
     ctx.textAlign = 'right';
     ctx.fillText('(717) 679-8225', W - padX, footY);
     ctx.textAlign = 'left';
@@ -1907,7 +1901,7 @@ async function generateCard() {
     ctx.fillStyle = MUTED;
     ctx.font = "500 22px 'Space Grotesk', sans-serif";
     ctx.textAlign = 'center';
-    fitText('14D East Main Street  Ephrata, PA 17522', W / 2, footY, W * 0.4, "500 22px 'Space Grotesk', sans-serif", 10);
+    fitText('114D East Main Street  Ephrata, PA 17522', W / 2, footY, W * 0.4, "500 22px 'Space Grotesk', sans-serif", 10);
     ctx.textAlign = 'right';
     ctx.fillText('(717) 679-8225', W - padX, footY);
     ctx.textAlign = 'left';
@@ -2035,7 +2029,7 @@ async function generateCard() {
     ctx.font = "400 20px 'Share Tech Mono', monospace";
     ctx.fillStyle = MUTED;
     ctx.textAlign = 'center';
-    fitText('14D East Main Street  Ephrata, PA 17522', W / 2, footY, W * 0.4, "400 20px 'Share Tech Mono', monospace", 10);
+    fitText('114D East Main Street  Ephrata, PA 17522', W / 2, footY, W * 0.4, "400 20px 'Share Tech Mono', monospace", 10);
     ctx.textAlign = 'right';
     ctx.fillText('(717) 679-8225', W - padX, footY);
     ctx.textAlign = 'left';
@@ -2187,7 +2181,7 @@ async function generateCard() {
     ctx.fillStyle = INK;
     ctx.globalAlpha = 0.7;
     ctx.textAlign = 'center';
-    fitText('14D East Main Street  Ephrata, PA 17522', W / 2, footY, W * 0.4, "500 22px 'Barlow', sans-serif", 10);
+    fitText('114D East Main Street  Ephrata, PA 17522', W / 2, footY, W * 0.4, "500 22px 'Barlow', sans-serif", 10);
     ctx.globalAlpha = 1;
     ctx.textAlign = 'right';
     ctx.fillStyle = INK;
@@ -2339,7 +2333,7 @@ async function generateCard() {
     ctx.fillStyle = CREAM;
     ctx.globalAlpha = 0.8;
     ctx.textAlign = 'center';
-    fitText('14D East Main Street  Ephrata, PA 17522', W / 2, footY, W * 0.4, "500 22px 'Barlow', sans-serif", 10);
+    fitText('114D East Main Street  Ephrata, PA 17522', W / 2, footY, W * 0.4, "500 22px 'Barlow', sans-serif", 10);
     ctx.globalAlpha = 1;
     ctx.textAlign = 'right';
     ctx.fillStyle = CREAM;
@@ -2512,7 +2506,7 @@ async function generateCard() {
     ctx.font = "500 22px 'Space Grotesk', sans-serif";
     ctx.fillStyle = '#9b93c4';
     ctx.textAlign = 'center';
-    fitText('14D East Main Street  Ephrata, PA 17522', W / 2, footY, W * 0.4, "500 22px 'Space Grotesk', sans-serif", 10);
+    fitText('114D East Main Street  Ephrata, PA 17522', W / 2, footY, W * 0.4, "500 22px 'Space Grotesk', sans-serif", 10);
     ctx.textAlign = 'right';
     ctx.fillStyle = ORANGE;
     ctx.fillText('(717) 679-8225', W - padX, footY);
@@ -2653,7 +2647,7 @@ async function generateCard() {
     ctx.fillStyle = CHALK;
     ctx.globalAlpha = 0.7;
     ctx.textAlign = 'center';
-    fitText('14D East Main Street  Ephrata, PA 17522', W / 2, footY, W * 0.4, "500 20px 'Space Grotesk', sans-serif", 10);
+    fitText('114D East Main Street  Ephrata, PA 17522', W / 2, footY, W * 0.4, "500 20px 'Space Grotesk', sans-serif", 10);
     ctx.globalAlpha = 1;
     ctx.textAlign = 'right';
     ctx.fillStyle = CHALK;
@@ -2776,7 +2770,7 @@ async function generateCard() {
     ctx.fillText('pureitbowling.com', padX, footY);
     ctx.fillStyle = MUTED;
     ctx.textAlign = 'center';
-    fitText('14D East Main Street  Ephrata, PA 17522', W / 2, footY, W * 0.4, "400 18px Inter, sans-serif", 9);
+    fitText('114D East Main Street  Ephrata, PA 17522', W / 2, footY, W * 0.4, "400 18px Inter, sans-serif", 9);
     ctx.textAlign = 'right';
     ctx.fillStyle = INK;
     ctx.fillText('(717) 679-8225', W - padX, footY);
@@ -2807,40 +2801,80 @@ async function generateCard() {
     drawMinimalMonoStyle();
   }
 
-  document.getElementById('platformWrap').style.display = 'block';
-  document.getElementById('cardWrap').style.display = 'block';
   ctx.restore();
-  document.getElementById('cardWrap').scrollIntoView({behavior:'smooth', block:'start'});
 }
 
 function delay(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
 
-async function downloadBoth() {
-  const platforms = [
-    { w: 1080, h: 1350, name: 'Social Post' },
-    { w: 1080, h: 1920, name: 'Story' }
-  ];
-  const originalPlatform = currentPlatform;
-  const canvas = document.getElementById('scoreCard');
+// ---- Live preview: both sizes redraw whenever anything in the controls changes ----
+const PREVIEW_CANVAS = { post: 'scoreCard', story: 'scoreCardStory' };
+let renderChain = Promise.resolve();
+let renderTimer = null;
 
-  for (const p of platforms) {
-    currentPlatform = p;
-    generateCard();
-    const link = document.createElement('a');
-    link.download = 'pure-it-bowling-' + p.name.toLowerCase().replace(/[^a-z0-9]+/g,'-') + '.png';
-    link.href = canvas.toDataURL('image/png');
-    link.click();
-    await delay(400);
-  }
-
-  currentPlatform = originalPlatform;
-  document.querySelectorAll('.plat-btn').forEach(b => {
-    b.classList.toggle('active', b.dataset.name === originalPlatform.name);
-  });
-  generateCard();
+function renderPreviews() {
+  // Renders are chained so two never draw at once (generateCard is async).
+  renderChain = renderChain.then(async () => {
+    for (const key of ['post', 'story']) {
+      await generateCard({ platform: PLATFORMS[key], canvas: document.getElementById(PREVIEW_CANVAS[key]) });
+    }
+  }).catch(err => console.error('Preview render failed:', err));
+  return renderChain;
 }
+
+function scheduleRender() {
+  clearTimeout(renderTimer);
+  renderTimer = setTimeout(renderPreviews, 90);
+}
+
+function sizePreviews() {
+  const area = document.getElementById('previewArea');
+  const post = document.getElementById('scoreCard');
+  const story = document.getElementById('scoreCardStory');
+  const stacked = window.innerWidth <= 1000;
+  const gap = 28, pad = 40, capH = 26;
+  const availW = area.clientWidth - pad;
+  let h;
+  if (stacked) {
+    h = Math.min(availW / 0.5625, 900);   // each preview gets the full width when stacked
+    h = Math.min(h, availW / 0.8);
+  } else {
+    const availH = area.clientHeight - pad - capH;
+    // Same height for both, widths 4:5 and 9:16, side by side
+    h = Math.max(240, Math.min(availH, (availW - gap) / (0.8 + 0.5625)));
+  }
+  post.style.height = Math.round(h) + 'px';  post.style.width = Math.round(h * 0.8) + 'px';
+  story.style.height = Math.round(h) + 'px'; story.style.width = Math.round(h * 0.5625) + 'px';
+}
+
+function saveCanvas(canvas, name) {
+  const link = document.createElement('a');
+  link.download = 'pure-it-bowling-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.png';
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+}
+
+async function downloadOne(key) {
+  clearTimeout(renderTimer);
+  await renderPreviews(); // make sure the saved image matches the latest edits
+  saveCanvas(document.getElementById(PREVIEW_CANVAS[key]), PLATFORMS[key].name);
+}
+
+async function downloadBoth() {
+  clearTimeout(renderTimer);
+  await renderPreviews();
+  saveCanvas(document.getElementById(PREVIEW_CANVAS.post), PLATFORMS.post.name);
+  await delay(400);
+  saveCanvas(document.getElementById(PREVIEW_CANVAS.story), PLATFORMS.story.name);
+}
+
+const controlsEl = document.getElementById('controls');
+controlsEl.addEventListener('input', scheduleRender);
+controlsEl.addEventListener('change', scheduleRender);
+window.addEventListener('resize', sizePreviews);
 updateMode();
 document.documentElement.style.setProperty('--accent', accentColor);
+sizePreviews();
+renderPreviews();
 </script>
 </body>
 </html>
