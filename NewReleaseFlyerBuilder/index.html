@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pure It Bowling - Release Post Builder</title>
+<title>New Release Builder</title>
 <link rel="stylesheet" href="../shared/pureit-shell.css">
 <style>
   /* Header bar, version line, Pure It Tools dropdown, panel/preview layout, preview captions and
@@ -34,7 +34,7 @@
 </style>
 </head>
 <body>
-<header class="top"><h1>Pure It Bowling - Release Post Builder</h1><div class="tool-version" id="ver"></div>
+<header class="top"><h1>New Release Builder</h1><div class="tool-version" id="ver"></div>
   <nav class="toolsNav" id="toolsNav"><button type="button" id="toolsBtn" aria-haspopup="true" aria-expanded="false">Pure It Tools<span class="car">▾</span></button><div class="toolsMenu" id="toolsMenu" role="menu"></div></nav>
 </header>
 <div class="wrap">
@@ -70,10 +70,10 @@
 
   <h2>6 · Colors</h2>
   <div class="seg" id="colSeg"><button data-v="auto" class="on">Accents from ball</button><button data-v="manual">Pick accents</button></div>
-  <div class="row4" style="margin-top:8px"><div class="sw2"><input type="color" id="c1" value="#ff6a2b"><span class="note">Accent 1</span></div><div class="sw2"><input type="color" id="c2" value="#7a5cff"><span class="note">Accent 2</span></div></div>
+  <div class="row4" style="margin-top:8px"><div class="sw2"><input type="color" id="c1" value="#55bfe6"><span class="note">Accent 1</span></div><div class="sw2"><input type="color" id="c2" value="#7a5cff"><span class="note">Accent 2</span></div></div>
   <button class="pri" id="autoInk" style="width:100%;margin-top:10px">Auto-colorize text &amp; logo</button>
   <label style="display:flex;gap:8px;align-items:center;color:#ccd"><input type="checkbox" id="autoInkKeep" checked> Keep auto-colorizing as things change</label>
-  <div class="row4" style="margin-top:6px"><div class="sw2"><input type="color" id="ik_text" value="#ffffff"><span class="note">Text</span></div><div class="sw2"><input type="color" id="ik_accent" value="#ff6a2b"><span class="note">Accent</span></div><div class="sw2"><input type="color" id="ik_mark" value="#f47321"><span class="note">Logo mark</span></div><div class="sw2"><input type="color" id="ik_logoText" value="#ffffff"><span class="note">Logo text</span></div></div>
+  <div class="row4" style="margin-top:6px"><div class="sw2"><input type="color" id="ik_text" value="#ffffff"><span class="note">Text</span></div><div class="sw2"><input type="color" id="ik_accent" value="#55bfe6"><span class="note">Accent</span></div><div class="sw2"><input type="color" id="ik_mark" value="#55bfe6"><span class="note">Logo mark</span></div><div class="sw2"><input type="color" id="ik_logoText" value="#ffffff"><span class="note">Logo text</span></div></div>
 
   <h2>7 · Shop Info <span style="text-transform:none;letter-spacing:0;color:#8a8d99;font-weight:400">(remembered)</span></h2>
   <div class="row"><div><label>Website</label><input type="text" id="web" placeholder="www.example.com"></div><div><label>Phone</label><input type="text" id="phone" placeholder="(555) 555-5555"></div></div>
@@ -91,16 +91,16 @@
 <script src="../shared/pureit-shell.js"></script>
 <script>
 'use strict';
-var VERSION = 'v2.4.0 · Dec 13, 2026, 5:59 PM EST';
+var VERSION = 'v2.5.0 · Dec 13, 2026, 6:11 PM EST';
 var $ = function (id) { return document.getElementById(id); };
 $('ver').textContent = VERSION;
 
 // ---------- state ----------
 var S = {
-  layoutFeed: 'poster', layoutStory: 'hero', theme: 'flat', safe: 'tight', brandScale: 1, autoInk: true, inkM: { text: '#ffffff', accent: '#ff6a2b', mark: '#f47321', logoText: '#ffffff' }, _inkAuto: null, eyebrow: 'NEW RELEASE', date: '', desc: '',
+  layoutFeed: 'poster', layoutStory: 'hero', theme: 'flat', safe: 'tight', brandScale: 1, autoInk: true, inkM: { text: '#ffffff', accent: '#55bfe6', mark: '#55bfe6', logoText: '#ffffff' }, _inkAuto: null, eyebrow: 'NEW RELEASE', date: '', desc: '',
   balls: [], promoLib: [],
   shop: { web: 'www.PureItBowling.com', phone: '(717) 679-8225', addr: '114D East Main Street Ephrata, PA 17522', logoData: null, logoMode: 'orig' },
-  colorMode: 'auto', c1: '#ff6a2b', c2: '#7a5cff'
+  colorMode: 'auto', c1: '#55bfe6', c2: '#7a5cff'
 };
 var INK = { text: [255, 255, 255], accent: [255, 106, 43], mark: [244, 115, 33], logoText: [255, 255, 255] };
 function T(a) { return 'rgba(' + INK.text[0] + ',' + INK.text[1] + ',' + INK.text[2] + ',' + a + ')'; }
@@ -362,9 +362,9 @@ function sampleAvg(x, l, t, w, h) { l = Math.max(0, l | 0); t = Math.max(0, t | 
 function pickC(list, bgs, min) { for (var i = 0; i < list.length; i++) { var ok = true; for (var j = 0; j < bgs.length; j++) if (contrast(list[i], bgs[j]) < min) { ok = false; break; } if (ok) return list[i]; } return null; }
 function computeInk(x, c) {
   var P = c.P, hdr = sampleAvg(x, c.M, c.topPad, c.innerW, c.headerH), ft = sampleAvg(x, c.M, c.footTop, c.innerW, c.fh), body = sampleAvg(x, c.M, c.zoneBottom - 280, c.innerW, 280), lg = sampleAvg(x, c.M, c.footTop + 10, 220, c.fh - 10);
-  var white = [255, 255, 255], black = [14, 14, 14], brand = [244, 115, 33];
+  var white = [255, 255, 255], black = [14, 14, 14], brand = [85, 191, 230];   // Pure It blue #55BFE6 (v2.5.0; was orange)
   var text = pickC([white, [236, 236, 240], black], [body, ft, hdr], 7) || (lum(body) < 0.35 ? white : black);
-  var accent = pickC([P.c1, P.c2, brand], [hdr, body, ft], 5) || ensureContrast(P.c1, body, 5);
+  var accent = pickC([brand, P.c1, P.c2], [hdr, body, ft], 5) || ensureContrast(brand, body, 5);   // v2.5.0: Pure It blue is the default accent; ball colors are the backup
   var mark = pickC([brand, P.c1, P.c2, accent, text], [lg], 3.5) || text;
   var logoText = pickC([text, white, black], [lg], 7) || text;
   return { text: text, accent: accent, mark: mark, logoText: logoText };
