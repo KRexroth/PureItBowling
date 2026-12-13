@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- STARTER FILE for a new Pure It image tool. Copy this folder to <ToolName>/index.html, then:
+     1. Set the <title>, the <h1>, the version line and PIT.initToolsMenu({ current: '<ToolName>/' }).
+     2. Replace the sample sections and drawPost() with the tool's own fields and drawing.
+     3. Add the tool to the top-level Tools Menu (index.html) as one <a> in .menu.
+     Leave the header, panel, download bar and preview markup alone: their look comes from
+     ../shared/pureit-shell.css and ../shared/pureit-shell.js. Rules: _template/TOOL-STANDARDS.md. -->
+<title>Pure It Bowling - New Tool</title>
+<link rel="stylesheet" href="../shared/pureit-shell.css">
+<style>
+  /* Tool-specific styles only. Use the --pit-* colors from the shared shell. */
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Pure It Bowling - New Tool</h1>
+  <div class="tool-version">v1.0.0 · Dec 13, 2026, 5:54 PM EST</div>
+  <nav class="toolsNav" id="toolsNav"><button type="button" id="toolsBtn" aria-haspopup="true" aria-expanded="false">Pure It Tools<span class="car">▾</span></button><div class="toolsMenu" id="toolsMenu" role="menu"></div></nav>
+</header>
+<div class="wrap">
+<aside class="pit-panel" id="controls">
+  <div class="dlbar">
+    <button type="button" class="pri" id="dlBoth">Download Both</button>
+    <button type="button" id="dlFeed">Feed</button>
+    <button type="button" id="dlStory">Story</button>
+  </div>
+
+  <h2 class="pit-sec collapsible">Content</h2>
+  <div class="pit-secbody">
+    <label class="pit-label" for="headline">Headline</label>
+    <input type="text" id="headline" value="Sample Headline">
+    <div class="pit-row">
+      <div><label class="pit-label" for="subline">Sub Line</label><input type="text" id="subline" value="Sample Sub Line"></div>
+      <div><label class="pit-label" for="eventDate">Date</label><input type="date" id="eventDate"></div>
+    </div>
+    <label class="pit-label" for="details">Details</label>
+    <textarea id="details" placeholder="Optional details"></textarea>
+  </div>
+
+  <h2 class="pit-sec collapsible">Look</h2>
+  <div class="pit-secbody">
+    <label class="pit-label">Theme</label>
+    <div class="pit-seg" id="themeSeg"><button type="button" data-v="dark" class="on">Dark</button><button type="button" data-v="light">Light</button></div>
+    <div class="pit-box" style="margin-top:12px;display:flex;align-items:center;gap:10px">
+      <label class="pit-toggle"><input type="checkbox" id="showShop" checked><span></span></label>
+      <span style="font-size:13px;color:#ddd">Show Shop Info</span>
+    </div>
+    <div class="pit-note">Every field updates the preview as you type.</div>
+  </div>
+</aside>
+<main id="previewArea">
+  <div class="pv"><div class="cap">Feed · 1080 × 1350</div><canvas id="feed" width="1080" height="1350"></canvas></div>
+  <div class="pv"><div class="cap">Story · 1080 × 1920</div><canvas id="story" width="1080" height="1920"></canvas></div>
+</main>
+</div>
+
+<script src="../shared/pureit-shell.js"></script>
+<script>
+'use strict';
+var $ = function (id) { return document.getElementById(id); };
+var theme = 'dark';
+
+// ---------- Drawing (replace with the tool's own design) ----------
+function drawPost(canvas) {
+  var ctx = canvas.getContext('2d'), W = canvas.width, H = canvas.height, light = theme === 'light';
+  ctx.fillStyle = light ? '#f4f4f6' : '#121317'; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#f58220'; ctx.fillRect(0, 0, W, 14);
+  ctx.textAlign = 'center'; ctx.fillStyle = light ? '#111' : '#fff';
+  ctx.font = '900 96px "Segoe UI", Arial, sans-serif'; ctx.fillText($('headline').value.toUpperCase(), W / 2, H * 0.42);
+  ctx.fillStyle = '#f58220'; ctx.font = '700 48px "Segoe UI", Arial, sans-serif'; ctx.fillText($('subline').value, W / 2, H * 0.42 + 80);
+  if ($('showShop').checked) {
+    ctx.fillStyle = light ? '#333' : '#c9cad1'; ctx.font = '600 32px "Segoe UI", Arial, sans-serif';
+    ctx.fillText(PIT.SHOP.website + '  -  ' + PIT.SHOP.phone, W / 2, H - 110);
+    ctx.fillText(PIT.SHOP.address, W / 2, H - 64);
+  }
+}
+
+// ---------- Live preview ----------
+var renderTimer;
+function renderPreviews() { drawPost($('feed')); drawPost($('story')); }
+function scheduleRender() { clearTimeout(renderTimer); renderTimer = setTimeout(renderPreviews, 90); }
+function sizePreviews() { PIT.fitPreviews($('previewArea'), [$('feed'), $('story')]); }
+$('controls').addEventListener('input', scheduleRender);
+$('controls').addEventListener('change', scheduleRender);
+
+// Theme buttons
+Array.prototype.forEach.call($('themeSeg').querySelectorAll('button'), function (b) {
+  b.addEventListener('click', function () {
+    theme = b.dataset.v;
+    Array.prototype.forEach.call($('themeSeg').querySelectorAll('button'), function (x) { x.classList.toggle('on', x === b); });
+    scheduleRender();
+  });
+});
+
+// Collapsible sections
+Array.prototype.forEach.call(document.querySelectorAll('.pit-sec.collapsible'), function (h) {
+  h.addEventListener('click', function () { h.classList.toggle('shut'); h.nextElementSibling.classList.toggle('shut'); });
+});
+
+// Downloads always save a fresh render
+$('dlFeed').onclick = function () { renderPreviews(); PIT.saveCanvas($('feed'), PIT.SIZES.feed.name); };
+$('dlStory').onclick = function () { renderPreviews(); PIT.saveCanvas($('story'), PIT.SIZES.story.name); };
+$('dlBoth').onclick = function () { renderPreviews(); PIT.saveCanvas($('feed'), PIT.SIZES.feed.name); setTimeout(function () { PIT.saveCanvas($('story'), PIT.SIZES.story.name); }, 300); };
+
+PIT.initToolsMenu({ current: '_template/' });
+window.addEventListener('resize', sizePreviews);
+sizePreviews();
+renderPreviews();
+</script>
+</body>
+</html>
