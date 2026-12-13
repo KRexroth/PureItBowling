@@ -12,7 +12,7 @@
   #ver { font-size: 12px; color: #f58220; font-weight: 700; letter-spacing: .03em; }
   .wrap { display: flex; align-items: flex-start; gap: 0; min-height: calc(100vh - 49px); }
   aside { width: 470px; flex: none; padding: 16px; background: #1b1c21; border-right: 1px solid #2a2c33; overflow-y: auto; height: calc(100vh - 49px); position: sticky; top: 0; }
-  main { flex: 1; padding: 20px; display: flex; gap: 28px; justify-content: center; flex-wrap: wrap; align-items: flex-start; }
+  main { flex: 1; min-width: 0; padding: 20px; display: flex; gap: 28px; justify-content: center; flex-wrap: wrap; align-items: flex-start; }
   h2 { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #f58220; margin: 18px 0 8px; }
   h2:first-child { margin-top: 0; }
   h2.sec { cursor: pointer; user-select: none; display: flex; align-items: center; gap: 6px; padding: 6px 0; border-bottom: 1px solid #2a2c33; margin: 10px 0 8px; }
@@ -96,7 +96,7 @@
 
 <script>
 'use strict';
-var VERSION = 'v2.0.2 · Dec 13, 2026, 3:45 PM EST';
+var VERSION = 'v2.1 · Dec 13, 2026, 4:25 PM EST';
 var $ = function (id) { return document.getElementById(id); };
 $('ver').textContent = VERSION;
 
@@ -754,6 +754,17 @@ $('dlBoth').addEventListener('click', function () { dl($('feed'), baseName() + '
     h.classList.add('sec'); if (!open[n]) { h.classList.add('shut'); body.classList.add('shut'); }
     h.addEventListener('click', function () { var sh = h.classList.toggle('shut'); body.classList.toggle('shut', sh); open[n] = sh ? 0 : 1; try { localStorage.setItem('pibSecs2', JSON.stringify(open)); } catch (e) {} });
   }); })();
+// Preview size: same approach as the Image Frame tool. Both previews share one height, as tall as the window allows, side by side.
+function sizePreviews() {
+  var area = document.querySelector('main'), f = $('feed'), st = $('story'); if (!area || !f || !st) return;
+  var gap = 28, pad = 40, capH = 26, top = area.getBoundingClientRect().top + window.scrollY;
+  var availW = area.clientWidth - pad, availH = window.innerHeight - top - pad - capH;
+  var h = Math.max(240, Math.min(availH, (availW - gap) / (0.8 + 0.5625)));
+  f.style.height = Math.round(h) + 'px'; f.style.width = Math.round(h * 0.8) + 'px';
+  st.style.height = Math.round(h) + 'px'; st.style.width = Math.round(h * 0.5625) + 'px';
+}
+window.addEventListener('resize', sizePreviews);
+sizePreviews();
 S.balls.push(newBall()); renderBalls(); loadBrandLib(); loadPromos(); renderPromos(); loadShop(); updLogoNote(); redraw();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(redraw);
 </script>
