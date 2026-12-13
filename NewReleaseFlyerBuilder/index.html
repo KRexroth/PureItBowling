@@ -110,7 +110,7 @@
 
 <script>
 'use strict';
-var VERSION = 'v2.2.1 · Dec 13, 2026, 5:42 PM EST';
+var VERSION = 'v2.2.2 · Dec 13, 2026, 5:44 PM EST';
 var $ = function (id) { return document.getElementById(id); };
 $('ver').textContent = VERSION;
 
@@ -618,7 +618,7 @@ function palette(balls) {
 var redrawT = null;
 function redraw() { clearTimeout(redrawT); redrawT = setTimeout(function () {
   var a = render($('feed'), 'feed'), b = render($('story'), 'story'), msgs = [];
-  [a, b].forEach(function (i) { if (i.px) msgs.push(i.fmt + ' text ' + i.px + 'px' + (i.trimmed ? ' (TRIMMED — shorten text)' : '')); });
+  [a, b].forEach(function (i) { if (i.px) msgs.push(i.fmt + ' text ' + i.px + 'px' + (i.trimmed ? ' (TRIMMED - shorten text)' : '')); });
   $('fitNote').innerHTML = msgs.join(' · ').replace(/\(TRIMMED[^)]*\)/g, '<span class="warn">$&</span>');
   if (lastPal && S.colorMode === 'auto') { $('c1').value = rgb2hex(lastPal.c1); $('c2').value = rgb2hex(lastPal.c2); }
   if (S.autoInk) setInkUI();
@@ -632,7 +632,7 @@ function loadBrandImg(L, cb) {
   function tryUrl(u, next) { var im = new Image(); im.crossOrigin = 'anonymous'; im.onload = function () { cb(im); }; im.onerror = function () { if (next) next(); else { BRAND_WARN = true; setBrandMsg('couldn’t load ' + L.name + ' (' + u + ')'); } }; im.src = u; }
   if (L.img) { cb(L.img); return; } tryUrl(L.rel, function () { tryUrl(L.raw, null); });
 }
-function brandOptions(sel) { return '<option value="">— none —</option>' + (BRAND_LIB || []).map(function (l) { return '<option value="' + esc(l.file) + '"' + (sel === l.file ? ' selected' : '') + '>' + esc(l.name) + '</option>'; }).join(''); }
+function brandOptions(sel) { return '<option value="">- none -</option>' + (BRAND_LIB || []).map(function (l) { return '<option value="' + esc(l.file) + '"' + (sel === l.file ? ' selected' : '') + '>' + esc(l.name) + '</option>'; }).join(''); }
 function setBrandMsg(t) { BRAND_MSG = t; Array.prototype.forEach.call(document.querySelectorAll('.brandMsg'), function (e) { e.textContent = t; e.className = 'brandMsg' + (BRAND_WARN ? ' warn' : ''); }); }
 function fillBrandSelects() { Array.prototype.forEach.call(document.querySelectorAll('select[data-f=brandLib]'), function (s) { var b = S.balls[+s.dataset.i]; s.innerHTML = brandOptions(b && b.brandLib); }); setBrandMsg(BRAND_MSG); }
 function fetchT(url, ms) {
