@@ -1,12 +1,13 @@
 /* Pure It Bowling Tools - Shared Shell CSS
-   Shell v1.0.0 (Dec 13, 2026). Used by every Pure It image tool:
+   Shell v1.1.0 (Dec 13, 2026). Used by every Pure It image tool:
    header bar, version line, Pure It Tools dropdown, data panel, preview area,
    download bar, and opt-in "pit-" field classes for new tools.
    Change a value here and every tool picks it up. Rules: see TOOL-STANDARDS.md.
-   No em dashes anywhere in the tools: use a regular hyphen. */
+   No em dashes anywhere in the tools: use a regular hyphen.
+   The accent color lives in pureit-colors.css (imported here). */
+@import url('pureit-colors.css');
 
 :root {
-  --pit-orange: #f58220;      /* brand / UI orange (never follows a card theme color) */
   --pit-bg: #15161a;          /* page background behind the preview */
   --pit-head: #0e0f12;        /* header bar */
   --pit-panel: #1b1c21;       /* data panel */
@@ -43,7 +44,7 @@ header.top h1 {
 }
 .tool-version {
   font-size: 12px; font-weight: 700; letter-spacing: .03em;
-  color: var(--pit-orange); white-space: nowrap;
+  color: var(--pit-accent); white-space: nowrap;
 }
 
 /* ---------- Pure It Tools dropdown (header, right side) ---------- */
@@ -66,7 +67,7 @@ header.top h1 {
   padding: 8px 10px; border-radius: 6px; color: var(--pit-text); text-decoration: none; font-size: 13px;
 }
 .toolsMenu a:hover, .toolsMenu a:focus { background: var(--pit-line); outline: none; }
-.toolsMenu a.cur { color: var(--pit-orange); font-weight: 700; cursor: default; }
+.toolsMenu a.cur { color: var(--pit-accent); font-weight: 700; cursor: default; }
 .toolsMenu a.cur:hover { background: none; }
 .toolsMenu .tag { font-size: 11px; color: var(--pit-dim); font-weight: 600; }
 .toolsMenu hr { border: 0; border-top: 1px solid var(--pit-line); margin: 6px 4px; }
@@ -97,15 +98,15 @@ header.top h1 {
   padding: 7px 12px; font: inherit; font-size: 12px; cursor: pointer;
 }
 .dlbar button:hover { background: var(--pit-btn-hover); }
-.dlbar button.pri { flex: 1; background: var(--pit-orange); border-color: var(--pit-orange); color: #111; font-weight: 700; }
-.dlbar button.pri:hover { background: var(--pit-orange); }
+.dlbar button.pri { flex: 1; background: var(--pit-accent); border-color: var(--pit-accent); color: var(--pit-on-accent); font-weight: 700; }
+.dlbar button.pri:hover { background: var(--pit-accent); }
 
 /* ---------- Opt-in field classes for new tools (prefix pit-) ---------- */
 /* Section heading. Add .collapsible and wrap the fields in .pit-secbody to fold it. */
 .pit-sec {
   display: flex; align-items: center; gap: 6px; margin: 10px 0 8px; padding: 6px 0;
   border-bottom: 1px solid var(--pit-line); font-size: 11px; font-weight: 700;
-  letter-spacing: .12em; text-transform: uppercase; color: var(--pit-orange);
+  letter-spacing: .12em; text-transform: uppercase; color: var(--pit-accent);
 }
 .pit-sec.collapsible { cursor: pointer; user-select: none; }
 .pit-sec.collapsible::before { content: '\25BE'; font-size: 12px; color: var(--pit-dim); width: 12px; }
@@ -119,7 +120,7 @@ header.top h1 {
   width: 100%; min-width: 0; background: var(--pit-field); color: #eee; border: 1px solid var(--pit-line2);
   border-radius: 6px; padding: 7px 9px; font: inherit; font-size: 13px;
 }
-.pit-panel input:focus, .pit-panel select:focus, .pit-panel textarea:focus { outline: none; border-color: var(--pit-orange); }
+.pit-panel input:focus, .pit-panel select:focus, .pit-panel textarea:focus { outline: none; border-color: var(--pit-accent); }
 .pit-panel input[type=date] { color-scheme: dark; }
 .pit-panel textarea { min-height: 90px; resize: vertical; }
 .pit-panel input[type=range] { width: 100%; }
@@ -138,19 +139,19 @@ header.top h1 {
   padding: 7px 12px; font: inherit; font-size: 12px; cursor: pointer;
 }
 .pit-btn:hover { background: var(--pit-btn-hover); }
-.pit-btn.pri { background: var(--pit-orange); border-color: var(--pit-orange); color: #111; font-weight: 700; }
+.pit-btn.pri { background: var(--pit-accent); border-color: var(--pit-accent); color: var(--pit-on-accent); font-weight: 700; }
 
 /* Segmented choice (e.g. Dark / Light) */
 .pit-seg { display: flex; gap: 6px; }
 .pit-seg button { flex: 1; background: var(--pit-btn); color: #eee; border: 1px solid var(--pit-btn-line); border-radius: 6px; padding: 7px 12px; font: inherit; font-size: 12px; cursor: pointer; }
-.pit-seg button.on { background: var(--pit-orange); border-color: var(--pit-orange); color: #111; font-weight: 700; }
+.pit-seg button.on { background: var(--pit-accent); border-color: var(--pit-accent); color: var(--pit-on-accent); font-weight: 700; }
 
 /* On/off switch: <label class="pit-toggle"><input type="checkbox"><span></span></label> */
 .pit-toggle { position: relative; display: inline-block; width: 36px; height: 20px; flex-shrink: 0; }
 .pit-toggle input { opacity: 0; width: 0; height: 0; }
 .pit-toggle span { position: absolute; cursor: pointer; inset: 0; background: var(--pit-btn-line); border-radius: 20px; transition: .25s; }
 .pit-toggle span::before { position: absolute; content: ""; height: 14px; width: 14px; left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: .25s; }
-.pit-toggle input:checked + span { background: var(--pit-orange); }
+.pit-toggle input:checked + span { background: var(--pit-accent); }
 .pit-toggle input:checked + span::before { transform: translateX(16px); }
 
 /* ---------- Narrow windows (rare): stack the panel above the preview ---------- */
