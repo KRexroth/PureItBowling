@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pure It Bowling - Card Generator</title>
+<title>Image Frame Builder</title>
 <link rel="stylesheet" href="../shared/pureit-shell.css">
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@500;700&family=Anton&family=Inter:wght@300;400;500;600;700;800&family=Bowlby+One&family=Courier+Prime:wght@400;700&family=Space+Grotesk:wght@400;500;700&family=Share+Tech+Mono&display=swap');
   *{box-sizing:border-box;margin:0;padding:0;}
-  :root{--ui:var(--pit-accent);--accent:#F07020;--bg:#15161a;--panel:#1b1c21;--panel2:#14151a;--line:#2a2c33;--line2:#33353d;--field:#101115;--text:#e8e8ec;--muted:#aab;--dim:#8a8d99;}
+  :root{--ui:var(--pit-accent);--accent:#55BFE6;--bg:#15161a;--panel:#1b1c21;--panel2:#14151a;--line:#2a2c33;--line2:#33353d;--field:#101115;--text:#e8e8ec;--muted:#aab;--dim:#8a8d99;}
   /* Header bar, version line, Pure It Tools dropdown, panel/preview layout, preview captions and
      download bar come from ../shared/pureit-shell.css (shared by every Pure It tool). Do not copy them back here. */
 
@@ -51,7 +51,8 @@
   .setup-cell{min-width:0;}
   .fld-label{display:block;font-size:12px;color:var(--muted);margin:8px 0 3px;}
   .setup-toggle{height:32px;display:flex;align-items:center;}
-  .setup-cell .swatch-wrap{height:32px;}
+  .setup-cell .swatch-wrap{height:32px;gap:5px;flex-wrap:nowrap;}
+  .setup-cell .swatch,.setup-cell .swatch-custom{width:18px;height:18px;}   /* 9 colors + custom fit on one row */
   .fsp-wrap{position:relative;}
   .fsp-trigger{display:flex;align-items:center;gap:8px;height:34px;border:1px solid var(--line2);border-radius:6px;padding:0 10px 0 7px;font:inherit;font-size:13px;background:var(--field);color:#eee;cursor:pointer;width:100%;}
   .fsp-trigger:hover{border-color:#4a4d57;}
@@ -121,8 +122,8 @@
 </head>
 <body>
 <header class="top">
-  <h1 class="page-title">Pure It Bowling - Card Generator</h1>
-  <div class="tool-version">v2.15.0 · Dec 13, 2026, 5:59 PM EST</div>
+  <h1 class="page-title">Image Frame Builder</h1>
+  <div class="tool-version">v2.16.0 · Dec 13, 2026, 6:11 PM EST</div>
   <nav class="toolsNav" id="toolsNav"><button type="button" id="toolsBtn" aria-haspopup="true" aria-expanded="false">Pure It Tools<span class="car">▾</span></button><div class="toolsMenu" id="toolsMenu" role="menu"></div></nav>
 </header>
 <div class="wrap">
@@ -222,7 +223,8 @@
   <div class="setup-cell">
     <label class="fld-label">Theme</label>
     <div class="swatch-wrap" id="swatchWrap">
-      <div class="swatch active" data-color="#F07020" style="background:#F07020;" title="Orange" onclick="setTheme(this)"></div>
+      <div class="swatch active" data-color="#55BFE6" style="background:#55BFE6;" title="Pure It Blue" onclick="setTheme(this)"></div>
+      <div class="swatch" data-color="#F07020" style="background:#F07020;" title="Orange" onclick="setTheme(this)"></div>
       <div class="swatch" data-color="#E02020" style="background:#E02020;" title="Red" onclick="setTheme(this)"></div>
       <div class="swatch" data-color="#1A7FD4" style="background:#1A7FD4;" title="Blue" onclick="setTheme(this)"></div>
       <div class="swatch" data-color="#18A050" style="background:#18A050;" title="Green" onclick="setTheme(this)"></div>
@@ -230,7 +232,7 @@
       <div class="swatch" data-color="#D4A010" style="background:#D4A010;" title="Gold" onclick="setTheme(this)"></div>
       <div class="swatch" data-color="#888888" style="background:#888888;" title="Gray" onclick="setTheme(this)"></div>
       <div class="swatch-custom" id="customSwatch" title="Custom color" style="background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red);">
-        <input type="color" id="customColorPicker" value="#F07020" oninput="setCustomTheme(this.value)" onchange="setCustomTheme(this.value)">
+        <input type="color" id="customColorPicker" value="#55BFE6" oninput="setCustomTheme(this.value)" onchange="setCustomTheme(this.value)">
       </div>
     </div>
   </div>
@@ -518,7 +520,7 @@ function handleUpload(e) {
 function val(id, fallback) { return document.getElementById(id).value || fallback; }
 function rawVal(id) { return document.getElementById(id).value.trim(); }
 
-let accentColor = '#F07020';
+let accentColor = '#55BFE6';
 
 function setTheme(el) {
   accentColor = el.dataset.color;
