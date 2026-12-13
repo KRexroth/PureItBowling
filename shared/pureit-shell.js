@@ -1,5 +1,5 @@
 /* Pure It Bowling Tools - Shared Shell JS
-   Shell v1.0.0 (Dec 13, 2026). Load with <script src="../shared/pureit-shell.js"></script>
+   Shell v1.1.0 (Dec 13, 2026). Load with <script src="../shared/pureit-shell.js"></script>
    before the tool's own script. Provides:
      PIT.initToolsMenu({ current: 'MyTool/', onOpen: fn })  - the Pure It Tools dropdown
      PIT.fitPreviews(area, [canvas, canvas, ...])           - one shared preview height
@@ -7,7 +7,7 @@
    so adding a tool there adds it to every tool's dropdown. */
 (function () {
   'use strict';
-  var SHELL_VERSION = '1.0.0';
+  var SHELL_VERSION = '1.1.0';
   var TOOLS_HOME = 'https://krexroth.github.io/PureItBowling/';
   // Used when the menu page can't be read (offline, or opened as a local file).
   var TOOLS_FALLBACK = [['Image Frame', 'ImageFrame/'], ['New Release Builder', 'NewReleaseFlyerBuilder/'], ['New Release Builder (Original)', 'NewReleaseFlyerBuilderOriginal/']];
