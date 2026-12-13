@@ -123,7 +123,7 @@
 <body>
 <header class="top">
   <h1 class="page-title">Image Frame Builder</h1>
-  <div class="tool-version">v2.16.0 · Dec 13, 2026, 6:11 PM EST</div>
+  <div class="tool-version">v2.17.0 · Dec 13, 2026, 6:24 PM EST</div>
   <nav class="toolsNav" id="toolsNav"><button type="button" id="toolsBtn" aria-haspopup="true" aria-expanded="false">Pure It Tools<span class="car">▾</span></button><div class="toolsMenu" id="toolsMenu" role="menu"></div></nav>
 </header>
 <div class="wrap">
@@ -467,28 +467,43 @@ function getSampleScoreImg() {
   return (sampleScoreImg.complete && sampleScoreImg.naturalWidth > 0) ? sampleScoreImg : null;
 }
 const logoImg = new Image();
-// (Light) styles need the logo with dark "PURE IT" lettering: recolor the white pixels to near-black,
-// leaving the orange mark untouched.
-let logoDarkCanvas = null;
-function buildDarkLogo() {
+// Card logo colors (v2.17.0): the logo's orange parts (the P and "BOWLING") are redrawn in the selected
+// Theme color, and for (Light) styles the white "PURE IT" lettering becomes near-black. Each pixel is
+// placed on the logo's own orange-to-white blend and moved to the same spot on accent-to-lettering, so
+// the soft edges stay smooth. Layout, font and proportions never change. Cached per color + version.
+const LOGO_ORANGE = [243, 113, 33];
+let logoCache = {};
+function hexToRgbArr(h) {
+  h = String(h || '').replace('#', '');
+  if (h.length === 3) h = h.split('').map(ch => ch + ch).join('');
+  const n = parseInt(h, 16);
+  return isNaN(n) ? LOGO_ORANGE : [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+function buildThemedLogo(accent, light) {
   try {
     const c = document.createElement('canvas');
     c.width = logoImg.naturalWidth; c.height = logoImg.naturalHeight;
     const x = c.getContext('2d');
     x.drawImage(logoImg, 0, 0);
     const d = x.getImageData(0, 0, c.width, c.height), px = d.data;
+    const A = hexToRgbArr(accent), L = light ? [17, 17, 17] : [255, 255, 255];
     for (let i = 0; i < px.length; i += 4) {
-      const w = Math.max(0, Math.min(1, (Math.min(px[i], px[i + 1], px[i + 2]) - 60) / 195));
-      px[i] = px[i] * (1 - w) + 17 * w; px[i + 1] = px[i + 1] * (1 - w) + 17 * w; px[i + 2] = px[i + 2] * (1 - w) + 17 * w;
+      if (px[i + 3] <= 10) continue;   // nearly invisible edge specks stay as they are
+      const t = Math.max(0, Math.min(1, (px[i + 2] - LOGO_ORANGE[2]) / (255 - LOGO_ORANGE[2])));   // 0 = orange, 1 = white
+      px[i] = A[0] * (1 - t) + L[0] * t; px[i + 1] = A[1] * (1 - t) + L[1] * t; px[i + 2] = A[2] * (1 - t) + L[2] * t;
     }
     x.putImageData(d, 0, 0);
-    logoDarkCanvas = c;
-  } catch (e) { logoDarkCanvas = null; }
+    return c;
+  } catch (e) { return null; }
 }
 function logoFor(light) {
   if (!(logoImg.complete && logoImg.naturalWidth > 0)) return null;
-  if (light && !logoDarkCanvas) buildDarkLogo();
-  return light ? (logoDarkCanvas || logoImg) : logoImg;
+  const key = String(accentColor).toLowerCase() + (light ? '|light' : '|dark');
+  if (!logoCache[key]) {
+    if (Object.keys(logoCache).length > 24) logoCache = {};   // custom-color dragging makes many; keep it small
+    logoCache[key] = buildThemedLogo(accentColor, light) || logoImg;
+  }
+  return logoCache[key];
 }
 logoImg.addEventListener('load', () => { if (typeof scheduleRender === 'function') scheduleRender(); });
 logoImg.src = LOGO_SRC;
@@ -705,6 +720,7 @@ const CARD_FONT_SPECS = [
   "900 16px Anton", "16px 'Bowlby One'", "16px 'Courier Prime'", "16px 'Space Grotesk'",
   "16px 'Share Tech Mono'",
   "16px 'Barlow Condensed'", "16px 'Barlow'", "16px 'Inter'", "300 16px 'Inter'",
+ "500 16px 'Inter'", "700 16px 'Inter'",
 ];
 let fontsLoadedPromise = null;
 function ensureCardFontsLoaded() {
@@ -811,12 +827,36 @@ async function generateCard(opts = {}) {
     ctx.fillText(text, x, y);
   }
 
-  // Max width for the centered footer address so it keeps a clear gap from the website (left) and phone (right)
-  function footerAddrMaxW(padX, webFont, phoneFont) {
-    ctx.font = webFont;   const webW = ctx.measureText('www.PureItBowling.com').width;
-    ctx.font = phoneFont; const phoneW = ctx.measureText('(717) 679-8225').width;
-    const room = 2 * Math.min(W / 2 - padX - webW, (W - padX - phoneW) - W / 2) - 56;
-    return Math.max(120, Math.min(W * 0.4, room));
+  // Shop footer used by every style (v2.17.0, Kevin): website - address - phone in one font (Inter) at one
+  // size (24px), with equal margins at both ends and equal gaps between the three items. The website and
+  // phone share a color (the card theme color); the address uses the style's main text color.
+  const SHOP_INFO = (window.PIT && PIT.SHOP) ? PIT.SHOP
+    : { website: 'www.PureItBowling.com', phone: '(717) 679-8225', address: '114D East Main Street, Ephrata, PA 17522' };
+  // Theme colors are bright; on light backgrounds darken them so footer text stays legible.
+  function deepen(hex, f) {
+    const m = /^#?([0-9a-f]{6})$/i.exec(String(hex).trim());
+    if (!m) return hex;
+    const n = parseInt(m[1], 16), k = 1 - f;
+    const c = [n >> 16, (n >> 8) & 255, n & 255].map(v => Math.round(v * k));
+    return 'rgb(' + c.join(',') + ')';
+  }
+  function drawShopFooter(leftX, rightX, y, siteColor, addrColor) {
+    const items = [[SHOP_INFO.website, 700, siteColor], [SHOP_INFO.address, 500, addrColor], [SHOP_INFO.phone, 700, siteColor]];
+    let size = 24, widths, gap;
+    for (;;) {
+      widths = items.map(([t, w]) => { ctx.font = w + ' ' + size + 'px Inter, sans-serif'; return ctx.measureText(t).width; });
+      gap = (rightX - leftX - widths[0] - widths[1] - widths[2]) / 2;
+      if (gap >= 24 || size <= 14) break;   // safety only: 24px fits every style with room to spare
+      size -= 1;
+    }
+    ctx.textAlign = 'left';
+    let x = leftX;
+    items.forEach(([t, w, c], i) => {
+      ctx.font = w + ' ' + size + 'px Inter, sans-serif';
+      ctx.fillStyle = c;
+      ctx.fillText(t, x, y);
+      x += widths[i] + gap;
+    });
   }
 
   // Returns fontStr shrunk (by px) until text fits maxW - same rule as fitText, without drawing.
@@ -1188,19 +1228,8 @@ async function generateCard(opts = {}) {
   ctx.lineWidth = 3;
   ctx.beginPath(); ctx.moveTo(0, footY); ctx.lineTo(W, footY); ctx.stroke();
 
-  // Three info items spaced evenly across footer
-  const footItems = [
-    'www.PureItBowling.com',
-    '114D East Main Street  Ephrata, PA 17522',
-    '(717) 679-8225'
-  ];
-  const footSlotW = W / footItems.length;
-  ctx.fillStyle = FOOT_TXT;
-  ctx.textAlign = 'center';
-  footItems.forEach((txt, i) => {
-    const cx = i * footSlotW + footSlotW / 2;
-    fitText(txt, cx, footY + FOOT_H * 0.64, footSlotW - 16, "500 15px 'Barlow', sans-serif", 8);
-  });
+  // Website - address - phone, vertically centered in the footer bar
+  drawShopFooter(40, W - 40, footY + FOOT_H / 2 + 9, light ? deepen(ORANGE, 0.28) : ORANGE, TXT);
   } // end drawOriginalStyle
 
   function statFrac(s) {
@@ -1376,17 +1405,7 @@ async function generateCard(opts = {}) {
     }
 
     const footY = H - padBot - footerH + footerH * 0.64;
-    ctx.font = "800 22px Inter, sans-serif";
-    ctx.fillStyle = ORANGE;
-    ctx.textAlign = 'left';
-    ctx.fillText('www.PureItBowling.com', padX, footY);
-    ctx.font = "500 22px Inter, sans-serif";
-    ctx.fillStyle = MUTED;
-    ctx.textAlign = 'center';
-    fitText('114D East Main Street  Ephrata, PA 17522', W / 2, footY, footerAddrMaxW(padX, "800 22px Inter, sans-serif", "500 22px Inter, sans-serif"), "500 22px Inter, sans-serif", 10);
-    ctx.textAlign = 'right';
-    ctx.fillText('(717) 679-8225', W - padX, footY);
-    ctx.textAlign = 'left';
+    drawShopFooter(padX, W - padX, footY, light ? deepen(ORANGE, 0.28) : ORANGE, TEXT);
   }
 
   // ---------------------------------------------------------------
@@ -1413,8 +1432,9 @@ async function generateCard(opts = {}) {
     ctx.fillRect(cardX, cardY, cardW, headerH);
     if (!light) { ctx.fillStyle = ORANGE; ctx.fillRect(cardX, cardY + headerH - 3, cardW, 3); }
     const logoSize = 120;
-    if (logoImg.complete && logoImg.naturalWidth > 0) {
-      ctx.drawImage(logoImg, cardX + 32, cardY + (showTop ? 24 : (headerH - logoSize) / 2), logoSize, logoSize);
+    const ticketLogo = logoFor(false);   // header strip is dark in both versions, so white lettering
+    if (ticketLogo) {
+      ctx.drawImage(ticketLogo, cardX + 32, cardY + (showTop ? 24 : (headerH - logoSize) / 2), logoSize, logoSize);
     }
     ctx.save();
     ctx.font = "40px 'Bowlby One', sans-serif";
@@ -1587,15 +1607,7 @@ async function generateCard(opts = {}) {
     ctx.strokeStyle = INK;
     ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(cardX + midPadX, addrY - 18); ctx.lineTo(cardX + cardW - midPadX, addrY - 18); ctx.stroke();
-    ctx.font = "700 20px 'Courier Prime', 'Courier New', monospace";
-    ctx.fillStyle = INK;
-    ctx.textAlign = 'left';
-    ctx.fillText('www.PureItBowling.com', cardX + midPadX, addrY);
-    ctx.textAlign = 'center';
-    fitText('114D E Main St, Ephrata PA', cardX + cardW / 2, addrY, cardW * 0.4, "700 20px 'Courier Prime', 'Courier New', monospace", 9);
-    ctx.textAlign = 'right';
-    ctx.fillText('(717) 679-8225', cardX + cardW - midPadX, addrY);
-    ctx.textAlign = 'left';
+    drawShopFooter(cardX + midPadX, cardX + cardW - midPadX, addrY + 4, light ? deepen(ORANGE, 0.28) : ORANGE, INK);
 
     ctx.restore(); // clip
   }
@@ -1731,17 +1743,7 @@ async function generateCard(opts = {}) {
     }
 
     const footY = H - padBot - footerH + footerH * 0.64;
-    ctx.font = "700 22px 'Space Grotesk', sans-serif";
-    ctx.fillStyle = ORANGE;
-    ctx.textAlign = 'left';
-    ctx.fillText('www.PureItBowling.com', padX, footY);
-    ctx.fillStyle = MUTED;
-    ctx.font = "500 22px 'Space Grotesk', sans-serif";
-    ctx.textAlign = 'center';
-    fitText('114D East Main Street  Ephrata, PA 17522', W / 2, footY, footerAddrMaxW(padX, "700 22px 'Space Grotesk', sans-serif", "500 22px 'Space Grotesk', sans-serif"), "500 22px 'Space Grotesk', sans-serif", 10);
-    ctx.textAlign = 'right';
-    ctx.fillText('(717) 679-8225', W - padX, footY);
-    ctx.textAlign = 'left';
+    drawShopFooter(padX, W - padX, footY, light ? deepen(ORANGE, 0.28) : ORANGE, CREAM);
   }
 
   // ---------------------------------------------------------------
@@ -1851,17 +1853,7 @@ async function generateCard(opts = {}) {
     }
 
     const footY = H - padBot - footerH + footerH * 0.64;
-    ctx.font = "700 20px 'Share Tech Mono', monospace";
-    ctx.fillStyle = ORANGE;
-    ctx.textAlign = 'left';
-    ctx.fillText('www.PureItBowling.com', padX, footY);
-    ctx.font = "400 20px 'Share Tech Mono', monospace";
-    ctx.fillStyle = MUTED;
-    ctx.textAlign = 'center';
-    fitText('114D East Main Street  Ephrata, PA 17522', W / 2, footY, footerAddrMaxW(padX, "700 20px 'Share Tech Mono', monospace", "400 20px 'Share Tech Mono', monospace"), "400 20px 'Share Tech Mono', monospace", 10);
-    ctx.textAlign = 'right';
-    ctx.fillText('(717) 679-8225', W - padX, footY);
-    ctx.textAlign = 'left';
+    drawShopFooter(padX, W - padX, footY, light ? deepen(ORANGE, 0.28) : ORANGE, light ? '#1e2329' : '#e8ebee');
   }
 
   const frameStyleEl = document.getElementById('frameStyle');
