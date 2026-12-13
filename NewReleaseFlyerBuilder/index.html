@@ -4,27 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pure It Bowling - Release Post Builder</title>
+<link rel="stylesheet" href="../shared/pureit-shell.css">
 <style>
-  * { box-sizing: border-box; }
-  body { margin: 0; font-family: "Segoe UI", Tahoma, Arial, sans-serif; background: #15161a; color: #e8e8ec; }
-  header.top { display: flex; align-items: center; gap: 14px; padding: 12px 20px; background: #0e0f12; border-bottom: 1px solid #2a2c33; }
-  header.top h1 { margin: 0; font-size: 16px; letter-spacing: .08em; text-transform: uppercase; color: #fff; }
-  #ver { font-size: 12px; color: #f58220; font-weight: 700; letter-spacing: .03em; }
-  .toolsNav { position: relative; margin-left: auto; }
-  .toolsNav > button { padding: 5px 12px; font-weight: 600; letter-spacing: .03em; }
-  .toolsNav > button .car { display: inline-block; margin-left: 6px; font-size: 10px; transition: transform .15s; }
-  .toolsNav.open > button .car { transform: rotate(180deg); }
-  .toolsMenu { display: none; position: absolute; right: 0; top: calc(100% + 6px); min-width: 270px; background: #1b1c21; border: 1px solid #3b3e47; border-radius: 8px; box-shadow: 0 12px 30px rgba(0,0,0,.55); padding: 6px; z-index: 100; }
-  .toolsNav.open .toolsMenu { display: block; }
-  .toolsMenu a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 6px; color: #e8e8ec; text-decoration: none; font-size: 13px; }
-  .toolsMenu a:hover, .toolsMenu a:focus { background: #2a2c33; outline: none; }
-  .toolsMenu a.cur { color: #f58220; font-weight: 700; cursor: default; }
-  .toolsMenu a.cur:hover { background: none; }
-  .toolsMenu .tag { font-size: 11px; color: #8a8d99; font-weight: 600; }
-  .toolsMenu hr { border: 0; border-top: 1px solid #2a2c33; margin: 6px 4px; }
-  .wrap { display: flex; align-items: flex-start; gap: 0; min-height: calc(100vh - 49px); }
-  aside { width: 470px; flex: none; padding: 16px; background: #1b1c21; border-right: 1px solid #2a2c33; overflow-y: auto; height: calc(100vh - 49px); position: sticky; top: 0; }
-  main { flex: 1; min-width: 0; padding: 20px; display: flex; gap: 28px; justify-content: center; flex-wrap: wrap; align-items: flex-start; }
+  /* Header bar, version line, Pure It Tools dropdown, panel/preview layout, preview captions and
+     download bar come from ../shared/pureit-shell.css (shared by every Pure It tool). Do not copy them back here. */
   h2 { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #f58220; margin: 18px 0 8px; }
   h2:first-child { margin-top: 0; }
   h2.sec { cursor: pointer; user-select: none; display: flex; align-items: center; gap: 6px; padding: 6px 0; border-bottom: 1px solid #2a2c33; margin: 10px 0 8px; }
@@ -41,20 +24,17 @@
   button { background: #2a2c33; color: #eee; border: 1px solid #3b3e47; border-radius: 6px; padding: 7px 12px; font: inherit; font-size: 12px; cursor: pointer; }
   button:hover { background: #343741; } button.pri { background: #f58220; border-color: #f58220; color: #111; font-weight: 700; }
   button.x { padding: 2px 8px; }
-  .pv { text-align: center; } .pv .cap { font-size: 12px; color: #aab; margin-bottom: 6px; letter-spacing: .06em; text-transform: uppercase; }
-  .pv canvas { display: block; background: #000; border-radius: 6px; box-shadow: 0 8px 30px rgba(0,0,0,.5); }
   .note { font-size: 11px; color: #8a8d99; margin-top: 4px; }
   .warn { color: #ffb74d; }
   .seg { display: flex; gap: 6px; } .seg button { flex: 1; } .seg button.on { background: #f58220; color: #111; border-color: #f58220; font-weight: 700; }
   .sw { display: flex; align-items: center; gap: 8px; } .sw input[type=color] { width: 42px; height: 30px; padding: 0; border: 1px solid #33353d; border-radius: 6px; background: none; }
-  .dlbar { display: flex; gap: 8px; position: sticky; top: -16px; margin: -16px -16px 6px; padding: 10px 16px; background: #1b1c21; border-bottom: 1px solid #2a2c33; z-index: 5; } .dlbar .pri { flex: 1; }
   .row3 { display: flex; gap: 8px; } .row3 > * { flex: 1; min-width: 0; }
   .row4 { display: flex; gap: 8px; } .row4 > * { flex: 1; min-width: 0; }
   .sw2 { display: flex; flex-direction: column; align-items: center; gap: 3px; } .sw2 input[type=color] { width: 100%; height: 30px; padding: 0; border: 1px solid #33353d; border-radius: 6px; background: none; }
 </style>
 </head>
 <body>
-<header class="top"><h1>Pure It Bowling - Release Post Builder</h1><span id="ver"></span>
+<header class="top"><h1>Pure It Bowling - Release Post Builder</h1><div class="tool-version" id="ver"></div>
   <nav class="toolsNav" id="toolsNav"><button type="button" id="toolsBtn" aria-haspopup="true" aria-expanded="false">Pure It Tools<span class="car">▾</span></button><div class="toolsMenu" id="toolsMenu" role="menu"></div></nav>
 </header>
 <div class="wrap">
@@ -108,9 +88,10 @@
 </main>
 </div>
 
+<script src="../shared/pureit-shell.js"></script>
 <script>
 'use strict';
-var VERSION = 'v2.2.2 · Dec 13, 2026, 5:44 PM EST';
+var VERSION = 'v2.3.0 · Dec 13, 2026, 5:54 PM EST';
 var $ = function (id) { return document.getElementById(id); };
 $('ver').textContent = VERSION;
 
@@ -769,52 +750,11 @@ $('dlBoth').addEventListener('click', function () { dl($('feed'), baseName() + '
     h.addEventListener('click', function () { var sh = h.classList.toggle('shut'); body.classList.toggle('shut', sh); open[n] = sh ? 0 : 1; try { localStorage.setItem('pibSecs2', JSON.stringify(open)); } catch (e) {} });
   }); })();
 // ---------- Pure It Tools menu (header) ----------
-// Reads the tool list live from the main Pure It Tools menu, so new tools show up here automatically.
-// Falls back to a built-in list if the menu can't be read (offline, or opened as a local file).
-var TOOLS_HOME = 'https://krexroth.github.io/PureItBowling/';
-var TOOLS_FALLBACK = [['Image Frame', 'ImageFrame/'], ['New Release Builder', 'NewReleaseFlyerBuilder/'], ['New Release Builder (Original)', 'NewReleaseFlyerBuilderOriginal/']];
-function toolsBase() { return /github\.io$/.test(location.hostname) ? new URL('../', location.href).href : TOOLS_HOME; }
-function fillToolsMenu(list) {
-  var base = toolsBase(), m = $('toolsMenu'), cur = 'NewReleaseFlyerBuilder/';
-  m.innerHTML = '';
-  var home = document.createElement('a'); home.href = base; home.innerHTML = 'All Tools <span class="tag">Menu</span>'; home.setAttribute('role', 'menuitem'); m.appendChild(home);
-  m.appendChild(document.createElement('hr'));
-  list.forEach(function (t) {
-    var a = document.createElement('a'), path = t[1].replace(/^\.\//, ''); a.setAttribute('role', 'menuitem');
-    a.textContent = t[0];
-    if (path === cur) { a.className = 'cur'; a.removeAttribute('href'); a.setAttribute('aria-current', 'page'); var tg = document.createElement('span'); tg.className = 'tag'; tg.textContent = 'Current'; a.appendChild(tg); }
-    else a.href = new URL(path, base).href;
-    m.appendChild(a);
-  });
-}
-function loadToolsMenu() {
-  fillToolsMenu(TOOLS_FALLBACK);
-  try {
-    fetch(toolsBase() + 'index.html', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (html) {
-      var doc = new DOMParser().parseFromString(html, 'text/html'), list = [];
-      Array.prototype.forEach.call(doc.querySelectorAll('.menu a[href]'), function (a) { var n = a.querySelector('.tool-name'), name = (n ? n.textContent : a.textContent).trim(), href = a.getAttribute('href'); if (name && href && !/^(https?:|mailto:|tel:)/.test(href)) list.push([name, href]); });
-      if (list.length) fillToolsMenu(list);
-    }).catch(function () {});
-  } catch (e) {}
-}
-(function () {
-  var nav = $('toolsNav'), btn = $('toolsBtn');
-  function setOpen(o) { nav.classList.toggle('open', o); btn.setAttribute('aria-expanded', o ? 'true' : 'false'); }
-  btn.addEventListener('click', function (e) { e.stopPropagation(); setOpen(!nav.classList.contains('open')); });
-  document.addEventListener('click', function (e) { if (!nav.contains(e.target)) setOpen(false); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
-  loadToolsMenu();
-})();
+// Shared with every Pure It tool (../shared/pureit-shell.js). The list is read live from the main Tools Menu page.
+PIT.initToolsMenu({ current: 'NewReleaseFlyerBuilder/' });
 
-// Preview size: same approach as the Image Frame tool. Both previews share one height, as tall as the window allows, side by side.
-function sizePreviews() {
-  var area = document.querySelector('main'), f = $('feed'), st = $('story'); if (!area || !f || !st) return;
-  var gap = 28, pad = 40, capH = 26, top = area.getBoundingClientRect().top + window.scrollY;
-  var availW = area.clientWidth - pad, availH = window.innerHeight - top - pad - capH;
-  var h = Math.max(240, Math.min(availH, (availW - gap) / (0.8 + 0.5625)));
-  f.style.height = Math.round(h) + 'px'; f.style.width = Math.round(h * 0.8) + 'px';
-  st.style.height = Math.round(h) + 'px'; st.style.width = Math.round(h * 0.5625) + 'px';
-}
+// Preview size: shared with every Pure It tool (../shared/pureit-shell.js). Both previews share one height that fits the window.
+function sizePreviews() { PIT.fitPreviews(document.querySelector('main'), [$('feed'), $('story')]); }
 window.addEventListener('resize', sizePreviews);
 sizePreviews();
 S.balls.push(newBall()); renderBalls(); loadBrandLib(); loadPromos(); renderPromos(); loadShop(); updLogoNote(); redraw();
