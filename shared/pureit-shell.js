@@ -1,5 +1,5 @@
 /* Pure It Bowling Tools - Shared Shell JS
-   Shell v1.1.0 (Dec 13, 2026). Load with <script src="../shared/pureit-shell.js"></script>
+   Shell v1.2.0 (Dec 13, 2026). Load with <script src="../shared/pureit-shell.js"></script>
    before the tool's own script. Provides:
      PIT.initToolsMenu({ current: 'MyTool/', onOpen: fn })  - the Pure It Tools dropdown
      PIT.fitPreviews(area, [canvas, canvas, ...])           - one shared preview height
@@ -7,10 +7,30 @@
    so adding a tool there adds it to every tool's dropdown. */
 (function () {
   'use strict';
-  var SHELL_VERSION = '1.1.0';
+  var SHELL_VERSION = '1.2.0';
   var TOOLS_HOME = 'https://krexroth.github.io/PureItBowling/';
+  var SHELL_SRC = (document.currentScript && document.currentScript.src) || '';
+
+  // Favicon: the blue Pure It "P" (shared/pureit-favicon.png), added to every tool that loads this script.
+  // A tool that sets its own <link rel="icon"> keeps it.
+  function setFavicon() {
+    if (document.querySelector('link[rel~="icon"]')) return;
+    var l = document.createElement('link'); l.rel = 'icon'; l.type = 'image/png';
+    l.href = new URL('pureit-favicon.png', SHELL_SRC || location.href).href;
+    document.head.appendChild(l);
+  }
+  setFavicon();
+
+  // Small full Pure It logo at the far left of every tool's header; links to the Tools Menu.
+  function addHeaderLogo() {
+    var h = document.querySelector('header.top');
+    if (!h || h.querySelector('.pit-logo')) return;
+    var a = document.createElement('a'); a.className = 'pit-logo'; a.href = toolsBase(); a.title = 'All Pure It Tools';
+    var img = document.createElement('img'); img.alt = 'Pure It Bowling'; img.src = new URL('pureit-logo.png', SHELL_SRC || location.href).href;
+    a.appendChild(img); h.insertBefore(a, h.firstChild);
+  }
   // Used when the menu page can't be read (offline, or opened as a local file).
-  var TOOLS_FALLBACK = [['Image Frame', 'ImageFrame/'], ['New Release Builder', 'NewReleaseFlyerBuilder/'], ['New Release Builder (Original)', 'NewReleaseFlyerBuilderOriginal/']];
+  var TOOLS_FALLBACK = [['Image Frame Builder', 'ImageFrame/'], ['New Release Builder', 'NewReleaseFlyerBuilder/'], ['New Release Builder (Original)', 'NewReleaseFlyerBuilderOriginal/']];
 
   function toolsBase() { return /github\.io$/.test(location.hostname) ? new URL('../', location.href).href : TOOLS_HOME; }
 
@@ -86,6 +106,8 @@
     a.href = canvas.toDataURL('image/png');
     a.click();
   }
+
+  addHeaderLogo();
 
   window.PIT = { shellVersion: SHELL_VERSION, initToolsMenu: initToolsMenu, fitPreviews: fitPreviews, toolsBase: toolsBase, SHOP: SHOP, SIZES: SIZES, saveCanvas: saveCanvas };
 })();
