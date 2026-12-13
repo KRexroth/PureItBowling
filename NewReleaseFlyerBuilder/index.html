@@ -45,7 +45,7 @@
 <header class="top"><h1>Pure It Bowling — Release Post Builder</h1><span id="ver"></span></header>
 <div class="wrap">
 <aside>
-  <div class="dlbar"><button class="pri" id="dlBoth">Download both</button><button id="dlFeed">Feed</button><button id="dlStory">Story</button></div>
+  <div class="dlbar"><button class="pri" id="dlBoth">Download Both</button><button id="dlFeed">Feed</button><button id="dlStory">Story</button></div>
 
   <h2>1 · Headline</h2>
   <div class="row"><div><label>Eyebrow</label><input type="text" id="eyebrow" value="NEW RELEASE"></div><div><label>Release date <span style="color:#8a8d99">(shows as “RELEASES …”)</span></label><input type="text" id="date" placeholder="DEC 12"></div></div>
@@ -96,7 +96,7 @@
 
 <script>
 'use strict';
-var VERSION = 'v2.0 · Dec 13, 2026, 2:10 PM EST';
+var VERSION = 'v2.0.1 · Dec 13, 2026, 3:15 PM EST';
 var $ = function (id) { return document.getElementById(id); };
 $('ver').textContent = VERSION;
 
@@ -104,7 +104,7 @@ $('ver').textContent = VERSION;
 var S = {
   layoutFeed: 'poster', layoutStory: 'hero', theme: 'flat', safe: 'tight', brandScale: 1, autoInk: true, inkM: { text: '#ffffff', accent: '#ff6a2b', mark: '#f47321', logoText: '#ffffff' }, _inkAuto: null, eyebrow: 'NEW RELEASE', date: '', desc: '',
   balls: [], promoLib: [],
-  shop: { web: 'www.pureitbowling.com', phone: '(717) 679-8225', addr: '114 E Main St, Ephrata, PA 17522', logoData: null, logoMode: 'orig' },
+  shop: { web: 'www.pureitbowling.com', phone: '(717) 679-8225', addr: '114D East Main Street Ephrata, PA 17522', logoData: null, logoMode: 'orig' },
   colorMode: 'auto', c1: '#ff6a2b', c2: '#7a5cff'
 };
 var INK = { text: [255, 255, 255], accent: [255, 106, 43], mark: [244, 115, 33], logoText: [255, 255, 255] };
@@ -737,7 +737,8 @@ $('shopLogo').addEventListener('change', function (e) {
 });
 function setLogo(data) { if (!data) { shopLogoImg = null; return; } var im = new Image(); im.onload = function () { shopLogoImg = im; redraw(); }; im.src = data; }
 function saveShop() { try { localStorage.setItem('pibShop4', JSON.stringify(S.shop)); } catch (e) {} }
-function loadShop() { try { var s = JSON.parse(localStorage.getItem('pibShop4') || 'null') || {}, d = S.shop; ['web', 'phone', 'addr'].forEach(function (k) { if (s[k] && s[k].trim()) d[k] = s[k]; }); d.logoMode = (s.logoMode === 'white' || s.logoMode === 'accent') ? s.logoMode : 'orig'; d.logoData = s.logoData || null; $('web').value = d.web; $('phone').value = d.phone; $('addr').value = d.addr; $('shopLogoMode').value = d.logoMode; setLogo(d.logoData); } catch (e) { $('web').value = S.shop.web; $('phone').value = S.shop.phone; $('addr').value = S.shop.addr; } }
+function loadShop() { try { var s = JSON.parse(localStorage.getItem('pibShop4') || 'null') || {}, d = S.shop; if (s.addr && s.addr.trim() === '114 E Main St, Ephrata, PA 17522') s.addr = d.addr;   // v2.0.1: replace the old saved default address
+  ['web', 'phone', 'addr'].forEach(function (k) { if (s[k] && s[k].trim()) d[k] = s[k]; }); d.logoMode = (s.logoMode === 'white' || s.logoMode === 'accent') ? s.logoMode : 'orig'; d.logoData = s.logoData || null; $('web').value = d.web; $('phone').value = d.phone; $('addr').value = d.addr; $('shopLogoMode').value = d.logoMode; setLogo(d.logoData); } catch (e) { $('web').value = S.shop.web; $('phone').value = S.shop.phone; $('addr').value = S.shop.addr; } }
 
 function dl(canvas, name) { canvas.toBlob(function (b) { var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500); }, 'image/png'); }
 function baseName() { var n = (S.balls[0] && S.balls[0].name || 'post').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'post'; return n; }
