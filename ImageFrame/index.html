@@ -3,21 +3,36 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pure It Bowling — Card Generator</title>
+<title>Pure It Bowling - Card Generator</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@500;700&family=Anton&family=Inter:wght@300;400;500;600;700;800&family=Bowlby+One&family=Courier+Prime:wght@400;700&family=Space+Grotesk:wght@400;500;700&family=Share+Tech+Mono&display=swap');
   *{box-sizing:border-box;margin:0;padding:0;}
   :root{--ui:#f58220;--accent:#F07020;--bg:#15161a;--panel:#1b1c21;--panel2:#14151a;--line:#2a2c33;--line2:#33353d;--field:#101115;--text:#e8e8ec;--muted:#aab;--dim:#8a8d99;}
   html,body{height:100%;}
-  body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);overflow:hidden;}
+  body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);overflow:hidden;display:flex;flex-direction:column;height:100vh;}
 
   /* Header */
   header.top{display:flex;align-items:center;gap:14px;padding:12px 20px;background:#0e0f12;border-bottom:1px solid var(--line);}
   .page-title{margin:0;font-size:16px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;white-space:nowrap;}
   .tool-version{font-size:12px;font-weight:700;letter-spacing:.03em;color:var(--ui);white-space:nowrap;}
 
+  /* Pure It Tools menu (header) - same as the Release Post Builder */
+  .toolsNav { position: relative; margin-left: auto; }
+  .toolsNav > button { background: #2a2c33; color: #eee; border: 1px solid #3b3e47; border-radius: 6px; font: inherit; font-size: 12px; cursor: pointer; padding: 5px 12px; font-weight: 600; letter-spacing: .03em; }
+  .toolsNav > button:hover { background: #343741; }
+  .toolsNav > button .car { display: inline-block; margin-left: 6px; font-size: 10px; transition: transform .15s; }
+  .toolsNav.open > button .car { transform: rotate(180deg); }
+  .toolsMenu { display: none; position: absolute; right: 0; top: calc(100% + 6px); min-width: 270px; background: #1b1c21; border: 1px solid #3b3e47; border-radius: 8px; box-shadow: 0 12px 30px rgba(0,0,0,.55); padding: 6px; z-index: 100; }
+  .toolsNav.open .toolsMenu { display: block; }
+  .toolsMenu a { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 6px; color: #e8e8ec; text-decoration: none; font-size: 13px; }
+  .toolsMenu a:hover, .toolsMenu a:focus { background: #2a2c33; outline: none; }
+  .toolsMenu a.cur { color: #f58220; font-weight: 700; cursor: default; }
+  .toolsMenu a.cur:hover { background: none; }
+  .toolsMenu .tag { font-size: 11px; color: #8a8d99; font-weight: 600; }
+  .toolsMenu hr { border: 0; border-top: 1px solid #2a2c33; margin: 6px 4px; }
+
   /* Two-pane layout: controls left, live preview right */
-  .wrap{display:flex;align-items:stretch;height:calc(100vh - 45px);}
+  .wrap{display:flex;align-items:stretch;flex:1;min-height:0;}
   aside.controls{width:470px;flex:none;padding:16px;background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;}
   main.preview{flex:1;min-width:0;padding:20px;display:flex;gap:28px;justify-content:center;align-items:flex-start;overflow:auto;}
   .pv{text-align:center;flex:none;}
@@ -110,7 +125,7 @@
 
   /* Narrow windows (rare): stack controls above the preview */
   @media (max-width: 1000px) {
-    body{overflow:auto;}
+    body{overflow:auto;display:block;height:auto;}
     .wrap{flex-direction:column;height:auto;}
     aside.controls{width:auto;border-right:none;overflow:visible;}
     main.preview{flex-wrap:wrap;overflow:visible;}
@@ -145,8 +160,9 @@
 </head>
 <body>
 <header class="top">
-  <h1 class="page-title">Pure It Bowling — Card Generator</h1>
-  <div class="tool-version">v2.12.2 · Dec 13, 2026, 5:08 PM EST</div>
+  <h1 class="page-title">Pure It Bowling - Card Generator</h1>
+  <div class="tool-version">v2.13.0 · Dec 13, 2026, 5:41 PM EST</div>
+  <nav class="toolsNav" id="toolsNav"><button type="button" id="toolsBtn" aria-haspopup="true" aria-expanded="false">Pure It Tools<span class="car">▾</span></button><div class="toolsMenu" id="toolsMenu" role="menu"></div></nav>
 </header>
 <div class="wrap">
 <aside class="controls" id="controls">
@@ -622,6 +638,8 @@ function toggleFrameStyleFlyout(e) {
   const fly = document.getElementById('fspFlyout');
   const isOpen = fly.style.display === 'grid';
   if (isOpen) { fly.style.display = 'none'; return; }
+  const tn = document.getElementById('toolsNav');
+  if (tn && tn.classList.contains('open')) { tn.classList.remove('open'); document.getElementById('toolsBtn').setAttribute('aria-expanded', 'false'); }
   const trig = document.getElementById('fspTrigger').getBoundingClientRect();
   const aside = document.getElementById('controls').getBoundingClientRect();
   const stacked = window.innerWidth <= 1000;
@@ -1976,6 +1994,49 @@ updateMode();
 document.documentElement.style.setProperty('--accent', accentColor);
 sizePreviews();
 renderPreviews();
+
+// ---------- Pure It Tools menu (header) ----------
+// Same as the Release Post Builder: reads the tool list live from the main Pure It Tools menu,
+// so new tools show up here automatically. Falls back to a built-in list if the menu can't be read
+// (offline, or opened as a local file).
+var TOOLS_HOME = 'https://krexroth.github.io/PureItBowling/';
+var TOOLS_FALLBACK = [['Image Frame', 'ImageFrame/'], ['New Release Builder', 'NewReleaseFlyerBuilder/'], ['New Release Builder (Original)', 'NewReleaseFlyerBuilderOriginal/']];
+function toolsBase() { return /github\.io$/.test(location.hostname) ? new URL('../', location.href).href : TOOLS_HOME; }
+function fillToolsMenu(list) {
+  var base = toolsBase(), m = document.getElementById('toolsMenu'), cur = 'ImageFrame/';
+  m.innerHTML = '';
+  var home = document.createElement('a'); home.href = base; home.innerHTML = 'All Tools <span class="tag">Menu</span>'; home.setAttribute('role', 'menuitem'); m.appendChild(home);
+  m.appendChild(document.createElement('hr'));
+  list.forEach(function (t) {
+    var a = document.createElement('a'), path = t[1].replace(/^\.\//, ''); a.setAttribute('role', 'menuitem');
+    a.textContent = t[0];
+    if (path === cur) { a.className = 'cur'; a.removeAttribute('href'); a.setAttribute('aria-current', 'page'); var tg = document.createElement('span'); tg.className = 'tag'; tg.textContent = 'Current'; a.appendChild(tg); }
+    else a.href = new URL(path, base).href;
+    m.appendChild(a);
+  });
+}
+function loadToolsMenu() {
+  fillToolsMenu(TOOLS_FALLBACK);
+  try {
+    fetch(toolsBase() + 'index.html', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (html) {
+      var doc = new DOMParser().parseFromString(html, 'text/html'), list = [];
+      Array.prototype.forEach.call(doc.querySelectorAll('.menu a[href]'), function (a) { var n = a.querySelector('.tool-name'), name = (n ? n.textContent : a.textContent).trim(), href = a.getAttribute('href'); if (name && href && !/^(https?:|mailto:|tel:)/.test(href)) list.push([name, href]); });
+      if (list.length) fillToolsMenu(list);
+    }).catch(function () {});
+  } catch (e) {}
+}
+(function () {
+  var nav = document.getElementById('toolsNav'), btn = document.getElementById('toolsBtn');
+  function setOpen(o) { nav.classList.toggle('open', o); btn.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var fly = document.getElementById('fspFlyout'); if (fly) fly.style.display = 'none'; // only one dropdown open at a time
+    setOpen(!nav.classList.contains('open'));
+  });
+  document.addEventListener('click', function (e) { if (!nav.contains(e.target)) setOpen(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+  loadToolsMenu();
+})();
 </script>
 </body>
 </html>
