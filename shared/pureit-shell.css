@@ -1,5 +1,5 @@
 /* Pure It Bowling Tools - Shared Shell CSS
-   Shell v1.1.0 (Dec 13, 2026). Used by every Pure It image tool:
+   Shell v1.2.0 (Dec 13, 2026). Used by every Pure It image tool:
    header bar, version line, Pure It Tools dropdown, data panel, preview area,
    download bar, and opt-in "pit-" field classes for new tools.
    Change a value here and every tool picks it up. Rules: see TOOL-STANDARDS.md.
@@ -38,6 +38,9 @@ header.top {
   display: flex; align-items: center; gap: 14px; flex: none;
   padding: 12px 20px; background: var(--pit-head); border-bottom: 1px solid var(--pit-line);
 }
+/* Small full logo, far left (added by pureit-shell.js). Overlaps the header padding so the bar stays 52px. */
+header.top .pit-logo { display: block; flex: none; height: 44px; margin: -9px 0 -9px -6px; }
+header.top .pit-logo img { display: block; height: 44px; width: auto; }
 header.top h1 {
   margin: 0; font-size: 16px; font-weight: 700; letter-spacing: .08em;
   text-transform: uppercase; color: #fff; white-space: nowrap;
