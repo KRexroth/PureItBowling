@@ -2,13 +2,13 @@
 
 Repo: `KRexroth/PureItBowling` (GitHub Pages: https://krexroth.github.io/PureItBowling/).
 Local project folders: `D:\Claude Projects\Pure It Bowling\<Tool>` (one per tool) plus `shared`.
-Shared shell version: **1.0.0** (Dec 13, 2026).
+Shared shell version: **1.1.0** (Dec 13, 2026). UI accent color: **#55BFE6** (was orange #f58220 until 1.1.0).
 
 ## 1. The shared shell (one source for the look)
 Every image tool links two files, and does not copy their rules into itself:
 
 ```html
-<link rel="stylesheet" href="../shared/pureit-shell.css">   <!-- in <head>, before the tool's <style> -->
+<link rel="stylesheet" href="../shared/pureit-shell.css">   <!-- in <head>, before the tool's <style>; it imports pureit-colors.css -->
 <script src="../shared/pureit-shell.js"></script>           <!-- before the tool's own <script> -->
 ```
 
@@ -16,11 +16,17 @@ Every image tool links two files, and does not copy their rules into itself:
 data panel (width, padding, colors, scrolling), preview area and captions, sticky download bar,
 narrow-window stacking, and the opt-in `pit-` field classes. Colors are the `--pit-*` variables.
 
+`shared/pureit-colors.css` holds the UI accent: `--pit-accent` (#55BFE6), `--pit-accent-rgb` (85, 191, 230, for tints)
+and `--pit-on-accent` (#111, text on accent buttons). The shell imports it, and the Tools Menu page links it.
+Every accent-colored piece of UI in every tool (headings, version line, Download Both, toggles, focus borders,
+selected items) must use `var(--pit-accent)`, never a typed color, so one edit there recolors everything.
+Colors drawn into the images (card themes, post accents, the logo) are separate and set inside each tool.
+
 `shared/pureit-shell.js` gives `PIT.initToolsMenu({ current: '<ToolFolder>/', onOpen })`,
 `PIT.fitPreviews(area, [canvases])`, `PIT.saveCanvas(canvas, name)`, `PIT.SHOP`, `PIT.SIZES`.
 
 To change the look of every tool at once (header height, panel width, a color), edit the shared
-files, bump the shell version in both file headers and here, and check every tool (section 6).
+files (the accent color: `pureit-colors.css` only), bump the shell version in both file headers and here, and check every tool (section 6).
 GitHub Pages caches these files for about 10 minutes, so a change can take that long to show.
 A tool never edits or overrides shell rules for itself. If a tool truly needs something
 different, it gets added to the shell for everyone, or Kevin decides.
@@ -38,15 +44,15 @@ header.top > h1 + .tool-version + nav.toolsNav#toolsNav (#toolsBtn, #toolsMenu)
 |---|---|
 | Header Bar | 52px tall, padding 12px 20px, #0e0f12, 1px #2a2c33 bottom border |
 | Title | 16px, 700, .08em letter spacing, uppercase, white |
-| Version Line | 12px, 700, .03em, #f58220 |
+| Version Line | 12px, 700, .03em, accent |
 | Data Panel | 470px wide, 16px padding, #1b1c21, 1px #2a2c33 right border, scrolls on its own |
-| Download Bar | sticky top, padding 10px 16px; Download Both (orange, #111 text, fills the row) + one button per size |
-| Section Heading | 11px, 700, .12em, uppercase, #f58220, padding 6px 0, margin 10px 0 8px, bottom border #2a2c33 |
+| Download Bar | sticky top, padding 10px 16px; Download Both (accent, #111 text, fills the row) + one button per size |
+| Section Heading | 11px, 700, .12em, uppercase, accent, padding 6px 0, margin 10px 0 8px, bottom border #2a2c33 |
 | Labels | 12px #aab, 8px above / 3px below |
-| Fields | #101115, 1px #33353d, 6px radius, 7px 9px padding, 13px; orange border on focus |
+| Fields | #101115, 1px #33353d, 6px radius, 7px 9px padding, 13px; accent border on focus |
 | Boxes | #14151a, 1px #2c2e36, 8px radius, 10px padding, 10px apart |
 | Preview | 20px padding, 28px gap, captions 12px uppercase #aab 6px above; all previews share one height that fits the window |
-| UI Orange | #f58220 always; a card theme color never recolors the panel or header |
+| UI Accent | `var(--pit-accent)` (#55BFE6) always; a card theme color never recolors the panel or header |
 | Font | "Segoe UI", Tahoma, Arial, sans-serif for the tool UI |
 
 ## 4. Text and naming rules
