@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@500;700&family=Anton&family=Inter:wght@300;400;500;600;700;800&family=Bowlby+One&family=Courier+Prime:wght@400;700&family=Space+Grotesk:wght@400;500;700&family=Share+Tech+Mono&family=Bungee&family=Monoton&family=Caveat:wght@600;700&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@500;700&family=Anton&family=Inter:wght@300;400;500;600;700;800&family=Bowlby+One&family=Courier+Prime:wght@400;700&family=Space+Grotesk:wght@400;500;700&family=Share+Tech+Mono&display=swap');
   *{box-sizing:border-box;margin:0;padding:0;}
   :root{color-scheme:dark;--accent:#F07020;--bg:#15161a;--panel:#1b1c21;--panel2:#14151a;--line:#2a2c33;--line2:#33353d;--field:#101115;--text:#e8e8ec;--muted:#aab;--dim:#8a8d99;}
   html,body{height:100%;}
@@ -80,7 +80,7 @@
   .fsp-wrap{position:relative;justify-self:start;}
   .fsp-trigger{display:flex;align-items:center;gap:8px;border:1px solid var(--line2);border-radius:6px;padding:5px 10px 5px 7px;font:inherit;font-size:13px;background:var(--field);color:#eee;cursor:pointer;min-width:180px;}
   .fsp-trigger:hover{border-color:#4a4d57;}
-  .fsp-swatch{width:26px;height:20px;border-radius:3px;flex-shrink:0;border:1.5px solid var(--accent);background:#fff;}
+  .fsp-swatch{width:26px;height:20px;border-radius:3px;flex-shrink:0;border:1.5px solid var(--accent);background:#111111;}
   .fsp-caret{font-size:9px;color:var(--dim);margin-left:auto;}
   /* Flyout opens over the preview area (position set in toggleFrameStyleFlyout) */
   .fsp-flyout{position:fixed;z-index:50;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 40px rgba(0,0,0,.55);padding:16px;display:none;grid-template-columns:repeat(3,190px);gap:14px;overflow-y:auto;}
@@ -129,7 +129,7 @@
 <body>
 <header class="top">
   <h1 class="page-title">Pure It Bowling — Card Generator</h1>
-  <div class="tool-version">Version 2.5 · Tool last updated: December 13, 2026 at 3:29 PM ET</div>
+  <div class="tool-version">Version 2.6 · Tool last updated: December 13, 2026 at 3:40 PM ET</div>
 </header>
 <div class="wrap">
 <aside class="controls" id="controls">
@@ -160,154 +160,62 @@
     <div class="fsp-wrap" id="fspWrap">
       <button type="button" class="fsp-trigger" id="fspTrigger" onclick="toggleFrameStyleFlyout(event)">
         <span class="fsp-swatch" id="fspSwatch"></span>
-        <span id="fspCurrentLabel">Original</span>
+        <span id="fspCurrentLabel">Original (Dark)</span>
         <span class="fsp-caret">&#9662;</span>
       </button>
       <div class="fsp-flyout" id="fspFlyout">
-        <div class="fsp-option selected" data-value="original" onclick="selectFrameStyle('original')">
-          <div class="fsp-thumb" style="background:#fff;">
-            <div class="fsp-el" style="top:0;left:0;right:0;height:9%;background:#111;"></div>
-            <div class="fsp-el" style="top:16%;left:8%;width:46%;height:60%;background:#ebebeb;border:2px solid var(--accent);"></div>
-            <div class="fsp-el" style="top:20%;right:8%;width:38%;height:4%;background:#ccc;"></div>
-            <div class="fsp-el" style="top:32%;right:8%;width:30%;height:4%;background:var(--accent);"></div>
-            <div class="fsp-el" style="top:44%;right:8%;width:38%;height:4%;background:#ccc;"></div>
-            <div class="fsp-el" style="top:56%;right:8%;width:30%;height:4%;background:var(--accent);"></div>
-            <div class="fsp-el" style="bottom:0;left:0;right:0;height:8%;background:var(--accent);"></div>
-          </div>
-          <div class="fsp-opt-label">Original</div>
+        <div class="fsp-option selected" data-value="original_dark" onclick="selectFrameStyle('original_dark')">
+          <div class="fsp-thumb" style="background:#111;"><div class="fsp-el" style="top:0;left:0;right:0;height:7%;background:#111;border-bottom:2px solid var(--accent);"></div><div class="fsp-el" style="top:7%;left:27%;right:0;height:64%;background:#fff;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);"></div><div class="fsp-el" style="top:12%;left:7%;width:13%;height:4%;background:var(--accent);"></div><div class="fsp-el" style="top:17%;left:5%;width:17%;height:2%;background:#bbb;"></div><div class="fsp-el" style="top:24%;left:7%;width:13%;height:4%;background:var(--accent);"></div><div class="fsp-el" style="top:29%;left:5%;width:17%;height:2%;background:#bbb;"></div><div class="fsp-el" style="top:36%;left:7%;width:13%;height:4%;background:var(--accent);"></div><div class="fsp-el" style="top:41%;left:5%;width:17%;height:2%;background:#bbb;"></div><div class="fsp-el" style="top:48%;left:7%;width:13%;height:4%;background:var(--accent);"></div><div class="fsp-el" style="top:53%;left:5%;width:17%;height:2%;background:#bbb;"></div><div class="fsp-el" style="top:60%;left:7%;width:13%;height:4%;background:var(--accent);"></div><div class="fsp-el" style="top:65%;left:5%;width:17%;height:2%;background:#bbb;"></div><div class="fsp-el" style="bottom:11%;left:7%;width:13%;height:11%;background:var(--accent);border-radius:2px;"></div><div class="fsp-el" style="bottom:17%;left:33%;width:11%;height:5%;background:#fff;"></div><div class="fsp-el" style="bottom:13%;left:33%;width:11%;height:2.5%;background:var(--accent);"></div><div class="fsp-el" style="bottom:17%;left:50%;width:11%;height:5%;background:#fff;"></div><div class="fsp-el" style="bottom:13%;left:50%;width:11%;height:2.5%;background:var(--accent);"></div><div class="fsp-el" style="bottom:17%;left:67%;width:11%;height:5%;background:#fff;"></div><div class="fsp-el" style="bottom:13%;left:67%;width:11%;height:2.5%;background:var(--accent);"></div><div class="fsp-el" style="bottom:17%;left:84%;width:11%;height:5%;background:#fff;"></div><div class="fsp-el" style="bottom:13%;left:84%;width:11%;height:2.5%;background:var(--accent);"></div><div class="fsp-el" style="bottom:0;left:0;right:0;height:5%;background:#111;border-top:2px solid var(--accent);"></div></div>
+          <div class="fsp-opt-label">Original (Dark)</div>
         </div>
-        <div class="fsp-option" data-value="broadcast" onclick="selectFrameStyle('broadcast')">
-          <div class="fsp-thumb" style="background:#0d0d0d;">
-            <div class="fsp-el" style="top:-14%;right:-8%;width:12%;height:75%;background:var(--accent);transform:rotate(18deg);"></div>
-            <div class="fsp-el" style="top:-14%;right:6%;width:7%;height:75%;background:var(--accent);opacity:.55;transform:rotate(18deg);"></div>
-            <div class="fsp-el" style="top:10%;left:8%;width:22%;height:22%;background:#ebebeb;border-radius:3px;"></div>
-            <div class="fsp-el" style="top:14%;left:36%;width:30%;height:10%;background:var(--accent);"></div>
-            <div class="fsp-el" style="top:40%;left:8%;width:48%;height:40%;background:#1a1a1a;border:2px solid var(--accent);"></div>
-            <div class="fsp-el" style="bottom:7%;left:8%;width:18%;height:10%;background:#222;border-top:2px solid var(--accent);"></div>
-            <div class="fsp-el" style="bottom:7%;left:30%;width:18%;height:10%;background:#222;border-top:2px solid var(--accent);"></div>
-            <div class="fsp-el" style="bottom:7%;left:52%;width:18%;height:10%;background:#222;border-top:2px solid var(--accent);"></div>
-            <div class="fsp-el" style="bottom:7%;left:74%;width:18%;height:10%;background:#222;border-top:2px solid var(--accent);"></div>
-          </div>
-          <div class="fsp-opt-label">Broadcast</div>
+        <div class="fsp-option" data-value="original_light" onclick="selectFrameStyle('original_light')">
+          <div class="fsp-thumb" style="background:#efefef;"><div class="fsp-el" style="top:0;left:0;right:0;height:7%;background:#efefef;border-bottom:2px solid var(--accent);"></div><div class="fsp-el" style="top:7%;left:27%;right:0;height:64%;background:#fff;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);"></div><div class="fsp-el" style="top:12%;left:7%;width:13%;height:4%;background:var(--accent);"></div><div class="fsp-el" style="top:17%;left:5%;width:17%;height:2%;background:#9a9a9a;"></div><div class="fsp-el" style="top:24%;left:7%;width:13%;height:4%;background:var(--accent);"></div><div class="fsp-el" style="top:29%;left:5%;width:17%;height:2%;background:#9a9a9a;"></div><div class="fsp-el" style="top:36%;left:7%;width:13%;height:4%;background:var(--accent);"></div><div class="fsp-el" style="top:41%;left:5%;width:17%;height:2%;background:#9a9a9a;"></div><div class="fsp-el" style="top:48%;left:7%;width:13%;height:4%;background:var(--accent);"></div><div class="fsp-el" style="top:53%;left:5%;width:17%;height:2%;background:#9a9a9a;"></div><div class="fsp-el" style="top:60%;left:7%;width:13%;height:4%;background:var(--accent);"></div><div class="fsp-el" style="top:65%;left:5%;width:17%;height:2%;background:#9a9a9a;"></div><div class="fsp-el" style="bottom:11%;left:7%;width:13%;height:11%;background:var(--accent);border-radius:2px;"></div><div class="fsp-el" style="bottom:17%;left:33%;width:11%;height:5%;background:#111;"></div><div class="fsp-el" style="bottom:13%;left:33%;width:11%;height:2.5%;background:var(--accent);"></div><div class="fsp-el" style="bottom:17%;left:50%;width:11%;height:5%;background:#111;"></div><div class="fsp-el" style="bottom:13%;left:50%;width:11%;height:2.5%;background:var(--accent);"></div><div class="fsp-el" style="bottom:17%;left:67%;width:11%;height:5%;background:#111;"></div><div class="fsp-el" style="bottom:13%;left:67%;width:11%;height:2.5%;background:var(--accent);"></div><div class="fsp-el" style="bottom:17%;left:84%;width:11%;height:5%;background:#111;"></div><div class="fsp-el" style="bottom:13%;left:84%;width:11%;height:2.5%;background:var(--accent);"></div><div class="fsp-el" style="bottom:0;left:0;right:0;height:5%;background:#efefef;border-top:2px solid var(--accent);"></div></div>
+          <div class="fsp-opt-label">Original (Light)</div>
         </div>
-        <div class="fsp-option" data-value="ticket" onclick="selectFrameStyle('ticket')">
-          <div class="fsp-thumb" style="background:#f5f0eb;">
-            <div class="fsp-el" style="top:6%;left:6%;right:6%;bottom:6%;background:#fffaf3;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.15);"></div>
-            <div class="fsp-el" style="top:6%;left:6%;right:6%;height:18%;background:#0d0d0d;border-radius:6px 6px 0 0;"></div>
-            <div class="fsp-el" style="top:9%;left:10%;width:16%;height:12%;background:#ebebeb;border-radius:2px;"></div>
-            <div class="fsp-el" style="top:8%;right:10%;width:26%;height:11%;border:2px solid var(--accent);border-radius:3px;transform:rotate(-6deg);"></div>
-            <div class="fsp-el" style="top:30%;left:12%;width:34%;height:46%;background:#ebebeb;border:1.5px dashed #0d0d0d;"></div>
-            <div class="fsp-el" style="top:34%;right:12%;width:30%;height:3%;background:#ccc;"></div>
-            <div class="fsp-el" style="top:46%;right:12%;width:30%;height:3%;background:var(--accent);"></div>
-            <div class="fsp-el" style="top:58%;right:12%;width:30%;height:3%;background:#ccc;"></div>
-            <div class="fsp-el" style="bottom:10%;left:12%;right:12%;height:2.5%;background:#0d0d0d;opacity:.7;"></div>
-          </div>
-          <div class="fsp-opt-label">League Ticket</div>
+        <div class="fsp-option" data-value="broadcast_dark" onclick="selectFrameStyle('broadcast_dark')">
+          <div class="fsp-thumb" style="background:#0d0d0d;"><div class="fsp-el" style="top:-14%;right:-8%;width:12%;height:75%;background:var(--accent);transform:rotate(18deg);"></div><div class="fsp-el" style="top:-14%;right:6%;width:7%;height:75%;background:var(--accent);opacity:.55;transform:rotate(18deg);"></div><div class="fsp-el" style="top:8%;left:8%;width:16%;height:13%;background:var(--accent);border-radius:3px;"></div><div class="fsp-el" style="top:11%;left:29%;width:26%;height:7%;background:var(--accent);"></div><div class="fsp-el" style="top:30%;left:8%;width:52%;height:24%;background:#fff;border-top:3px solid var(--accent);"></div><div class="fsp-el" style="top:30%;left:63%;width:29%;height:9.5%;background:#1a1a1a;"></div><div class="fsp-el" style="top:41%;left:63%;width:29%;height:9.5%;background:#1a1a1a;"></div><div class="fsp-el" style="top:52%;left:63%;width:29%;height:9.5%;background:#1a1a1a;"></div><div class="fsp-el" style="top:63%;left:63%;width:29%;height:9.5%;background:#1a1a1a;"></div><div class="fsp-el" style="bottom:8%;left:8%;width:18%;height:14%;background:#f5f0eb;"></div><div class="fsp-el" style="bottom:8%;left:30%;width:18%;height:14%;background:#f5f0eb;"></div><div class="fsp-el" style="bottom:8%;left:52%;width:18%;height:14%;background:#f5f0eb;"></div><div class="fsp-el" style="bottom:8%;left:74%;width:18%;height:14%;background:#f5f0eb;"></div></div>
+          <div class="fsp-opt-label">Broadcast (Dark)</div>
         </div>
-        <div class="fsp-option" data-value="pindeck" onclick="selectFrameStyle('pindeck')">
-          <div class="fsp-thumb" style="background:#16120f;background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.45) 0 2px,transparent 2px 7px);">
-            <div class="fsp-el" style="top:8%;left:8%;width:20%;height:20%;background:#ebebeb;border-radius:3px;"></div>
-            <div class="fsp-el" style="top:8%;right:10%;width:5%;height:5%;border-radius:50%;background:var(--accent);"></div>
-            <div class="fsp-el" style="top:8%;right:17%;width:5%;height:5%;border-radius:50%;background:var(--accent);"></div>
-            <div class="fsp-el" style="top:8%;right:24%;width:5%;height:5%;border-radius:50%;background:var(--accent);"></div>
-            <div class="fsp-el" style="top:15%;right:13.5%;width:5%;height:5%;border-radius:50%;background:var(--accent);"></div>
-            <div class="fsp-el" style="top:15%;right:20.5%;width:5%;height:5%;border-radius:50%;background:var(--accent);"></div>
-            <div class="fsp-el" style="top:22%;right:17%;width:5%;height:5%;border-radius:50%;background:#f5f0eb;"></div>
-            <div class="fsp-el" style="top:34%;left:8%;width:48%;height:42%;background:#1f1a16;border:1.5px solid #3a2f28;"></div>
-            <div class="fsp-el" style="bottom:7%;left:8%;width:26%;height:10%;background:#1f1a16;border-top:2px solid var(--accent);"></div>
-            <div class="fsp-el" style="bottom:7%;left:38%;width:26%;height:10%;background:#1f1a16;border-top:2px solid var(--accent);"></div>
-            <div class="fsp-el" style="bottom:7%;left:68%;width:26%;height:10%;background:#1f1a16;border-top:2px solid var(--accent);"></div>
-          </div>
-          <div class="fsp-opt-label">Pin Deck</div>
+        <div class="fsp-option" data-value="broadcast_light" onclick="selectFrameStyle('broadcast_light')">
+          <div class="fsp-thumb" style="background:#f3f1ee;"><div class="fsp-el" style="top:-14%;right:-8%;width:12%;height:75%;background:var(--accent);transform:rotate(18deg);"></div><div class="fsp-el" style="top:-14%;right:6%;width:7%;height:75%;background:var(--accent);opacity:.55;transform:rotate(18deg);"></div><div class="fsp-el" style="top:8%;left:8%;width:16%;height:13%;background:var(--accent);border-radius:3px;"></div><div class="fsp-el" style="top:11%;left:29%;width:26%;height:7%;background:var(--accent);"></div><div class="fsp-el" style="top:30%;left:8%;width:52%;height:24%;background:#fff;border-top:3px solid var(--accent);border:1px solid #dcd8d3;"></div><div class="fsp-el" style="top:30%;left:63%;width:29%;height:9.5%;background:#fff;border:1px solid #dcd8d3;"></div><div class="fsp-el" style="top:41%;left:63%;width:29%;height:9.5%;background:#fff;border:1px solid #dcd8d3;"></div><div class="fsp-el" style="top:52%;left:63%;width:29%;height:9.5%;background:#fff;border:1px solid #dcd8d3;"></div><div class="fsp-el" style="top:63%;left:63%;width:29%;height:9.5%;background:#fff;border:1px solid #dcd8d3;"></div><div class="fsp-el" style="bottom:8%;left:8%;width:18%;height:14%;background:#111;"></div><div class="fsp-el" style="bottom:8%;left:30%;width:18%;height:14%;background:#111;"></div><div class="fsp-el" style="bottom:8%;left:52%;width:18%;height:14%;background:#111;"></div><div class="fsp-el" style="bottom:8%;left:74%;width:18%;height:14%;background:#111;"></div></div>
+          <div class="fsp-opt-label">Broadcast (Light)</div>
         </div>
-        <div class="fsp-option" data-value="scoreboard" onclick="selectFrameStyle('scoreboard')">
-          <div class="fsp-thumb" style="background:#07080a;">
-            <div class="fsp-el" style="top:0;left:0;right:0;height:1px;background:rgba(255,255,255,.1);box-shadow:0 6px 0 rgba(255,255,255,.08),0 12px 0 rgba(255,255,255,.08),0 18px 0 rgba(255,255,255,.08),0 24px 0 rgba(255,255,255,.08);"></div>
-            <div class="fsp-el" style="top:8%;left:8%;width:14%;height:14%;border:2px solid var(--accent);"></div>
-            <div class="fsp-el" style="top:34%;left:8%;width:46%;height:42%;border:2px solid var(--accent);background:#111417;"></div>
-            <div class="fsp-el" style="top:34%;right:8%;width:30%;height:19%;background:#111417;border:1px solid rgba(255,255,255,.15);"></div>
-            <div class="fsp-el" style="top:57%;right:8%;width:30%;height:19%;background:#111417;border:1px solid rgba(255,255,255,.15);"></div>
-            <div class="fsp-el" style="bottom:7%;left:8%;width:26%;height:11%;border:2px solid var(--accent);"></div>
-            <div class="fsp-el" style="bottom:7%;left:38%;width:26%;height:11%;border:2px solid var(--accent);"></div>
-            <div class="fsp-el" style="bottom:7%;left:68%;width:26%;height:11%;border:2px solid var(--accent);"></div>
-          </div>
-          <div class="fsp-opt-label">Scoreboard</div>
+        <div class="fsp-option" data-value="ticket_dark" onclick="selectFrameStyle('ticket_dark')">
+          <div class="fsp-thumb" style="background:#100f0e;"><div class="fsp-el" style="top:6%;left:6%;right:6%;bottom:6%;background:#1e1c1a;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.15);"></div><div class="fsp-el" style="top:6%;left:6%;right:6%;height:18%;background:#0d0d0d;border-radius:6px 6px 0 0;border-bottom:2px solid var(--accent);"></div><div class="fsp-el" style="top:9%;left:10%;width:13%;height:11%;background:var(--accent);border-radius:2px;"></div><div class="fsp-el" style="top:8%;right:10%;width:26%;height:11%;border:2px solid var(--accent);border-radius:3px;transform:rotate(-6deg);"></div><div class="fsp-el" style="top:30%;left:12%;width:34%;height:40%;background:#fff;border:1.5px dashed #f5f0eb;"></div><div class="fsp-el" style="top:34%;right:12%;width:30%;height:3%;background:#f5f0eb;opacity:0.55;"></div><div class="fsp-el" style="top:42%;right:12%;width:30%;height:3%;background:var(--accent);opacity:1;"></div><div class="fsp-el" style="top:50%;right:12%;width:30%;height:3%;background:#f5f0eb;opacity:0.55;"></div><div class="fsp-el" style="top:58%;right:12%;width:30%;height:3%;background:var(--accent);opacity:1;"></div><div class="fsp-el" style="bottom:23%;left:6%;right:6%;height:0;border-top:2px dashed #f5f0eb;"></div><div class="fsp-el" style="bottom:12%;left:14%;width:20%;height:6%;background:#f5f0eb;opacity:.8;"></div><div class="fsp-el" style="bottom:12%;left:38%;width:20%;height:6%;background:#f5f0eb;opacity:.8;"></div><div class="fsp-el" style="bottom:12%;left:62%;width:20%;height:6%;background:#f5f0eb;opacity:.8;"></div></div>
+          <div class="fsp-opt-label">League Ticket (Dark)</div>
         </div>
-        <div class="fsp-option" data-value="lanegrain" onclick="selectFrameStyle('lanegrain')">
-          <div class="fsp-thumb" style="background:#c9924f;">
-            <div class="fsp-el" style="top:0;left:0;right:0;height:40%;background:repeating-linear-gradient(180deg,rgba(0,0,0,.08) 0 6px,transparent 6px 14px);"></div>
-            <div class="fsp-el" style="top:8%;right:14%;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:10px solid rgba(42,26,16,.5);"></div>
-            <div class="fsp-el" style="top:20%;right:10%;width:5%;height:5%;border-radius:50%;background:rgba(42,26,16,.5);"></div>
-            <div class="fsp-el" style="top:20%;right:17%;width:5%;height:5%;border-radius:50%;background:rgba(42,26,16,.5);"></div>
-            <div class="fsp-el" style="top:20%;right:24%;width:5%;height:5%;border-radius:50%;background:rgba(42,26,16,.5);"></div>
-            <div class="fsp-el" style="top:34%;left:8%;width:46%;height:42%;background:#fffaf0;border:3px solid #2a1a10;"></div>
-            <div class="fsp-el" style="top:34%;right:8%;width:30%;height:19%;background:#fffaf0;border:1px solid rgba(42,26,16,.3);"></div>
-            <div class="fsp-el" style="top:57%;right:8%;width:30%;height:19%;background:#fffaf0;border:1px solid rgba(42,26,16,.3);"></div>
-            <div class="fsp-el" style="bottom:7%;left:8%;width:84%;height:11%;background:#fffaf0;border:2px solid #2a1a10;"></div>
-          </div>
-          <div class="fsp-opt-label">Lane Grain</div>
+        <div class="fsp-option" data-value="ticket_light" onclick="selectFrameStyle('ticket_light')">
+          <div class="fsp-thumb" style="background:#f5f0eb;"><div class="fsp-el" style="top:6%;left:6%;right:6%;bottom:6%;background:#fffaf3;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.15);"></div><div class="fsp-el" style="top:6%;left:6%;right:6%;height:18%;background:#0d0d0d;border-radius:6px 6px 0 0;"></div><div class="fsp-el" style="top:9%;left:10%;width:13%;height:11%;background:var(--accent);border-radius:2px;"></div><div class="fsp-el" style="top:8%;right:10%;width:26%;height:11%;border:2px solid var(--accent);border-radius:3px;transform:rotate(-6deg);"></div><div class="fsp-el" style="top:30%;left:12%;width:34%;height:40%;background:#fff;border:1.5px dashed #0d0d0d;"></div><div class="fsp-el" style="top:34%;right:12%;width:30%;height:3%;background:#0d0d0d;opacity:0.55;"></div><div class="fsp-el" style="top:42%;right:12%;width:30%;height:3%;background:var(--accent);opacity:1;"></div><div class="fsp-el" style="top:50%;right:12%;width:30%;height:3%;background:#0d0d0d;opacity:0.55;"></div><div class="fsp-el" style="top:58%;right:12%;width:30%;height:3%;background:var(--accent);opacity:1;"></div><div class="fsp-el" style="bottom:23%;left:6%;right:6%;height:0;border-top:2px dashed #0d0d0d;"></div><div class="fsp-el" style="bottom:12%;left:14%;width:20%;height:6%;background:#0d0d0d;opacity:.8;"></div><div class="fsp-el" style="bottom:12%;left:38%;width:20%;height:6%;background:#0d0d0d;opacity:.8;"></div><div class="fsp-el" style="bottom:12%;left:62%;width:20%;height:6%;background:#0d0d0d;opacity:.8;"></div></div>
+          <div class="fsp-opt-label">League Ticket (Light)</div>
         </div>
-        <div class="fsp-option" data-value="varsity" onclick="selectFrameStyle('varsity')">
-          <div class="fsp-thumb" style="background:#132043;">
-            <div class="fsp-el" style="top:0;right:0;width:0;height:0;border-top:60px solid var(--accent);border-left:60px solid transparent;"></div>
-            <div class="fsp-el" style="top:8%;left:8%;width:14%;height:14%;border-radius:50%;background:rgba(247,243,234,.2);"></div>
-            <div class="fsp-el" style="top:34%;left:8%;width:46%;height:42%;background:#f7f3ea;border-radius:8px;"></div>
-            <div class="fsp-el" style="top:34%;right:8%;width:30%;height:19%;background:rgba(247,243,234,.12);border-radius:4px;"></div>
-            <div class="fsp-el" style="top:57%;right:8%;width:30%;height:19%;background:rgba(247,243,234,.12);border-radius:4px;"></div>
-            <div class="fsp-el" style="bottom:7%;left:8%;width:26%;height:11%;background:#f7f3ea;border-radius:4px;"></div>
-            <div class="fsp-el" style="bottom:7%;left:38%;width:26%;height:11%;background:#f7f3ea;border-radius:4px;"></div>
-            <div class="fsp-el" style="bottom:7%;left:68%;width:26%;height:11%;background:#f7f3ea;border-radius:4px;"></div>
-          </div>
-          <div class="fsp-opt-label">Varsity</div>
+        <div class="fsp-option" data-value="pindeck_dark" onclick="selectFrameStyle('pindeck_dark')">
+          <div class="fsp-thumb" style="background:#16120f;background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.45) 0 2px,transparent 2px 7px);"><div class="fsp-el" style="top:8%;left:8%;width:16%;height:13%;background:var(--accent);border-radius:3px;"></div><div class="fsp-el" style="top:8%;right:10%;width:5%;height:5%;border-radius:50%;background:var(--accent);"></div><div class="fsp-el" style="top:8%;right:17%;width:5%;height:5%;border-radius:50%;background:var(--accent);"></div><div class="fsp-el" style="top:8%;right:24%;width:5%;height:5%;border-radius:50%;background:var(--accent);"></div><div class="fsp-el" style="top:15%;right:13.5%;width:5%;height:5%;border-radius:50%;background:var(--accent);"></div><div class="fsp-el" style="top:15%;right:20.5%;width:5%;height:5%;border-radius:50%;background:var(--accent);"></div><div class="fsp-el" style="top:22%;right:17%;width:5%;height:5%;border-radius:50%;background:#f5f0eb;"></div><div class="fsp-el" style="top:32%;left:8%;width:50%;height:26%;background:#fff;border-radius:5px;"></div><div class="fsp-el" style="top:33%;left:64%;width:22%;height:4%;background:#f5f0eb;"></div><div class="fsp-el" style="top:38%;left:64%;width:16%;height:2%;background:var(--accent);"></div><div class="fsp-el" style="top:42%;left:64%;width:22%;height:4%;background:#f5f0eb;"></div><div class="fsp-el" style="top:47%;left:64%;width:16%;height:2%;background:var(--accent);"></div><div class="fsp-el" style="top:51%;left:64%;width:22%;height:4%;background:#f5f0eb;"></div><div class="fsp-el" style="top:56%;left:64%;width:16%;height:2%;background:var(--accent);"></div><div class="fsp-el" style="bottom:20%;left:8%;width:26%;height:9%;background:#1f1a16;border-radius:3px;"></div><div class="fsp-el" style="bottom:20%;left:38%;width:26%;height:9%;background:#1f1a16;border-radius:3px;"></div><div class="fsp-el" style="bottom:20%;left:68%;width:26%;height:9%;background:#1f1a16;border-radius:3px;"></div><div class="fsp-el" style="bottom:9%;left:8%;width:26%;height:9%;background:#1f1a16;border-radius:3px;"></div><div class="fsp-el" style="bottom:9%;left:38%;width:26%;height:9%;background:#1f1a16;border-radius:3px;"></div><div class="fsp-el" style="bottom:9%;left:68%;width:26%;height:9%;background:#1f1a16;border-radius:3px;"></div></div>
+          <div class="fsp-opt-label">Pin Deck (Dark)</div>
         </div>
-        <div class="fsp-option" data-value="neon" onclick="selectFrameStyle('neon')">
-          <div class="fsp-thumb" style="background:linear-gradient(180deg,#1a0b2e,#0a0515);">
-            <div class="fsp-el" style="top:6%;right:14%;width:30%;height:30%;border-radius:50%;background:radial-gradient(circle,var(--accent),transparent 70%);opacity:.6;"></div>
-            <div class="fsp-el" style="top:34%;left:8%;width:46%;height:42%;border:2px solid var(--accent);box-shadow:0 0 6px var(--accent);"></div>
-            <div class="fsp-el" style="top:34%;right:8%;width:30%;height:19%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);"></div>
-            <div class="fsp-el" style="top:57%;right:8%;width:30%;height:19%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);"></div>
-            <div class="fsp-el" style="bottom:16%;left:0;right:0;height:1px;background:rgba(255,255,255,.3);"></div>
-            <div class="fsp-el" style="bottom:7%;left:8%;width:84%;height:11%;background:rgba(255,255,255,.06);border:1px solid var(--accent);"></div>
-          </div>
-          <div class="fsp-opt-label">Neon Alley</div>
+        <div class="fsp-option" data-value="pindeck_light" onclick="selectFrameStyle('pindeck_light')">
+          <div class="fsp-thumb" style="background:#efe8df;background-image:repeating-linear-gradient(90deg,rgba(150,110,70,.16) 0 2px,transparent 2px 7px);"><div class="fsp-el" style="top:8%;left:8%;width:16%;height:13%;background:var(--accent);border-radius:3px;"></div><div class="fsp-el" style="top:8%;right:10%;width:5%;height:5%;border-radius:50%;background:var(--accent);"></div><div class="fsp-el" style="top:8%;right:17%;width:5%;height:5%;border-radius:50%;background:var(--accent);"></div><div class="fsp-el" style="top:8%;right:24%;width:5%;height:5%;border-radius:50%;background:var(--accent);"></div><div class="fsp-el" style="top:15%;right:13.5%;width:5%;height:5%;border-radius:50%;background:var(--accent);"></div><div class="fsp-el" style="top:15%;right:20.5%;width:5%;height:5%;border-radius:50%;background:var(--accent);"></div><div class="fsp-el" style="top:22%;right:17%;width:5%;height:5%;border-radius:50%;background:#1a1512;"></div><div class="fsp-el" style="top:32%;left:8%;width:50%;height:26%;background:#fff;border-radius:5px;"></div><div class="fsp-el" style="top:33%;left:64%;width:22%;height:4%;background:#1a1512;"></div><div class="fsp-el" style="top:38%;left:64%;width:16%;height:2%;background:var(--accent);"></div><div class="fsp-el" style="top:42%;left:64%;width:22%;height:4%;background:#1a1512;"></div><div class="fsp-el" style="top:47%;left:64%;width:16%;height:2%;background:var(--accent);"></div><div class="fsp-el" style="top:51%;left:64%;width:22%;height:4%;background:#1a1512;"></div><div class="fsp-el" style="top:56%;left:64%;width:16%;height:2%;background:var(--accent);"></div><div class="fsp-el" style="bottom:20%;left:8%;width:26%;height:9%;background:rgba(255,255,255,.75);border-radius:3px;"></div><div class="fsp-el" style="bottom:20%;left:38%;width:26%;height:9%;background:rgba(255,255,255,.75);border-radius:3px;"></div><div class="fsp-el" style="bottom:20%;left:68%;width:26%;height:9%;background:rgba(255,255,255,.75);border-radius:3px;"></div><div class="fsp-el" style="bottom:9%;left:8%;width:26%;height:9%;background:rgba(255,255,255,.75);border-radius:3px;"></div><div class="fsp-el" style="bottom:9%;left:38%;width:26%;height:9%;background:rgba(255,255,255,.75);border-radius:3px;"></div><div class="fsp-el" style="bottom:9%;left:68%;width:26%;height:9%;background:rgba(255,255,255,.75);border-radius:3px;"></div></div>
+          <div class="fsp-opt-label">Pin Deck (Light)</div>
         </div>
-        <div class="fsp-option" data-value="chalkboard" onclick="selectFrameStyle('chalkboard')">
-          <div class="fsp-thumb" style="background:#1c2b22;">
-            <div class="fsp-el" style="top:8%;left:8%;width:30%;height:10%;background:transparent;color:#f2f2ea;font-size:11px;font-family:'Caveat',cursive;">League Night</div>
-            <div class="fsp-el" style="top:34%;left:10%;width:44%;height:40%;background:#ffffff;border:1px solid rgba(0,0,0,.2);transform:rotate(-2deg);"></div>
-            <div class="fsp-el" style="top:34%;right:8%;width:30%;height:19%;background:transparent;"></div>
-            <div class="fsp-el" style="top:57%;right:8%;width:30%;height:19%;background:transparent;"></div>
-            <div class="fsp-el" style="bottom:7%;left:8%;width:26%;height:11%;border-right:1px dashed rgba(242,242,234,.3);"></div>
-            <div class="fsp-el" style="bottom:7%;left:38%;width:26%;height:11%;border-right:1px dashed rgba(242,242,234,.3);"></div>
-            <div class="fsp-el" style="bottom:7%;left:68%;width:26%;height:11%;"></div>
-          </div>
-          <div class="fsp-opt-label">Chalkboard</div>
+        <div class="fsp-option" data-value="scoreboard_dark" onclick="selectFrameStyle('scoreboard_dark')">
+          <div class="fsp-thumb" style="background:#07080a;background-image:repeating-linear-gradient(180deg,rgba(255,255,255,.08) 0 1px,transparent 1px 5px);"><div class="fsp-el" style="top:8%;left:8%;width:14%;height:12%;background:var(--accent);border-radius:2px;"></div><div class="fsp-el" style="top:11%;left:27%;width:16%;height:6%;border:2px solid var(--accent);"></div><div class="fsp-el" style="top:30%;left:8%;width:50%;height:30%;border:2px solid var(--accent);background:#fff;"></div><div class="fsp-el" style="top:30%;left:61%;width:31%;height:9%;background:#111417;border:1px solid rgba(255,255,255,.15);"></div><div class="fsp-el" style="top:40.5%;left:61%;width:31%;height:9%;background:#111417;border:1px solid rgba(255,255,255,.15);"></div><div class="fsp-el" style="top:51%;left:61%;width:31%;height:9%;background:#111417;border:1px solid rgba(255,255,255,.15);"></div><div class="fsp-el" style="bottom:8%;left:8%;width:18%;height:14%;border:2px solid var(--accent);background:#111417;"></div><div class="fsp-el" style="bottom:8%;left:30%;width:18%;height:14%;border:2px solid var(--accent);background:#111417;"></div><div class="fsp-el" style="bottom:8%;left:52%;width:18%;height:14%;border:2px solid var(--accent);background:#111417;"></div><div class="fsp-el" style="bottom:8%;left:74%;width:18%;height:14%;border:2px solid var(--accent);background:#111417;"></div></div>
+          <div class="fsp-opt-label">Scoreboard (Dark)</div>
         </div>
-        <div class="fsp-option" data-value="minimal" onclick="selectFrameStyle('minimal')">
-          <div class="fsp-thumb" style="background:#fafafa;">
-            <div class="fsp-el" style="top:8%;left:8%;width:18%;height:18%;background:#e8e8e8;border-radius:50%;"></div>
-            <div class="fsp-el" style="top:30%;left:8%;width:16%;height:2px;background:var(--accent);"></div>
-            <div class="fsp-el" style="top:40%;left:8%;width:40%;height:38%;border:1px solid #e2e2e2;"></div>
-            <div class="fsp-el" style="top:40%;right:8%;width:34%;height:1px;background:#e2e2e2;"></div>
-            <div class="fsp-el" style="top:50%;right:8%;width:30%;height:4%;background:var(--accent);"></div>
-            <div class="fsp-el" style="top:60%;right:8%;width:34%;height:1px;background:#e2e2e2;"></div>
-            <div class="fsp-el" style="top:70%;right:8%;width:30%;height:4%;background:var(--accent);"></div>
-            <div class="fsp-el" style="bottom:7%;left:8%;width:84%;height:1px;background:#e2e2e2;"></div>
-          </div>
-          <div class="fsp-opt-label">Minimal Mono</div>
+        <div class="fsp-option" data-value="scoreboard_light" onclick="selectFrameStyle('scoreboard_light')">
+          <div class="fsp-thumb" style="background:#eceff2;background-image:repeating-linear-gradient(180deg,rgba(0,0,0,.06) 0 1px,transparent 1px 5px);"><div class="fsp-el" style="top:8%;left:8%;width:14%;height:12%;background:var(--accent);border-radius:2px;"></div><div class="fsp-el" style="top:11%;left:27%;width:16%;height:6%;border:2px solid var(--accent);"></div><div class="fsp-el" style="top:30%;left:8%;width:50%;height:30%;border:2px solid var(--accent);background:#fff;"></div><div class="fsp-el" style="top:30%;left:61%;width:31%;height:9%;background:#fff;border:1px solid rgba(0,0,0,.14);"></div><div class="fsp-el" style="top:40.5%;left:61%;width:31%;height:9%;background:#fff;border:1px solid rgba(0,0,0,.14);"></div><div class="fsp-el" style="top:51%;left:61%;width:31%;height:9%;background:#fff;border:1px solid rgba(0,0,0,.14);"></div><div class="fsp-el" style="bottom:8%;left:8%;width:18%;height:14%;border:2px solid var(--accent);background:#fff;"></div><div class="fsp-el" style="bottom:8%;left:30%;width:18%;height:14%;border:2px solid var(--accent);background:#fff;"></div><div class="fsp-el" style="bottom:8%;left:52%;width:18%;height:14%;border:2px solid var(--accent);background:#fff;"></div><div class="fsp-el" style="bottom:8%;left:74%;width:18%;height:14%;border:2px solid var(--accent);background:#fff;"></div></div>
+          <div class="fsp-opt-label">Scoreboard (Light)</div>
         </div>
       </div>
       <select id="frameStyle" style="display:none;">
-        <option value="original" selected>Original</option>
-        <option value="broadcast">Broadcast</option>
-        <option value="ticket">League Ticket</option>
-        <option value="pindeck">Pin Deck</option>
-        <option value="scoreboard">Scoreboard</option>
-        <option value="lanegrain">Lane Grain</option>
-        <option value="varsity">Varsity</option>
-        <option value="neon">Neon Alley</option>
-        <option value="chalkboard">Chalkboard</option>
-        <option value="minimal">Minimal Mono</option>
+        <option value="original_dark" selected>Original (Dark)</option>
+        <option value="original_light">Original (Light)</option>
+        <option value="broadcast_dark">Broadcast (Dark)</option>
+        <option value="broadcast_light">Broadcast (Light)</option>
+        <option value="ticket_dark">League Ticket (Dark)</option>
+        <option value="ticket_light">League Ticket (Light)</option>
+        <option value="pindeck_dark">Pin Deck (Dark)</option>
+        <option value="pindeck_light">Pin Deck (Light)</option>
+        <option value="scoreboard_dark">Scoreboard (Dark)</option>
+        <option value="scoreboard_light">Scoreboard (Light)</option>
       </select>
     </div>
   </div>
@@ -765,6 +673,30 @@
 const LOGO_SRC = "data:image/png;base64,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";
 let uploadedImg = null;
 const logoImg = new Image();
+// (Light) styles need the logo with dark "PURE IT" lettering: recolor the white pixels to near-black,
+// leaving the orange mark untouched.
+let logoDarkCanvas = null;
+function buildDarkLogo() {
+  try {
+    const c = document.createElement('canvas');
+    c.width = logoImg.naturalWidth; c.height = logoImg.naturalHeight;
+    const x = c.getContext('2d');
+    x.drawImage(logoImg, 0, 0);
+    const d = x.getImageData(0, 0, c.width, c.height), px = d.data;
+    for (let i = 0; i < px.length; i += 4) {
+      const w = Math.max(0, Math.min(1, (Math.min(px[i], px[i + 1], px[i + 2]) - 60) / 195));
+      px[i] = px[i] * (1 - w) + 17 * w; px[i + 1] = px[i + 1] * (1 - w) + 17 * w; px[i + 2] = px[i + 2] * (1 - w) + 17 * w;
+    }
+    x.putImageData(d, 0, 0);
+    logoDarkCanvas = c;
+  } catch (e) { logoDarkCanvas = null; }
+}
+function logoFor(light) {
+  if (!(logoImg.complete && logoImg.naturalWidth > 0)) return null;
+  if (light && !logoDarkCanvas) buildDarkLogo();
+  return light ? (logoDarkCanvas || logoImg) : logoImg;
+}
+logoImg.addEventListener('load', () => { if (typeof scheduleRender === 'function') scheduleRender(); });
 logoImg.src = LOGO_SRC;
 
 function handleUpload(e) {
@@ -807,7 +739,7 @@ function setTheme(el) {
     s.style.setProperty('--sw-color', accentColor);
   });
   const fsEl = document.getElementById('frameStyle');
-  if (fsEl && fsEl.value === 'original') {
+  if (fsEl && fsEl.value.startsWith('original')) {
     document.getElementById('fspSwatch').style.borderColor = accentColor;
   }
   scheduleRender();
@@ -823,7 +755,7 @@ function setCustomTheme(color) {
     s.style.setProperty('--sw-color', accentColor);
   });
   const fsEl2 = document.getElementById('frameStyle');
-  if (fsEl2 && fsEl2.value === 'original') {
+  if (fsEl2 && fsEl2.value.startsWith('original')) {
     document.getElementById('fspSwatch').style.borderColor = accentColor;
   }
   scheduleRender();
@@ -868,8 +800,8 @@ function onFrameStyleChange() {
   scheduleRender();
 }
 
-const FRAME_STYLE_LABELS = { original: 'Original', broadcast: 'Broadcast', ticket: 'League Ticket', pindeck: 'Pin Deck', scoreboard: 'Scoreboard', lanegrain: 'Lane Grain', varsity: 'Varsity', neon: 'Neon Alley', chalkboard: 'Chalkboard', minimal: 'Minimal Mono' };
-const FRAME_STYLE_SWATCH_BG = { original: '#ffffff', broadcast: '#0d0d0d', ticket: '#f5f0eb', pindeck: '#16120f', scoreboard: '#07080a', lanegrain: '#c9924f', varsity: '#132043', neon: '#1a0b2e', chalkboard: '#1c2b22', minimal: '#fafafa' };
+const FRAME_STYLE_LABELS = { original_dark: 'Original (Dark)', original_light: 'Original (Light)', broadcast_dark: 'Broadcast (Dark)', broadcast_light: 'Broadcast (Light)', ticket_dark: 'League Ticket (Dark)', ticket_light: 'League Ticket (Light)', pindeck_dark: 'Pin Deck (Dark)', pindeck_light: 'Pin Deck (Light)', scoreboard_dark: 'Scoreboard (Dark)', scoreboard_light: 'Scoreboard (Light)' };
+const FRAME_STYLE_SWATCH_BG = { original_dark: '#111111', original_light: '#efefef', broadcast_dark: '#0d0d0d', broadcast_light: '#f3f1ee', ticket_dark: '#1e1c1a', ticket_light: '#f5f0eb', pindeck_dark: '#16120f', pindeck_light: '#efe8df', scoreboard_dark: '#07080a', scoreboard_light: '#eceff2' };
 
 function toggleFrameStyleFlyout(e) {
   if (e) e.stopPropagation();
@@ -897,7 +829,7 @@ function selectFrameStyle(val) {
   document.getElementById('fspCurrentLabel').textContent = FRAME_STYLE_LABELS[val] || val;
   const sw = document.getElementById('fspSwatch');
   sw.style.background = FRAME_STYLE_SWATCH_BG[val] || '#fff';
-  sw.style.borderColor = (val === 'original') ? accentColor : 'rgba(0,0,0,.15)';
+  sw.style.borderColor = val.startsWith('original') ? accentColor : 'rgba(255,255,255,.25)';
   document.getElementById('fspFlyout').style.display = 'none';
   onFrameStyleChange();
 }
@@ -937,7 +869,7 @@ function fallbackCopy(canvas) {
 // otherwise a quick first click can render in the fallback font.
 const CARD_FONT_SPECS = [
   "900 16px Anton", "16px 'Bowlby One'", "16px 'Courier Prime'", "16px 'Space Grotesk'",
-  "16px 'Share Tech Mono'", "16px 'Bungee'", "32px 'Monoton'", "700 16px 'Caveat'",
+  "16px 'Share Tech Mono'",
   "16px 'Barlow Condensed'", "16px 'Barlow'", "16px 'Inter'", "300 16px 'Inter'",
 ];
 let fontsLoadedPromise = null;
@@ -1034,6 +966,45 @@ async function generateCard(opts = {}) {
       size -= 1;
     }
     ctx.fillText(text, x, y);
+  }
+
+  // Returns fontStr shrunk (by px) until text fits maxW — same rule as fitText, without drawing.
+  function fittedFont(text, maxW, fontStr, minSize) {
+    const match = fontStr.match(/(\d+(?:\.\d+)?)px/);
+    if (!match) return fontStr;
+    let size = Math.floor(parseFloat(match[1]));
+    const min = minSize || 8;
+    let f = fontStr;
+    while (size >= min) {
+      f = fontStr.replace(/\d+(?:\.\d+)?px/, size + 'px');
+      ctx.font = f;
+      if (ctx.measureText(text).width <= maxW) break;
+      size -= 1;
+    }
+    return f;
+  }
+
+  // Draws lines of text stacked and centered both horizontally (on cx) and vertically
+  // inside the band top..top+h, using each line's real glyph height. Used by every
+  // style's bottom row of boxes. items: [{ text, font, color, maxW, min }]
+  function drawCenteredStack(cx, top, h, items, gap) {
+    const lines = items.filter(it => it && it.text !== '' && it.text != null).map(it => {
+      const font = fittedFont(String(it.text), it.maxW, it.font, it.min);
+      ctx.font = font;
+      const m = ctx.measureText(String(it.text));
+      const asc = m.actualBoundingBoxAscent || 0, desc = m.actualBoundingBoxDescent || 0;
+      return { ...it, font, asc, desc };
+    });
+    if (!lines.length) return;
+    const total = lines.reduce((t, l) => t + l.asc + l.desc, 0) + gap * (lines.length - 1);
+    let y = top + (h - total) / 2;
+    ctx.textAlign = 'center';
+    lines.forEach(l => {
+      ctx.font = l.font;
+      ctx.fillStyle = l.color;
+      ctx.fillText(String(l.text), cx, y + l.asc);
+      y += l.asc + l.desc + gap;
+    });
   }
 
   // LEFT BAR: up to 6 stats, filtered by toggle and Display Blanks
@@ -1135,22 +1106,30 @@ async function generateCard(opts = {}) {
     .filter(s => showBlanks || s.raw)
     .map(s => ({ ...s, value: s.raw || '—' }));
 
-  function drawOriginalStyle() {
+  function drawOriginalStyle(light) {
+  // (Dark) = black bars, (Light) = light-gray bars; the photo area is white in both
+  const BAR = light ? '#efefef' : BLACK;
+  const TXT = light ? '#111111' : WHITE;
+  const LBL = light ? '#5f5f5f' : GRAY;
+  const FRAC = light ? 'rgba(45,45,45,0.95)' : 'rgba(200,200,200,0.95)';
+  const DIV = light ? 'rgba(0,0,0,0.12)' : 'rgba(255,255,255,0.12)';
+  const FOOT_TXT = light ? 'rgba(40,40,40,0.9)' : 'rgba(220,220,220,0.9)';
+  const LOGO = logoFor(light);
   // White background
   ctx.fillStyle = WHITE;
   ctx.fillRect(0, 0, W, H);
 
-  // Black bars
-  ctx.fillStyle = BLACK;
+  // Side + bottom bars
+  ctx.fillStyle = BAR;
   ctx.fillRect(0, TOP_H, LEFT_W, H - FOOT_H - BOT_H - TOP_H);
   ctx.fillRect(0, H - FOOT_H - BOT_H, W, BOT_H);
 
   // Top black bar (if enabled)
   if (showTop) {
-    ctx.fillStyle = BLACK;
+    ctx.fillStyle = BAR;
     ctx.fillRect(0, 0, W, TOP_H);
     ctx.textAlign = 'center';
-    ctx.fillStyle = WHITE;
+    ctx.fillStyle = TXT;
     fitText(topText, W / 2, TOP_H * 0.68, W - 40, "700 22px 'Barlow Condensed', sans-serif", 10);
   }
 
@@ -1231,12 +1210,12 @@ async function generateCard(opts = {}) {
       const fracHalfGlyph = ((fm.actualBoundingBoxAscent || 20) - (fm.actualBoundingBoxDescent || 0)) / 2;
       const gapCenterY = (valueBottomY + lblTopY) / 2;
       const fracBaselineY = gapCenterY + fracHalfGlyph;
-      ctx.fillStyle = 'rgba(200,200,200,0.95)';
+      ctx.fillStyle = FRAC;
       fitText(fraction, LEFT_W / 2, fracBaselineY, LEFT_W - 16, fracFont, 8);
     }
 
     ctx.font = lblFont;
-    ctx.fillStyle = GRAY;
+    ctx.fillStyle = LBL;
     const lblWords = s.label.split(' ');
     let line1 = '', line2 = '';
     for (let wi = 0; wi < lblWords.length; wi++) {
@@ -1256,7 +1235,7 @@ async function generateCard(opts = {}) {
 
     // Divider
     if (i < leftStats.length - 1) {
-      ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+      ctx.strokeStyle = DIV;
       ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(16, yTop + statH); ctx.lineTo(LEFT_W - 16, yTop + statH); ctx.stroke();
     }
@@ -1264,13 +1243,13 @@ async function generateCard(opts = {}) {
 
   // BOTTOM BAR: logo left, stats right (conditional on mode)
   const botY = H - FOOT_H - BOT_H;
-  if (logoImg.complete && logoImg.naturalWidth > 0) {
+  if (LOGO) {
     const maxH = BOT_H - 14;
     const maxW = LEFT_W - 16;
     const ar = logoImg.naturalWidth / logoImg.naturalHeight;
     let lw = maxW, lh = lw / ar;
     if (lh > maxH) { lh = maxH; lw = lh * ar; }
-    ctx.drawImage(logoImg, (LEFT_W - lw) / 2, botY + (BOT_H - lh) / 2, lw, lh);
+    ctx.drawImage(LOGO, (LEFT_W - lw) / 2, botY + (BOT_H - lh) / 2, lw, lh);
   }
 
   if (mode === 'newball') {
@@ -1306,7 +1285,7 @@ async function generateCard(opts = {}) {
 
     // Draw divider helper
     function drawDivider(x) {
-      ctx.strokeStyle = 'rgba(255,255,255,0.15)';
+      ctx.strokeStyle = DIV;
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(x, botY + 20);
@@ -1317,11 +1296,10 @@ async function generateCard(opts = {}) {
     if (hasLayout) {
       const cx = LEFT_W + slotIndex * slotW + slotW / 2;
       const valStr = botStats.map(s => s.value).join('  X  ');
-      ctx.textAlign = 'center';
-      ctx.fillStyle = WHITE;
-      fitText(valStr, cx, botY + BOT_H * 0.58, slotW - 12, "900 46px 'Barlow Condensed', sans-serif", 14);
-      ctx.fillStyle = ORANGE;
-      fitText(layoutLabel, cx, botY + BOT_H * 0.88, slotW - 12, "700 26px 'Barlow', sans-serif", 8);
+      drawCenteredStack(cx, botY, BOT_H, [
+        { text: valStr, font: "900 46px 'Barlow Condensed', sans-serif", color: TXT, maxW: slotW - 12, min: 14 },
+        { text: layoutLabel, font: "700 26px 'Barlow', sans-serif", color: ORANGE, maxW: slotW - 12, min: 8 },
+      ], 12);
       slotIndex++;
       if (hasSpecs) drawDivider(LEFT_W + slotIndex * slotW);
     }
@@ -1329,11 +1307,10 @@ async function generateCard(opts = {}) {
     specStats.forEach((s, i) => {
       const cx = LEFT_W + slotIndex * slotW + slotW / 2;
       if (slotIndex > 0 && i > 0) drawDivider(LEFT_W + slotIndex * slotW);
-      ctx.textAlign = 'center';
-      ctx.fillStyle = WHITE;
-      fitText(s.value, cx, botY + BOT_H * 0.58, slotW - 12, "900 52px 'Barlow Condensed', sans-serif", 14);
-      ctx.fillStyle = ORANGE;
-      fitText(s.label, cx, botY + BOT_H * 0.88, slotW - 12, "700 26px 'Barlow', sans-serif", 8);
+      drawCenteredStack(cx, botY, BOT_H, [
+        { text: s.value, font: "900 52px 'Barlow Condensed', sans-serif", color: TXT, maxW: slotW - 12, min: 14 },
+        { text: s.label, font: "700 26px 'Barlow', sans-serif", color: ORANGE, maxW: slotW - 12, min: 8 },
+      ], 12);
       slotIndex++;
     });
   } else {
@@ -1341,21 +1318,20 @@ async function generateCard(opts = {}) {
     botStats.forEach((s, i) => {
       const cx = LEFT_W + i * slotW + slotW / 2;
       if (i > 0) {
-        ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+        ctx.strokeStyle = DIV;
         ctx.lineWidth = 1;
         ctx.beginPath(); ctx.moveTo(LEFT_W + i * slotW, botY + 20); ctx.lineTo(LEFT_W + i * slotW, botY + BOT_H - 20); ctx.stroke();
       }
-      ctx.textAlign = 'center';
-      ctx.fillStyle = WHITE;
-      fitText(s.value, cx, botY + BOT_H * 0.58, slotW - 12, "900 58px 'Barlow Condensed', sans-serif", 14);
-      ctx.fillStyle = ORANGE;
-      fitText(s.label, cx, botY + BOT_H * 0.88, slotW - 12, "700 29px 'Barlow', sans-serif", 8);
+      drawCenteredStack(cx, botY, BOT_H, [
+        { text: s.value, font: "900 58px 'Barlow Condensed', sans-serif", color: TXT, maxW: slotW - 12, min: 14 },
+        { text: s.label, font: "700 29px 'Barlow', sans-serif", color: ORANGE, maxW: slotW - 12, min: 8 },
+      ], 12);
     });
   }
 
-  // FOOTER BAR: full width, black, with accent border on top
+  // FOOTER BAR: full width, bar color, with accent border on top
   const footY = H - FOOT_H;
-  ctx.fillStyle = BLACK;
+  ctx.fillStyle = BAR;
   ctx.fillRect(0, footY, W, FOOT_H);
   ctx.strokeStyle = ORANGE;
   ctx.lineWidth = 3;
@@ -1368,7 +1344,7 @@ async function generateCard(opts = {}) {
     '(717) 679-8225'
   ];
   const footSlotW = W / footItems.length;
-  ctx.fillStyle = 'rgba(220,220,220,0.9)';
+  ctx.fillStyle = FOOT_TXT;
   ctx.textAlign = 'center';
   footItems.forEach((txt, i) => {
     const cx = i * footSlotW + footSlotW / 2;
@@ -1428,9 +1404,16 @@ async function generateCard(opts = {}) {
   // ---------------------------------------------------------------
   // STYLE B: BROADCAST — dark feed card, image left, stat slabs right
   // ---------------------------------------------------------------
-  function drawBroadcastStyle() {
-    const CREAM = '#f5f0eb', DARK = '#0d0d0d', SLAB = '#1a1a1a', MUTED = '#d6cfc7';
-    ctx.fillStyle = DARK;
+  function drawBroadcastStyle(light) {
+    const CREAM = '#f5f0eb', DARK = '#0d0d0d';
+    const BG = light ? '#f3f1ee' : DARK;
+    const SLAB = light ? '#ffffff' : '#1a1a1a';
+    const MUTED = light ? '#5a5550' : '#d6cfc7';
+    const TEXT = light ? '#111111' : CREAM;
+    const BOX = light ? DARK : CREAM, BOX_TXT = light ? '#ffffff' : DARK;
+    const EDGE = light ? '#dcd8d3' : null;
+    const LOGO = logoFor(light);
+    ctx.fillStyle = BG;
     ctx.fillRect(0, 0, W, H);
 
     const stripeH = isStory ? 380 : 240;
@@ -1442,8 +1425,8 @@ async function generateCard(opts = {}) {
     const logoSize = 120;
     let y = padTop;
 
-    if (logoImg.complete && logoImg.naturalWidth > 0) {
-      ctx.drawImage(logoImg, padX, y, logoSize, logoSize);
+    if (LOGO) {
+      ctx.drawImage(LOGO, padX, y, logoSize, logoSize);
     }
     const badgeText = 'LEAGUE NIGHT';
     ctx.font = "800 26px Inter, sans-serif";
@@ -1484,6 +1467,7 @@ async function generateCard(opts = {}) {
 
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(padX, mainTop, imgColW, imgBoxH);
+    if (EDGE) { ctx.strokeStyle = EDGE; ctx.lineWidth = 1; ctx.strokeRect(padX + 0.5, mainTop + 0.5, imgColW - 1, imgBoxH - 1); }
     ctx.fillStyle = ORANGE;
     ctx.fillRect(padX, mainTop, imgColW, 8);
     if (uploadedImg) {
@@ -1501,6 +1485,7 @@ async function generateCard(opts = {}) {
         const sy = mainTop + i * (slabH + slabGap);
         ctx.fillStyle = SLAB;
         ctx.fillRect(statsColX, sy, statsColW, slabH);
+        if (EDGE) { ctx.strokeStyle = EDGE; ctx.lineWidth = 1; ctx.strokeRect(statsColX + 0.5, sy + 0.5, statsColW - 1, slabH - 1); }
         const padIn = 16;
         const valFont = Math.max(20, Math.min(46, slabH * 0.42));
         ctx.textAlign = 'left';
@@ -1510,10 +1495,10 @@ async function generateCard(opts = {}) {
         if (frac) {
           ctx.fillStyle = MUTED;
           ctx.textAlign = 'right';
-          fitText(frac, statsColX + statsColW - padIn, sy + slabH * 0.42, statsColW * 0.4, "600 22px Inter, sans-serif", 10);
+          fitText(frac, statsColX + statsColW - padIn, sy + slabH * 0.46, statsColW * 0.4, "600 30px Inter, sans-serif", 10);
         }
         ctx.textAlign = 'left';
-        ctx.fillStyle = CREAM;
+        ctx.fillStyle = TEXT;
         fitText(s.label, statsColX + padIn, sy + slabH * 0.8, statsColW - padIn * 2, "600 22px Inter, sans-serif", 9);
       });
     }
@@ -1525,13 +1510,12 @@ async function generateCard(opts = {}) {
       const colW = (W - padX * 2 - colGap * (cols - 1)) / cols;
       botStats.forEach((s, i) => {
         const cx0 = padX + i * (colW + colGap);
-        ctx.fillStyle = CREAM;
+        ctx.fillStyle = BOX;
         ctx.fillRect(cx0, gridY, colW, bottomGridH);
-        ctx.textAlign = 'left';
-        ctx.fillStyle = DARK;
-        fitText(s.value, cx0 + 20, gridY + bottomGridH * 0.52, colW - 40, `900 ${isStory ? 76 : 86}px 'Anton', Impact, sans-serif`, 18);
-        ctx.fillStyle = ORANGE;
-        fitText(s.label, cx0 + 20, gridY + bottomGridH * 0.82, colW - 40, "800 24px Inter, sans-serif", 9);
+        drawCenteredStack(cx0 + colW / 2, gridY, bottomGridH, [
+          { text: s.value, font: `900 ${isStory ? 76 : 86}px 'Anton', Impact, sans-serif`, color: BOX_TXT, maxW: colW - 32, min: 18 },
+          { text: s.label, font: "800 24px Inter, sans-serif", color: ORANGE, maxW: colW - 24, min: 9 },
+        ], 14);
       });
     }
 
@@ -1552,8 +1536,10 @@ async function generateCard(opts = {}) {
   // ---------------------------------------------------------------
   // STYLE C: LEAGUE TICKET — bordered ticket card, Bowlby One / Courier Prime
   // ---------------------------------------------------------------
-  function drawTicketStyle() {
-    const OUTER = '#f5f0eb', CARD = '#fffaf3', INK = '#0d0d0d';
+  function drawTicketStyle(light) {
+    // (Light) = cream ticket with black ink; (Dark) = charcoal ticket with cream ink. Header strip is black in both.
+    const OUTER = light ? '#f5f0eb' : '#100f0e', CARD = light ? '#fffaf3' : '#1e1c1a', INK = light ? '#0d0d0d' : '#f5f0eb';
+    const HEAD = '#0d0d0d';
     ctx.fillStyle = OUTER;
     ctx.fillRect(0, 0, W, H);
 
@@ -1567,8 +1553,9 @@ async function generateCard(opts = {}) {
 
     // Header strip
     const headerH = showTop ? 190 : 160;
-    ctx.fillStyle = INK;
+    ctx.fillStyle = HEAD;
     ctx.fillRect(cardX, cardY, cardW, headerH);
+    if (!light) { ctx.fillStyle = ORANGE; ctx.fillRect(cardX, cardY + headerH - 3, cardW, 3); }
     const logoSize = 120;
     if (logoImg.complete && logoImg.naturalWidth > 0) {
       ctx.drawImage(logoImg, cardX + 32, cardY + (showTop ? 24 : (headerH - logoSize) / 2), logoSize, logoSize);
@@ -1688,7 +1675,7 @@ async function generateCard(opts = {}) {
       ctx.fillText(s.v !== undefined ? s.v : s.pct, lx, valY);
       const valW = ctx.measureText(s.pct).width;
       const frac = statFrac(s);
-      ctx.font = "700 22px 'Courier Prime', 'Courier New', monospace";
+      ctx.font = "700 30px 'Courier Prime', 'Courier New', monospace";
       const fracW = frac ? ctx.measureText(frac).width : 0;
       const dotX0 = lx + valW + 10, dotX1 = lx + lw - fracW - (frac ? 10 : 0);
       if (dotX1 > dotX0) {
@@ -1734,11 +1721,10 @@ async function generateCard(opts = {}) {
           ctx.lineWidth = 3;
           ctx.beginPath(); ctx.moveTo(cardX + midPadX + i * colW, footTop + 8); ctx.lineTo(cardX + midPadX + i * colW, footTop + gridH - 8); ctx.stroke();
         }
-        ctx.textAlign = 'center';
-        ctx.fillStyle = INK;
-        fitText(s.value, cx, footTop + gridH * 0.56, colW - 16, `${isStory ? 52 : 60}px 'Bowlby One', sans-serif`, 16);
-        ctx.fillStyle = ORANGE;
-        fitText(s.label, cx, footTop + gridH * 0.9, colW - 16, "700 22px 'Courier Prime', 'Courier New', monospace", 8);
+        drawCenteredStack(cx, footTop, gridH, [
+          { text: s.value, font: `${isStory ? 52 : 60}px 'Bowlby One', sans-serif`, color: INK, maxW: colW - 16, min: 16 },
+          { text: s.label, font: "700 22px 'Courier Prime', 'Courier New', monospace", color: ORANGE, maxW: colW - 16, min: 8 },
+        ], 10);
       });
     }
     const addrY = footTop + gridH + 24;
@@ -1762,13 +1748,15 @@ async function generateCard(opts = {}) {
   // ---------------------------------------------------------------
   // STYLE D: PIN DECK — dark lane texture, Space Grotesk
   // ---------------------------------------------------------------
-  function drawPinDeckStyle() {
-    const BG = '#16120f', CREAM = '#f5f0eb', MUTED = '#d6cfc7';
+  function drawPinDeckStyle(light) {
+    // (Dark) = dark walnut lane; (Light) = pale maple lane. CREAM is the main text color.
+    const BG = light ? '#efe8df' : '#16120f', CREAM = light ? '#1a1512' : '#f5f0eb', MUTED = light ? '#5e554c' : '#d6cfc7';
+    const LOGO = logoFor(light);
     ctx.fillStyle = BG;
     ctx.fillRect(0, 0, W, H);
     ctx.save();
-    ctx.globalAlpha = 0.5;
-    ctx.strokeStyle = '#000000';
+    ctx.globalAlpha = light ? 0.35 : 0.5;
+    ctx.strokeStyle = light ? '#c9b49c' : '#000000';
     ctx.lineWidth = 2;
     for (let x = 0; x < W; x += 28) {
       ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
@@ -1778,8 +1766,8 @@ async function generateCard(opts = {}) {
     const padX = isStory ? 56 : 48, padTop = isStory ? 60 : 44, padBot = isStory ? 54 : 36;
     const logoSize = 120;
     let y = padTop;
-    if (logoImg.complete && logoImg.naturalWidth > 0) {
-      ctx.drawImage(logoImg, padX, y, logoSize, logoSize);
+    if (LOGO) {
+      ctx.drawImage(LOGO, padX, y, logoSize, logoSize);
     }
     // Pin-rack dots, top right — centered triangle (4-3-2-1), not right-stepped
     const dotR = 11.5, dotGap = 7;
@@ -1814,7 +1802,7 @@ async function generateCard(opts = {}) {
     const gapToFooter = 20;
     const bigGridH = botStats.length > 0 ? (isStory ? 150 : 130) : 0;
     const gapToBigGrid = botStats.length > 0 ? 24 : 0;
-    const smallGridH = leftStats.length > 0 ? (isStory ? Math.ceil(leftStats.length / 3) * 110 : Math.ceil(leftStats.length / 3) * 100) : 0;
+    const smallGridH = leftStats.length > 0 ? (isStory ? Math.ceil(leftStats.length / 3) * 136 : Math.ceil(leftStats.length / 3) * 124) : 0;
     const gapToSmallGrid = leftStats.length > 0 ? 24 : 0;
 
     const mainTop = y;
@@ -1831,6 +1819,7 @@ async function generateCard(opts = {}) {
     roundRectPath(padX, mainTop, imgColW, imgFit.h, 18);
     ctx.fillStyle = '#ffffff';
     ctx.fill();
+    if (light) { ctx.strokeStyle = 'rgba(0,0,0,0.12)'; ctx.lineWidth = 1; ctx.stroke(); }
     ctx.save();
     roundRectPath(padX, mainTop, imgColW, imgFit.h, 18);
     ctx.clip();
@@ -1848,7 +1837,7 @@ async function generateCard(opts = {}) {
       botStats.forEach((s, i) => {
         const sy = mainTop + i * (rowH + 18);
         if (i > 0) {
-          ctx.strokeStyle = 'rgba(245,240,235,0.25)';
+          ctx.strokeStyle = light ? 'rgba(26,21,18,0.2)' : 'rgba(245,240,235,0.25)';
           ctx.lineWidth = 1;
           ctx.beginPath(); ctx.moveTo(statsColX, sy - 9); ctx.lineTo(statsColX + statsColW, sy - 9); ctx.stroke();
         }
@@ -1872,24 +1861,16 @@ async function generateCard(opts = {}) {
         const cx = padX + col * (colW + colGap);
         const cy = gridY + row * (rowH + rowGap);
         roundRectPath(cx, cy, colW, rowH, 12);
-        ctx.fillStyle = 'rgba(255,255,255,0.07)';
+        ctx.fillStyle = light ? 'rgba(255,255,255,0.7)' : 'rgba(255,255,255,0.07)';
         ctx.fill();
-        ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+        ctx.strokeStyle = light ? 'rgba(0,0,0,0.12)' : 'rgba(255,255,255,0.14)';
         ctx.lineWidth = 1;
         ctx.stroke();
-        const padIn = 16;
-        ctx.textAlign = 'left';
-        ctx.fillStyle = ORANGE;
-        fitText(s.pct, cx + padIn, cy + rowH * 0.46, colW * 0.62, "700 36px 'Space Grotesk', sans-serif", 14);
-        const frac = statFrac(s);
-        if (frac) {
-          ctx.fillStyle = MUTED;
-          ctx.textAlign = 'right';
-          fitText(frac, cx + colW - padIn, cy + rowH * 0.42, colW * 0.4, "500 20px 'Space Grotesk', sans-serif", 9);
-        }
-        ctx.textAlign = 'left';
-        ctx.fillStyle = CREAM;
-        fitText(s.label, cx + padIn, cy + rowH * 0.8, colW - padIn * 2, "500 20px 'Space Grotesk', sans-serif", 9);
+        drawCenteredStack(cx + colW / 2, cy, rowH, [
+          { text: s.pct, font: "700 38px 'Space Grotesk', sans-serif", color: ORANGE, maxW: colW - 24, min: 14 },
+          { text: statFrac(s), font: "500 28px 'Space Grotesk', sans-serif", color: MUTED, maxW: colW - 24, min: 10 },
+          { text: s.label, font: "500 20px 'Space Grotesk', sans-serif", color: CREAM, maxW: colW - 24, min: 9 },
+        ], 9);
       });
     }
 
@@ -1910,8 +1891,13 @@ async function generateCard(opts = {}) {
   // ---------------------------------------------------------------
   // STYLE E: SCOREBOARD — dark arena jumbotron, digital/LED readouts
   // ---------------------------------------------------------------
-  function drawScoreboardStyle() {
-    const BG = '#07080a', PANEL = '#111417', LINE = 'rgba(255,255,255,0.06)', MUTED = '#8a9199', CREAM = '#e8ebee';
+  function drawScoreboardStyle(light) {
+    // (Dark) = arena jumbotron; (Light) = daylight scoreboard
+    const BG = light ? '#eceff2' : '#07080a', PANEL = light ? '#ffffff' : '#111417';
+    const LINE = light ? 'rgba(0,0,0,0.045)' : 'rgba(255,255,255,0.06)';
+    const EDGE = light ? 'rgba(0,0,0,0.12)' : LINE;
+    const MUTED = light ? '#59616a' : '#8a9199';
+    const LOGO = logoFor(light);
     ctx.fillStyle = BG;
     ctx.fillRect(0, 0, W, H);
     ctx.strokeStyle = LINE;
@@ -1923,8 +1909,8 @@ async function generateCard(opts = {}) {
     const padX = isStory ? 56 : 48, padTop = isStory ? 60 : 44, padBot = isStory ? 54 : 36;
     const logoSize = 120;
     let y = padTop;
-    if (logoImg.complete && logoImg.naturalWidth > 0) {
-      ctx.drawImage(logoImg, padX, y, logoSize, logoSize);
+    if (LOGO) {
+      ctx.drawImage(LOGO, padX, y, logoSize, logoSize);
     }
     const badgeText = '● LIVE';
     ctx.font = "700 24px 'Share Tech Mono', monospace";
@@ -1969,7 +1955,7 @@ async function generateCard(opts = {}) {
     if (uploadedImg) {
       ctx.drawImage(uploadedImg, padX + (imgColW - imgFit.dw) / 2, mainTop + (imgFit.h - imgFit.dh) / 2, imgFit.dw, imgFit.dh);
     } else {
-      ctx.fillStyle = '#16191d';
+      ctx.fillStyle = light ? '#dde2e7' : '#16191d';
       ctx.fillRect(padX + 6, mainTop + 6, imgColW - 12, imgFit.h - 12);
     }
 
@@ -1981,7 +1967,7 @@ async function generateCard(opts = {}) {
         const sy = mainTop + i * (slabH + slabGap);
         ctx.fillStyle = PANEL;
         ctx.fillRect(statsColX, sy, statsColW, slabH);
-        ctx.strokeStyle = LINE;
+        ctx.strokeStyle = EDGE;
         ctx.lineWidth = 1;
         ctx.strokeRect(statsColX, sy, statsColW, slabH);
         const padIn = 16;
@@ -1993,7 +1979,7 @@ async function generateCard(opts = {}) {
         if (frac) {
           ctx.fillStyle = MUTED;
           ctx.textAlign = 'right';
-          fitText(frac, statsColX + statsColW - padIn, sy + slabH * 0.42, statsColW * 0.4, "400 20px 'Share Tech Mono', monospace", 10);
+          fitText(frac, statsColX + statsColW - padIn, sy + slabH * 0.46, statsColW * 0.4, "400 28px 'Share Tech Mono', monospace", 10);
         }
         ctx.textAlign = 'left';
         ctx.fillStyle = MUTED;
@@ -2013,11 +1999,10 @@ async function generateCard(opts = {}) {
         ctx.strokeStyle = ORANGE;
         ctx.lineWidth = 2;
         ctx.strokeRect(cx0, gridY, colW, bottomGridH);
-        ctx.textAlign = 'left';
-        ctx.fillStyle = ORANGE;
-        fitText(s.value, cx0 + 18, gridY + bottomGridH * 0.55, colW - 36, `700 ${isStory ? 70 : 80}px 'Share Tech Mono', monospace`, 18);
-        ctx.fillStyle = MUTED;
-        fitText(s.label.toUpperCase(), cx0 + 18, gridY + bottomGridH * 0.82, colW - 36, "700 20px 'Share Tech Mono', monospace", 9);
+        drawCenteredStack(cx0 + colW / 2, gridY, bottomGridH, [
+          { text: s.value, font: `700 ${isStory ? 70 : 80}px 'Share Tech Mono', monospace`, color: ORANGE, maxW: colW - 28, min: 18 },
+          { text: s.label.toUpperCase(), font: "700 20px 'Share Tech Mono', monospace", color: MUTED, maxW: colW - 24, min: 9 },
+        ], 14);
       });
     }
 
@@ -2035,770 +2020,24 @@ async function generateCard(opts = {}) {
     ctx.textAlign = 'left';
   }
 
-  // ---------------------------------------------------------------
-  // STYLE F: LANE GRAIN — warm wood-lane texture, approach dots & arrow
-  // ---------------------------------------------------------------
-  function drawLaneGrainStyle() {
-    const WOOD = '#c9924f', WOODDK = '#a9723a', INK = '#2a1a10', CREAM = '#fbf3e6', PANEL = '#fffaf0';
-    ctx.fillStyle = WOOD;
-    ctx.fillRect(0, 0, W, H);
-    ctx.save();
-    ctx.globalAlpha = 0.16;
-    ctx.strokeStyle = WOODDK;
-    ctx.lineWidth = 2;
-    for (let yy = 0; yy < H; yy += 34) {
-      ctx.beginPath(); ctx.moveTo(0, yy); ctx.lineTo(W, yy + 6); ctx.stroke();
-    }
-    ctx.restore();
-    ctx.save();
-    ctx.globalAlpha = 0.25;
-    ctx.strokeStyle = INK;
-    ctx.lineWidth = 3;
-    for (let yy = 0; yy < H; yy += 270) {
-      ctx.beginPath(); ctx.moveTo(0, yy); ctx.lineTo(W, yy); ctx.stroke();
-    }
-    ctx.restore();
-
-    const padX = isStory ? 56 : 48, padTop = isStory ? 60 : 44, padBot = isStory ? 54 : 36;
-    const logoSize = 110;
-    let y = padTop;
-    if (logoImg.complete && logoImg.naturalWidth > 0) {
-      ctx.drawImage(logoImg, padX, y, logoSize, logoSize);
-    }
-    // Approach arrow + dots motif, top right
-    const arrowCx = W - padX - 70, arrowTopY = y + 6;
-    ctx.fillStyle = INK;
-    ctx.globalAlpha = 0.55;
-    ctx.beginPath();
-    ctx.moveTo(arrowCx, arrowTopY);
-    ctx.lineTo(arrowCx - 22, arrowTopY + 34);
-    ctx.lineTo(arrowCx + 22, arrowTopY + 34);
-    ctx.closePath();
-    ctx.fill();
-    ctx.globalAlpha = 1;
-    for (let i = 0; i < 5; i++) {
-      ctx.beginPath();
-      ctx.arc(arrowCx - 88 + i * 44, arrowTopY + 70, 6, 0, Math.PI * 2);
-      ctx.fillStyle = INK;
-      ctx.globalAlpha = 0.5;
-      ctx.fill();
-      ctx.globalAlpha = 1;
-    }
-
-    y += logoSize;
-    if (showTop) {
-      y += 18;
-      ctx.fillStyle = INK;
-      ctx.textAlign = 'left';
-      fitText(topText, padX, y + 16, W - padX * 2, "700 24px 'Barlow Condensed', sans-serif", 10);
-      y += 30;
-    }
-    y += isStory ? 44 : 24;
-
-    const footerH = isStory ? 46 : 40;
-    const bottomGridH = botStats.length > 0 ? (isStory ? 190 : 150) : 0;
-    const gapToGrid = botStats.length > 0 ? 20 : 0;
-    const gapToFooter = 18;
-    const mainTop = y;
-    const mainBottom = H - padBot - footerH - gapToFooter - bottomGridH - gapToGrid;
-    const mainH = Math.max(80, mainBottom - mainTop);
-
-    const imgColWMax = Math.round(W * 0.6) - padX;
-    const gapCol = 20;
-    const imgFit = fitImageBox(imgColWMax, mainH, 10);
-    const imgColW = imgFit.w;
-    const statsColX = padX + imgColW + gapCol;
-    const statsColW = W - padX - statsColX;
-
-    ctx.fillStyle = PANEL;
-    ctx.fillRect(padX, mainTop, imgColW, imgFit.h);
-    ctx.strokeStyle = INK;
-    ctx.lineWidth = 4;
-    ctx.strokeRect(padX + 2, mainTop + 2, imgColW - 4, imgFit.h - 4);
-    if (uploadedImg) {
-      ctx.drawImage(uploadedImg, padX + (imgColW - imgFit.dw) / 2, mainTop + (imgFit.h - imgFit.dh) / 2, imgFit.dw, imgFit.dh);
-    } else {
-      ctx.fillStyle = '#ebebeb';
-      ctx.fillRect(padX + 10, mainTop + 10, imgColW - 20, imgFit.h - 20);
-    }
-
-    const slabGap = 10;
-    const slabCount = leftStats.length;
-    if (slabCount > 0) {
-      const slabH = (mainH - slabGap * (slabCount - 1)) / slabCount;
-      leftStats.forEach((s, i) => {
-        const sy = mainTop + i * (slabH + slabGap);
-        ctx.fillStyle = PANEL;
-        ctx.fillRect(statsColX, sy, statsColW, slabH);
-        ctx.strokeStyle = 'rgba(42,26,16,0.25)';
-        ctx.lineWidth = 1.5;
-        ctx.strokeRect(statsColX, sy, statsColW, slabH);
-        const padIn = 16;
-        const valFont = Math.max(20, Math.min(42, slabH * 0.4));
-        ctx.textAlign = 'left';
-        ctx.fillStyle = ORANGE;
-        fitText(s.pct, statsColX + padIn, sy + slabH * 0.46, statsColW * 0.62, `900 ${valFont}px 'Barlow Condensed', sans-serif`, 14);
-        const frac = statFrac(s);
-        if (frac) {
-          ctx.fillStyle = INK;
-          ctx.globalAlpha = 0.6;
-          ctx.textAlign = 'right';
-          fitText(frac, statsColX + statsColW - padIn, sy + slabH * 0.42, statsColW * 0.4, "600 20px 'Barlow', sans-serif", 10);
-          ctx.globalAlpha = 1;
-        }
-        ctx.textAlign = 'left';
-        ctx.fillStyle = INK;
-        fitText(s.label, statsColX + padIn, sy + slabH * 0.8, statsColW - padIn * 2, "700 20px 'Barlow Condensed', sans-serif", 9);
-      });
-    }
-
-    if (botStats.length > 0) {
-      const gridY = mainBottom + gapToGrid;
-      const cols = botStats.length;
-      const colGap = 10;
-      const colW = (W - padX * 2 - colGap * (cols - 1)) / cols;
-      botStats.forEach((s, i) => {
-        const cx0 = padX + i * (colW + colGap);
-        ctx.fillStyle = PANEL;
-        ctx.fillRect(cx0, gridY, colW, bottomGridH);
-        ctx.strokeStyle = INK;
-        ctx.lineWidth = 2;
-        ctx.strokeRect(cx0, gridY, colW, bottomGridH);
-        ctx.textAlign = 'left';
-        ctx.fillStyle = INK;
-        fitText(s.value, cx0 + 18, gridY + bottomGridH * 0.55, colW - 36, `900 ${isStory ? 68 : 78}px 'Barlow Condensed', sans-serif`, 18);
-        ctx.fillStyle = ORANGE;
-        fitText(s.label, cx0 + 18, gridY + bottomGridH * 0.84, colW - 36, "700 22px 'Barlow Condensed', sans-serif", 9);
-      });
-    }
-
-    const footY = H - padBot - footerH + footerH * 0.64;
-    ctx.font = "700 22px 'Barlow', sans-serif";
-    ctx.fillStyle = ORANGE;
-    ctx.textAlign = 'left';
-    ctx.fillText('pureitbowling.com', padX, footY);
-    ctx.font = "500 22px 'Barlow', sans-serif";
-    ctx.fillStyle = INK;
-    ctx.globalAlpha = 0.7;
-    ctx.textAlign = 'center';
-    fitText('114D East Main Street  Ephrata, PA 17522', W / 2, footY, W * 0.4, "500 22px 'Barlow', sans-serif", 10);
-    ctx.globalAlpha = 1;
-    ctx.textAlign = 'right';
-    ctx.fillStyle = INK;
-    ctx.fillText('(717) 679-8225', W - padX, footY);
-    ctx.textAlign = 'left';
-  }
-
-  // ---------------------------------------------------------------
-  // STYLE G: VARSITY — collegiate color-block, chenille numerals
-  // ---------------------------------------------------------------
-  function drawVarsityStyle() {
-    const BODY = '#132043', CREAM = '#f7f3ea', INK = '#0d1527';
-    ctx.fillStyle = BODY;
-    ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = ORANGE;
-    ctx.globalAlpha = 0.9;
-    ctx.beginPath();
-    ctx.moveTo(W, 0);
-    ctx.lineTo(W, H * 0.34);
-    ctx.lineTo(W * 0.62, 0);
-    ctx.closePath();
-    ctx.fill();
-    ctx.globalAlpha = 1;
-    ctx.strokeStyle = CREAM;
-    ctx.lineWidth = 6;
-    ctx.beginPath();
-    ctx.moveTo(W, H * 0.34 + 10);
-    ctx.lineTo(W * 0.62 - 12, 0);
-    ctx.stroke();
-
-    const padX = isStory ? 56 : 48, padTop = isStory ? 60 : 44, padBot = isStory ? 54 : 36;
-    const logoSize = 120;
-    let y = padTop;
-    if (logoImg.complete && logoImg.naturalWidth > 0) {
-      ctx.drawImage(logoImg, padX, y, logoSize, logoSize);
-    }
-    const badgeText = 'LEAGUE NIGHT';
-    ctx.font = "26px 'Bungee', sans-serif";
-    const badgeTextW = ctx.measureText(badgeText).width;
-    const badgePadX = 18, badgeH = 48;
-    const badgeX = padX + logoSize + 22, badgeY = y + (logoSize - badgeH) / 2;
-    roundRectPath(badgeX, badgeY, badgeTextW + badgePadX * 2, badgeH, 24);
-    ctx.fillStyle = CREAM;
-    ctx.fill();
-    ctx.fillStyle = BODY;
-    ctx.textAlign = 'left';
-    ctx.fillText(badgeText, badgeX + badgePadX, badgeY + badgeH * 0.66);
-
-    y += logoSize;
-    if (showTop) {
-      y += 16;
-      ctx.fillStyle = CREAM;
-      ctx.globalAlpha = 0.85;
-      ctx.textAlign = 'left';
-      fitText(topText, padX, y + 16, W - padX * 2, "700 24px 'Barlow Condensed', sans-serif", 10);
-      ctx.globalAlpha = 1;
-      y += 28;
-    }
-    y += isStory ? 46 : 26;
-
-    const footerH = isStory ? 46 : 40;
-    const bottomGridH = botStats.length > 0 ? (isStory ? 200 : 160) : 0;
-    const gapToGrid = botStats.length > 0 ? 22 : 0;
-    const gapToFooter = 20;
-    const mainTop = y;
-    const mainBottom = H - padBot - footerH - gapToFooter - bottomGridH - gapToGrid;
-    const mainH = Math.max(80, mainBottom - mainTop);
-
-    const imgColWMax = Math.round(W * 0.6) - padX;
-    const gapCol = 20;
-    const imgFit = fitImageBox(imgColWMax, mainH, 10);
-    const imgColW = imgFit.w;
-    const statsColX = padX + imgColW + gapCol;
-    const statsColW = W - padX - statsColX;
-
-    roundRectPath(padX, mainTop, imgColW, imgFit.h, 16);
-    ctx.fillStyle = CREAM;
-    ctx.fill();
-    ctx.save();
-    roundRectPath(padX, mainTop, imgColW, imgFit.h, 16);
-    ctx.clip();
-    if (uploadedImg) {
-      ctx.drawImage(uploadedImg, padX + (imgColW - imgFit.dw) / 2, mainTop + (imgFit.h - imgFit.dh) / 2, imgFit.dw, imgFit.dh);
-    } else {
-      ctx.fillStyle = '#ebebeb';
-      ctx.fillRect(padX + 10, mainTop + 10, imgColW - 20, imgFit.h - 20);
-    }
-    ctx.restore();
-
-    const slabGap = 10;
-    const slabCount = leftStats.length;
-    if (slabCount > 0) {
-      const slabH = (mainH - slabGap * (slabCount - 1)) / slabCount;
-      leftStats.forEach((s, i) => {
-        const sy = mainTop + i * (slabH + slabGap);
-        roundRectPath(statsColX, sy, statsColW, slabH, 10);
-        ctx.fillStyle = 'rgba(247,243,234,0.1)';
-        ctx.fill();
-        ctx.strokeStyle = 'rgba(247,243,234,0.3)';
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-        const padIn = 16;
-        const valFont = Math.max(20, Math.min(40, slabH * 0.38));
-        ctx.textAlign = 'left';
-        ctx.fillStyle = ORANGE;
-        fitText(s.pct, statsColX + padIn, sy + slabH * 0.46, statsColW * 0.62, `900 ${valFont}px 'Barlow Condensed', sans-serif`, 14);
-        const frac = statFrac(s);
-        if (frac) {
-          ctx.fillStyle = CREAM;
-          ctx.globalAlpha = 0.7;
-          ctx.textAlign = 'right';
-          fitText(frac, statsColX + statsColW - padIn, sy + slabH * 0.42, statsColW * 0.4, "600 20px 'Barlow', sans-serif", 10);
-          ctx.globalAlpha = 1;
-        }
-        ctx.textAlign = 'left';
-        ctx.fillStyle = CREAM;
-        fitText(s.label, statsColX + padIn, sy + slabH * 0.8, statsColW - padIn * 2, "700 20px 'Barlow Condensed', sans-serif", 9);
-      });
-    }
-
-    if (botStats.length > 0) {
-      const gridY = mainBottom + gapToGrid;
-      const cols = botStats.length;
-      const colGap = 8;
-      const colW = (W - padX * 2 - colGap * (cols - 1)) / cols;
-      botStats.forEach((s, i) => {
-        const cx0 = padX + i * (colW + colGap);
-        roundRectPath(cx0, gridY, colW, bottomGridH, 12);
-        ctx.fillStyle = CREAM;
-        ctx.fill();
-        ctx.textAlign = 'left';
-        const bigFont = Math.max(28, Math.min(isStory ? 68 : 78, colW * 0.3));
-        // chenille stitch effect: offset shadow copy behind main text
-        ctx.fillStyle = 'rgba(19,32,67,0.25)';
-        fitText(s.value, cx0 + 20, gridY + bottomGridH * 0.55 + 2, colW - 40, `${bigFont}px 'Bungee', sans-serif`, 16);
-        ctx.fillStyle = BODY;
-        fitText(s.value, cx0 + 18, gridY + bottomGridH * 0.55, colW - 40, `${bigFont}px 'Bungee', sans-serif`, 16);
-        ctx.fillStyle = ORANGE;
-        fitText(s.label, cx0 + 18, gridY + bottomGridH * 0.84, colW - 40, "700 20px 'Barlow Condensed', sans-serif", 8);
-      });
-    }
-
-    const footY = H - padBot - footerH + footerH * 0.64;
-    ctx.font = "700 22px 'Barlow Condensed', sans-serif";
-    ctx.fillStyle = ORANGE;
-    ctx.textAlign = 'left';
-    ctx.fillText('pureitbowling.com', padX, footY);
-    ctx.font = "500 22px 'Barlow', sans-serif";
-    ctx.fillStyle = CREAM;
-    ctx.globalAlpha = 0.8;
-    ctx.textAlign = 'center';
-    fitText('114D East Main Street  Ephrata, PA 17522', W / 2, footY, W * 0.4, "500 22px 'Barlow', sans-serif", 10);
-    ctx.globalAlpha = 1;
-    ctx.textAlign = 'right';
-    ctx.fillStyle = CREAM;
-    ctx.fillText('(717) 679-8225', W - padX, footY);
-    ctx.textAlign = 'left';
-  }
-
-  // ---------------------------------------------------------------
-  // STYLE H: NEON ALLEY — synthwave glow, retro arcade night
-  // ---------------------------------------------------------------
-  function drawNeonAlleyStyle() {
-    const grad = ctx.createLinearGradient(0, 0, 0, H);
-    grad.addColorStop(0, '#1a0b2e');
-    grad.addColorStop(1, '#0a0515');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, W, H);
-
-    // Glow sun arc behind logo area
-    ctx.save();
-    ctx.globalAlpha = 0.5;
-    const sunR = isStory ? 260 : 210;
-    const sunCx = W * 0.82, sunCy = isStory ? 150 : 120;
-    const sunGrad = ctx.createRadialGradient(sunCx, sunCy, 10, sunCx, sunCy, sunR);
-    sunGrad.addColorStop(0, ORANGE);
-    sunGrad.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = sunGrad;
-    ctx.beginPath();
-    ctx.arc(sunCx, sunCy, sunR, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-
-    // Perspective floor grid at bottom
-    ctx.save();
-    ctx.strokeStyle = 'rgba(255,255,255,0.18)';
-    ctx.lineWidth = 1.5;
-    const vanishX = W / 2, vanishY = H * 0.55;
-    for (let i = -6; i <= 6; i++) {
-      ctx.beginPath();
-      ctx.moveTo(vanishX, vanishY);
-      ctx.lineTo(vanishX + i * 140, H);
-      ctx.stroke();
-    }
-    for (let yy = vanishY + 20; yy < H; yy += 26) {
-      const t = (yy - vanishY) / (H - vanishY);
-      ctx.globalAlpha = 0.25 * t;
-      ctx.beginPath(); ctx.moveTo(0, yy); ctx.lineTo(W, yy); ctx.stroke();
-    }
-    ctx.restore();
-
-    const padX = isStory ? 56 : 48, padTop = isStory ? 60 : 44, padBot = isStory ? 54 : 36;
-    const logoSize = 120;
-    let y = padTop;
-    ctx.save();
-    ctx.shadowColor = ORANGE;
-    ctx.shadowBlur = 18;
-    if (logoImg.complete && logoImg.naturalWidth > 0) {
-      ctx.drawImage(logoImg, padX, y, logoSize, logoSize);
-    }
-    ctx.restore();
-
-    ctx.save();
-    ctx.font = "32px 'Monoton', cursive";
-    ctx.fillStyle = ORANGE;
-    ctx.shadowColor = ORANGE;
-    ctx.shadowBlur = 14;
-    ctx.textAlign = 'left';
-    ctx.fillText('LEAGUE NIGHT', padX + logoSize + 22, y + logoSize / 2 + 10);
-    ctx.restore();
-
-    y += logoSize;
-    if (showTop) {
-      y += 16;
-      ctx.fillStyle = '#c9c3e8';
-      ctx.textAlign = 'left';
-      fitText(topText, padX, y + 16, W - padX * 2, "600 24px 'Space Grotesk', sans-serif", 10);
-      y += 28;
-    }
-    y += isStory ? 46 : 26;
-
-    const footerH = isStory ? 46 : 40;
-    const bottomGridH = botStats.length > 0 ? (isStory ? 200 : 160) : 0;
-    const gapToGrid = botStats.length > 0 ? 22 : 0;
-    const gapToFooter = 20;
-    const mainTop = y;
-    const mainBottom = H - padBot - footerH - gapToFooter - bottomGridH - gapToGrid;
-    const mainH = Math.max(80, mainBottom - mainTop);
-
-    const imgColWMax = Math.round(W * 0.6) - padX;
-    const gapCol = 18;
-    const imgFit = fitImageBox(imgColWMax, mainH, 8);
-    const imgColW = imgFit.w;
-    const statsColX = padX + imgColW + gapCol;
-    const statsColW = W - padX - statsColX;
-
-    ctx.save();
-    ctx.shadowColor = ORANGE;
-    ctx.shadowBlur = 16;
-    ctx.strokeStyle = ORANGE;
-    ctx.lineWidth = 3;
-    ctx.strokeRect(padX, mainTop, imgColW, imgFit.h);
-    ctx.restore();
-    if (uploadedImg) {
-      ctx.drawImage(uploadedImg, padX + (imgColW - imgFit.dw) / 2, mainTop + (imgFit.h - imgFit.dh) / 2, imgFit.dw, imgFit.dh);
-    } else {
-      ctx.fillStyle = 'rgba(255,255,255,0.06)';
-      ctx.fillRect(padX + 6, mainTop + 6, imgColW - 12, imgFit.h - 12);
-    }
-
-    const slabGap = 10;
-    const slabCount = leftStats.length;
-    if (slabCount > 0) {
-      const slabH = (mainH - slabGap * (slabCount - 1)) / slabCount;
-      leftStats.forEach((s, i) => {
-        const sy = mainTop + i * (slabH + slabGap);
-        ctx.fillStyle = 'rgba(255,255,255,0.05)';
-        ctx.fillRect(statsColX, sy, statsColW, slabH);
-        ctx.strokeStyle = 'rgba(255,255,255,0.12)';
-        ctx.lineWidth = 1;
-        ctx.strokeRect(statsColX, sy, statsColW, slabH);
-        const padIn = 16;
-        const valFont = Math.max(20, Math.min(42, slabH * 0.4));
-        ctx.textAlign = 'left';
-        ctx.save();
-        ctx.fillStyle = ORANGE;
-        ctx.shadowColor = ORANGE;
-        ctx.shadowBlur = 8;
-        fitText(s.pct, statsColX + padIn, sy + slabH * 0.46, statsColW * 0.62, `900 ${valFont}px Anton, Impact, sans-serif`, 14);
-        ctx.restore();
-        const frac = statFrac(s);
-        if (frac) {
-          ctx.fillStyle = '#c9c3e8';
-          ctx.textAlign = 'right';
-          fitText(frac, statsColX + statsColW - padIn, sy + slabH * 0.42, statsColW * 0.4, "600 22px 'Space Grotesk', sans-serif", 10);
-        }
-        ctx.textAlign = 'left';
-        ctx.fillStyle = '#e8e4f7';
-        fitText(s.label, statsColX + padIn, sy + slabH * 0.8, statsColW - padIn * 2, "600 22px 'Space Grotesk', sans-serif", 9);
-      });
-    }
-
-    if (botStats.length > 0) {
-      const gridY = mainBottom + gapToGrid;
-      const cols = botStats.length;
-      const colGap = 6;
-      const colW = (W - padX * 2 - colGap * (cols - 1)) / cols;
-      botStats.forEach((s, i) => {
-        const cx0 = padX + i * (colW + colGap);
-        ctx.fillStyle = 'rgba(255,255,255,0.05)';
-        ctx.fillRect(cx0, gridY, colW, bottomGridH);
-        ctx.strokeStyle = 'rgba(255,255,255,0.14)';
-        ctx.lineWidth = 1;
-        ctx.strokeRect(cx0, gridY, colW, bottomGridH);
-        ctx.textAlign = 'left';
-        ctx.save();
-        ctx.fillStyle = ORANGE;
-        ctx.shadowColor = ORANGE;
-        ctx.shadowBlur = 10;
-        fitText(s.value, cx0 + 20, gridY + bottomGridH * 0.55, colW - 40, `900 ${isStory ? 70 : 80}px 'Anton', Impact, sans-serif`, 18);
-        ctx.restore();
-        ctx.fillStyle = '#c9c3e8';
-        fitText(s.label, cx0 + 20, gridY + bottomGridH * 0.82, colW - 40, "700 22px 'Space Grotesk', sans-serif", 9);
-      });
-    }
-
-    const footY = H - padBot - footerH + footerH * 0.64;
-    ctx.font = "700 22px 'Space Grotesk', sans-serif";
-    ctx.fillStyle = ORANGE;
-    ctx.textAlign = 'left';
-    ctx.fillText('pureitbowling.com', padX, footY);
-    ctx.font = "500 22px 'Space Grotesk', sans-serif";
-    ctx.fillStyle = '#9b93c4';
-    ctx.textAlign = 'center';
-    fitText('114D East Main Street  Ephrata, PA 17522', W / 2, footY, W * 0.4, "500 22px 'Space Grotesk', sans-serif", 10);
-    ctx.textAlign = 'right';
-    ctx.fillStyle = ORANGE;
-    ctx.fillText('(717) 679-8225', W - padX, footY);
-    ctx.textAlign = 'left';
-  }
-
-  // ---------------------------------------------------------------
-  // STYLE I: CHALKBOARD — handwritten chalk, casual pub-league look
-  // ---------------------------------------------------------------
-  function drawChalkboardStyle() {
-    const BG = '#1c2b22', BG2 = '#16211a', CHALK = '#f2f2ea';
-    const grad = ctx.createRadialGradient(W / 2, H / 2, H * 0.2, W / 2, H / 2, H * 0.75);
-    grad.addColorStop(0, BG);
-    grad.addColorStop(1, BG2);
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, W, H);
-
-    const padX = isStory ? 56 : 48, padTop = isStory ? 60 : 44, padBot = isStory ? 54 : 36;
-    const logoSize = 110;
-    let y = padTop;
-    if (logoImg.complete && logoImg.naturalWidth > 0) {
-      ctx.drawImage(logoImg, padX, y, logoSize, logoSize);
-    }
-    ctx.fillStyle = ORANGE;
-    ctx.textAlign = 'left';
-    fitText('League Night', padX + logoSize + 20, y + logoSize * 0.55, W - padX * 2 - logoSize - 20, "700 44px 'Caveat', cursive", 20);
-
-    y += logoSize;
-    if (showTop) {
-      y += 14;
-      ctx.fillStyle = CHALK;
-      ctx.globalAlpha = 0.85;
-      ctx.textAlign = 'left';
-      fitText(topText, padX, y + 16, W - padX * 2, "700 30px 'Caveat', cursive", 12);
-      ctx.globalAlpha = 1;
-      y += 26;
-    }
-    y += isStory ? 44 : 24;
-
-    const footerH = isStory ? 46 : 40;
-    const bottomGridH = botStats.length > 0 ? (isStory ? 200 : 160) : 0;
-    const gapToGrid = botStats.length > 0 ? 22 : 0;
-    const gapToFooter = 20;
-    const mainTop = y;
-    const mainBottom = H - padBot - footerH - gapToFooter - bottomGridH - gapToGrid;
-    const mainH = Math.max(80, mainBottom - mainTop);
-
-    const imgColWMax = Math.round(W * 0.58) - padX;
-    const gapCol = 24;
-    const imgFit = fitImageBox(imgColWMax, mainH - 14, 10);
-    const imgColW = imgFit.w;
-    const imgBoxH = imgFit.h;
-    const statsColX = padX + imgColW + gapCol;
-    const statsColW = W - padX - statsColX;
-
-    ctx.save();
-    ctx.translate(padX + imgColW / 2, mainTop + imgBoxH / 2 + 7);
-    ctx.rotate(-2 * Math.PI / 180);
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(-imgColW / 2, -imgBoxH / 2, imgColW, imgBoxH);
-    ctx.strokeStyle = 'rgba(0,0,0,0.25)';
-    ctx.lineWidth = 2;
-    ctx.strokeRect(-imgColW / 2, -imgBoxH / 2, imgColW, imgBoxH);
-    if (uploadedImg) {
-      ctx.drawImage(uploadedImg, -imgColW / 2 + (imgColW - imgFit.dw) / 2, -imgBoxH / 2 + (imgBoxH - imgFit.dh) / 2, imgFit.dw, imgFit.dh);
-    } else {
-      ctx.fillStyle = '#ebebeb';
-      ctx.fillRect(-imgColW / 2 + 10, -imgBoxH / 2 + 10, imgColW - 20, imgBoxH - 20);
-    }
-    ctx.restore();
-    // pin dot
-    ctx.beginPath();
-    ctx.arc(padX + imgColW / 2, mainTop, 7, 0, Math.PI * 2);
-    ctx.fillStyle = ORANGE;
-    ctx.fill();
-
-    const slabGap = 20;
-    const slabCount = leftStats.length;
-    if (slabCount > 0) {
-      const slabH = (mainH - slabGap * (slabCount - 1)) / slabCount;
-      leftStats.forEach((s, i) => {
-        const sy = mainTop + i * (slabH + slabGap);
-        const padIn = 4;
-        const valFont = Math.max(20, Math.min(42, slabH * 0.42));
-        ctx.textAlign = 'left';
-        ctx.fillStyle = ORANGE;
-        fitText(s.pct, statsColX + padIn, sy + slabH * 0.42, statsColW * 0.62, `900 ${valFont}px Anton, Impact, sans-serif`, 14);
-        const frac = statFrac(s);
-        if (frac) {
-          ctx.fillStyle = CHALK;
-          ctx.globalAlpha = 0.6;
-          ctx.textAlign = 'right';
-          fitText(frac, statsColX + statsColW - padIn, sy + slabH * 0.38, statsColW * 0.4, "600 20px 'Space Grotesk', sans-serif", 10);
-          ctx.globalAlpha = 1;
-        }
-        ctx.textAlign = 'left';
-        ctx.fillStyle = CHALK;
-        fitText(s.label, statsColX + padIn, sy + slabH * 0.8, statsColW - padIn * 2, "700 28px 'Caveat', cursive", 14);
-        if (i < slabCount - 1) {
-          ctx.strokeStyle = 'rgba(242,242,234,0.2)';
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.moveTo(statsColX, sy + slabH + slabGap / 2);
-          ctx.lineTo(statsColX + statsColW, sy + slabH + slabGap / 2);
-          ctx.stroke();
-        }
-      });
-    }
-
-    if (botStats.length > 0) {
-      const gridY = mainBottom + gapToGrid;
-      const cols = botStats.length;
-      const colGap = 4;
-      const colW = (W - padX * 2 - colGap * (cols - 1)) / cols;
-      botStats.forEach((s, i) => {
-        const cx0 = padX + i * (colW + colGap);
-        if (i > 0) {
-          ctx.strokeStyle = 'rgba(242,242,234,0.25)';
-          ctx.lineWidth = 2;
-          ctx.setLineDash([2, 5]);
-          ctx.beginPath(); ctx.moveTo(cx0 - colGap / 2, gridY + 10); ctx.lineTo(cx0 - colGap / 2, gridY + bottomGridH - 10); ctx.stroke();
-          ctx.setLineDash([]);
-        }
-        ctx.textAlign = 'left';
-        ctx.fillStyle = CHALK;
-        fitText(s.value, cx0 + 14, gridY + bottomGridH * 0.56, colW - 28, `900 ${isStory ? 66 : 76}px 'Anton', Impact, sans-serif`, 18);
-        ctx.fillStyle = ORANGE;
-        fitText(s.label, cx0 + 14, gridY + bottomGridH * 0.86, colW - 28, "700 26px 'Caveat', cursive", 14);
-      });
-    }
-
-    const footY = H - padBot - footerH + footerH * 0.64;
-    ctx.font = "700 20px 'Space Grotesk', sans-serif";
-    ctx.fillStyle = ORANGE;
-    ctx.textAlign = 'left';
-    ctx.fillText('pureitbowling.com', padX, footY);
-    ctx.font = "500 20px 'Space Grotesk', sans-serif";
-    ctx.fillStyle = CHALK;
-    ctx.globalAlpha = 0.7;
-    ctx.textAlign = 'center';
-    fitText('114D East Main Street  Ephrata, PA 17522', W / 2, footY, W * 0.4, "500 20px 'Space Grotesk', sans-serif", 10);
-    ctx.globalAlpha = 1;
-    ctx.textAlign = 'right';
-    ctx.fillStyle = CHALK;
-    ctx.fillText('(717) 679-8225', W - padX, footY);
-    ctx.textAlign = 'left';
-  }
-
-  // ---------------------------------------------------------------
-  // STYLE J: MINIMAL MONO — clean whitespace, thin modern type
-  // ---------------------------------------------------------------
-  function drawMinimalMonoStyle() {
-    const BG = '#fafafa', INK = '#161616', MUTED = '#8a8a8a', HAIR = '#e2e2e2';
-    ctx.fillStyle = BG;
-    ctx.fillRect(0, 0, W, H);
-
-    const padX = isStory ? 64 : 56, padTop = isStory ? 64 : 50, padBot = isStory ? 54 : 40;
-    const logoSize = 90;
-    let y = padTop;
-    if (logoImg.complete && logoImg.naturalWidth > 0) {
-      ctx.drawImage(logoImg, padX, y, logoSize, logoSize);
-    }
-    ctx.fillStyle = INK;
-    ctx.textAlign = 'left';
-    fitText('PURE IT BOWLING', padX + logoSize + 20, y + logoSize * 0.42, W - padX * 2 - logoSize - 20, "300 30px Inter, sans-serif", 14);
-    ctx.fillStyle = MUTED;
-    fitText('LEAGUE REPORT', padX + logoSize + 20, y + logoSize * 0.42 + 30, W - padX * 2 - logoSize - 20, "500 18px Inter, sans-serif", 10);
-
-    y += logoSize + 20;
-    ctx.strokeStyle = ORANGE;
-    ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(padX, y); ctx.lineTo(padX + 64, y); ctx.stroke();
-    y += 20;
-    if (showTop) {
-      ctx.fillStyle = MUTED;
-      ctx.textAlign = 'left';
-      fitText(topText, padX, y + 14, W - padX * 2, "400 22px Inter, sans-serif", 10);
-      y += 30;
-    }
-    y += isStory ? 40 : 22;
-
-    const footerH = isStory ? 46 : 40;
-    const bottomGridH = botStats.length > 0 ? (isStory ? 170 : 140) : 0;
-    const gapToGrid = botStats.length > 0 ? 30 : 0;
-    const gapToFooter = 24;
-    const mainTop = y;
-    const mainBottom = H - padBot - footerH - gapToFooter - bottomGridH - gapToGrid;
-    const mainH = Math.max(80, mainBottom - mainTop);
-
-    const imgColWMax = Math.round(W * 0.56) - padX;
-    const gapCol = 36;
-    const imgFit = fitImageBox(imgColWMax, mainH, 0);
-    const imgColW = imgFit.w;
-    const statsColX = padX + imgColW + gapCol;
-    const statsColW = W - padX - statsColX;
-
-    ctx.strokeStyle = HAIR;
-    ctx.lineWidth = 1;
-    ctx.strokeRect(padX + 0.5, mainTop + 0.5, imgColW - 1, imgFit.h - 1);
-    if (uploadedImg) {
-      ctx.drawImage(uploadedImg, padX + (imgColW - imgFit.dw) / 2, mainTop + (imgFit.h - imgFit.dh) / 2, imgFit.dw, imgFit.dh);
-    } else {
-      ctx.fillStyle = '#f0f0f0';
-      ctx.fillRect(padX, mainTop, imgColW, imgFit.h);
-    }
-
-    const slabGap = 26;
-    const slabCount = leftStats.length;
-    if (slabCount > 0) {
-      const slabH = (mainH - slabGap * (slabCount - 1)) / slabCount;
-      leftStats.forEach((s, i) => {
-        const sy = mainTop + i * (slabH + slabGap);
-        const valFont = Math.max(20, Math.min(40, slabH * 0.44));
-        ctx.textAlign = 'left';
-        ctx.fillStyle = ORANGE;
-        fitText(s.pct, statsColX, sy + slabH * 0.42, statsColW * 0.62, `300 ${valFont}px Inter, sans-serif`, 14);
-        const frac = statFrac(s);
-        if (frac) {
-          ctx.fillStyle = MUTED;
-          ctx.textAlign = 'right';
-          fitText(frac, statsColX + statsColW, sy + slabH * 0.38, statsColW * 0.4, "400 18px Inter, sans-serif", 9);
-        }
-        ctx.textAlign = 'left';
-        ctx.fillStyle = INK;
-        fitText(s.label.toUpperCase(), statsColX, sy + slabH * 0.8, statsColW, "500 16px Inter, sans-serif", 8);
-        if (i < slabCount - 1) {
-          ctx.strokeStyle = HAIR;
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.moveTo(statsColX, sy + slabH + slabGap / 2);
-          ctx.lineTo(statsColX + statsColW, sy + slabH + slabGap / 2);
-          ctx.stroke();
-        }
-      });
-    }
-
-    if (botStats.length > 0) {
-      const gridY = mainBottom + gapToGrid;
-      const cols = botStats.length;
-      const colGap = 0;
-      const colW = (W - padX * 2) / cols;
-      botStats.forEach((s, i) => {
-        const cx0 = padX + i * colW;
-        if (i > 0) {
-          ctx.strokeStyle = HAIR;
-          ctx.lineWidth = 1;
-          ctx.beginPath(); ctx.moveTo(cx0, gridY + 6); ctx.lineTo(cx0, gridY + bottomGridH - 6); ctx.stroke();
-        }
-        ctx.textAlign = 'left';
-        ctx.fillStyle = INK;
-        fitText(s.value, cx0 + (i === 0 ? 0 : 24), gridY + bottomGridH * 0.52, colW - 24, `300 ${isStory ? 58 : 66}px Inter, sans-serif`, 18);
-        ctx.fillStyle = MUTED;
-        fitText(s.label.toUpperCase(), cx0 + (i === 0 ? 0 : 24), gridY + bottomGridH * 0.8, colW - 24, "500 16px Inter, sans-serif", 8);
-      });
-    }
-
-    const footY = H - padBot - footerH + footerH * 0.64;
-    ctx.font = "400 18px Inter, sans-serif";
-    ctx.fillStyle = INK;
-    ctx.textAlign = 'left';
-    ctx.fillText('pureitbowling.com', padX, footY);
-    ctx.fillStyle = MUTED;
-    ctx.textAlign = 'center';
-    fitText('114D East Main Street  Ephrata, PA 17522', W / 2, footY, W * 0.4, "400 18px Inter, sans-serif", 9);
-    ctx.textAlign = 'right';
-    ctx.fillStyle = INK;
-    ctx.fillText('(717) 679-8225', W - padX, footY);
-    ctx.textAlign = 'left';
-  }
-
   const frameStyleEl = document.getElementById('frameStyle');
-  const frameStyle = frameStyleEl ? frameStyleEl.value : 'original';
-  if (mode === 'newball' || frameStyle === 'original') {
-    drawOriginalStyle();
-  } else if (frameStyle === 'broadcast') {
-    drawBroadcastStyle();
-  } else if (frameStyle === 'ticket') {
-    drawTicketStyle();
-  } else if (frameStyle === 'pindeck') {
-    drawPinDeckStyle();
-  } else if (frameStyle === 'scoreboard') {
-    drawScoreboardStyle();
-  } else if (frameStyle === 'lanegrain') {
-    drawLaneGrainStyle();
-  } else if (frameStyle === 'varsity') {
-    drawVarsityStyle();
-  } else if (frameStyle === 'neon') {
-    drawNeonAlleyStyle();
-  } else if (frameStyle === 'chalkboard') {
-    drawChalkboardStyle();
-  } else if (frameStyle === 'minimal') {
-    drawMinimalMonoStyle();
+  const frameStyle = frameStyleEl ? frameStyleEl.value : 'original_dark';
+  // Every style has a (Dark) and a (Light) version: values are '<style>_dark' / '<style>_light'
+  const isLight = /_light$/.test(frameStyle);
+  const baseStyle = frameStyle.replace(/_(dark|light)$/, '');
+  if (mode === 'newball' || baseStyle === 'original') {
+    // New Ball always uses the Original layout (in its Dark version)
+    drawOriginalStyle(mode !== 'newball' && isLight);
+  } else if (baseStyle === 'broadcast') {
+    drawBroadcastStyle(isLight);
+  } else if (baseStyle === 'ticket') {
+    drawTicketStyle(isLight);
+  } else if (baseStyle === 'pindeck') {
+    drawPinDeckStyle(isLight);
+  } else if (baseStyle === 'scoreboard') {
+    drawScoreboardStyle(isLight);
+  } else {
+    drawOriginalStyle(false);
   }
 
   ctx.restore();
