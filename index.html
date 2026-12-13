@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PURE IT BOWLING TOOLS</title>
 <link rel="icon" id="favicon" href="">
+<link rel="stylesheet" href="./shared/pureit-colors.css">
 <style>
   * { box-sizing: border-box; }
   body {
@@ -30,7 +31,7 @@
   }
   .header {
     background: #0e0f12;
-    border-bottom: 3px solid #F58220;
+    border-bottom: 3px solid var(--pit-accent, #55BFE6);
     color: white;
     text-align: center;
     padding: 24px 20px 22px;
@@ -82,15 +83,15 @@
     min-height: 1.1em;
   }
   .menu a .tool-meta .ver {
-    color: #F58220;
+    color: var(--pit-accent, #55BFE6);
     font-weight: 700;
   }
   .menu a:hover {
-    background: #F58220;
+    background: var(--pit-accent, #55BFE6);
     color: #111;
-    border-color: #F58220;
+    border-color: var(--pit-accent, #55BFE6);
     transform: translateY(-3px);
-    box-shadow: 0 8px 16px rgba(245,130,32,0.3);
+    box-shadow: 0 8px 16px rgba(var(--pit-accent-rgb, 85,191,230),0.3);
   }
   .menu a:hover .tool-meta,
   .menu a:hover .tool-meta .ver {
@@ -105,11 +106,11 @@
     font-weight: 700;
     letter-spacing: 1.5px;
     text-transform: uppercase;
-    color: #F58220;
+    color: var(--pit-accent, #55BFE6);
   }
   .tip-item {
     background: #14151a;
-    border-left: 4px solid #F58220;
+    border-left: 4px solid var(--pit-accent, #55BFE6);
     border-radius: 8px;
     padding: 16px 18px;
     font-size: 0.95rem;
@@ -117,7 +118,7 @@
     color: #c9cad1;
   }
   .tip-item strong {
-    color: #F58220;
+    color: var(--pit-accent, #55BFE6);
   }
   .footer {
     text-align: center;
@@ -133,11 +134,11 @@
     text-decoration: none;
   }
   .footer a:hover {
-    color: #F58220;
+    color: var(--pit-accent, #55BFE6);
   }
   .footer .site {
     font-weight: 700;
-    color: #F58220;
+    color: var(--pit-accent, #55BFE6);
   }
   .footer .copy {
     margin-top: 8px;
