@@ -129,7 +129,7 @@
 <body>
 <header class="top">
   <h1 class="page-title">Pure It Bowling — Card Generator</h1>
-  <div class="tool-version">Version 2.4 · Tool last updated: December 13, 2026 at 3:15 PM ET</div>
+  <div class="tool-version">Version 2.5 · Tool last updated: December 13, 2026 at 3:29 PM ET</div>
 </header>
 <div class="wrap">
 <aside class="controls" id="controls">
@@ -756,7 +756,7 @@
 
 <!-- LIVE PREVIEW (updates as you type) -->
 <main class="preview" id="previewArea">
-  <div class="pv"><div class="cap">Social Post · 1080 × 1350</div><canvas id="scoreCard" width="1080" height="1350"></canvas></div>
+  <div class="pv"><div class="cap">Feed · 1080 × 1350</div><canvas id="scoreCard" width="1080" height="1350"></canvas></div>
   <div class="pv"><div class="cap">Story · 1080 × 1920</div><canvas id="scoreCardStory" width="1080" height="1920"></canvas></div>
 </main>
 </div>
@@ -859,7 +859,7 @@ function updateMode() {
 }
 
 const PLATFORMS = {
-  post:  { w: 1080, h: 1350, name: 'Social Post' },
+  post:  { w: 1080, h: 1350, name: 'Feed' },
   story: { w: 1080, h: 1920, name: 'Story' }
 };
 let currentPlatform = PLATFORMS.post; // default target when generateCard() is called with no options
