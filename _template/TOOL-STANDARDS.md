@@ -2,7 +2,7 @@
 
 Repo: `KRexroth/PureItBowling` (GitHub Pages: https://krexroth.github.io/PureItBowling/).
 Local project folders: `D:\Claude Projects\Pure It Bowling\<Tool>` (one per tool) plus `shared`.
-Shared shell version: **1.1.0** (Dec 13, 2026). UI accent color: **#55BFE6** (was orange #f58220 until 1.1.0).
+Shared shell version: **1.2.0** (Dec 13, 2026). UI accent color: **#55BFE6** (was orange #f58220 until 1.1.0).
 
 ## 1. The shared shell (one source for the look)
 Every image tool links two files, and does not copy their rules into itself:
@@ -22,7 +22,9 @@ Every accent-colored piece of UI in every tool (headings, version line, Download
 selected items) must use `var(--pit-accent)`, never a typed color, so one edit there recolors everything.
 Colors drawn into the images (card themes, post accents, the logo) are separate and set inside each tool.
 
-`shared/pureit-shell.js` gives `PIT.initToolsMenu({ current: '<ToolFolder>/', onOpen })`,
+`shared/pureit-shell.js` also adds the favicon (`shared/pureit-favicon.png`, the blue P) and the small full logo
+at the far left of the header (`shared/pureit-logo.png`, links to the Tools Menu) to every tool automatically.
+It gives `PIT.initToolsMenu({ current: '<ToolFolder>/', onOpen })`,
 `PIT.fitPreviews(area, [canvases])`, `PIT.saveCanvas(canvas, name)`, `PIT.SHOP`, `PIT.SIZES`.
 
 To change the look of every tool at once (header height, panel width, a color), edit the shared
@@ -35,14 +37,14 @@ different, it gets added to the shell for everyone, or Kevin decides.
 Start every new tool from `_template/index.html`. Keep this skeleton:
 
 ```
-header.top > h1 + .tool-version + nav.toolsNav#toolsNav (#toolsBtn, #toolsMenu)
+header.top > [logo added by the shell] + h1 + .tool-version + nav.toolsNav#toolsNav (#toolsBtn, #toolsMenu)
 .wrap > aside (data panel, starts with .dlbar) + main (one .pv per output: .cap + canvas)
 ```
 
 ## 3. Fixed values (from the shell; do not restate them in a tool)
 | Item | Value |
 |---|---|
-| Header Bar | 52px tall, padding 12px 20px, #0e0f12, 1px #2a2c33 bottom border |
+| Header Bar | 52px tall, padding 12px 20px, #0e0f12, 1px #2a2c33 bottom border; logo 44px tall at the far left |
 | Title | 16px, 700, .08em letter spacing, uppercase, white |
 | Version Line | 12px, 700, .03em, accent |
 | Data Panel | 470px wide, 16px padding, #1b1c21, 1px #2a2c33 right border, scrolls on its own |
@@ -58,7 +60,10 @@ header.top > h1 + .tool-version + nav.toolsNav#toolsNav (#toolsBtn, #toolsMenu)
 ## 4. Text and naming rules
 - Title Case for headings, labels, buttons and column headers.
 - No em dashes anywhere (tab title, header, UI, image text, comments): use a regular hyphen.
-- Tab title and header: `Pure It Bowling - <Tool Name>`.
+- **Every tool must have a name** (e.g. "Image Frame Builder", "New Release Builder"). The exact same name is
+  the tab title (`<title>`), the header (`<h1>`), its Tools Menu button (`.tool-name`) and therefore its entry in
+  every Pure It Tools dropdown. No "Pure It Bowling - " prefix: the header logo shows the brand. Ask Kevin for
+  the name before building a new tool.
 - Output sizes: **Feed** 1080x1350 and **Story** 1080x1920 (`PIT.SIZES`); download files
   `pure-it-bowling-feed.png` / `pure-it-bowling-story.png` (`PIT.saveCanvas`).
 - Shop info exactly as `PIT.SHOP`: www.PureItBowling.com, (717) 679-8225, 114D East Main Street, Ephrata, PA 17522.
@@ -82,5 +87,6 @@ header.top > h1 + .tool-version + nav.toolsNav#toolsNav (#toolsBtn, #toolsMenu)
 ## 6. Checking for drift
 `shared/dev-tools/check_shell.py` loads every tool in a headless browser and compares the header,
 title, version line, Tools button, panel, download bar and previews against section 3. It also
-checks that each tool links the shared files and has no copied shell rules. Run it after any
+checks that each tool links the shared files, has no copied shell rules, has the header logo, and that its
+tab title and header are the same name, without the "Pure It Bowling" prefix, and listed on the Tools Menu. Run it after any
 shell change and before shipping a new tool; a tool ships only when it passes.
