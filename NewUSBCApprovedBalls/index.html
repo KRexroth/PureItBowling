@@ -8,12 +8,13 @@
      every hour by .github/workflows/new-usbc-approved-balls.yml (update_releases.py).
      Shell: ../shared/pureit-shell.css + .js. Rules: _template/TOOL-STANDARDS.md. -->
 <title>New USBC Approved Balls</title>
+<script src="../shared/pureit-theme.js"></script>
 <link rel="stylesheet" href="../shared/pureit-shell.css">
 <style>
   /* Tool-specific styles only. Uses the --pit-* colors from the shared shell. */
   .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .stat { background: var(--pit-box); border: 1px solid var(--pit-box-line); border-radius: 8px; padding: 10px; }
-  .stat b { display: block; font-size: 20px; line-height: 1.2; color: #fff; }
+  .stat b { display: block; font-size: 20px; line-height: 1.2; color: var(--pit-strong); }
   .stat span { font-size: 11px; color: var(--pit-muted); }
   .count-note { font-size: 12px; color: var(--pit-muted); margin: 10px 0 0; }
 
@@ -24,8 +25,8 @@
     display: flex; align-items: baseline; gap: 10px; margin: 0 0 12px; padding-bottom: 6px;
     border-bottom: 1px solid var(--pit-line);
   }
-  .day-head h2 { margin: 0; font-size: 15px; font-weight: 700; color: #fff; letter-spacing: .02em; }
-  .day-head span { font-size: 12px; color: var(--pit-accent); font-weight: 700; }
+  .day-head h2 { margin: 0; font-size: 15px; font-weight: 700; color: var(--pit-strong); letter-spacing: .02em; }
+  .day-head span { font-size: 12px; color: var(--pit-accent-text); font-weight: 700; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(178px, 1fr)); gap: 12px; }
   .ball {
     background: var(--pit-box); border: 1px solid var(--pit-box-line); border-radius: 10px; overflow: hidden;
@@ -36,32 +37,32 @@
   .ball .img img { width: 100%; height: 100%; object-fit: contain; display: block; }
   .ball .img.none { background: var(--pit-field); color: var(--pit-dim); font-size: 12px; }
   .ball .txt { padding: 9px 10px 11px; display: flex; flex-direction: column; gap: 3px; }
-  .ball .brand { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--pit-accent); }
-  .ball .name { font-size: 14px; font-weight: 600; color: #fff; line-height: 1.25; }
+  .ball .brand { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--pit-accent-text); }
+  .ball .name { font-size: 14px; font-weight: 600; color: var(--pit-strong); line-height: 1.25; }
   .ball .appr { font-size: 11px; color: var(--pit-muted); }
   .ball .img { position: relative; }
   .rg { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; border-radius: 4px; padding: 2px 6px; line-height: 1.4; }
   .ball .rg { position: absolute; top: 6px; left: 6px; }
   .rg.us { background: var(--pit-accent); color: var(--pit-on-accent); }
-  .rg.intl { background: #2a2c33; color: #e8e8ec; border: 1px solid #4a4d57; }
-  .rg.unk { background: rgba(16,17,21,.85); color: var(--pit-dim); border: 1px dashed #4a4d57; }
+  .rg.intl { background: var(--pit-btn); color: var(--pit-control); border: 1px solid var(--pit-btn-line); }
+  .rg.unk { background: var(--pit-box); color: var(--pit-dim); border: 1px dashed var(--pit-faint); }
   .msg { color: var(--pit-muted); font-size: 14px; padding: 30px 0; text-align: center; }
 
   .viewer { position: fixed; inset: 0; background: rgba(0,0,0,.78); display: none; align-items: center; justify-content: center; z-index: 200; padding: 30px; }
   .viewer.open { display: flex; }
-  .viewer .box { background: var(--pit-panel); border: 1px solid var(--pit-line); border-radius: 12px; padding: 16px; max-width: min(560px, calc(100vh - 140px)); width: 100%; box-shadow: 0 20px 50px rgba(0,0,0,.6); }
+  .viewer .box { background: var(--pit-panel); border: 1px solid var(--pit-line); border-radius: 12px; padding: 16px; max-width: min(560px, calc(100vh - 140px)); width: 100%; box-shadow: 0 20px 50px var(--pit-shadow); }
   .viewer .big { background: #fff; border-radius: 8px; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; }
   .viewer .big img { width: 100%; height: 100%; object-fit: contain; }
   .viewer .vt { margin-top: 12px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
-  .viewer .vt .brand { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--pit-accent); }
-  .viewer .vt .name { font-size: 18px; font-weight: 700; color: #fff; }
+  .viewer .vt .brand { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--pit-accent-text); }
+  .viewer .vt .name { font-size: 18px; font-weight: 700; color: var(--pit-strong); }
   .viewer .vt .appr { font-size: 12px; color: var(--pit-muted); margin-top: 2px; }
 </style>
 </head>
 <body>
 <header class="top">
   <h1>New USBC Approved Balls</h1>
-  <div class="tool-version">v1.1.0 · Dec 14, 2026, 9:25 AM EST</div>
+  <div class="tool-version">v1.2.0 · Dec 14, 2026, 9:35 AM EST</div>
   <nav class="toolsNav" id="toolsNav"><button type="button" id="toolsBtn" aria-haspopup="true" aria-expanded="false">Pure It Tools<span class="car">▾</span></button><div class="toolsMenu" id="toolsMenu" role="menu"></div></nav>
 </header>
 <div class="wrap">
@@ -103,10 +104,10 @@
 
   <h2 class="pit-sec">About</h2>
   <div class="pit-note" style="font-size:12px;line-height:1.5">
-    Every ball added to the <a href="https://bowl.com/approved-ball-list" target="_blank" rel="noopener" style="color:var(--pit-accent)">USBC Approved Ball List</a>, newest first, grouped by the day USBC posted it.
+    Every ball added to the <a href="https://bowl.com/approved-ball-list" target="_blank" rel="noopener" style="color:var(--pit-accent-text)">USBC Approved Ball List</a>, newest first, grouped by the day USBC posted it.
     The list is checked every hour. USBC usually posts new balls on Tuesday late afternoon.
     Click a ball to see a larger image. Images come from bowl.com.<br><br>
-    <b style="color:#e8e8ec">Release Region</b> comes from the <a href="https://www.bowwwl.com/bowling-ball-database" target="_blank" rel="noopener" style="color:var(--pit-accent)">bowwwl.com ball database</a> (US or International). Brand new balls often aren't listed there yet, so they show Not Yet Confirmed until they are.
+    <b style="color:var(--pit-strong)">Release Region</b> comes from the <a href="https://www.bowwwl.com/bowling-ball-database" target="_blank" rel="noopener" style="color:var(--pit-accent-text)">bowwwl.com ball database</a> (US or International). Brand new balls often aren't listed there yet, so they show Not Yet Confirmed until they are.
   </div>
 </aside>
 <main id="listArea">
