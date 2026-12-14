@@ -50,6 +50,13 @@
   .rg.intl { background: var(--pit-btn); color: var(--pit-control); border: 1px solid var(--pit-btn-line); }
   .rg.unk { background: var(--pit-box); color: var(--pit-dim); border: 1px dashed var(--pit-faint); }
   .msg { color: var(--pit-muted); font-size: 14px; padding: 30px 0; text-align: center; }
+  /* Phones: two balls per row; the larger-image viewer uses the whole width */
+  @media (max-width: 520px) {
+    .grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .ball .name { font-size: 13px; }
+    .viewer { padding: 12px; }
+    .viewer .box { max-width: 100%; }
+  }
 
   .viewer { position: fixed; inset: 0; background: rgba(0,0,0,.78); display: none; align-items: center; justify-content: center; z-index: 200; padding: 30px; }
   .viewer.open { display: flex; }
@@ -65,10 +72,10 @@
 <body>
 <header class="top">
   <h1>New USBC Approved Balls</h1>
-  <div class="tool-version">v1.4.0 · Dec 14, 2026, 2:02 PM EST</div>
+  <div class="tool-version">v1.5.0 · Dec 14, 2026, 6:53 PM EST</div>
   <nav class="toolsNav" id="toolsNav"><button type="button" id="toolsBtn" aria-haspopup="true" aria-expanded="false">Pure It Tools<span class="car">▾</span></button><div class="toolsMenu" id="toolsMenu" role="menu"></div></nav>
 </header>
-<div class="wrap">
+<div class="wrap" data-pit-views="Filters|Balls" data-pit-view="2">
 <aside class="pit-panel" id="controls">
   <div class="dlbar">
     <button type="button" class="pri" id="copyBtn">Copy List</button>

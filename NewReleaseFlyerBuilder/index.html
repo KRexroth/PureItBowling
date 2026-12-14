@@ -93,7 +93,7 @@
 <script src="../shared/pureit-shell.js"></script>
 <script>
 'use strict';
-var VERSION = 'v2.6.0 · Dec 14, 2026, 9:35 AM EST';
+var VERSION = 'v2.7.0 · Dec 14, 2026, 6:53 PM EST';
 var $ = function (id) { return document.getElementById(id); };
 $('ver').textContent = VERSION;
 
@@ -738,11 +738,12 @@ function loadShop() { try { var s = JSON.parse(localStorage.getItem('pibShop4') 
   if (s.web && s.web.trim() === 'www.pureitbowling.com') s.web = d.web;   // v2.0.2: old saved default website -> new styling
   ['web', 'phone', 'addr'].forEach(function (k) { if (s[k] && s[k].trim()) d[k] = s[k]; }); d.logoMode = (s.logoMode === 'white' || s.logoMode === 'accent') ? s.logoMode : 'orig'; d.logoData = s.logoData || null; $('web').value = d.web; $('phone').value = d.phone; $('addr').value = d.addr; $('shopLogoMode').value = d.logoMode; setLogo(d.logoData); } catch (e) { $('web').value = S.shop.web; $('phone').value = S.shop.phone; $('addr').value = S.shop.addr; } }
 
-function dl(canvas, name) { canvas.toBlob(function (b) { var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500); }, 'image/png'); }
+// Saving: shared with every Pure It tool (../shared/pureit-shell.js). Computers download; phones and tablets get the share sheet.
+function dl(canvas, name) { PIT.saveCanvas(canvas, name); }
 function baseName() { var n = (S.balls[0] && S.balls[0].name || 'post').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'post'; return n; }
 $('dlFeed').addEventListener('click', function () { dl($('feed'), baseName() + '-feed.png'); });
 $('dlStory').addEventListener('click', function () { dl($('story'), baseName() + '-story.png'); });
-$('dlBoth').addEventListener('click', function () { dl($('feed'), baseName() + '-feed.png'); setTimeout(function () { dl($('story'), baseName() + '-story.png'); }, 400); });
+$('dlBoth').addEventListener('click', function () { PIT.saveCanvases([[$('feed'), baseName() + '-feed.png'], [$('story'), baseName() + '-story.png']]); });
 
 (function () { var open = { 1: 1, 2: 1, 3: 1, 4: 1 }, saved = null; try { saved = JSON.parse(localStorage.getItem('pibSecs2') || 'null'); } catch (e) {} if (saved) open = saved;
   Array.prototype.slice.call(document.querySelectorAll('aside h2')).forEach(function (h) {

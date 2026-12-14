@@ -22,7 +22,7 @@
 <body>
 <header class="top">
   <h1>Tool Name</h1>
-  <div class="tool-version">v1.2.0 · Dec 13, 2026, 6:11 PM EST</div>
+  <div class="tool-version">v1.3.0 · Dec 14, 2026, 6:53 PM EST</div>
   <nav class="toolsNav" id="toolsNav"><button type="button" id="toolsBtn" aria-haspopup="true" aria-expanded="false">Pure It Tools<span class="car">▾</span></button><div class="toolsMenu" id="toolsMenu" role="menu"></div></nav>
 </header>
 <div class="wrap">
@@ -108,7 +108,7 @@ Array.prototype.forEach.call(document.querySelectorAll('.pit-sec.collapsible'), 
 // Downloads always save a fresh render
 $('dlFeed').onclick = function () { renderPreviews(); PIT.saveCanvas($('feed'), PIT.SIZES.feed.name); };
 $('dlStory').onclick = function () { renderPreviews(); PIT.saveCanvas($('story'), PIT.SIZES.story.name); };
-$('dlBoth').onclick = function () { renderPreviews(); PIT.saveCanvas($('feed'), PIT.SIZES.feed.name); setTimeout(function () { PIT.saveCanvas($('story'), PIT.SIZES.story.name); }, 300); };
+$('dlBoth').onclick = function () { renderPreviews(); PIT.saveCanvases([[$('feed'), PIT.SIZES.feed.name], [$('story'), PIT.SIZES.story.name]]); }; // one share sheet on phones
 
 PIT.initToolsMenu({ current: '_template/' });
 window.addEventListener('resize', sizePreviews);

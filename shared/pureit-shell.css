@@ -1,5 +1,7 @@
 /* Pure It Bowling Tools - Shared Shell CSS
-   Shell v1.3.0 (Dec 14, 2026): Light / Dark Mode (Dark is the default; see pureit-theme.js). Used by every Pure It image tool:
+   Shell v1.4.0 (Dec 14, 2026): phones and tablets (header wraps, Edit / Preview tabs under 1000px,
+   bigger touch targets, 16px fields so phones don't zoom). Desktop is unchanged.
+   v1.3.0: Light / Dark Mode (Dark is the default; see pureit-theme.js). Used by every Pure It image tool:
    header bar, version line, Pure It Tools dropdown, data panel, preview area,
    download bar, and opt-in "pit-" field classes for new tools.
    Change a value here and every tool picks it up. Rules: see TOOL-STANDARDS.md.
@@ -61,10 +63,11 @@ html[data-theme="light"] {
 
 *, *::before, *::after { box-sizing: border-box; }
 html, body { height: 100%; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   margin: 0; font-family: "Segoe UI", Tahoma, Arial, sans-serif;
   background: var(--pit-bg); color: var(--pit-text);
-  display: flex; flex-direction: column; height: 100vh; overflow: hidden;
+  display: flex; flex-direction: column; height: 100vh; height: 100dvh; overflow: hidden;
 }
 
 /* ---------- Header bar (52px tall with the Tools button) ---------- */
@@ -196,10 +199,64 @@ header.top h1 {
 .pit-toggle input:checked + span { background: var(--pit-accent); }
 .pit-toggle input:checked + span::before { transform: translateX(16px); }
 
-/* ---------- Narrow windows (rare): stack the panel above the preview ---------- */
+/* ---------- Phones and tablets (shell v1.4.0) ---------- */
+/* Edit / Preview tabs (added by pureit-shell.js under the header). Hidden on computers. */
+.pit-views { display: none; }
+
+/* Under 1000px wide the panel and the preview take turns filling the screen, switched by the tabs.
+   A tool can rename the tabs and pick the first one: <div class="wrap" data-pit-views="Filters|Results" data-pit-view="2"> */
 @media (max-width: 1000px) {
-  body { overflow: auto; display: block; height: auto; }
-  .wrap { flex-direction: column; height: auto; }
-  .wrap > aside { width: auto; border-right: none; overflow: visible; }
-  .wrap > main { flex-wrap: wrap; overflow: visible; }
+  .pit-views {
+    display: flex; flex: none; gap: 6px; padding: 8px 12px;
+    background: var(--pit-panel); border-bottom: 1px solid var(--pit-line);
+  }
+  .pit-views button {
+    flex: 1; height: 38px; background: var(--pit-btn); color: var(--pit-control); border: 1px solid var(--pit-btn-line);
+    border-radius: 8px; font: inherit; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; cursor: pointer;
+  }
+  .pit-views button[aria-selected="true"] { background: var(--pit-accent); border-color: var(--pit-accent); color: var(--pit-on-accent); }
+  .pit-views button:focus-visible { outline: 2px solid var(--pit-accent); outline-offset: 2px; }
+  body[data-pit-view] .wrap > aside { width: auto; flex: 1; border-right: none; }
+  body[data-pit-view] .wrap > main { flex-wrap: wrap; align-content: flex-start; padding: 14px; gap: 18px; }
+  body[data-pit-view="1"] .wrap > main { display: none; }
+  body[data-pit-view="2"] .wrap > aside { display: none; }
+
+  /* Without the tabs (shell script missing): stack the panel above the preview */
+  body:not([data-pit-view]) { overflow: auto; display: block; height: auto; }
+  body:not([data-pit-view]) .wrap { flex-direction: column; height: auto; }
+  body:not([data-pit-view]) .wrap > aside { width: auto; border-right: none; overflow: visible; }
+  body:not([data-pit-view]) .wrap > main { flex-wrap: wrap; overflow: visible; }
+}
+
+/* 16px text in fields on phones and tablets: smaller text makes iPhones zoom in when a field is tapped.
+   !important because tools style their own fields with stronger selectors. */
+@media (max-width: 1000px), (pointer: coarse) {
+  .wrap input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]),
+  .wrap select, .wrap textarea { font-size: 16px !important; }
+}
+
+/* Fingers need bigger targets than a mouse */
+@media (pointer: coarse) {
+  .dlbar button { padding: 10px 14px; font-size: 13px; }
+  .toolsMenu a { padding: 12px; font-size: 14px; }
+  .pit-btn, .pit-seg button { padding: 10px 14px; font-size: 13px; }
+}
+
+/* Phones: the header wraps onto two lines (title, version under it) so nothing runs off the screen */
+@media (max-width: 700px) {
+  header.top {
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto;
+    grid-template-areas: "logo title theme tools" "logo ver theme tools";
+    column-gap: 10px; row-gap: 2px; padding: 8px 12px; align-items: center;
+  }
+  header.top .pit-logo { grid-area: logo; height: 38px; margin: 0 0 0 -4px; }
+  header.top .pit-logo img { height: 38px; }
+  header.top h1 { grid-area: title; font-size: 14px; line-height: 1.15; white-space: normal; align-self: end; }
+  .tool-version { grid-area: ver; font-size: 11px; white-space: normal; align-self: start; }
+  .pit-theme { grid-area: theme; margin: 0; height: 34px; padding: 0 10px; }
+  .pit-theme span { display: none; }            /* icon only */
+  .toolsNav { grid-area: tools; margin: 0; }
+  .toolsNav > button { height: 34px; padding: 0 10px; }
+  .toolsNav .pit-long { display: none; }        /* "Pure It Tools" becomes "Tools" */
+  .toolsMenu { max-width: calc(100vw - 24px); }
 }

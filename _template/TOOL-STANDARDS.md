@@ -2,7 +2,7 @@
 
 Repo: `KRexroth/PureItBowling` (GitHub Pages: https://krexroth.github.io/PureItBowling/).
 Local project folders: `D:\Claude Projects\Pure It Bowling\<Tool>` (one per tool) plus `shared`.
-Shared shell version: **1.3.0** (Dec 14, 2026: Light / Dark Mode). UI accent color: **#55BFE6** (was orange #f58220 until 1.1.0).
+Shared shell version: **1.4.0** (Dec 14, 2026: phones and tablets). UI accent color: **#55BFE6** (was orange #f58220 until 1.1.0).
 
 ## 1. The shared shell (one source for the look)
 Every image tool links two files, and does not copy their rules into itself:
@@ -109,3 +109,23 @@ shell change and before shipping a new tool; a tool ships only when it passes.
 - A tool never types a UI color: use the variables, so it follows the mode. Colors drawn into images (card themes,
   post colors, canvas thumbnails, ball photos) do not change with the mode.
 - Drift check (`check_shell.py`) measures Dark Mode (the default).
+
+## 8. Phones and tablets (shell 1.4.0, Dec 14, 2026)
+- Computers (over 1000px wide, mouse) look exactly as in section 3; the drift check still measures them.
+- **Under 1000px wide** the shell adds two tabs under the header (`.pit-views`), and the panel and the
+  preview take turns filling the screen. Default tabs are **Edit | Preview**, starting on Edit. A list tool
+  renames them and starts on the results: `<div class="wrap" data-pit-views="Filters|Results" data-pit-view="2">`
+  (New USBC Approved Balls: Filters | Balls; Tournament Finder: Filters | Tournaments). `PIT.setView(1|2)` switches.
+- `PIT.fitPreviews` on the Preview tab: side by side if each can be at least 380px tall (tablets), otherwise
+  one above the other, each as large as fits (phones). Tools keep calling it on resize; the shell refits when the tab opens.
+- **Under 700px wide** the header wraps: logo, then the title with the version line under it, then an icon-only
+  Light / Dark button and a "Tools" button ("Pure It " is hidden).
+- Fields use 16px text under 1000px wide or on touch screens (smaller text makes iPhones zoom in on tap).
+  Touch screens also get taller buttons and menu items.
+- **Saving images:** always use `PIT.saveCanvas(canvas, name)` or, for Download Both, one
+  `PIT.saveCanvases([[canvas, name], ...])` call. Computers download as before; phones and tablets get one share sheet
+  with every image (Save Image / Save to Photos, or post to an app), and fall back to downloads if sharing fails.
+  A name ending in `.png` is used as-is; otherwise it becomes `pure-it-bowling-<name>.png`.
+- A tool's own wide pieces (grids, flyouts, tables) need their own small-screen rule, usually `@media (max-width: 520px)`.
+  Check every change at 390px (phone), 820px (tablet, upright) and 1180px (tablet, sideways) as well as on a computer.
+
