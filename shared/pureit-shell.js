@@ -1,5 +1,5 @@
 /* Pure It Bowling Tools - Shared Shell JS
-   Shell v1.2.0 (Dec 13, 2026). Load with <script src="../shared/pureit-shell.js"></script>
+   Shell v1.3.0 (Dec 14, 2026): adds the Light / Dark Mode toggle (needs pureit-theme.js in <head>). Load with <script src="../shared/pureit-shell.js"></script>
    before the tool's own script. Provides:
      PIT.initToolsMenu({ current: 'MyTool/', onOpen: fn })  - the Pure It Tools dropdown
      PIT.fitPreviews(area, [canvas, canvas, ...])           - one shared preview height
@@ -7,7 +7,7 @@
    so adding a tool there adds it to every tool's dropdown. */
 (function () {
   'use strict';
-  var SHELL_VERSION = '1.2.0';
+  var SHELL_VERSION = '1.3.0';
   var TOOLS_HOME = 'https://krexroth.github.io/PureItBowling/';
   var SHELL_SRC = (document.currentScript && document.currentScript.src) || '';
 
@@ -107,7 +107,25 @@
     a.click();
   }
 
+  // Light / Dark Mode toggle, just left of the Pure It Tools button. pureit-theme.js (loaded in <head>)
+  // applies the saved mode before the page paints; if a tool forgot it, load it now (may flash once).
+  function addThemeToggle() {
+    var h = document.querySelector('header.top');
+    if (!h || h.querySelector('.pit-theme')) return;
+    function place() {
+      if (!window.PITTheme || h.querySelector('.pit-theme')) return;
+      var btn = window.PITTheme.bindButton(document.createElement('button'));
+      btn.className = 'pit-theme';
+      var nav = document.getElementById('toolsNav');
+      if (nav && nav.parentNode === h) h.insertBefore(btn, nav); else h.appendChild(btn);
+    }
+    if (window.PITTheme) return place();
+    var s = document.createElement('script'); s.src = new URL('pureit-theme.js', SHELL_SRC || location.href).href;
+    s.onload = place; document.head.appendChild(s);
+  }
+
   addHeaderLogo();
+  addThemeToggle();
 
   window.PIT = { shellVersion: SHELL_VERSION, initToolsMenu: initToolsMenu, fitPreviews: fitPreviews, toolsBase: toolsBase, SHOP: SHOP, SIZES: SIZES, saveCanvas: saveCanvas };
 })();
