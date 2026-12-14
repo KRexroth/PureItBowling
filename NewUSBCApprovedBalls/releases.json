@@ -202,7 +202,9 @@
    "ball": "乾坤 木 (Qiankun Wood)",
    "approved": "November 03, 2026",
    "added": "2026-11-03T22:18:22Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/general folder/pbs-乾坤-金-(qiankun-wood).jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/general folder/pbs-乾坤-金-(qiankun-wood).jpg",
+   "region": "International",
+   "regionSource": "name"
   },
   {
    "brand": "Storm",
@@ -480,7 +482,9 @@
    "ball": "乾坤 金 (Qiankun Gold)",
    "approved": "September 15, 2026",
    "added": "2026-09-15T15:01:03Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/general folder/pbs-乾坤-金-(qiankun-gold)-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/general folder/pbs-乾坤-金-(qiankun-gold)-new.jpg",
+   "region": "International",
+   "regionSource": "name"
   },
   {
    "brand": "900 Global",
@@ -665,7 +669,9 @@
    "ball": "Arirang (아리랑)",
    "approved": "August 18, 2026",
    "added": "2026-08-19T14:36:28Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/general folder/modern-bowling-arirang-(아리랑).jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/general folder/modern-bowling-arirang-(아리랑).jpg",
+   "region": "International",
+   "regionSource": "name"
   },
   {
    "brand": "Hero",
@@ -1220,5 +1226,5 @@
    "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/roto grip/roto-grip-attention-78-u-new.jpg"
   }
  ],
- "dataUpdated": "2026-12-14T14:43:20Z"
+ "dataUpdated": "2026-12-14T14:51:40Z"
 }
