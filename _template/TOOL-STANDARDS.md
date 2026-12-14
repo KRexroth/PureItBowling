@@ -2,12 +2,13 @@
 
 Repo: `KRexroth/PureItBowling` (GitHub Pages: https://krexroth.github.io/PureItBowling/).
 Local project folders: `D:\Claude Projects\Pure It Bowling\<Tool>` (one per tool) plus `shared`.
-Shared shell version: **1.2.0** (Dec 13, 2026). UI accent color: **#55BFE6** (was orange #f58220 until 1.1.0).
+Shared shell version: **1.3.0** (Dec 14, 2026: Light / Dark Mode). UI accent color: **#55BFE6** (was orange #f58220 until 1.1.0).
 
 ## 1. The shared shell (one source for the look)
 Every image tool links two files, and does not copy their rules into itself:
 
 ```html
+<script src="../shared/pureit-theme.js"></script>          <!-- first thing in <head>: applies the saved Light / Dark Mode before paint -->
 <link rel="stylesheet" href="../shared/pureit-shell.css">   <!-- in <head>, before the tool's <style>; it imports pureit-colors.css -->
 <script src="../shared/pureit-shell.js"></script>           <!-- before the tool's own <script> -->
 ```
@@ -90,3 +91,21 @@ title, version line, Tools button, panel, download bar and previews against sect
 checks that each tool links the shared files, has no copied shell rules, has the header logo, and that its
 tab title and header are the same name, without the "Pure It Bowling" prefix, and listed on the Tools Menu. Run it after any
 shell change and before shipping a new tool; a tool ships only when it passes.
+
+## 7. Light / Dark Mode (shell 1.3.0, Dec 14, 2026)
+- Kevin's rules: every tool and the Tools Menu has a toggle; **Dark is the default** unless a visitor picks Light;
+  the choice is remembered for that visitor only (this browser on this device), not for anyone else.
+- `shared/pureit-theme.js` (in `<head>`, before the stylesheet) reads `localStorage["pit-theme"]` (only "light" is
+  stored; no key = Dark) and sets `<html data-theme="dark|light">` before the page paints. One key covers every tool
+  and the menu (same site). Open tabs follow each other (storage event). `PITTheme.get/set/toggle/bindButton/onChange`.
+- `pureit-shell.js` adds the toggle button (`.pit-theme`, "Light" with a sun while dark, "Dark" with a moon while light)
+  just left of the Pure It Tools button. The Tools Menu has its own `#themeBtn` in the header corner.
+- Colors: every `--pit-*` variable in `pureit-shell.css` has a light value under `html[data-theme="light"]`. New ones:
+  `--pit-strong` (brightest text), `--pit-soft` (#ddd text), `--pit-control` (field/button text), `--pit-faint`,
+  `--pit-shadow`, `--pit-warn`, and in `pureit-colors.css` `--pit-accent-text` (#55BFE6 dark, #1679A8 light) for
+  accent used AS TEXT (section headings, counts, links). Buttons, toggles and borders keep `--pit-accent`.
+- The header bar stays dark in both modes (the logo's white lettering needs it), so header controls use
+  `--pit-head-btn*`, which don't change.
+- A tool never types a UI color: use the variables, so it follows the mode. Colors drawn into images (card themes,
+  post colors, canvas thumbnails, ball photos) do not change with the mode.
+- Drift check (`check_shell.py`) measures Dark Mode (the default).
