@@ -12,9 +12,11 @@
      Leave the header, panel, download bar and preview markup alone: their look comes from
      ../shared/pureit-shell.css and ../shared/pureit-shell.js. Rules: _template/TOOL-STANDARDS.md. -->
 <title>Tool Name</title>
+<script src="../shared/pureit-theme.js"></script>
 <link rel="stylesheet" href="../shared/pureit-shell.css">
 <style>
-  /* Tool-specific styles only. Use the --pit-* colors from the shared shell. */
+  /* Tool-specific styles only. Use the --pit-* colors from the shared shell (never type a UI color),
+     so the tool follows Light / Dark Mode. Accent as text: var(--pit-accent-text). */
 </style>
 </head>
 <body>
