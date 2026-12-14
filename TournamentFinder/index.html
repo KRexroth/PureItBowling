@@ -81,7 +81,7 @@
 <body>
 <header class="top">
   <h1>Tournament Finder</h1>
-  <div class="tool-version">v1.0.0 · Dec 14, 2026, 4:03 PM EST</div>
+  <div class="tool-version">v1.1.0 · Dec 14, 2026, 4:21 PM EST</div>
   <nav class="toolsNav" id="toolsNav"><button type="button" id="toolsBtn" aria-haspopup="true" aria-expanded="false">Pure It Tools<span class="car">▾</span></button><div class="toolsMenu" id="toolsMenu" role="menu"></div></nav>
 </header>
 <div class="wrap">
@@ -95,7 +95,7 @@
   <div class="stats">
     <div class="stat"><b id="stShown">-</b><i></i><span>Tournaments Shown</span></div>
     <div class="stat"><b id="stSoon">-</b><i></i><span>Entries Closing In 7 Days</span></div>
-    <div class="stat wide"><b id="stUpdated">-</b><i id="stUpdatedT"></i><span id="stUpdatedL">Last Updated (scanned twice a week)</span></div>
+    <div class="stat wide"><b id="stUpdated">-</b><i id="stUpdatedT"></i><span id="stUpdatedL">Last Updated</span></div>
   </div>
 
   <h2 class="pit-sec">Where And When</h2>
@@ -115,6 +115,9 @@
         <option value="150">2.5 Hours</option>
         <option value="180">3 Hours</option>
         <option value="240">4 Hours</option>
+        <option value="300">5 Hours</option>
+        <option value="360">6 Hours</option>
+        <option value="480">8 Hours</option>
         <option value="0">Any Distance</option>
       </select>
     </div>
@@ -163,22 +166,24 @@
       </select>
     </div>
     <div>
-      <label class="pit-label" for="pba">PBA Members</label>
-      <select id="pba">
-        <option value="">Show All Events</option>
-        <option value="hideLimit">Hide PBA-Limited Events</option>
-        <option value="onlyLimit">Only PBA-Limited Events</option>
-        <option value="pba">PBA Events Only</option>
-      </select>
+      <label class="pit-label" for="stateSel">State</label>
+      <select id="stateSel"><option value="">All States</option></select>
     </div>
   </div>
+  <label class="pit-label" for="pba">PBA Members</label>
+  <select id="pba">
+    <option value="">Show All Events</option>
+    <option value="hideLimit">Hide Events That Limit PBA Members</option>
+    <option value="onlyLimit">Only Events That Limit PBA Members</option>
+    <option value="pba">PBA Events Only</option>
+  </select>
   <label class="opt full" style="margin-top:10px"><span class="pit-toggle"><input type="checkbox" id="unknown"><span></span></span><span>Include Events Without A Known Location<small>Their drive time can't be estimated</small></span></label>
   <button type="button" class="linkish" id="resetBtn">Reset All Filters</button>
   <p class="count-note" id="countNote"></p>
 
   <h2 class="pit-sec">About</h2>
   <div class="pit-note about">
-    <p><b>Where these come from.</b> A scan twice a week reads tournament listing sites, USBC association pages and PBA schedules across PA, NJ, NY, DE, MD, VA, WV and CT, and adds what it finds here.</p>
+    <p><b>Where these come from.</b> Scans read tournament listing sites, USBC association pages and PBA schedules and add what they find here. PA, NJ, NY, DE, MD, DC, VA, WV and CT are scanned twice a week; IL, IN, MI, OH, KY, NC and New England once a week.</p>
     <p><b>Drive times are estimates</b> from the starting zip code to the bowling center's town, based on distance. Traffic and routes vary, so check a map before you go.</p>
     <p><b>Always confirm with the organizer.</b> Dates, fees and rules change. Use the Sign Up or Listing link on each tournament.</p>
     <p><b>PBA Members.</b> When an event's rules bar PBA members or cap how many can be on a team, it's tagged "Limits PBA Members". Many listings don't say, so check the rules if it matters to you.</p>
@@ -200,7 +205,7 @@ var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'A
 var DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 var DEFAULT_ZIP = '17522', DEFAULT_DRIVE = '120';
 var DEFAULT_DIVS = ['Open', 'Senior', 'Women', 'Mixed', 'PBA'];
-var PREFS = 'pit-tf-prefs';
+var PREFS = 'pit-tf-prefs', savedState = '';
 var ALL = [], DATA = null, PLACES = null, shown = [], origin = null;
 
 // ---------- Small helpers ----------
@@ -263,12 +268,13 @@ function dateWindow(today) {
 
 function render() {
   var today = todayET(), win = dateWindow(today), max = +$('drive').value, divs = selectedDivs();
-  var sc = $('scoring').value, pba = $('pba').value, q = $('search').value.trim().toLowerCase(), unk = $('unknown').checked;
+  var sc = $('scoring').value, pba = $('pba').value, st = $('stateSel').value, q = $('search').value.trim().toLowerCase(), unk = $('unknown').checked;
   var upcoming = ALL.filter(function (t) { return lastDay(t) >= today && !t.cancelled; });
   var hiddenFar = 0, hiddenUnknown = 0;
   shown = upcoming.filter(function (t) {
     if (lastDay(t) < win[0] || t.start > win[1]) return false;
     if (divs.indexOf(divOf(t)) < 0) return false;
+    if (st && t.state !== st) return false;
     if (sc && t.scoring && t.scoring !== sc && t.scoring !== 'Both') return false;
     if (sc && !t.scoring) return false;
     if (pba === 'hideLimit' && t.pbaRule === 'limit') return false;
@@ -377,7 +383,7 @@ function setOrigin() {
     $('zipName').textContent = p[2]; $('zipName').className = 'zipname';
   } else {
     origin = null;
-    $('zipName').textContent = z.length === 5 ? 'Zip not found. Try a zip in PA, NJ, NY, DE, MD, VA, WV, OH or New England.' : (PLACES ? 'Enter a 5-digit zip code.' : '');
+    $('zipName').textContent = z.length === 5 ? 'Zip not found. The finder covers IL, IN, MI, OH, KY, WV, VA, NC and the states northeast of them.' : (PLACES ? 'Enter a 5-digit zip code.' : '');
     $('zipName').className = 'zipname' + (z.length === 5 ? ' bad' : '');
   }
   ALL.forEach(function (t) { t._min = origin && t._ll ? driveMin(miles(origin.ll, t._ll)) : null; });
@@ -386,7 +392,7 @@ function setOrigin() {
 // ---------- Remembered settings (this browser only) ----------
 function savePrefs() {
   try {
-    localStorage.setItem(PREFS, JSON.stringify({ zip: $('zip').value, drive: $('drive').value, divs: selectedDivs(), scoring: $('scoring').value, pba: $('pba').value, unknown: $('unknown').checked }));
+    localStorage.setItem(PREFS, JSON.stringify({ zip: $('zip').value, drive: $('drive').value, divs: selectedDivs(), scoring: $('scoring').value, pba: $('pba').value, state: $('stateSel').value, unknown: $('unknown').checked }));
   } catch (e) {}
 }
 function applyPrefs(p) {
@@ -396,11 +402,12 @@ function applyPrefs(p) {
   var divs = Array.isArray(p.divs) ? p.divs : DEFAULT_DIVS;
   Array.prototype.forEach.call($('divs').querySelectorAll('input'), function (i) { i.checked = divs.indexOf(i.value) >= 0; });
   $('scoring').value = p.scoring || ''; $('pba').value = p.pba || ''; $('unknown').checked = !!p.unknown;
+  savedState = p.state || ''; if ($('stateSel').querySelector('option[value="' + savedState + '"]')) $('stateSel').value = savedState;
 }
 try { applyPrefs(JSON.parse(localStorage.getItem(PREFS) || 'null')); } catch (e) { applyPrefs(null); }
 
 function refresh() { savePrefs(); render(); }
-['drive', 'scoring', 'pba', 'from', 'to'].forEach(function (id) { $(id).addEventListener('change', refresh); });
+['drive', 'scoring', 'pba', 'stateSel', 'from', 'to'].forEach(function (id) { $(id).addEventListener('change', refresh); });
 $('divs').addEventListener('change', refresh);
 $('unknown').addEventListener('change', refresh);
 $('when').addEventListener('change', function () {
@@ -414,7 +421,7 @@ $('zip').addEventListener('input', function () { clearTimeout(zipTimer); zipTime
 $('search').addEventListener('input', function () { clearTimeout(searchTimer); searchTimer = setTimeout(render, 90); });
 $('resetBtn').addEventListener('click', function () {
   try { localStorage.removeItem(PREFS); } catch (e) {}
-  applyPrefs(null); $('when').value = 'all'; $('from').value = ''; $('to').value = ''; $('search').value = '';
+  applyPrefs(null); $('stateSel').value = ''; $('when').value = 'all'; $('from').value = ''; $('to').value = ''; $('search').value = '';
   $('customRow').classList.add('hidden'); setOrigin(); render();
 });
 
@@ -460,7 +467,7 @@ function showUpdated(iso) {
   $('stUpdated').textContent = MON[p.month - 1] + ' ' + p.day + ', ' + p.year;
   $('stUpdatedT').textContent = new Intl.DateTimeFormat('en-US', { timeZone: ET, hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }).format(d);
   var late = (Date.now() - d) > 6 * 864e5;
-  $('stUpdatedL').textContent = late ? 'Last Updated (the twice-weekly scan is running late)' : 'Last Updated (scanned twice a week)';
+  $('stUpdatedL').textContent = late ? 'Last Updated (scans are running late)' : 'Last Updated';
   $('stUpdatedL').className = late ? 'late' : '';
 }
 
@@ -475,6 +482,10 @@ Promise.all([
     if (t.deadline && !parseYMD(t.deadline)) delete t.deadline;
     t._ll = placeOf(t); return t;
   });
+  Array.from(new Set(ALL.map(function (t) { return t.state; }).filter(Boolean))).sort().forEach(function (st) {
+    var o = document.createElement('option'); o.value = st; o.textContent = st; $('stateSel').appendChild(o);
+  });
+  if (savedState && $('stateSel').querySelector('option[value="' + savedState + '"]')) $('stateSel').value = savedState;
   showUpdated(DATA.lastScan || DATA.updated);
   setOrigin(); render();
 }).catch(function () {
