@@ -97,6 +97,8 @@ if os.path.exists(OUT):
 BWL = "https://www.bowwwl.com/bowling-ball-database?overseas=All&order=field_release_date&sort=desc&page={}"
 BWL_PAGES = 3                       # 100 balls a page, newest first; 3 pages reach back past the 200-day window
 INTL_BRANDS = {"abs"}               # ABS (Japan); add more brand keys here if needed
+# Kevin's rule (Dec 14, 2026): a ball named in Chinese, Japanese or Korean characters is an international release.
+ASIAN = re.compile(r"[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af\uf900-\ufaff\uff66-\uff9f]")
 
 
 def bkey(b):
@@ -231,6 +233,8 @@ for r in recent:
         r["region"], r["regionSource"] = o, "override"
     elif not r.get("region") and bkey(r["brand"]) in INTL_BRANDS:
         r["region"], r["regionSource"] = "International", "brand"
+    elif not r.get("region") and ASIAN.search(r["brand"] + " " + r["ball"]):
+        r["region"], r["regionSource"] = "International", "name"
 print("regions:", {g: sum(1 for r in recent if r.get("region", "") == g) for g in ("US", "International", "")})
 
 data = {
