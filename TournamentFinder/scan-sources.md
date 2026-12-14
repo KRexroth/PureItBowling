@@ -1,22 +1,29 @@
 # Tournament Finder - Scan Sources
 
-The twice-weekly scan reads this list. Add or remove sources here (one line each); the scan picks up changes on its next run.
-Area: bowling centers within about 4 hours' drive of Pure It Bowling, Ephrata PA 17522
-(PA, NJ, DE, MD, DC, VA as far as Richmond, NY through Albany and Long Island, CT, eastern WV).
+Two scans read this list. Add or remove sources here (one line each); the scans pick up changes on their next run.
+- Home Region scan (Mon and Thu): PA, NJ, NY, DE, MD, DC, VA, WV, CT.
+- Outer Region scan (Wed): OH, MI, IN, IL, KY, NC, MA, RI, VT, NH, ME.
+Each scan reads only the sources and state pages for its own states.
 
 ## Listing sites (read every state page; they show about 12 events at a time, so page through)
-- Advanced Bowling Tournaments: https://advancedbowlingtournaments.com/locations/pennsylvania (also new-jersey, delaware, maryland, new-york, virginia, richmond-va, west-virginia, connecticut). Includes youth events.
-- BowlingTournament.net: https://bowlingtournament.net/tournaments/state/pa (also nj, de, md, ny, va, wv, ct). Some listings are stale; cross-check.
+- Advanced Bowling Tournaments: https://advancedbowlingtournaments.com/locations/<state-name>
+  Home: pennsylvania, new-jersey, delaware, maryland, new-york, virginia, richmond-va, west-virginia, connecticut.
+  Outer: ohio, michigan, indiana, illinois, kentucky, north-carolina, massachusetts, rhode-island, vermont, new-hampshire, maine.
+  Includes youth events. If a state's page name differs, find it from the site's locations list.
+- BowlingTournament.net: https://bowlingtournament.net/tournaments/state/<code>
+  Home: pa, nj, de, md, ny, va, wv, ct. Outer: oh, mi, in, il, ky, nc, ma, ri, vt, nh, me. Some listings are stale; cross-check.
 - tourneybowl.com (Maryland): https://tourneybowl.com/tournaments/?state=maryland
 - Bowlage forum, Upcoming Tournaments By Date: https://bowlage.com/forum/index.php
 - USBC Find a Tournament detail pages (webapps.bowl.com/USBCFindA/Home/Tournament?TournamentID=...) when a listing links to one.
 
-## PBA
-- https://www.pba.com/pba-tour/pba-regional-tour (East Region events)
+## PBA (events in the scan's own states only)
+- https://www.pba.com/pba-tour/pba-regional-tour (East, Central and South regions cover these states)
 - https://www.pba.com/pba-tour/pba-national-tour
 - https://www.pba.com/schedule/pba50-tour and https://www.pba.com/tournaments (PBA50, PBA Select)
 
 ## USBC associations (adult and youth tournament pages)
+Each run, also look up the state USBC association for each of the scan's states ("<State> State USBC tournaments") and read its tournament pages.
+Home Region:
 - PA State USBC: https://bowlpa.com/
 - NJ State USBC: https://www.njusbc.com/tournaments
 - Morris County NJ USBC: https://morriscountynjusbc.com/tournaments.htm
@@ -32,6 +39,8 @@ Area: bowling centers within about 4 hours' drive of Pure It Bowling, Ephrata PA
 - Virginia State USBC: https://vastateusbc.com/tournaments/
 - Southern Tier NY USBC: https://www.stnyusbc.com/tournaments
 
+Outer Region: no fixed list yet; use the state association searches above and add good finds below.
+
 ## Junior and Junior-Adult
 - PJBT (Pennsylvania Junior Bowlers Tour) adult-junior events: https://pjbtbowlingseries.com/adult-junior-events/
 - PJBT schedule (youth events): https://pjbtbowlingseries.com/scheduling/
@@ -41,3 +50,6 @@ Area: bowling centers within about 4 hours' drive of Pure It Bowling, Ephrata PA
 
 ## Can't be scanned
 - Facebook groups (they need a login). Events posted only there won't be found.
+
+## Added By The Scan
+(The scans may add useful sources they find here, one line each: name, URL, which region.)
