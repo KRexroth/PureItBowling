@@ -5,7 +5,8 @@ Reads the USBC Approved Ball List (bowl.com, one brand at a time) and writes
 releases.json next to this file with every ball USBC added in the last KEEP_DAYS days.
 Run by .github/workflows/new-usbc-approved-balls.yml. Only rewrites the file when the
 data changed, so the repo gets a commit only when USBC posts something new.
-Read-only on bowl.com.
+Also tags each ball US or International from the bowwwl.com ball database.
+Read-only on bowl.com and bowwwl.com.
 """
 import base64, html, json, os, re, sys, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -79,20 +80,113 @@ for x in balls:
     })
 recent.sort(key=lambda r: (r["added"], r["brand"].lower(), r["ball"].lower()), reverse=True)
 
-data = {
-    "source": BASE + "/approved-ball-list",
-    "usbcUpdated": usbc_updated,
-    "keepDays": KEEP_DAYS,
-    "count": len(recent),
-    "balls": recent,
-}
-
 old = None
 if os.path.exists(OUT):
     try:
         old = json.load(open(OUT, encoding="utf-8"))
     except Exception:
         old = None
+
+
+# ---------- Release region: US / International / unknown ----------
+# Source: bowwwl.com ball database (its "US/Overseas Release" column shows a US flag or a globe).
+# Read every 6 hours, or right away when USBC added balls this run. A ball keeps a region once found.
+# overrides.json (optional, next to this file): {"Brand|Ball Name": "US" | "International"} beats everything.
+# INTL_BRANDS: brands whose balls are international releases (not sold through US distribution).
+BWL = "https://www.bowwwl.com/bowling-ball-database?overseas=All&order=field_release_date&sort=desc&page={}"
+BWL_PAGES = 3                       # 100 balls a page, newest first; 3 pages reach back past the 200-day window
+INTL_BRANDS = {"abs"}               # ABS (Japan); add more brand keys here if needed
+
+
+def bkey(b):
+    b = b.lower().replace("(high score products)", "").replace("bowling", "").replace(" inc.", "")
+    b = re.sub(r"\b300\b", "", b)
+    return re.sub(r"[^a-z0-9]", "", b)
+
+
+def norm(s):
+    return re.sub(r"[^a-z0-9]", "", s)
+
+
+def variants(n):
+    n = html.unescape(n).lower().replace("!q", "iq")
+    v = {norm(n), norm(n.replace("+", " plus")), norm(re.sub(r"\([^)]*\)", "", n))}
+    m = re.match(r"^(.*?\))", n)          # USBC style: "Hustle (SNY) Salmon/Navy/Yellow" -> "Hustle (SNY)"
+    if m:
+        v.add(norm(m.group(1)))
+    v.discard("")
+    return v
+
+
+def read_bowwwl():
+    rows = []
+    for p in range(BWL_PAGES):
+        t = get(BWL.format(p))
+        body = t[t.find("<tbody>"):t.find("</tbody>")]
+        for tr in body.split("<tr")[1:]:
+            name = re.search(r'<div class="text-nowrap[^"]*"><a [^>]*>([^<]+)</a>', tr)
+            brand = re.search(r'views-field-field-brand-logo[^>]*>\s*<img[^>]*alt="([^"]*)"', tr)
+            when = re.search(r'<time datetime="([^"]+)"', tr)
+            cell = re.search(r'views-field-field-international[^>]*>(.*?)</td>', tr, re.S)
+            if not (name and brand and when):
+                continue
+            c = cell.group(1) if cell else ""
+            region = "International" if "fa-globe" in c else "US" if "fa-flag-usa" in c else ""
+            rows.append({"brand": bkey(html.unescape(brand.group(1))), "names": variants(name.group(1)),
+                         "date": datetime.strptime(when.group(1)[:10], "%Y-%m-%d").replace(tzinfo=timezone.utc),
+                         "region": region, "label": html.unescape(name.group(1)).strip()})
+    return rows
+
+
+prev = {(b["brand"], b["ball"]): b for b in (old or {}).get("balls", [])}
+for r in recent:
+    pb = prev.get((r["brand"], r["ball"]))
+    if pb and pb.get("region"):
+        r["region"] = pb["region"]
+        if pb.get("regionSource"):
+            r["regionSource"] = pb["regionSource"]
+
+overrides = {}
+OVR = os.path.join(os.path.dirname(OUT), "overrides.json")
+if os.path.exists(OVR):
+    try:
+        overrides = {k.lower(): v for k, v in json.load(open(OVR, encoding="utf-8")).items()}
+    except Exception as e:
+        print("overrides.json unreadable:", e)
+
+new_balls = old is None or any((r["brand"], r["ball"]) not in prev for r in recent)
+need = [r for r in recent if r.get("regionSource") not in ("bowwwl", "override")]
+first_region_run = not (old or {}).get("regionSource")
+if need and (new_balls or first_region_run or datetime.now(timezone.utc).hour % 6 == 0 or os.environ.get("FORCE_REGIONS")):
+    try:
+        bw = read_bowwwl()
+        print(f"bowwwl: {len(bw)} balls read, {sum(1 for x in bw if x['region'] == 'International')} international")
+        for r in need:
+            k, names, added = bkey(r["brand"]), variants(r["ball"]), datetime.strptime(r["added"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+            hits = {x["region"] for x in bw if x["region"] and x["brand"] == k and x["names"] & names
+                    and abs((x["date"] - added).days) <= 150}
+            if len(hits) == 1:
+                r["region"], r["regionSource"] = hits.pop(), "bowwwl"
+    except Exception as e:
+        print("bowwwl read failed; keeping earlier regions:", e)
+
+for r in recent:
+    o = overrides.get(f'{r["brand"]}|{r["ball"]}'.lower())
+    if o in ("US", "International"):
+        r["region"], r["regionSource"] = o, "override"
+    elif not r.get("region") and bkey(r["brand"]) in INTL_BRANDS:
+        r["region"], r["regionSource"] = "International", "brand"
+print("regions:", {g: sum(1 for r in recent if r.get("region", "") == g) for g in ("US", "International", "")})
+
+data = {
+    "source": BASE + "/approved-ball-list",
+    "regionSource": "https://www.bowwwl.com/bowling-ball-database",
+    "usbcUpdated": usbc_updated,
+    "keepDays": KEEP_DAYS,
+    "count": len(recent),
+    "balls": recent,
+}
+
 same = old is not None and {k: v for k, v in old.items() if k != "dataUpdated"} == data
 if same:
     print("No change.")
