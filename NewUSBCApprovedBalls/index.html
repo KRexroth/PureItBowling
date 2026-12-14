@@ -39,6 +39,12 @@
   .ball .brand { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--pit-accent); }
   .ball .name { font-size: 14px; font-weight: 600; color: #fff; line-height: 1.25; }
   .ball .appr { font-size: 11px; color: var(--pit-muted); }
+  .ball .img { position: relative; }
+  .rg { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; border-radius: 4px; padding: 2px 6px; line-height: 1.4; }
+  .ball .rg { position: absolute; top: 6px; left: 6px; }
+  .rg.us { background: var(--pit-accent); color: var(--pit-on-accent); }
+  .rg.intl { background: #2a2c33; color: #e8e8ec; border: 1px solid #4a4d57; }
+  .rg.unk { background: rgba(16,17,21,.85); color: var(--pit-dim); border: 1px dashed #4a4d57; }
   .msg { color: var(--pit-muted); font-size: 14px; padding: 30px 0; text-align: center; }
 
   .viewer { position: fixed; inset: 0; background: rgba(0,0,0,.78); display: none; align-items: center; justify-content: center; z-index: 200; padding: 30px; }
@@ -55,7 +61,7 @@
 <body>
 <header class="top">
   <h1>New USBC Approved Balls</h1>
-  <div class="tool-version">v1.0.1 · Dec 14, 2026, 9:19 AM EST</div>
+  <div class="tool-version">v1.1.0 · Dec 14, 2026, 9:25 AM EST</div>
   <nav class="toolsNav" id="toolsNav"><button type="button" id="toolsBtn" aria-haspopup="true" aria-expanded="false">Pure It Tools<span class="car">▾</span></button><div class="toolsMenu" id="toolsMenu" role="menu"></div></nav>
 </header>
 <div class="wrap">
@@ -81,6 +87,14 @@
     <option value="1">Last Month</option>
     <option value="0.5">Last 2 Weeks</option>
   </select>
+  <label class="pit-label" for="region">Release Region</label>
+  <select id="region">
+    <option value="" selected>All Releases</option>
+    <option value="hideIntl">Hide International</option>
+    <option value="US">US Only</option>
+    <option value="International">International Only</option>
+    <option value="unk">Not Yet Confirmed Only</option>
+  </select>
   <label class="pit-label" for="brand">Brand</label>
   <select id="brand"><option value="">All Brands</option></select>
   <label class="pit-label" for="search">Search</label>
@@ -91,7 +105,8 @@
   <div class="pit-note" style="font-size:12px;line-height:1.5">
     Every ball added to the <a href="https://bowl.com/approved-ball-list" target="_blank" rel="noopener" style="color:var(--pit-accent)">USBC Approved Ball List</a>, newest first, grouped by the day USBC posted it.
     The list is checked every hour. USBC usually posts new balls on Tuesday late afternoon.
-    Click a ball to see a larger image. Images come from bowl.com.
+    Click a ball to see a larger image. Images come from bowl.com.<br><br>
+    <b style="color:#e8e8ec">Release Region</b> comes from the <a href="https://www.bowwwl.com/bowling-ball-database" target="_blank" rel="noopener" style="color:var(--pit-accent)">bowwwl.com ball database</a> (US or International). Brand new balls often aren't listed there yet, so they show Not Yet Confirmed until they are.
   </div>
 </aside>
 <main id="listArea">
@@ -133,6 +148,15 @@ function niceApproved(s) {
   var i = MON.indexOf(m[1].slice(0, 3));
   return (i < 0 ? m[1] : MON[i]) + ' ' + parseInt(m[2], 10) + ', ' + m[3];
 }
+function regionOf(b) { return b.region === 'US' || b.region === 'International' ? b.region : ''; }
+function regionLabel(b) { var r = regionOf(b); return r === 'US' ? 'US Release' : r === 'International' ? 'International Release' : 'Region Not Yet Confirmed'; }
+function regionTag(b) {
+  var r = regionOf(b), t = document.createElement('span');
+  t.className = 'rg ' + (r === 'US' ? 'us' : r === 'International' ? 'intl' : 'unk');
+  t.textContent = r === 'US' ? 'US' : r === 'International' ? 'International' : 'Not Confirmed';
+  t.title = regionLabel(b);
+  return t;
+}
 function imgUrl(u) { try { return u ? encodeURI(decodeURI(u)) : ''; } catch (e) { return encodeURI(u); } }
 
 function makeImg(box, b) {
@@ -151,11 +175,13 @@ function cutoffDate(months) {
 }
 
 function render() {
-  var months = parseFloat($('range').value), brand = $('brand').value, q = $('search').value.trim().toLowerCase();
+  var months = parseFloat($('range').value), brand = $('brand').value, region = $('region').value, q = $('search').value.trim().toLowerCase();
   var cut = cutoffDate(months);
   var inRange = ALL.filter(function (b) { return b.date >= cut; });
   shown = inRange.filter(function (b) {
-    return (!brand || b.brand === brand) && (!q || (b.brand + ' ' + b.ball).toLowerCase().indexOf(q) >= 0);
+    var r = regionOf(b);
+    var regOk = !region || (region === 'hideIntl' ? r !== 'International' : region === 'unk' ? !r : r === region);
+    return regOk && (!brand || b.brand === brand) && (!q || (b.brand + ' ' + b.ball).toLowerCase().indexOf(q) >= 0);
   });
   var list = $('list'); list.innerHTML = '';
   $('stShown').textContent = shown.length;
@@ -181,7 +207,7 @@ function render() {
     var grid = document.createElement('div'); grid.className = 'grid';
     g.items.forEach(function (b) {
       var card = document.createElement('button'); card.type = 'button'; card.className = 'ball';
-      var box = document.createElement('div'); makeImg(box, b); card.appendChild(box);
+      var box = document.createElement('div'); makeImg(box, b); box.appendChild(regionTag(b)); card.appendChild(box);
       var t = document.createElement('div'); t.className = 'txt';
       [['brand', b.brand], ['name', b.ball], ['appr', 'Approved ' + niceApproved(b.approved)]].forEach(function (p) {
         var s = document.createElement('div'); s.className = p[0]; s.textContent = p[1]; t.appendChild(s);
@@ -199,7 +225,7 @@ function openViewer(b) {
   if (b.image) { var im = document.createElement('img'); im.alt = b.brand + ' ' + b.ball; im.src = imgUrl(b.image); im.onerror = function () { box.textContent = 'No Image'; }; box.appendChild(im); }
   else box.textContent = 'No Image';
   $('vBrand').textContent = b.brand; $('vName').textContent = b.ball;
-  $('vAppr').textContent = 'Approved ' + niceApproved(b.approved) + ' · Added ' + shortDate(b.date);
+  $('vAppr').textContent = regionLabel(b) + ' · Approved ' + niceApproved(b.approved) + ' · Added ' + shortDate(b.date);
   $('viewer').classList.add('open'); $('vClose').focus();
 }
 function closeViewer() { $('viewer').classList.remove('open'); }
@@ -213,7 +239,7 @@ $('copyBtn').addEventListener('click', function () {
   shown.forEach(function (b) {
     var k = dayLabel(b.date);
     if (k !== last) { lines.push('', 'Added ' + k); last = k; }
-    lines.push(b.brand + ' - ' + b.ball);
+    var r = regionOf(b); lines.push(b.brand + ' - ' + b.ball + (r === 'International' ? ' (International)' : r ? '' : ' (Region Not Confirmed)'));
   });
   var text = lines.join('\n');
   function done(ok) { btn.textContent = ok ? 'Copied' : 'Copy Failed'; setTimeout(function () { btn.textContent = 'Copy List'; }, 1600); }
@@ -224,8 +250,8 @@ $('copyBtn').addEventListener('click', function () {
 // Download CSV of what's shown
 $('csvBtn').addEventListener('click', function () {
   function cell(v) { v = String(v == null ? '' : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
-  var rows = [['Date Added', 'Brand', 'Ball Name', 'Date Approved', 'Image']].concat(shown.map(function (b) {
-    return [shortDate(b.date), b.brand, b.ball, niceApproved(b.approved), imgUrl(b.image)];
+  var rows = [['Date Added', 'Brand', 'Ball Name', 'Release Region', 'Date Approved', 'Image']].concat(shown.map(function (b) {
+    return [shortDate(b.date), b.brand, b.ball, regionOf(b) || 'Not Yet Confirmed', niceApproved(b.approved), imgUrl(b.image)];
   }));
   var blob = new Blob([rows.map(function (r) { return r.map(cell).join(','); }).join('\r\n')], { type: 'text/csv' });
   var a = document.createElement('a'); a.href = URL.createObjectURL(blob);
@@ -233,7 +259,7 @@ $('csvBtn').addEventListener('click', function () {
   setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
 });
 
-['range', 'brand'].forEach(function (id) { $(id).addEventListener('change', render); });
+['range', 'region', 'brand'].forEach(function (id) { $(id).addEventListener('change', render); });
 var searchTimer;
 $('search').addEventListener('input', function () { clearTimeout(searchTimer); searchTimer = setTimeout(render, 90); });
 
