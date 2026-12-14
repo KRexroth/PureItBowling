@@ -97,29 +97,25 @@
   .menu a:hover .tool-meta .ver {
     color: #111;
   }
-  .tips {
-    padding: 0 30px 30px;
+  /* Discontinued Tools: collapsed by default, still reachable */
+  .disc { padding: 0 30px 22px; }
+  .disc summary {
+    cursor: pointer; list-style: none; user-select: none;
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #8a8c96;
   }
-  .tips h2 {
-    margin: 0 0 14px;
-    font-size: 0.85rem;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: var(--pit-accent, #55BFE6);
+  .disc summary::-webkit-details-marker { display: none; }
+  .disc summary::before { content: '\25B8'; display: inline-block; width: 14px; }
+  .disc[open] summary::before { content: '\25BE'; }
+  .disc summary:hover { color: var(--pit-accent, #55BFE6); }
+  .disc-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+  .disc-list a {
+    display: block; text-decoration: none; text-align: center; color: #aab;
+    background: #14151a; border: 1px solid #2c2e36; border-radius: 10px; padding: 10px 14px; transition: 0.2s;
   }
-  .tip-item {
-    background: #14151a;
-    border-left: 4px solid var(--pit-accent, #55BFE6);
-    border-radius: 8px;
-    padding: 16px 18px;
-    font-size: 0.95rem;
-    line-height: 1.5;
-    color: #c9cad1;
-  }
-  .tip-item strong {
-    color: var(--pit-accent, #55BFE6);
-  }
+  .disc-list a .tool-name { display: block; font-size: 0.95rem; font-weight: 600; }
+  .disc-list a .tool-meta { display: block; margin-top: 4px; font-size: 0.72rem; color: #6f717b; min-height: 1em; }
+  .disc-list a .tool-meta .ver { color: #8a8c96; font-weight: 700; }
+  .disc-list a:hover { border-color: var(--pit-accent, #55BFE6); color: #e6e6e9; }
   .footer {
     text-align: center;
     padding: 20px;
@@ -159,9 +155,7 @@
     .menu { padding: 22px 30px; gap: 12px; }
     .menu a { padding: 12px 18px; }
     .menu a .tool-meta { margin-top: 4px; }
-    .tips { padding: 0 30px 22px; }
-    .tips h2 { margin-bottom: 10px; }
-    .tip-item { padding: 12px 16px; }
+    .disc { padding: 0 30px 16px; }
     .footer { padding: 14px 20px; line-height: 1.6; }
     .footer .copy { margin-top: 4px; }
   }
@@ -183,17 +177,20 @@
         <span class="tool-name">New Release Builder</span>
         <span class="tool-meta"></span>
       </a>
-      <a href="./NewReleaseFlyerBuilderOriginal/" data-version-src="./NewReleaseFlyerBuilderOriginal/index.html">
-        <span class="tool-name">New Release Builder (Original)</span>
+      <a href="./NewUSBCApprovedBalls/" data-version-src="./NewUSBCApprovedBalls/index.html">
+        <span class="tool-name">New USBC Approved Balls</span>
         <span class="tool-meta"></span>
       </a>
     </div>
-    <div class="tips">
-      <h2>Tips &amp; Tricks</h2>
-      <div class="tip-item">
-        When building social media posts for new releases, create multiple posts and use the social media scheduler to plan each post ahead of time up until the day of the release. Make sure to include a post for the day before as a <strong>Last Chance</strong> post, as well as a post for the day of as a <strong>Releasing Today</strong> post.
+    <details class="disc">
+      <summary>Discontinued Tools</summary>
+      <div class="disc-list">
+        <a href="./NewReleaseFlyerBuilderOriginal/" data-version-src="./NewReleaseFlyerBuilderOriginal/index.html">
+          <span class="tool-name">New Release Builder (Original)</span>
+          <span class="tool-meta"></span>
+        </a>
       </div>
-    </div>
+    </details>
     <div class="footer">
       <div><a class="site" href="https://pureitbowling.com/" target="_blank" rel="noopener">www.PureItBowling.com</a></div>
       <div><a href="https://www.google.com/maps/search/?api=1&amp;query=114D+East+Main+Street%2C+Ephrata%2C+PA+17522" target="_blank" rel="noopener">114D East Main Street, Ephrata, PA 17522</a></div>
@@ -233,7 +230,7 @@
     throw new Error('no version found');
   }
 
-  document.querySelectorAll('.menu a[data-version-src]').forEach(async (a) => {
+  document.querySelectorAll('.menu a[data-version-src], .disc-list a[data-version-src]').forEach(async (a) => {
     const meta = a.querySelector('.tool-meta');
     meta.textContent = 'Checking Version…';
     try {
