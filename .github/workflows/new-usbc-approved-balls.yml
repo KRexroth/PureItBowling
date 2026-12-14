@@ -1,12 +1,24 @@
 # New USBC Approved Balls - keeps NewUSBCApprovedBalls/releases.json current.
-# Reads the USBC Approved Ball List every hour and commits releases.json only when
+# Reads the USBC Approved Ball List about every hour and commits releases.json only when
 # USBC added something (or an old ball ages out of the window). Free on a public repo.
+#
+# Self-chaining (Dec 14, 2026): GitHub never started this workflow's cron schedule, so each run
+# starts the next one. A chained run waits ~55 minutes, checks, then starts the next run, so every
+# run ends right after its check (the tool's "Last Checked" reads the newest successful run's time).
+# A push, a manual "Run workflow" or the cron (if GitHub ever fires it) checks right away and then
+# joins the chain. The concurrency group keeps at most one run going and one waiting, so extra
+# chains collapse into one. To stop it: disable this workflow on GitHub's Actions page.
 name: New USBC Approved Balls Data
 
 on:
   schedule:
-    - cron: "7 * * * *"           # every hour (UTC), at :07 (moved from :17 on Dec 14, 2026 to re-register the schedule)
-  workflow_dispatch: {}             # "Run workflow" button on GitHub
+    - cron: "7 * * * *"           # every hour (UTC) at :07, if GitHub fires it; the chain below doesn't rely on it
+  workflow_dispatch:
+    inputs:
+      chained:
+        description: "Started by the previous run (waits ~55 minutes before checking)"
+        required: false
+        default: "false"
   push:
     branches: [main]
     paths:
@@ -15,6 +27,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: new-usbc-approved-balls
@@ -23,13 +36,17 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 80
     steps:
+      - name: Wait for the next hourly check
+        if: github.event_name == 'workflow_dispatch' && inputs.chained == 'true'
+        run: sleep 3300
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Read the USBC list
+        id: check
         run: python3 NewUSBCApprovedBalls/update_releases.py
       - name: Commit if changed
         run: |
@@ -44,5 +61,15 @@ jobs:
           for i in 1 2 3; do
             git pull --rebase --quiet origin main && git push --quiet origin HEAD:main && exit 0
             sleep 5
+          done
+          exit 1
+      - name: Start the next hourly run
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in 1 2 3; do
+            gh workflow run new-usbc-approved-balls.yml --repo "$GITHUB_REPOSITORY" --ref main -f chained=true && exit 0
+            sleep 10
           done
           exit 1
