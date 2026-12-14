@@ -1,0 +1,48 @@
+# New USBC Approved Balls - keeps NewUSBCApprovedBalls/releases.json current.
+# Reads the USBC Approved Ball List every hour and commits releases.json only when
+# USBC added something (or an old ball ages out of the window). Free on a public repo.
+name: New USBC Approved Balls Data
+
+on:
+  schedule:
+    - cron: "17 * * * *"          # every hour (UTC), at :17
+  workflow_dispatch: {}             # "Run workflow" button on GitHub
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/new-usbc-approved-balls.yml"
+      - "NewUSBCApprovedBalls/update_releases.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: new-usbc-approved-balls
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Read the USBC list
+        run: python3 NewUSBCApprovedBalls/update_releases.py
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- NewUSBCApprovedBalls/releases.json && git ls-files --error-unmatch NewUSBCApprovedBalls/releases.json >/dev/null 2>&1; then
+            echo "No change to commit."
+            exit 0
+          fi
+          git config user.name "Pure It USBC Balls"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add NewUSBCApprovedBalls/releases.json
+          git commit -m "New USBC Approved Balls data: $(python3 -c 'import json;d=json.load(open("NewUSBCApprovedBalls/releases.json"));print(d["count"],"balls, USBC list updated",d["usbcUpdated"])')"
+          for i in 1 2 3; do
+            git pull --rebase --quiet origin main && git push --quiet origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1
