@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- New USBC Approved Balls: every ball added to the USBC Approved Ball List in the last 6 months,
+     newest first, with the ball image from bowl.com. Data: releases.json in this folder, refreshed
+     every hour by .github/workflows/new-usbc-approved-balls.yml (update_releases.py).
+     Shell: ../shared/pureit-shell.css + .js. Rules: _template/TOOL-STANDARDS.md. -->
+<title>New USBC Approved Balls</title>
+<link rel="stylesheet" href="../shared/pureit-shell.css">
+<style>
+  /* Tool-specific styles only. Uses the --pit-* colors from the shared shell. */
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .stat { background: var(--pit-box); border: 1px solid var(--pit-box-line); border-radius: 8px; padding: 10px; }
+  .stat b { display: block; font-size: 20px; line-height: 1.2; color: #fff; }
+  .stat span { font-size: 11px; color: var(--pit-muted); }
+  .count-note { font-size: 12px; color: var(--pit-muted); margin: 10px 0 0; }
+
+  #listArea { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0; }
+  .list { width: 100%; max-width: 1240px; margin: 0 auto; }
+  .day { margin: 0 0 26px; }
+  .day-head {
+    display: flex; align-items: baseline; gap: 10px; margin: 0 0 12px; padding-bottom: 6px;
+    border-bottom: 1px solid var(--pit-line);
+  }
+  .day-head h2 { margin: 0; font-size: 15px; font-weight: 700; color: #fff; letter-spacing: .02em; }
+  .day-head span { font-size: 12px; color: var(--pit-accent); font-weight: 700; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(178px, 1fr)); gap: 12px; }
+  .ball {
+    background: var(--pit-box); border: 1px solid var(--pit-box-line); border-radius: 10px; overflow: hidden;
+    display: flex; flex-direction: column; cursor: pointer; text-align: left; padding: 0; color: inherit; font: inherit;
+  }
+  .ball:hover, .ball:focus-visible { border-color: var(--pit-accent); outline: none; }
+  .ball .img { aspect-ratio: 1; background: #fff; display: flex; align-items: center; justify-content: center; }
+  .ball .img img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .ball .img.none { background: var(--pit-field); color: var(--pit-dim); font-size: 12px; }
+  .ball .txt { padding: 9px 10px 11px; display: flex; flex-direction: column; gap: 3px; }
+  .ball .brand { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--pit-accent); }
+  .ball .name { font-size: 14px; font-weight: 600; color: #fff; line-height: 1.25; }
+  .ball .appr { font-size: 11px; color: var(--pit-muted); }
+  .msg { color: var(--pit-muted); font-size: 14px; padding: 30px 0; text-align: center; }
+
+  .viewer { position: fixed; inset: 0; background: rgba(0,0,0,.78); display: none; align-items: center; justify-content: center; z-index: 200; padding: 30px; }
+  .viewer.open { display: flex; }
+  .viewer .box { background: var(--pit-panel); border: 1px solid var(--pit-line); border-radius: 12px; padding: 16px; max-width: min(560px, calc(100vh - 140px)); width: 100%; box-shadow: 0 20px 50px rgba(0,0,0,.6); }
+  .viewer .big { background: #fff; border-radius: 8px; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; }
+  .viewer .big img { width: 100%; height: 100%; object-fit: contain; }
+  .viewer .vt { margin-top: 12px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+  .viewer .vt .brand { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--pit-accent); }
+  .viewer .vt .name { font-size: 18px; font-weight: 700; color: #fff; }
+  .viewer .vt .appr { font-size: 12px; color: var(--pit-muted); margin-top: 2px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>New USBC Approved Balls</h1>
+  <div class="tool-version">v1.0.0 · Dec 14, 2026, 9:13 AM EST</div>
+  <nav class="toolsNav" id="toolsNav"><button type="button" id="toolsBtn" aria-haspopup="true" aria-expanded="false">Pure It Tools<span class="car">▾</span></button><div class="toolsMenu" id="toolsMenu" role="menu"></div></nav>
+</header>
+<div class="wrap">
+<aside class="pit-panel" id="controls">
+  <div class="dlbar">
+    <button type="button" class="pri" id="copyBtn">Copy List</button>
+    <button type="button" id="csvBtn">Download CSV</button>
+  </div>
+
+  <h2 class="pit-sec">Summary</h2>
+  <div class="stats">
+    <div class="stat"><b id="stShown">-</b><span>Balls Shown</span></div>
+    <div class="stat"><b id="stBrands">-</b><span>Brands</span></div>
+    <div class="stat"><b id="stNewest">-</b><span>Newest Addition</span></div>
+    <div class="stat"><b id="stUsbc">-</b><span>USBC List Updated</span></div>
+  </div>
+
+  <h2 class="pit-sec">Filter</h2>
+  <label class="pit-label" for="range">Time Range</label>
+  <select id="range">
+    <option value="6" selected>Last 6 Months</option>
+    <option value="3">Last 3 Months</option>
+    <option value="1">Last Month</option>
+    <option value="0.5">Last 2 Weeks</option>
+  </select>
+  <label class="pit-label" for="brand">Brand</label>
+  <select id="brand"><option value="">All Brands</option></select>
+  <label class="pit-label" for="search">Search</label>
+  <input type="text" id="search" placeholder="Ball or brand name" autocomplete="off">
+  <p class="count-note" id="countNote"></p>
+
+  <h2 class="pit-sec">About</h2>
+  <div class="pit-note" style="font-size:12px;line-height:1.5">
+    Every ball added to the <a href="https://bowl.com/approved-ball-list" target="_blank" rel="noopener" style="color:var(--pit-accent)">USBC Approved Ball List</a>, newest first, grouped by the day USBC posted it.
+    The list is checked every hour. USBC usually posts new balls on Tuesday late afternoon.
+    Click a ball to see a larger image. Images come from bowl.com.
+  </div>
+</aside>
+<main id="listArea">
+  <div class="list" id="list"><div class="msg">Loading the USBC list...</div></div>
+</main>
+</div>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Ball Image">
+  <div class="box">
+    <div class="big" id="vImg"></div>
+    <div class="vt">
+      <div><div class="brand" id="vBrand"></div><div class="name" id="vName"></div><div class="appr" id="vAppr"></div></div>
+      <button type="button" class="pit-btn" id="vClose">Close</button>
+    </div>
+  </div>
+</div>
+
+<script src="../shared/pureit-shell.js"></script>
+<script>
+'use strict';
+var $ = function (id) { return document.getElementById(id); };
+var ALL = [], DATA = null, shown = [];
+var ET = 'America/New_York';
+var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+function etParts(d) {
+  var p = {};
+  new Intl.DateTimeFormat('en-US', { timeZone: ET, year: 'numeric', month: 'numeric', day: 'numeric', weekday: 'short' })
+    .formatToParts(d).forEach(function (x) { p[x.type] = x.value; });
+  return p;
+}
+function dayKey(d) { var p = etParts(d); return p.year + '-' + ('0' + p.month).slice(-2) + '-' + ('0' + p.day).slice(-2); }
+function dayLabel(d) { var p = etParts(d); return p.weekday + ', ' + MON[p.month - 1] + ' ' + p.day + ', ' + p.year; }
+function shortDate(d) { var p = etParts(d); return MON[p.month - 1] + ' ' + p.day + ', ' + p.year; }
+// USBC approval dates come as "December 08, 2026" (or "Oct-14" on old entries)
+function niceApproved(s) {
+  var m = /^([A-Za-z]+)\s+(\d{1,2}),\s*(\d{4})$/.exec(s || '');
+  if (!m) return s || '';
+  var i = MON.indexOf(m[1].slice(0, 3));
+  return (i < 0 ? m[1] : MON[i]) + ' ' + parseInt(m[2], 10) + ', ' + m[3];
+}
+function imgUrl(u) { try { return u ? encodeURI(decodeURI(u)) : ''; } catch (e) { return encodeURI(u); } }
+
+function makeImg(box, b) {
+  box.className = 'img';
+  if (!b.image) { box.classList.add('none'); box.textContent = 'No Image'; return; }
+  var im = document.createElement('img');
+  im.loading = 'lazy'; im.alt = b.brand + ' ' + b.ball; im.src = imgUrl(b.image);
+  im.onerror = function () { box.innerHTML = ''; box.classList.add('none'); box.textContent = 'No Image'; };
+  box.appendChild(im);
+}
+
+function cutoffDate(months) {
+  var d = new Date();
+  if (months < 1) { d.setDate(d.getDate() - Math.round(months * 28)); return d; }
+  d.setMonth(d.getMonth() - months); return d;
+}
+
+function render() {
+  var months = parseFloat($('range').value), brand = $('brand').value, q = $('search').value.trim().toLowerCase();
+  var cut = cutoffDate(months);
+  var inRange = ALL.filter(function (b) { return b.date >= cut; });
+  shown = inRange.filter(function (b) {
+    return (!brand || b.brand === brand) && (!q || (b.brand + ' ' + b.ball).toLowerCase().indexOf(q) >= 0);
+  });
+  var list = $('list'); list.innerHTML = '';
+  $('stShown').textContent = shown.length;
+  $('stBrands').textContent = new Set(shown.map(function (b) { return b.brand; })).size;
+  $('countNote').textContent = shown.length === inRange.length ? '' : 'Showing ' + shown.length + ' of ' + inRange.length + ' balls in this time range.';
+  if (!shown.length) {
+    var m = document.createElement('div'); m.className = 'msg';
+    m.textContent = inRange.length ? 'No balls match these filters.' : 'No new balls in this time range.';
+    list.appendChild(m); return;
+  }
+  var groups = [], byKey = {};
+  shown.forEach(function (b) {
+    var k = dayKey(b.date);
+    if (!byKey[k]) { byKey[k] = { label: dayLabel(b.date), items: [] }; groups.push(byKey[k]); }
+    byKey[k].items.push(b);
+  });
+  groups.forEach(function (g) {
+    var sec = document.createElement('section'); sec.className = 'day';
+    var head = document.createElement('div'); head.className = 'day-head';
+    var h = document.createElement('h2'); h.textContent = 'Added ' + g.label;
+    var c = document.createElement('span'); c.textContent = g.items.length + (g.items.length === 1 ? ' Ball' : ' Balls');
+    head.appendChild(h); head.appendChild(c); sec.appendChild(head);
+    var grid = document.createElement('div'); grid.className = 'grid';
+    g.items.forEach(function (b) {
+      var card = document.createElement('button'); card.type = 'button'; card.className = 'ball';
+      var box = document.createElement('div'); makeImg(box, b); card.appendChild(box);
+      var t = document.createElement('div'); t.className = 'txt';
+      [['brand', b.brand], ['name', b.ball], ['appr', 'Approved ' + niceApproved(b.approved)]].forEach(function (p) {
+        var s = document.createElement('div'); s.className = p[0]; s.textContent = p[1]; t.appendChild(s);
+      });
+      card.appendChild(t);
+      card.addEventListener('click', function () { openViewer(b); });
+      grid.appendChild(card);
+    });
+    sec.appendChild(grid); list.appendChild(sec);
+  });
+}
+
+function openViewer(b) {
+  var box = $('vImg'); box.innerHTML = '';
+  if (b.image) { var im = document.createElement('img'); im.alt = b.brand + ' ' + b.ball; im.src = imgUrl(b.image); im.onerror = function () { box.textContent = 'No Image'; }; box.appendChild(im); }
+  else box.textContent = 'No Image';
+  $('vBrand').textContent = b.brand; $('vName').textContent = b.ball;
+  $('vAppr').textContent = 'Approved ' + niceApproved(b.approved) + ' · Added ' + shortDate(b.date);
+  $('viewer').classList.add('open'); $('vClose').focus();
+}
+function closeViewer() { $('viewer').classList.remove('open'); }
+$('vClose').addEventListener('click', closeViewer);
+$('viewer').addEventListener('click', function (e) { if (e.target === $('viewer')) closeViewer(); });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeViewer(); });
+
+// Copy List: plain text grouped by day, ready to paste into a message
+$('copyBtn').addEventListener('click', function () {
+  var btn = this, lines = ['New USBC Approved Balls (' + $('range').options[$('range').selectedIndex].text + ')'], last = '';
+  shown.forEach(function (b) {
+    var k = dayLabel(b.date);
+    if (k !== last) { lines.push('', 'Added ' + k); last = k; }
+    lines.push(b.brand + ' - ' + b.ball);
+  });
+  var text = lines.join('\n');
+  function done(ok) { btn.textContent = ok ? 'Copied' : 'Copy Failed'; setTimeout(function () { btn.textContent = 'Copy List'; }, 1600); }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+  else done(false);
+});
+
+// Download CSV of what's shown
+$('csvBtn').addEventListener('click', function () {
+  function cell(v) { v = String(v == null ? '' : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+  var rows = [['Date Added', 'Brand', 'Ball Name', 'Date Approved', 'Image']].concat(shown.map(function (b) {
+    return [shortDate(b.date), b.brand, b.ball, niceApproved(b.approved), imgUrl(b.image)];
+  }));
+  var blob = new Blob([rows.map(function (r) { return r.map(cell).join(','); }).join('\r\n')], { type: 'text/csv' });
+  var a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = 'new-usbc-approved-balls.csv'; a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+});
+
+['range', 'brand'].forEach(function (id) { $(id).addEventListener('change', render); });
+var searchTimer;
+$('search').addEventListener('input', function () { clearTimeout(searchTimer); searchTimer = setTimeout(render, 90); });
+
+fetch('releases.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+  DATA = d;
+  ALL = (d.balls || []).map(function (b) { b.date = new Date(b.added); return b; })
+    .filter(function (b) { return !isNaN(b.date); })
+    .sort(function (a, b) { return b.date - a.date || a.brand.localeCompare(b.brand) || a.ball.localeCompare(b.ball); });
+  var brands = Array.from(new Set(ALL.map(function (b) { return b.brand; }))).sort(function (a, b) { return a.localeCompare(b); });
+  brands.forEach(function (n) { var o = document.createElement('option'); o.value = n; o.textContent = n; $('brand').appendChild(o); });
+  $('stNewest').textContent = ALL.length ? shortDate(ALL[0].date) : '-';
+  $('stUsbc').textContent = d.usbcUpdated || '-';
+  render();
+}).catch(function () {
+  $('list').innerHTML = '<div class="msg">Couldn\'t load the ball list. Try refreshing in a minute.</div>';
+});
+
+PIT.initToolsMenu({ current: 'NewUSBCApprovedBalls/' });
+</script>
+</body>
+</html>
