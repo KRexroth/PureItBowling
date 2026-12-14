@@ -1,6 +1,6 @@
 {
  "source": "https://bowl.com/approved-ball-list",
- "regionSource": "https://www.bowwwl.com/bowling-ball-database",
+ "regionSource": "https://www.bowwwl.com/bowling-ball-database ; https://bowlersasylum.com (Overseas / Domestic)",
  "usbcUpdated": "12/8/2026",
  "keepDays": 200,
  "count": 152,
@@ -17,14 +17,18 @@
    "ball": "Superman",
    "approved": "December 08, 2026",
    "added": "2026-12-08T22:26:48Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/storm/storm-superman-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/storm/storm-superman-new.jpg",
+   "region": "International",
+   "regionSource": "bowlersasylum"
   },
   {
    "brand": "Storm",
    "ball": "Bizarro",
    "approved": "December 08, 2026",
    "added": "2026-12-08T22:25:43Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/storm/storm-bizarro-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/storm/storm-bizarro-new.jpg",
+   "region": "International",
+   "regionSource": "bowlersasylum"
   },
   {
    "brand": "Storm",
@@ -84,14 +88,18 @@
    "ball": "Ion Max Purple/Navy/Pink",
    "approved": "December 01, 2026",
    "added": "2026-12-01T22:39:07Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/storm/storm-ion-max-purple-navy-pink-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/storm/storm-ion-max-purple-navy-pink-new.jpg",
+   "region": "International",
+   "regionSource": "bowlersasylum"
   },
   {
    "brand": "Roto Grip",
    "ball": "Exit The Black",
    "approved": "December 01, 2026",
    "added": "2026-12-01T22:38:17Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/roto grip/roto-grip-exit-the-black-new_1.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/roto grip/roto-grip-exit-the-black-new_1.jpg",
+   "region": "International",
+   "regionSource": "bowlersasylum"
   },
   {
    "brand": "Pyramid Bowling",
@@ -176,7 +184,9 @@
    "ball": "Motor Twin Turbo",
    "approved": "November 10, 2026",
    "added": "2026-11-10T21:48:40Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/storm/storm-motor-twin-turbo-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/storm/storm-motor-twin-turbo-new.jpg",
+   "region": "International",
+   "regionSource": "bowlersasylum"
   },
   {
    "brand": "Roto Grip",
@@ -217,7 +227,7 @@
    "added": "2026-11-03T22:16:13Z",
    "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/abs/abs-pro-am-elite-performer-solid-(new-logo-color)-new.jpg",
    "region": "International",
-   "regionSource": "brand"
+   "regionSource": "bowlersasylum"
   },
   {
    "brand": "ABS",
@@ -385,7 +395,7 @@
    "added": "2026-10-06T19:56:42Z",
    "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/abs/abs-nanodesu-mega-grasp.jpg",
    "region": "International",
-   "regionSource": "brand"
+   "regionSource": "bowlersasylum"
   },
   {
    "brand": "Roto Grip",
@@ -477,7 +487,9 @@
    "ball": "Zen Blue Label",
    "approved": "September 15, 2026",
    "added": "2026-09-15T15:00:15Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/900 global/900-global-zen-blue-label-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/900 global/900-global-zen-blue-label-new.jpg",
+   "region": "International",
+   "regionSource": "bowlersasylum"
   },
   {
    "brand": "Storm",
@@ -612,14 +624,18 @@
    "ball": "Savage Lock",
    "approved": "August 25, 2026",
    "added": "2026-08-25T19:34:45Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/storm/storm-savage-lock-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/storm/storm-savage-lock-new.jpg",
+   "region": "International",
+   "regionSource": "bowlersasylum"
   },
   {
    "brand": "Storm",
    "ball": "Lock Axis",
    "approved": "August 25, 2026",
    "added": "2026-08-25T19:34:11Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/storm/storm-lock-axis-new_1.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/storm/storm-lock-axis-new_1.jpg",
+   "region": "International",
+   "regionSource": "bowlersasylum"
   },
   {
    "brand": "Motiv",
@@ -721,7 +737,9 @@
    "ball": "LT-48 Pro Obsidian",
    "approved": "August 04, 2026",
    "added": "2026-08-04T18:05:57Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/brunswick/brunswick-lt-48-pro-obsidian.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/brunswick/brunswick-lt-48-pro-obsidian.jpg",
+   "region": "International",
+   "regionSource": "bowlersasylum"
   },
   {
    "brand": "Swag",
@@ -781,7 +799,7 @@
    "added": "2026-07-28T21:58:05Z",
    "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/abs/abs-pro-am-speed-striker-hybrid.jpg",
    "region": "International",
-   "regionSource": "brand"
+   "regionSource": "bowlersasylum"
   },
   {
    "brand": "Swag",
@@ -816,7 +834,9 @@
    "ball": "Hyperize",
    "approved": "July 21, 2026",
    "added": "2026-07-21T19:27:30Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/brunswick/brunswick-hyperize.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/brunswick/brunswick-hyperize.jpg",
+   "region": "International",
+   "regionSource": "bowlersasylum"
   },
   {
    "brand": "Motiv",
@@ -871,7 +891,9 @@
    "ball": "HB (Honey Badger) Dark Out",
    "approved": "July 07, 2026",
    "added": "2026-07-07T16:31:38Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/900 global/900-global-hb-(honey-badger)-dark-out-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/900 global/900-global-hb-(honey-badger)-dark-out-new.jpg",
+   "region": "International",
+   "regionSource": "bowlersasylum"
   },
   {
    "brand": "ABS",
@@ -880,7 +902,7 @@
    "added": "2026-07-01T14:05:29Z",
    "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/abs/abs-nanodesu-accu-drive-vii.jpg",
    "region": "International",
-   "regionSource": "brand"
+   "regionSource": "bowlersasylum"
   },
   {
    "brand": "Track Inc.",
@@ -1045,7 +1067,9 @@
    "ball": "Effect Attack Hybrid",
    "approved": "June 16, 2026",
    "added": "2026-06-16T21:12:00Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/hammer/hammer-effect-attack-hybrid.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/hammer/hammer-effect-attack-hybrid.jpg",
+   "region": "International",
+   "regionSource": "bowlersasylum"
   },
   {
    "brand": "Hammer",
@@ -1098,7 +1122,9 @@
    "ball": "PhysiX Burst",
    "approved": "June 02, 2026",
    "added": "2026-06-02T19:04:20Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/storm/storm-physix-burst-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/storm/storm-physix-burst-new.jpg",
+   "region": "International",
+   "regionSource": "bowlersasylum"
   },
   {
    "brand": "Storm",
@@ -1114,7 +1140,9 @@
    "ball": "Attention (BP) Black/Pink",
    "approved": "June 02, 2026",
    "added": "2026-06-02T19:03:10Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/roto grip/roto-grip-attention-(bp)-black-pink-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/roto grip/roto-grip-attention-(bp)-black-pink-new.jpg",
+   "region": "International",
+   "regionSource": "bowlersasylum"
   },
   {
    "brand": "Radical",
@@ -1130,7 +1158,9 @@
    "ball": "Gauntlet Knight Solid",
    "approved": "June 02, 2026",
    "added": "2026-06-02T19:01:53Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/hammer/hammer-gauntlet-knight-solid.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/hammer/hammer-gauntlet-knight-solid.jpg",
+   "region": "International",
+   "regionSource": "bowlersasylum"
   },
   {
    "brand": "Hammer",
@@ -1190,5 +1220,5 @@
    "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/roto grip/roto-grip-attention-78-u-new.jpg"
   }
  ],
- "dataUpdated": "2026-12-14T14:26:48Z"
+ "dataUpdated": "2026-12-14T14:43:20Z"
 }
