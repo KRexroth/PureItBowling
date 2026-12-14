@@ -1,4 +1,4 @@
-/* Pure It Bowling Tools - Shared Colors (shell v1.1.0, Dec 13, 2026)
+/* Pure It Bowling Tools - Shared Colors (shell v1.3.0, Dec 14, 2026)
    The one place for the UI accent color used by every Pure It tool and the Tools Menu page:
    section headings, version lines, Download Both, toggles, focus borders, selected items, menu hovers.
    Change --pit-accent (and --pit-accent-rgb to match) here and everything follows.
@@ -7,4 +7,10 @@
   --pit-accent: #55BFE6;         /* UI accent (was orange #f58220 before shell v1.1.0) */
   --pit-accent-rgb: 85, 191, 230; /* same color as R, G, B for see-through tints */
   --pit-on-accent: #111;         /* text on accent-colored buttons */
+  --pit-accent-text: #55BFE6;    /* accent used as TEXT (headings, current item); deeper in Light Mode */
+}
+/* Light Mode (shell v1.3.0): #55BFE6 is too light to read as text on white, so accent text gets a deeper blue.
+   Buttons, toggles and borders keep --pit-accent in both modes. */
+html[data-theme="light"] {
+  --pit-accent-text: #1679A8;
 }
