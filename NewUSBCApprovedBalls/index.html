@@ -16,6 +16,9 @@
   .stat { background: var(--pit-box); border: 1px solid var(--pit-box-line); border-radius: 8px; padding: 10px; }
   .stat b { display: block; font-size: 20px; line-height: 1.2; color: var(--pit-strong); }
   .stat span { font-size: 11px; color: var(--pit-muted); }
+  .stat i { display: block; font-style: normal; font-size: 12px; font-weight: 600; color: var(--pit-soft); margin: 1px 0 2px; min-height: 1em; }
+  .stat.wide { grid-column: 1 / -1; }
+  .stat .late { color: var(--pit-warn); }
   .count-note { font-size: 12px; color: var(--pit-muted); margin: 10px 0 0; }
 
   #listArea { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0; }
@@ -62,7 +65,7 @@
 <body>
 <header class="top">
   <h1>New USBC Approved Balls</h1>
-  <div class="tool-version">v1.3.1 · Dec 14, 2026, 9:51 AM EST</div>
+  <div class="tool-version">v1.4.0 · Dec 14, 2026, 2:02 PM EST</div>
   <nav class="toolsNav" id="toolsNav"><button type="button" id="toolsBtn" aria-haspopup="true" aria-expanded="false">Pure It Tools<span class="car">▾</span></button><div class="toolsMenu" id="toolsMenu" role="menu"></div></nav>
 </header>
 <div class="wrap">
@@ -76,8 +79,9 @@
   <div class="stats">
     <div class="stat"><b id="stShown">-</b><span>Balls Shown</span></div>
     <div class="stat"><b id="stBrands">-</b><span>Brands</span></div>
-    <div class="stat"><b id="stNewest">-</b><span>Newest Addition</span></div>
-    <div class="stat"><b id="stUsbc">-</b><span>USBC List Updated</span></div>
+    <div class="stat"><b id="stNewest">-</b><i id="stNewestT"></i><span>Newest Addition</span></div>
+    <div class="stat"><b id="stUsbc">-</b><i id="stUsbcT"></i><span>USBC List Updated</span></div>
+    <div class="stat wide"><b id="stChecked">-</b><i id="stCheckedT"></i><span id="stCheckedL">Last Checked (every hour)</span></div>
   </div>
 
   <h2 class="pit-sec">Filter</h2>
@@ -141,6 +145,14 @@ function etParts(d) {
 }
 function dayKey(d) { var p = etParts(d); return p.year + '-' + ('0' + p.month).slice(-2) + '-' + ('0' + p.day).slice(-2); }
 function dayLabel(d) { var p = etParts(d); return p.weekday + ', ' + MON[p.month - 1] + ' ' + p.day + ', ' + p.year; }
+function timeET(d) {
+  return new Intl.DateTimeFormat('en-US', { timeZone: ET, hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }).format(d);
+}
+// One format for every date tile: "Dec 8, 2026" with the Eastern time underneath when there is one.
+function setDateTile(id, d, withTime) {
+  $(id).textContent = d && !isNaN(d) ? shortDate(d) : '-';
+  $(id + 'T').textContent = d && !isNaN(d) && withTime ? timeET(d) : '';
+}
 function shortDate(d) { var p = etParts(d); return MON[p.month - 1] + ' ' + p.day + ', ' + p.year; }
 // USBC approval dates come as "December 08, 2026" (or "Oct-14" on old entries)
 function niceApproved(s) {
@@ -274,12 +286,29 @@ fetch('releases.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) thr
   ALL.sort(function (a, b) { return (a.day < b.day ? 1 : a.day > b.day ? -1 : 0) || abc(a.brand, b.brand) || abc(a.ball, b.ball); });
   var brands = Array.from(new Set(ALL.map(function (b) { return b.brand; }))).sort(function (a, b) { return a.localeCompare(b); });
   brands.forEach(function (n) { var o = document.createElement('option'); o.value = n; o.textContent = n; $('brand').appendChild(o); });
-  $('stNewest').textContent = ALL.length ? shortDate(ALL[0].date) : '-';
-  $('stUsbc').textContent = d.usbcUpdated || '-';
+  var newest = ALL.reduce(function (m, b) { return !m || b.date > m ? b.date : m; }, null);
+  setDateTile('stNewest', newest, true);
+  // USBC's footer date is "12/8/2026" (no time): show it as "Dec 8, 2026"
+  var um = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(d.usbcUpdated || '');
+  setDateTile('stUsbc', um ? new Date(Date.UTC(+um[3], um[1] - 1, +um[2], 17)) : null, false);
   render();
 }).catch(function () {
   $('list').innerHTML = '<div class="msg">Couldn\'t load the ball list. Try refreshing in a minute.</div>';
 });
+
+// Last Checked: when the hourly updater last read the USBC list successfully (GitHub's public run list).
+var RUNS = 'https://api.github.com/repos/KRexroth/PureItBowling/actions/workflows/new-usbc-approved-balls.yml/runs?status=success&per_page=1';
+function loadChecked() {
+  fetch(RUNS, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) {
+    var run = (j.workflow_runs || [])[0], d = run ? new Date(run.updated_at) : null;
+    setDateTile('stChecked', d, true);
+    var late = d && (Date.now() - d) > 3 * 3600 * 1000;
+    $('stCheckedL').textContent = late ? 'Last Checked (hourly checks are running late)' : 'Last Checked (every hour)';
+    $('stCheckedL').className = late ? 'late' : '';
+  }).catch(function () { setDateTile('stChecked', null, false); $('stCheckedL').textContent = 'Last Checked (couldn\'t load right now)'; });
+}
+loadChecked();
+setInterval(loadChecked, 10 * 60 * 1000);
 
 PIT.initToolsMenu({ current: 'NewUSBCApprovedBalls/' });
 </script>
