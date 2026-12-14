@@ -4,33 +4,35 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>New Release Builder</title>
+<script src="../shared/pureit-theme.js"></script>
 <link rel="stylesheet" href="../shared/pureit-shell.css">
 <style>
   /* Header bar, version line, Pure It Tools dropdown, panel/preview layout, preview captions and
-     download bar come from ../shared/pureit-shell.css (shared by every Pure It tool). Do not copy them back here. */
-  h2 { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--pit-accent); margin: 18px 0 8px; }
+     download bar come from ../shared/pureit-shell.css (shared by every Pure It tool). Do not copy them back here.
+     UI colors follow the shared Light / Dark Mode (shell v1.3.0); colors drawn into the posts are separate. */
+  h2 { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--pit-accent-text); margin: 18px 0 8px; }
   h2:first-child { margin-top: 0; }
-  h2.sec { cursor: pointer; user-select: none; display: flex; align-items: center; gap: 6px; padding: 6px 0; border-bottom: 1px solid #2a2c33; margin: 10px 0 8px; }
-  h2.sec::before { content: '▾'; font-size: 12px; color: #8a8d99; width: 12px; } h2.sec.shut::before { content: '▸'; }
+  h2.sec { cursor: pointer; user-select: none; display: flex; align-items: center; gap: 6px; padding: 6px 0; border-bottom: 1px solid var(--pit-line); margin: 10px 0 8px; }
+  h2.sec::before { content: '▾'; font-size: 12px; color: var(--pit-dim); width: 12px; } h2.sec.shut::before { content: '▸'; }
   div.secBody.shut { display: none; }
-  label { display: block; font-size: 12px; color: #aab; margin: 8px 0 3px; }
-  input[type=text], textarea, select { width: 100%; background: #101115; color: #eee; border: 1px solid #33353d; border-radius: 6px; padding: 7px 9px; font: inherit; font-size: 13px; }
+  label { display: block; font-size: 12px; color: var(--pit-muted); margin: 8px 0 3px; }
+  input[type=text], textarea, select { width: 100%; background: var(--pit-field); color: var(--pit-control); border: 1px solid var(--pit-line2); border-radius: 6px; padding: 7px 9px; font: inherit; font-size: 13px; }
   textarea { min-height: 120px; resize: vertical; }
-  input[type=file] { font-size: 12px; width: 100%; color: #aab; }
+  input[type=file] { font-size: 12px; width: 100%; color: var(--pit-muted); }
   input[type=range] { width: 100%; }
   .row { display: flex; gap: 8px; } .row > * { flex: 1; min-width: 0; }
-  .card { background: #14151a; border: 1px solid #2c2e36; border-radius: 8px; padding: 10px; margin-bottom: 10px; }
-  .card .hd { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; color: #ddd; }
-  button { background: #2a2c33; color: #eee; border: 1px solid #3b3e47; border-radius: 6px; padding: 7px 12px; font: inherit; font-size: 12px; cursor: pointer; }
-  button:hover { background: #343741; } button.pri { background: var(--pit-accent); border-color: var(--pit-accent); color: var(--pit-on-accent); font-weight: 700; }
+  .card { background: var(--pit-box); border: 1px solid var(--pit-box-line); border-radius: 8px; padding: 10px; margin-bottom: 10px; }
+  .card .hd { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; color: var(--pit-soft); }
+  button { background: var(--pit-btn); color: var(--pit-control); border: 1px solid var(--pit-btn-line); border-radius: 6px; padding: 7px 12px; font: inherit; font-size: 12px; cursor: pointer; }
+  button:hover { background: var(--pit-btn-hover); } button.pri { background: var(--pit-accent); border-color: var(--pit-accent); color: var(--pit-on-accent); font-weight: 700; }
   button.x { padding: 2px 8px; }
-  .note { font-size: 11px; color: #8a8d99; margin-top: 4px; }
-  .warn { color: #ffb74d; }
+  .note { font-size: 11px; color: var(--pit-dim); margin-top: 4px; }
+  .warn { color: var(--pit-warn); }
   .seg { display: flex; gap: 6px; } .seg button { flex: 1; } .seg button.on { background: var(--pit-accent); color: var(--pit-on-accent); border-color: var(--pit-accent); font-weight: 700; }
-  .sw { display: flex; align-items: center; gap: 8px; } .sw input[type=color] { width: 42px; height: 30px; padding: 0; border: 1px solid #33353d; border-radius: 6px; background: none; }
+  .sw { display: flex; align-items: center; gap: 8px; } .sw input[type=color] { width: 42px; height: 30px; padding: 0; border: 1px solid var(--pit-line2); border-radius: 6px; background: none; }
   .row3 { display: flex; gap: 8px; } .row3 > * { flex: 1; min-width: 0; }
   .row4 { display: flex; gap: 8px; } .row4 > * { flex: 1; min-width: 0; }
-  .sw2 { display: flex; flex-direction: column; align-items: center; gap: 3px; } .sw2 input[type=color] { width: 100%; height: 30px; padding: 0; border: 1px solid #33353d; border-radius: 6px; background: none; }
+  .sw2 { display: flex; flex-direction: column; align-items: center; gap: 3px; } .sw2 input[type=color] { width: 100%; height: 30px; padding: 0; border: 1px solid var(--pit-line2); border-radius: 6px; background: none; }
 </style>
 </head>
 <body>
@@ -42,7 +44,7 @@
   <div class="dlbar"><button class="pri" id="dlBoth">Download Both</button><button id="dlFeed">Feed</button><button id="dlStory">Story</button></div>
 
   <h2>1 · Headline</h2>
-  <div class="row"><div><label>Eyebrow</label><input type="text" id="eyebrow" value="NEW RELEASE"></div><div><label>Release date <span style="color:#8a8d99">(shows as “RELEASES …”)</span></label><input type="text" id="date" placeholder="DEC 12"></div></div>
+  <div class="row"><div><label>Eyebrow</label><input type="text" id="eyebrow" value="NEW RELEASE"></div><div><label>Release date <span style="color:var(--pit-dim)">(shows as “RELEASES …”)</span></label><input type="text" id="date" placeholder="DEC 12"></div></div>
 
   <h2>2 · Ball &amp; Brand</h2>
   <div id="ballList"></div>
@@ -58,7 +60,7 @@
   <div class="note" style="margin:-2px 0 6px">Tick any promos to show on the post. None are selected by default.</div>
   <div id="promoList"></div>
   <div class="card"><div class="hd"><span>Add a new promo</span></div>
-    <div class="row"><div><label>Title</label><input type="text" id="npT" placeholder="e.g. FREE SHIPPING"></div><div><label>&nbsp;</label><label style="display:flex;gap:8px;align-items:center;color:#ccd;margin:0;height:31px"><input type="checkbox" id="npSave" checked> Save for future use</label></div></div>
+    <div class="row"><div><label>Title</label><input type="text" id="npT" placeholder="e.g. FREE SHIPPING"></div><div><label>&nbsp;</label><label style="display:flex;gap:8px;align-items:center;color:var(--pit-text);margin:0;height:31px"><input type="checkbox" id="npSave" checked> Save for future use</label></div></div>
     <label>Details</label><textarea id="npS" style="min-height:60px" placeholder="Optional details"></textarea>
     <button id="addPromo" style="margin-top:8px">Add &amp; select</button></div>
 
@@ -75,7 +77,7 @@
   <label style="display:flex;gap:8px;align-items:center;color:#ccd"><input type="checkbox" id="autoInkKeep" checked> Keep auto-colorizing as things change</label>
   <div class="row4" style="margin-top:6px"><div class="sw2"><input type="color" id="ik_text" value="#ffffff"><span class="note">Text</span></div><div class="sw2"><input type="color" id="ik_accent" value="#55bfe6"><span class="note">Accent</span></div><div class="sw2"><input type="color" id="ik_mark" value="#55bfe6"><span class="note">Logo mark</span></div><div class="sw2"><input type="color" id="ik_logoText" value="#ffffff"><span class="note">Logo text</span></div></div>
 
-  <h2>7 · Shop Info <span style="text-transform:none;letter-spacing:0;color:#8a8d99;font-weight:400">(remembered)</span></h2>
+  <h2>7 · Shop Info <span style="text-transform:none;letter-spacing:0;color:var(--pit-dim);font-weight:400">(remembered)</span></h2>
   <div class="row"><div><label>Website</label><input type="text" id="web" placeholder="www.example.com"></div><div><label>Phone</label><input type="text" id="phone" placeholder="(555) 555-5555"></div></div>
   <label>Address</label><input type="text" id="addr" placeholder="123 Main St, City, ST">
   <label>Pure It logo</label><div class="note" id="logoNote" style="margin:0 0 4px"></div>
@@ -91,7 +93,7 @@
 <script src="../shared/pureit-shell.js"></script>
 <script>
 'use strict';
-var VERSION = 'v2.5.0 · Dec 13, 2026, 6:11 PM EST';
+var VERSION = 'v2.6.0 · Dec 14, 2026, 9:35 AM EST';
 var $ = function (id) { return document.getElementById(id); };
 $('ver').textContent = VERSION;
 
@@ -646,7 +648,7 @@ function renderBalls() {
     var lib = brandOptions(b.brandLib);
     d.innerHTML = '<div class="hd"><span>Ball ' + (i + 1) + (!anyLineup() && i > 0 ? ' (not used in these layouts)' : '') + '</span>' + (S.balls.length > 1 ? '<button class="x" data-del="' + i + '">✕</button>' : '') + '</div>' +
       '<div class="row"><div><label>Ball image</label><input type="file" accept="image/*" data-f="img" data-i="' + i + '"></div><div><label>Ball name</label><input type="text" data-f="name" data-i="' + i + '" value="' + esc(b.name) + '" placeholder="e.g. PHAZE II"></div></div>' +
-      '<div class="row"><div><label>Core image <span style="color:#8a8d99">(ball photo showing the core)</span></label><input type="file" accept="image/*" data-f="coreImg" data-i="' + i + '"></div></div>' +
+      '<div class="row"><div><label>Core image <span style="color:var(--pit-dim)">(ball photo showing the core)</span></label><input type="file" accept="image/*" data-f="coreImg" data-i="' + i + '"></div></div>' +
       '<div class="row3"><div><label>Image background</label><select data-f="mode" data-i="' + i + '"><option value="auto">Auto</option><option value="circle">Circle crop</option><option value="remove">Remove it</option><option value="asis">Use as is</option></select></div><div><label>Edge tolerance</label><input type="range" min="8" max="110" value="' + b.tol + '" data-f="tol" data-i="' + i + '"></div></div>' +
       '<div class="row"><div><label>Brand <span class="brandMsg note">' + esc(BRAND_MSG) + '</span></label><select data-f="brandLib" data-i="' + i + '">' + lib + '</select></div></div>' +
       '<div class="row"><div><label>or upload a logo</label><input type="file" accept="image/*" data-f="brand" data-i="' + i + '"></div><div><label>or brand text</label><input type="text" data-f="brandText" data-i="' + i + '" value="' + esc(b.brandText) + '" placeholder="Storm"></div></div>';
@@ -693,7 +695,7 @@ function renderPromos() {
   var box = $('promoList'); box.innerHTML = '';
   S.promoLib.forEach(function (p, i) {
     var d = document.createElement('div'); d.className = 'card';
-    var head = '<div class="hd"><label style="display:flex;gap:8px;align-items:center;margin:0;color:#eee;font-size:13px;cursor:pointer"><input type="checkbox" data-sel="' + i + '"' + (p.sel ? ' checked' : '') + '> ' + (p.builtin ? esc(p.t) : 'Custom promo') + '</label>' + (p.builtin ? '' : '<button class="x" data-del="' + i + '">✕</button>') + '</div>';
+    var head = '<div class="hd"><label style="display:flex;gap:8px;align-items:center;margin:0;color:var(--pit-control);font-size:13px;cursor:pointer"><input type="checkbox" data-sel="' + i + '"' + (p.sel ? ' checked' : '') + '> ' + (p.builtin ? esc(p.t) : 'Custom promo') + '</label>' + (p.builtin ? '' : '<button class="x" data-del="' + i + '">✕</button>') + '</div>';
     if (p.builtin) d.innerHTML = head + '<div class="note" style="margin-top:6px">' + esc(p.s) + '</div>';
     else d.innerHTML = head + '<input type="text" data-f="t" data-i="' + i + '" value="' + esc(p.t) + '" style="margin-top:6px"><textarea data-f="s" data-i="' + i + '" style="min-height:60px;margin-top:6px">' + esc(p.s) + '</textarea><div class="note">' + (p.saved ? 'Saved for future use' : 'This session only') + '</div>';
     box.appendChild(d);
