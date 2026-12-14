@@ -55,7 +55,7 @@
 <body>
 <header class="top">
   <h1>New USBC Approved Balls</h1>
-  <div class="tool-version">v1.0.0 · Dec 14, 2026, 9:13 AM EST</div>
+  <div class="tool-version">v1.0.1 · Dec 14, 2026, 9:19 AM EST</div>
   <nav class="toolsNav" id="toolsNav"><button type="button" id="toolsBtn" aria-haspopup="true" aria-expanded="false">Pure It Tools<span class="car">▾</span></button><div class="toolsMenu" id="toolsMenu" role="menu"></div></nav>
 </header>
 <div class="wrap">
@@ -239,9 +239,12 @@ $('search').addEventListener('input', function () { clearTimeout(searchTimer); s
 
 fetch('releases.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
   DATA = d;
+  // Newest day first; within the same day (Eastern time), A to Z by brand, then ball name
+  var abc = function (x, y) { return x.localeCompare(y, undefined, { sensitivity: 'base', numeric: true }); };
   ALL = (d.balls || []).map(function (b) { b.date = new Date(b.added); return b; })
-    .filter(function (b) { return !isNaN(b.date); })
-    .sort(function (a, b) { return b.date - a.date || a.brand.localeCompare(b.brand) || a.ball.localeCompare(b.ball); });
+    .filter(function (b) { return !isNaN(b.date); });
+  ALL.forEach(function (b) { b.day = dayKey(b.date); });
+  ALL.sort(function (a, b) { return (a.day < b.day ? 1 : a.day > b.day ? -1 : 0) || abc(a.brand, b.brand) || abc(a.ball, b.ball); });
   var brands = Array.from(new Set(ALL.map(function (b) { return b.brand; }))).sort(function (a, b) { return a.localeCompare(b); });
   brands.forEach(function (n) { var o = document.createElement('option'); o.value = n; o.textContent = n; $('brand').appendChild(o); });
   $('stNewest').textContent = ALL.length ? shortDate(ALL[0].date) : '-';
