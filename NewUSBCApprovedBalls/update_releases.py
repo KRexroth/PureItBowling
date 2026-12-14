@@ -5,10 +5,11 @@ Reads the USBC Approved Ball List (bowl.com, one brand at a time) and writes
 releases.json next to this file with every ball USBC added in the last KEEP_DAYS days.
 Run by .github/workflows/new-usbc-approved-balls.yml. Only rewrites the file when the
 data changed, so the repo gets a commit only when USBC posts something new.
-Also tags each ball US or International from the bowwwl.com ball database.
-Read-only on bowl.com and bowwwl.com.
+Also tags each ball US or International from the bowwwl.com ball database, then from
+Bowlers Asylum's Overseas / Domestic collections (bowlersasylum.com) for balls bowwwl hasn't listed.
+Read-only on bowl.com, bowwwl.com and bowlersasylum.com.
 """
-import base64, html, json, os, re, sys, time, urllib.parse, urllib.request
+import base64, difflib, html, json, os, re, sys, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
@@ -114,6 +115,8 @@ def variants(n):
     m = re.match(r"^(.*?\))", n)          # USBC style: "Hustle (SNY) Salmon/Navy/Yellow" -> "Hustle (SNY)"
     if m:
         v.add(norm(m.group(1)))
+    if "/" in n:                          # "Ion Max Purple/Navy/Pink" -> "Ion Max PNP"
+        v.add(norm(re.sub(r"[a-z]+(?:\s*/\s*[a-z]+)+", lambda g: "".join(w.strip()[0] for w in g.group(0).split("/")), n)))
     v.discard("")
     return v
 
@@ -138,6 +141,43 @@ def read_bowwwl():
     return rows
 
 
+# Bowlers Asylum (Shopify store): Overseas / Domestic collections list new releases within days, often before bowwwl.
+BA = "https://bowlersasylum.com/collections/{}/products.json?limit=250&page={}"
+BA_COLLECTIONS = {"overseas-bowling-balls": "International", "overseas-2nds": "International", "domestic-balls": "US"}
+
+
+def read_bowlers_asylum():
+    rows = []
+    for handle, region in BA_COLLECTIONS.items():
+        for p in range(1, 5):
+            items = json.loads(get(BA.format(handle, p))).get("products", [])
+            for it in items:
+                vendor, title = (it.get("vendor") or "").strip(), html.unescape(it.get("title") or "").strip()
+                if (it.get("product_type") or "").lower() not in ("bowling ball", ""):
+                    continue
+                name = title[len(vendor):].strip() if vendor and title.lower().startswith(vendor.lower()) else title
+                name = re.sub(r"\(pre-?order\)|\b1[0-6]\s*-?\s*lbs?\b|\bpro-?pins?\b|\bx-?comps?\b", "", name, flags=re.I).strip(" -")
+                if not name:
+                    continue
+                created = datetime.strptime((it.get("created_at") or "1970-01-01")[:10], "%Y-%m-%d").replace(tzinfo=timezone.utc)
+                rows.append({"brand": bkey(vendor), "names": variants(name), "date": created, "region": region, "label": name})
+            if len(items) < 250:
+                break
+    return rows
+
+
+def fuzzy_hit(names, cands):
+    squash = lambda x: re.sub(r"(.)\1+", r"\1", x)      # "bizzaro" and "bizarro" -> "bizaro"
+    if {squash(a) for a in names} & {squash(b) for b in cands}:
+        return True
+    best = 0.0
+    for a in names:
+        for b in cands:
+            if len(a) >= 5 and len(b) >= 5:
+                best = max(best, difflib.SequenceMatcher(None, a, b).ratio())
+    return best >= 0.88
+
+
 prev = {(b["brand"], b["ball"]): b for b in (old or {}).get("balls", [])}
 for r in recent:
     pb = prev.get((r["brand"], r["ball"]))
@@ -156,7 +196,7 @@ if os.path.exists(OVR):
 
 new_balls = old is None or any((r["brand"], r["ball"]) not in prev for r in recent)
 need = [r for r in recent if r.get("regionSource") not in ("bowwwl", "override")]
-first_region_run = not (old or {}).get("regionSource")
+first_region_run = "bowlersasylum" not in (old or {}).get("regionSource", "")
 if need and (new_balls or first_region_run or datetime.now(timezone.utc).hour % 6 == 0 or os.environ.get("FORCE_REGIONS")):
     try:
         bw = read_bowwwl()
@@ -169,6 +209,21 @@ if need and (new_balls or first_region_run or datetime.now(timezone.utc).hour % 
                 r["region"], r["regionSource"] = hits.pop(), "bowwwl"
     except Exception as e:
         print("bowwwl read failed; keeping earlier regions:", e)
+    try:
+        ba = read_bowlers_asylum()
+        print(f"bowlersasylum: {len(ba)} listings read, {sum(1 for x in ba if x['region'] == 'International')} overseas")
+        for r in need:
+            if r.get("regionSource") in ("bowwwl", "override"):
+                continue
+            k, names, added = bkey(r["brand"]), variants(r["ball"]), datetime.strptime(r["added"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+            near = [x for x in ba if x["brand"] == k and abs((x["date"] - added).days) <= 150]
+            hits = {x["region"] for x in near if x["names"] & names}
+            if not hits:
+                hits = {x["region"] for x in near if fuzzy_hit(names, x["names"])}
+            if len(hits) == 1:
+                r["region"], r["regionSource"] = hits.pop(), "bowlersasylum"
+    except Exception as e:
+        print("bowlersasylum read failed; keeping earlier regions:", e)
 
 for r in recent:
     o = overrides.get(f'{r["brand"]}|{r["ball"]}'.lower())
@@ -180,7 +235,7 @@ print("regions:", {g: sum(1 for r in recent if r.get("region", "") == g) for g i
 
 data = {
     "source": BASE + "/approved-ball-list",
-    "regionSource": "https://www.bowwwl.com/bowling-ball-database",
+    "regionSource": "https://www.bowwwl.com/bowling-ball-database ; https://bowlersasylum.com (Overseas / Domestic)",
     "usbcUpdated": usbc_updated,
     "keepDays": KEEP_DAYS,
     "count": len(recent),
