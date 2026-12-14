@@ -1,5 +1,5 @@
 /* Pure It Bowling Tools - Shared Shell CSS
-   Shell v1.2.0 (Dec 13, 2026). Used by every Pure It image tool:
+   Shell v1.3.0 (Dec 14, 2026): Light / Dark Mode (Dark is the default; see pureit-theme.js). Used by every Pure It image tool:
    header bar, version line, Pure It Tools dropdown, data panel, preview area,
    download bar, and opt-in "pit-" field classes for new tools.
    Change a value here and every tool picks it up. Rules: see TOOL-STANDARDS.md.
@@ -8,21 +8,55 @@
 @import url('pureit-colors.css');
 
 :root {
+  color-scheme: dark;
   --pit-bg: #15161a;          /* page background behind the preview */
-  --pit-head: #0e0f12;        /* header bar */
+  --pit-head: #0e0f12;        /* header bar (dark in both modes: the logo has white lettering) */
   --pit-panel: #1b1c21;       /* data panel */
   --pit-box: #14151a;         /* boxes inside the panel */
   --pit-box-line: #2c2e36;
   --pit-line: #2a2c33;        /* dividers */
   --pit-line2: #33353d;       /* field borders */
   --pit-field: #101115;       /* field background */
-  --pit-text: #e8e8ec;
+  --pit-text: #e8e8ec;        /* body text */
+  --pit-strong: #ffffff;      /* brightest text in the panel (names, hovered items) */
+  --pit-soft: #dddddd;        /* secondary headings and names */
+  --pit-control: #eeeeee;     /* text in fields and buttons */
   --pit-muted: #aab;          /* labels, preview captions */
   --pit-dim: #8a8d99;         /* notes, tags, carets */
+  --pit-faint: #4a4d57;       /* placeholders, hover borders, n/a marks */
   --pit-btn: #2a2c33;
   --pit-btn-line: #3b3e47;
   --pit-btn-hover: #343741;
+  --pit-shadow: rgba(0,0,0,.55);
+  --pit-warn: #ffb74d;
+  /* Header controls (Pure It Tools button, theme toggle) sit on the dark header in both modes */
+  --pit-head-btn: #2a2c33;
+  --pit-head-btn-line: #3b3e47;
+  --pit-head-btn-hover: #343741;
   --pit-panel-w: 470px;       /* data panel width */
+}
+/* Light Mode: only the colors change; sizes and layout are identical. */
+html[data-theme="light"] {
+  color-scheme: light;
+  --pit-bg: #e8ecf1;
+  --pit-panel: #f7f8fa;
+  --pit-box: #ffffff;
+  --pit-box-line: #d5dae2;
+  --pit-line: #dde1e8;
+  --pit-line2: #c3c9d3;
+  --pit-field: #ffffff;
+  --pit-text: #1d2128;
+  --pit-strong: #0f1216;
+  --pit-soft: #2b3039;
+  --pit-control: #1d2128;
+  --pit-muted: #565d6b;
+  --pit-dim: #6f7684;
+  --pit-faint: #a6adb9;
+  --pit-btn: #e7eaef;
+  --pit-btn-line: #c3c9d3;
+  --pit-btn-hover: #dce0e7;
+  --pit-shadow: rgba(25,35,55,.18);
+  --pit-warn: #a85d00;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -52,17 +86,22 @@ header.top h1 {
 
 /* ---------- Pure It Tools dropdown (header, right side) ---------- */
 .toolsNav { position: relative; margin-left: auto; }
-.toolsNav > button {
-  background: var(--pit-btn); color: #eee; border: 1px solid var(--pit-btn-line); border-radius: 6px;
+.toolsNav > button, .pit-theme {
+  background: var(--pit-head-btn); color: #eee; border: 1px solid var(--pit-head-btn-line); border-radius: 6px;
   font: inherit; font-size: 12px; cursor: pointer; padding: 5px 12px; font-weight: 600; letter-spacing: .03em;
 }
-.toolsNav > button:hover { background: var(--pit-btn-hover); }
+.toolsNav > button:hover, .pit-theme:hover { background: var(--pit-head-btn-hover); }
+/* Light / Dark Mode toggle (added by pureit-shell.js just left of the Pure It Tools button) */
+.pit-theme { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; height: 27px; padding: 0 10px; }
+.pit-theme + .toolsNav { margin-left: 0; }
+.pit-theme svg { width: 14px; height: 14px; display: block; fill: currentColor; }
+.pit-theme:focus-visible, .toolsNav > button:focus-visible { outline: 2px solid var(--pit-accent); outline-offset: 2px; }
 .toolsNav > button .car { display: inline-block; margin-left: 6px; font-size: 10px; transition: transform .15s; }
 .toolsNav.open > button .car { transform: rotate(180deg); }
 .toolsMenu {
   display: none; position: absolute; right: 0; top: calc(100% + 6px); min-width: 270px;
   background: var(--pit-panel); border: 1px solid var(--pit-btn-line); border-radius: 8px;
-  box-shadow: 0 12px 30px rgba(0,0,0,.55); padding: 6px; z-index: 100;
+  box-shadow: 0 12px 30px var(--pit-shadow); padding: 6px; z-index: 100;
 }
 .toolsNav.open .toolsMenu { display: block; }
 .toolsMenu a {
@@ -70,7 +109,7 @@ header.top h1 {
   padding: 8px 10px; border-radius: 6px; color: var(--pit-text); text-decoration: none; font-size: 13px;
 }
 .toolsMenu a:hover, .toolsMenu a:focus { background: var(--pit-line); outline: none; }
-.toolsMenu a.cur { color: var(--pit-accent); font-weight: 700; cursor: default; }
+.toolsMenu a.cur { color: var(--pit-accent-text); font-weight: 700; cursor: default; }
 .toolsMenu a.cur:hover { background: none; }
 .toolsMenu .tag { font-size: 11px; color: var(--pit-dim); font-weight: 600; }
 .toolsMenu hr { border: 0; border-top: 1px solid var(--pit-line); margin: 6px 4px; }
@@ -89,7 +128,7 @@ header.top h1 {
 /* Preview images: one shared height, sized by PIT.fitPreviews() */
 .pv { text-align: center; flex: none; }
 .pv .cap { font-size: 12px; color: var(--pit-muted); margin-bottom: 6px; letter-spacing: .06em; text-transform: uppercase; }
-.pv canvas { display: block; background: #000; border-radius: 6px; box-shadow: 0 8px 30px rgba(0,0,0,.5); }
+.pv canvas { display: block; background: #000; border-radius: 6px; box-shadow: 0 8px 30px var(--pit-shadow); }
 
 /* ---------- Sticky download bar at the top of the data panel ---------- */
 .dlbar {
@@ -97,7 +136,7 @@ header.top h1 {
   padding: 10px 16px; background: var(--pit-panel); border-bottom: 1px solid var(--pit-line); z-index: 20;
 }
 .dlbar button {
-  background: var(--pit-btn); color: #eee; border: 1px solid var(--pit-btn-line); border-radius: 6px;
+  background: var(--pit-btn); color: var(--pit-control); border: 1px solid var(--pit-btn-line); border-radius: 6px;
   padding: 7px 12px; font: inherit; font-size: 12px; cursor: pointer;
 }
 .dlbar button:hover { background: var(--pit-btn-hover); }
@@ -109,7 +148,7 @@ header.top h1 {
 .pit-sec {
   display: flex; align-items: center; gap: 6px; margin: 10px 0 8px; padding: 6px 0;
   border-bottom: 1px solid var(--pit-line); font-size: 11px; font-weight: 700;
-  letter-spacing: .12em; text-transform: uppercase; color: var(--pit-accent);
+  letter-spacing: .12em; text-transform: uppercase; color: var(--pit-accent-text);
 }
 .pit-sec.collapsible { cursor: pointer; user-select: none; }
 .pit-sec.collapsible::before { content: '\25BE'; font-size: 12px; color: var(--pit-dim); width: 12px; }
@@ -120,11 +159,11 @@ header.top h1 {
 
 .pit-panel input[type=text], .pit-panel input[type=number], .pit-panel input[type=date],
 .pit-panel select, .pit-panel textarea {
-  width: 100%; min-width: 0; background: var(--pit-field); color: #eee; border: 1px solid var(--pit-line2);
+  width: 100%; min-width: 0; background: var(--pit-field); color: var(--pit-control); border: 1px solid var(--pit-line2);
   border-radius: 6px; padding: 7px 9px; font: inherit; font-size: 13px;
 }
 .pit-panel input:focus, .pit-panel select:focus, .pit-panel textarea:focus { outline: none; border-color: var(--pit-accent); }
-.pit-panel input[type=date] { color-scheme: dark; }
+.pit-panel input[type=date] { color-scheme: inherit; }
 .pit-panel textarea { min-height: 90px; resize: vertical; }
 .pit-panel input[type=range] { width: 100%; }
 .pit-panel input[type=file] { font-size: 12px; width: 100%; color: var(--pit-muted); }
@@ -138,7 +177,7 @@ header.top h1 {
 .pit-note { font-size: 11px; color: var(--pit-dim); margin-top: 4px; }
 
 .pit-btn {
-  background: var(--pit-btn); color: #eee; border: 1px solid var(--pit-btn-line); border-radius: 6px;
+  background: var(--pit-btn); color: var(--pit-control); border: 1px solid var(--pit-btn-line); border-radius: 6px;
   padding: 7px 12px; font: inherit; font-size: 12px; cursor: pointer;
 }
 .pit-btn:hover { background: var(--pit-btn-hover); }
@@ -146,7 +185,7 @@ header.top h1 {
 
 /* Segmented choice (e.g. Dark / Light) */
 .pit-seg { display: flex; gap: 6px; }
-.pit-seg button { flex: 1; background: var(--pit-btn); color: #eee; border: 1px solid var(--pit-btn-line); border-radius: 6px; padding: 7px 12px; font: inherit; font-size: 12px; cursor: pointer; }
+.pit-seg button { flex: 1; background: var(--pit-btn); color: var(--pit-control); border: 1px solid var(--pit-btn-line); border-radius: 6px; padding: 7px 12px; font: inherit; font-size: 12px; cursor: pointer; }
 .pit-seg button.on { background: var(--pit-accent); border-color: var(--pit-accent); color: var(--pit-on-accent); font-weight: 700; }
 
 /* On/off switch: <label class="pit-toggle"><input type="checkbox"><span></span></label> */
