@@ -1,5 +1,6 @@
 {
  "source": "https://bowl.com/approved-ball-list",
+ "regionSource": "https://www.bowwwl.com/bowling-ball-database",
  "usbcUpdated": "12/8/2026",
  "keepDays": 200,
  "count": 152,
@@ -37,7 +38,9 @@
    "ball": "Jackal (Warpath)",
    "approved": "December 08, 2026",
    "added": "2026-12-08T22:22:35Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/hammer/motiv-jackal-(warpath)-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/hammer/motiv-jackal-(warpath)-new.jpg",
+   "region": "US",
+   "regionSource": "bowwwl"
   },
   {
    "brand": "Hammer",
@@ -72,7 +75,9 @@
    "ball": "Blazing Heat",
    "approved": "December 01, 2026",
    "added": "2026-12-01T22:39:46Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/track/track-blazing-heat-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/track/track-blazing-heat-new.jpg",
+   "region": "US",
+   "regionSource": "bowwwl"
   },
   {
    "brand": "Storm",
@@ -100,14 +105,18 @@
    "ball": "Egomaniac",
    "approved": "December 01, 2026",
    "added": "2026-12-01T22:36:45Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/dv8/dv8-egomaniac-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/dv8/dv8-egomaniac-new.jpg",
+   "region": "US",
+   "regionSource": "bowwwl"
   },
   {
    "brand": "Brunswick",
    "ball": "(Danger) Zone Steel Blue",
    "approved": "December 01, 2026",
    "added": "2026-12-01T22:35:20Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/brunswick/brunswick-danger-zone-steel-blue-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/brunswick/brunswick-danger-zone-steel-blue-new.jpg",
+   "region": "US",
+   "regionSource": "bowwwl"
   },
   {
    "brand": "Intellitek",
@@ -121,7 +130,9 @@
    "ball": "Aula (All Colors)",
    "approved": "November 24, 2026",
    "added": "2026-11-24T16:48:56Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/abs/abs-aula-(all-colors)-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/abs/abs-aula-(all-colors)-new.jpg",
+   "region": "International",
+   "regionSource": "brand"
   },
   {
    "brand": "Track Inc.",
@@ -156,7 +167,9 @@
    "ball": "Pitch Black 78",
    "approved": "November 10, 2026",
    "added": "2026-11-10T21:49:52Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/storm/storm-pitch-black-78-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/storm/storm-pitch-black-78-new.jpg",
+   "region": "US",
+   "regionSource": "bowwwl"
   },
   {
    "brand": "Storm",
@@ -170,7 +183,9 @@
    "ball": "Unit",
    "approved": "November 10, 2026",
    "added": "2026-11-10T21:46:45Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/roto grip/roto-grip-unit-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/roto grip/roto-grip-unit-new.jpg",
+   "region": "US",
+   "regionSource": "bowwwl"
   },
   {
    "brand": "PBS",
@@ -191,21 +206,27 @@
    "ball": "(Orion) Nebula",
    "approved": "November 03, 2026",
    "added": "2026-11-03T22:16:56Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/motiv/motiv-(orion)-nebula-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/motiv/motiv-(orion)-nebula-new.jpg",
+   "region": "US",
+   "regionSource": "bowwwl"
   },
   {
    "brand": "ABS",
    "ball": "PRO-am Elite Performer Solid",
    "approved": "November 03, 2026",
    "added": "2026-11-03T22:16:13Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/abs/abs-pro-am-elite-performer-solid-(new-logo-color)-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/abs/abs-pro-am-elite-performer-solid-(new-logo-color)-new.jpg",
+   "region": "International",
+   "regionSource": "brand"
   },
   {
    "brand": "ABS",
    "ball": "Nanodesu Accu-Line Tour Premium Intel III",
    "approved": "October 27, 2026",
    "added": "2026-10-27T20:58:23Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/abs/abs-nanodesu-accu-line-tour-premium-intel-iii.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/abs/abs-nanodesu-accu-line-tour-premium-intel-iii.jpg",
+   "region": "International",
+   "regionSource": "brand"
   },
   {
    "brand": "Vexa",
@@ -226,7 +247,9 @@
    "ball": "Synthesis Prime",
    "approved": "October 13, 2026",
    "added": "2026-10-13T18:38:27Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/track/track-synthesis-prime-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/track/track-synthesis-prime-new.jpg",
+   "region": "US",
+   "regionSource": "bowwwl"
   },
   {
    "brand": "Storm",
@@ -240,14 +263,18 @@
    "ball": "Ion Pro Pearl",
    "approved": "October 13, 2026",
    "added": "2026-10-13T18:37:27Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/storm/stom-ion-pro-pearl-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/storm/stom-ion-pro-pearl-new.jpg",
+   "region": "US",
+   "regionSource": "bowwwl"
   },
   {
    "brand": "Radical",
    "ball": "Vexed Variant",
    "approved": "October 13, 2026",
    "added": "2026-10-13T18:36:57Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/radical/radical-vexed-variant-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/radical/radical-vexed-variant-new.jpg",
+   "region": "US",
+   "regionSource": "bowwwl"
   },
   {
    "brand": "Radical",
@@ -261,56 +288,72 @@
    "ball": "Intel Recon Hybrid",
    "approved": "October 13, 2026",
    "added": "2026-10-13T18:35:54Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/radical/radical-intel-recon-hybrid-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/radical/radical-intel-recon-hybrid-new.jpg",
+   "region": "US",
+   "regionSource": "bowwwl"
   },
   {
    "brand": "Hammer",
    "ball": "Blacklist",
    "approved": "October 13, 2026",
    "added": "2026-10-13T18:35:16Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/hammer/hammer-blacklist-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/hammer/hammer-blacklist-new.jpg",
+   "region": "US",
+   "regionSource": "bowwwl"
   },
   {
    "brand": "Hammer",
    "ball": "Reckoning",
    "approved": "October 13, 2026",
    "added": "2026-10-13T18:34:43Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/hammer/hammer-reckoning-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/hammer/hammer-reckoning-new.jpg",
+   "region": "US",
+   "regionSource": "bowwwl"
   },
   {
    "brand": "Ebonite",
    "ball": "Go Time",
    "approved": "October 13, 2026",
    "added": "2026-10-13T18:34:10Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/ebonite/ebonite-go-time-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/ebonite/ebonite-go-time-new.jpg",
+   "region": "US",
+   "regionSource": "bowwwl"
   },
   {
    "brand": "DV8",
    "ball": "Smooth Criminal",
    "approved": "October 13, 2026",
    "added": "2026-10-13T18:33:38Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/dv8/dv8-smooth-criminal-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/dv8/dv8-smooth-criminal-new.jpg",
+   "region": "US",
+   "regionSource": "bowwwl"
   },
   {
    "brand": "DV8",
    "ball": "Outsider",
    "approved": "October 13, 2026",
    "added": "2026-10-13T18:33:10Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/dv8/dv8-outsider-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/dv8/dv8-outsider-new.jpg",
+   "region": "US",
+   "regionSource": "bowwwl"
   },
   {
    "brand": "Brunswick",
    "ball": "Strategy Logic",
    "approved": "October 13, 2026",
    "added": "2026-10-13T18:32:36Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/brunswick/brunswick-strategy-logic-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/brunswick/brunswick-strategy-logic-new.jpg",
+   "region": "US",
+   "regionSource": "bowwwl"
   },
   {
    "brand": "Brunswick",
    "ball": "Purple Rhino Pro (2026)",
    "approved": "October 13, 2026",
    "added": "2026-10-13T18:32:07Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/brunswick/brunswick-purple-rhino-pro-(2026)-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/brunswick/brunswick-purple-rhino-pro-(2026)-new.jpg",
+   "region": "US",
+   "regionSource": "bowwwl"
   },
   {
    "brand": "Swag",
@@ -324,7 +367,9 @@
    "ball": "PhysiX Ignition",
    "approved": "October 06, 2026",
    "added": "2026-10-06T19:58:10Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/storm/storm-physix-ignition-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/storm/storm-physix-ignition-new.jpg",
+   "region": "International",
+   "regionSource": "bowwwl"
   },
   {
    "brand": "Pyramid Bowling",
@@ -338,7 +383,9 @@
    "ball": "Nanodesu Mega Grasp",
    "approved": "October 06, 2026",
    "added": "2026-10-06T19:56:42Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/abs/abs-nanodesu-mega-grasp.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/abs/abs-nanodesu-mega-grasp.jpg",
+   "region": "International",
+   "regionSource": "brand"
   },
   {
    "brand": "Roto Grip",
@@ -366,7 +413,9 @@
    "ball": "IQ Focus",
    "approved": "September 29, 2026",
    "added": "2026-09-28T17:05:02Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/storm/storm-iq-focus-new_1.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/storm/storm-iq-focus-new_1.jpg",
+   "region": "International",
+   "regionSource": "bowwwl"
   },
   {
    "brand": "Storm",
@@ -380,14 +429,18 @@
    "ball": "Ion Max (Veil)",
    "approved": "September 29, 2026",
    "added": "2026-09-28T17:03:43Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/storm/storm-ion-max-(veil)-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/storm/storm-ion-max-(veil)-new.jpg",
+   "region": "International",
+   "regionSource": "bowwwl"
   },
   {
    "brand": "Motiv",
    "ball": "Raptor (Pursuit)",
    "approved": "September 29, 2026",
    "added": "2026-09-28T17:02:03Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/motiv/motiv-raptor-(pursuit)-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/motiv/motiv-raptor-(pursuit)-new.jpg",
+   "region": "US",
+   "regionSource": "bowwwl"
   },
   {
    "brand": "Brunswick",
@@ -401,7 +454,9 @@
    "ball": "(Royal) Venom",
    "approved": "September 22, 2026",
    "added": "2026-09-22T20:02:36Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/motiv/motiv-(royal)-venom-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/motiv/motiv-(royal)-venom-new.jpg",
+   "region": "International",
+   "regionSource": "bowwwl"
   },
   {
    "brand": "Hammer",
@@ -436,35 +491,45 @@
    "ball": "Perfect Gem",
    "approved": "September 08, 2026",
    "added": "2026-09-08T15:22:51Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/roto grip/roto-grip-perfect-gem-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/roto grip/roto-grip-perfect-gem-new.jpg",
+   "region": "US",
+   "regionSource": "bowwwl"
   },
   {
    "brand": "Hammer",
    "ball": "Zero Mercy Tour",
    "approved": "September 08, 2026",
    "added": "2026-09-08T15:20:51Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/hammer/hammer-zero-mercy-tour-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/hammer/hammer-zero-mercy-tour-new.jpg",
+   "region": "US",
+   "regionSource": "bowwwl"
   },
   {
    "brand": "Hammer",
    "ball": "Zero Mercy Hybrid",
    "approved": "September 08, 2026",
    "added": "2026-09-08T15:20:24Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/hammer/hammer-zero-mercy-hybrid-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/hammer/hammer-zero-mercy-hybrid-new.jpg",
+   "region": "US",
+   "regionSource": "bowwwl"
   },
   {
    "brand": "Hammer",
    "ball": "Black Widow Spare +",
    "approved": "September 08, 2026",
    "added": "2026-09-08T15:19:58Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/hammer/hammer-black-widow-spare-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/hammer/hammer-black-widow-spare-new.jpg",
+   "region": "US",
+   "regionSource": "bowwwl"
   },
   {
    "brand": "Ebonite",
    "ball": "Turbo X Pearl",
    "approved": "September 08, 2026",
    "added": "2026-09-08T15:17:56Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/ebonite/ebonite-turbo-x-pearl-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/ebonite/ebonite-turbo-x-pearl-new.jpg",
+   "region": "US",
+   "regionSource": "bowwwl"
   },
   {
    "brand": "Ebonite",
@@ -478,14 +543,18 @@
    "ball": "The Great One",
    "approved": "September 08, 2026",
    "added": "2026-09-08T15:15:31Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/ebonite/ebonite-the-great-one-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/ebonite/ebonite-the-great-one-new.jpg",
+   "region": "US",
+   "regionSource": "bowwwl"
   },
   {
    "brand": "900 Global",
    "ball": "Portal",
    "approved": "September 08, 2026",
    "added": "2026-09-08T15:15:02Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/900 global/900-global-portal-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/900 global/900-global-portal-new.jpg",
+   "region": "US",
+   "regionSource": "bowwwl"
   },
   {
    "brand": "Storm",
@@ -513,7 +582,9 @@
    "ball": "Reality Magenta",
    "approved": "September 01, 2026",
    "added": "2026-08-31T15:42:26Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/900 global/900-global-reality-magenta-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/900 global/900-global-reality-magenta-new.jpg",
+   "region": "International",
+   "regionSource": "bowwwl"
   },
   {
    "brand": "Track Inc.",
@@ -555,7 +626,9 @@
    "ball": "Forge (Fuel)",
    "approved": "August 25, 2026",
    "added": "2026-08-25T19:32:12Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/motiv/motiv-forge-(fuel)-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/motiv/motiv-forge-(fuel)-new.jpg",
+   "region": "US",
+   "regionSource": "bowwwl"
   },
   {
    "brand": "HIH Bowling",
@@ -625,7 +698,9 @@
    "ball": "Equinox Hybrid",
    "approved": "August 11, 2026",
    "added": "2026-08-10T02:31:37Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/storm/storm-equinox-hybrid-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/storm/storm-equinox-hybrid-new.jpg",
+   "region": "US",
+   "regionSource": "bowwwl"
   },
   {
    "brand": "Swag",
@@ -660,7 +735,9 @@
    "ball": "Virtual Gravity Blaze",
    "approved": "July 28, 2026",
    "added": "2026-07-28T22:02:56Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/storm/storm-virtual-gravity-blaze-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/storm/storm-virtual-gravity-blaze-new.jpg",
+   "region": "International",
+   "regionSource": "bowwwl"
   },
   {
    "brand": "Roto Grip",
@@ -702,7 +779,9 @@
    "ball": "PRO-am Speed Striker Hybrid",
    "approved": "July 28, 2026",
    "added": "2026-07-28T21:58:05Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/abs/abs-pro-am-speed-striker-hybrid.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/abs/abs-pro-am-speed-striker-hybrid.jpg",
+   "region": "International",
+   "regionSource": "brand"
   },
   {
    "brand": "Swag",
@@ -744,7 +823,9 @@
    "ball": "Jackal (Ghost V2)",
    "approved": "July 14, 2026",
    "added": "2026-07-12T00:30:35Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/motiv/motiv-jackal-(ghost-v2)-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/motiv/motiv-jackal-(ghost-v2)-new.jpg",
+   "region": "US",
+   "regionSource": "bowwwl"
   },
   {
    "brand": "Storm",
@@ -772,14 +853,18 @@
    "ball": "Combat Solid",
    "approved": "June 30, 2026",
    "added": "2026-07-07T16:32:51Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/brunswick/brunswick-combat-solid-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/brunswick/brunswick-combat-solid-new.jpg",
+   "region": "US",
+   "regionSource": "bowwwl"
   },
   {
    "brand": "Roto Grip",
    "ball": "Wicked Gremlin",
    "approved": "July 07, 2026",
    "added": "2026-07-07T16:32:16Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/roto grip/roto-grip-wicked-gremlin-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/roto grip/roto-grip-wicked-gremlin-new.jpg",
+   "region": "US",
+   "regionSource": "bowwwl"
   },
   {
    "brand": "900 Global",
@@ -793,14 +878,18 @@
    "ball": "Nanodesu Accu-Drive VII",
    "approved": "June 30, 2026",
    "added": "2026-07-01T14:05:29Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/abs/abs-nanodesu-accu-drive-vii.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/abs/abs-nanodesu-accu-drive-vii.jpg",
+   "region": "International",
+   "regionSource": "brand"
   },
   {
    "brand": "Track Inc.",
    "ball": "Theorem Delta",
    "approved": "June 30, 2026",
    "added": "2026-06-30T20:54:47Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/track/track-theorem-delta-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/track/track-theorem-delta-new.jpg",
+   "region": "US",
+   "regionSource": "bowwwl"
   },
   {
    "brand": "Storm",
@@ -821,56 +910,72 @@
    "ball": "No Doubt Hybrid",
    "approved": "June 30, 2026",
    "added": "2026-06-30T20:53:02Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/radical/radical-no-doubt-hybrid-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/radical/radical-no-doubt-hybrid-new.jpg",
+   "region": "US",
+   "regionSource": "bowwwl"
   },
   {
    "brand": "Radical",
    "ball": "Intel Tour",
    "approved": "June 30, 2026",
    "added": "2026-06-30T20:52:30Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/radical/radical-intel-tour-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/radical/radical-intel-tour-new.jpg",
+   "region": "US",
+   "regionSource": "bowwwl"
   },
   {
    "brand": "Radical",
    "ball": "Evil Eye Pearl",
    "approved": "June 30, 2026",
    "added": "2026-06-30T20:51:58Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/radical/radical-evil-eye-pearl-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/radical/radical-evil-eye-pearl-new.jpg",
+   "region": "US",
+   "regionSource": "bowwwl"
   },
   {
    "brand": "Hammer",
    "ball": "Fallout",
    "approved": "June 30, 2026",
    "added": "2026-06-30T20:51:13Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/hammer/hammer-fallout-new_1.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/hammer/hammer-fallout-new_1.jpg",
+   "region": "US",
+   "regionSource": "bowwwl"
   },
   {
    "brand": "Hammer",
    "ball": "Deep Ocean Vibe",
    "approved": "June 30, 2026",
    "added": "2026-06-30T20:49:59Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/hammer/hammer-deep-ocean-vibe-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/hammer/hammer-deep-ocean-vibe-new.jpg",
+   "region": "US",
+   "regionSource": "bowwwl"
   },
   {
    "brand": "Ebonite",
    "ball": "Spartan Pearl",
    "approved": "June 30, 2026",
    "added": "2026-06-30T20:49:02Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/dv8/dv8-intense-collision-new_1.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/dv8/dv8-intense-collision-new_1.jpg",
+   "region": "US",
+   "regionSource": "bowwwl"
   },
   {
    "brand": "DV8",
    "ball": "Intense Collision",
    "approved": "June 30, 2026",
    "added": "2026-06-30T20:48:25Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/dv8/dv8-intense-collision-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/dv8/dv8-intense-collision-new.jpg",
+   "region": "US",
+   "regionSource": "bowwwl"
   },
   {
    "brand": "Brunswick",
    "ball": "Warning Alert",
    "approved": "June 30, 2026",
    "added": "2026-06-30T20:47:44Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/brunswick/brunswick-warning-alert-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/brunswick/brunswick-warning-alert-new.jpg",
+   "region": "US",
+   "regionSource": "bowwwl"
   },
   {
    "brand": "Brunswick",
@@ -968,7 +1073,9 @@
    "ball": "Sigma (Tour) Pearl",
    "approved": "June 09, 2026",
    "added": "2026-06-09T21:27:34Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/motiv/motiv-sigma-tour-pearl-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/motiv/motiv-sigma-tour-pearl-new.jpg",
+   "region": "US",
+   "regionSource": "bowwwl"
   },
   {
    "brand": "Elite (Bowlers Paradise)",
@@ -982,7 +1089,9 @@
    "ball": "Paragon (Fire)",
    "approved": "June 02, 2026",
    "added": "2026-06-02T19:05:01Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/track/track-paragon-(fire)-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/track/track-paragon-(fire)-new.jpg",
+   "region": "US",
+   "regionSource": "bowwwl"
   },
   {
    "brand": "Storm",
@@ -996,7 +1105,9 @@
    "ball": "Phaze Crimson",
    "approved": "June 02, 2026",
    "added": "2026-06-02T19:03:48Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/storm/storm-phaze-crimson-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/storm/storm-phaze-crimson-new.jpg",
+   "region": "International",
+   "regionSource": "bowwwl"
   },
   {
    "brand": "Roto Grip",
@@ -1010,7 +1121,9 @@
    "ball": "Guru Oracle Pearl",
    "approved": "June 02, 2026",
    "added": "2026-06-02T19:02:32Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/radical/radical-guru-oracle-pearl-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/radical/radical-guru-oracle-pearl-new.jpg",
+   "region": "US",
+   "regionSource": "bowwwl"
   },
   {
    "brand": "Hammer",
@@ -1031,21 +1144,27 @@
    "ball": "Heckler Taunt",
    "approved": "June 02, 2026",
    "added": "2026-06-02T19:00:41Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/dv8/dv8-heckler-taunt-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/dv8/dv8-heckler-taunt-new.jpg",
+   "region": "US",
+   "regionSource": "bowwwl"
   },
   {
    "brand": "Brunswick",
    "ball": "Infinity Quest Pearl",
    "approved": "June 02, 2026",
    "added": "2026-06-02T19:00:05Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/brunswick/brunswick-infinity-quest-pearl-new_1.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/brunswick/brunswick-infinity-quest-pearl-new_1.jpg",
+   "region": "US",
+   "regionSource": "bowwwl"
   },
   {
    "brand": "900 Global",
    "ball": "Vengeance Returns",
    "approved": "June 02, 2026",
    "added": "2026-06-02T18:57:20Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/900 global/900-global-vengeance-returns-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/900 global/900-global-vengeance-returns-new.jpg",
+   "region": "US",
+   "regionSource": "bowwwl"
   },
   {
    "brand": "900 Global",
@@ -1059,7 +1178,9 @@
    "ball": "Transform Pearl",
    "approved": "May 29, 2026",
    "added": "2026-05-29T20:49:57Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/roto grip/roto-grip-transform-pearl-new.jpg"
+   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/roto grip/roto-grip-transform-pearl-new.jpg",
+   "region": "US",
+   "regionSource": "bowwwl"
   },
   {
    "brand": "Roto Grip",
@@ -1069,5 +1190,5 @@
    "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/roto grip/roto-grip-attention-78-u-new.jpg"
   }
  ],
- "dataUpdated": "2026-12-14T14:13:31Z"
+ "dataUpdated": "2026-12-14T14:26:48Z"
 }
