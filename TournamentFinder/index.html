@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Tournament Finder: bowling tournaments within a chosen drive time of a starting zip code (default 17522,
+     the shop). Data: tournaments.json in this folder, kept current by a twice-weekly Claude scan.
+     Drive times are estimates from places.json (zip and city centers). Not on the Tools Menu yet.
+     Shell: ../shared/pureit-shell.css + .js. Rules: _template/TOOL-STANDARDS.md. -->
+<title>Tournament Finder</title>
+<script src="../shared/pureit-theme.js"></script>
+<link rel="stylesheet" href="../shared/pureit-shell.css">
+<style>
+  /* Tool-specific styles only. Uses the --pit-* colors from the shared shell. */
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .stat { background: var(--pit-box); border: 1px solid var(--pit-box-line); border-radius: 8px; padding: 10px; }
+  .stat b { display: block; font-size: 20px; line-height: 1.2; color: var(--pit-strong); }
+  .stat i { display: block; font-style: normal; font-size: 12px; font-weight: 600; color: var(--pit-soft); margin: 1px 0 2px; min-height: 1em; }
+  .stat span { font-size: 11px; color: var(--pit-muted); }
+  .stat.wide { grid-column: 1 / -1; }
+  .stat .late { color: var(--pit-warn); }
+  .zipname { font-size: 12px; color: var(--pit-dim); margin-top: 4px; min-height: 1.2em; }
+  .zipname.bad { color: var(--pit-warn); }
+  .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; }
+  .opt { display: flex; align-items: center; gap: 10px; background: var(--pit-box); border: 1px solid var(--pit-box-line); border-radius: 8px; padding: 8px 10px; cursor: pointer; font-size: 13px; color: var(--pit-soft); }
+  .opt small { display: block; font-size: 11px; color: var(--pit-dim); }
+  .opt.full { grid-column: 1 / -1; }
+  .linkish { background: none; border: 0; padding: 0; margin: 10px 0 0; font: inherit; font-size: 12px; color: var(--pit-accent-text); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+  .count-note { font-size: 12px; color: var(--pit-muted); margin: 10px 0 0; }
+  .about { font-size: 12px; line-height: 1.5; }
+  .about b { color: var(--pit-strong); }
+  .about p { margin: 0 0 8px; }
+  .hidden { display: none !important; }
+
+  #listArea { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0; }
+  .list { width: 100%; max-width: 1100px; margin: 0 auto; }
+  .month { margin: 0 0 22px; }
+  .month-head { display: flex; align-items: baseline; gap: 10px; margin: 0 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--pit-line); }
+  .month-head h2 { margin: 0; font-size: 15px; font-weight: 700; color: var(--pit-strong); letter-spacing: .02em; }
+  .month-head span { font-size: 12px; color: var(--pit-accent-text); font-weight: 700; }
+  .card {
+    display: grid; grid-template-columns: 58px minmax(0, 1fr) 132px; gap: 6px 18px;
+    background: var(--pit-box); border: 1px solid var(--pit-box-line); border-radius: 10px; padding: 14px 16px; margin-bottom: 10px;
+  }
+  .card.limit { border-left: 3px solid var(--pit-warn); }
+  .dt { text-align: center; line-height: 1; padding-top: 2px; }
+  .dt .dw, .dt .mo { display: block; font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--pit-dim); }
+  .dt .dd { display: block; font-size: 30px; font-weight: 700; color: var(--pit-strong); margin: 3px 0; }
+  .dt.series .dd { font-size: 20px; margin: 6px 0; }
+  .body { min-width: 0; }
+  .name { margin: 0; font-size: 16px; font-weight: 700; color: var(--pit-strong); line-height: 1.25; }
+  .where { margin-top: 3px; font-size: 13px; color: var(--pit-muted); }
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .pill { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; border-radius: 4px; padding: 2px 7px; line-height: 1.5; background: var(--pit-btn); color: var(--pit-control); border: 1px solid var(--pit-btn-line); }
+  .pill.acc { background: var(--pit-accent); border-color: var(--pit-accent); color: var(--pit-on-accent); }
+  .pill.jr { background: transparent; color: var(--pit-accent-text); border-color: var(--pit-accent); }
+  .pill.warn { background: transparent; color: var(--pit-warn); border-color: var(--pit-warn); }
+  .pill.dash { background: transparent; color: var(--pit-dim); border: 1px dashed var(--pit-faint); }
+  .facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px 18px; margin: 10px 0 0; }
+  .fact dt { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--pit-dim); font-weight: 700; }
+  .fact dd { margin: 2px 0 0; font-size: 13px; color: var(--pit-text); overflow-wrap: anywhere; }
+  .fact dd.nl { color: var(--pit-dim); }
+  .fact .cd { display: block; font-size: 11px; color: var(--pit-dim); }
+  .fact .cd.soon { color: var(--pit-warn); font-weight: 700; }
+  .notes { margin-top: 10px; font-size: 12.5px; line-height: 1.45; color: var(--pit-muted); display: grid; gap: 4px; overflow-wrap: anywhere; }
+  .notes b { color: var(--pit-soft); }
+  .links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; font-size: 13px; }
+  .links a { color: var(--pit-accent-text); font-weight: 700; text-underline-offset: 2px; }
+  .links .ct { color: var(--pit-muted); overflow-wrap: anywhere; }
+  .side { text-align: right; }
+  .drv { font-size: 22px; font-weight: 700; color: var(--pit-strong); line-height: 1; font-variant-numeric: tabular-nums; }
+  .drv small { display: block; margin-top: 5px; font-size: 11px; font-weight: 400; color: var(--pit-dim); }
+  .drv.unk { font-size: 13px; color: var(--pit-dim); font-weight: 600; }
+  .msg { color: var(--pit-muted); font-size: 14px; padding: 30px 0; text-align: center; line-height: 1.6; }
+  @media (max-width: 700px) {
+    .card { grid-template-columns: 48px minmax(0, 1fr); }
+    .side { grid-column: 2; text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Tournament Finder</h1>
+  <div class="tool-version">v1.0.0 · Dec 14, 2026, 4:03 PM EST</div>
+  <nav class="toolsNav" id="toolsNav"><button type="button" id="toolsBtn" aria-haspopup="true" aria-expanded="false">Pure It Tools<span class="car">▾</span></button><div class="toolsMenu" id="toolsMenu" role="menu"></div></nav>
+</header>
+<div class="wrap">
+<aside class="pit-panel" id="controls">
+  <div class="dlbar">
+    <button type="button" class="pri" id="copyBtn">Copy List</button>
+    <button type="button" id="csvBtn">Download CSV</button>
+  </div>
+
+  <h2 class="pit-sec">Summary</h2>
+  <div class="stats">
+    <div class="stat"><b id="stShown">-</b><i></i><span>Tournaments Shown</span></div>
+    <div class="stat"><b id="stSoon">-</b><i></i><span>Entries Closing In 7 Days</span></div>
+    <div class="stat wide"><b id="stUpdated">-</b><i id="stUpdatedT"></i><span id="stUpdatedL">Last Updated (scanned twice a week)</span></div>
+  </div>
+
+  <h2 class="pit-sec">Where And When</h2>
+  <div class="pit-row">
+    <div>
+      <label class="pit-label" for="zip">Starting Zip Code</label>
+      <input type="text" id="zip" inputmode="numeric" maxlength="5" autocomplete="postal-code" value="17522">
+      <div class="zipname" id="zipName"></div>
+    </div>
+    <div>
+      <label class="pit-label" for="drive">Max Drive Time</label>
+      <select id="drive">
+        <option value="30">30 Minutes</option>
+        <option value="60">1 Hour</option>
+        <option value="90">1.5 Hours</option>
+        <option value="120" selected>2 Hours</option>
+        <option value="150">2.5 Hours</option>
+        <option value="180">3 Hours</option>
+        <option value="240">4 Hours</option>
+        <option value="0">Any Distance</option>
+      </select>
+    </div>
+  </div>
+  <div class="pit-row">
+    <div>
+      <label class="pit-label" for="when">Dates</label>
+      <select id="when">
+        <option value="all" selected>All Upcoming</option>
+        <option value="14">Next 2 Weeks</option>
+        <option value="30">Next 30 Days</option>
+        <option value="60">Next 60 Days</option>
+        <option value="90">Next 90 Days</option>
+        <option value="custom">Custom Range</option>
+      </select>
+    </div>
+    <div>
+      <label class="pit-label" for="search">Search</label>
+      <input type="text" id="search" placeholder="Name, center or city" autocomplete="off">
+    </div>
+  </div>
+  <div class="pit-row hidden" id="customRow">
+    <div><label class="pit-label" for="from">From</label><input type="date" id="from"></div>
+    <div><label class="pit-label" for="to">To</label><input type="date" id="to"></div>
+  </div>
+
+  <h2 class="pit-sec">Divisions</h2>
+  <div class="opts" id="divs">
+    <label class="opt"><span class="pit-toggle"><input type="checkbox" value="Open" checked><span></span></span>Open</label>
+    <label class="opt"><span class="pit-toggle"><input type="checkbox" value="Senior" checked><span></span></span>Senior</label>
+    <label class="opt"><span class="pit-toggle"><input type="checkbox" value="Women" checked><span></span></span>Women</label>
+    <label class="opt"><span class="pit-toggle"><input type="checkbox" value="Mixed" checked><span></span></span>Mixed</label>
+    <label class="opt"><span class="pit-toggle"><input type="checkbox" value="PBA" checked><span></span></span>PBA</label>
+    <label class="opt"><span class="pit-toggle"><input type="checkbox" value="Junior-Adult"><span></span></span><span>Junior-Adult<small>Adult bowls with a youth</small></span></label>
+    <label class="opt full"><span class="pit-toggle"><input type="checkbox" value="Junior"><span></span></span><span>Junior<small>Youth-only events</small></span></label>
+  </div>
+
+  <h2 class="pit-sec">More Filters</h2>
+  <div class="pit-row">
+    <div>
+      <label class="pit-label" for="scoring">Scoring</label>
+      <select id="scoring">
+        <option value="">Any Scoring</option>
+        <option value="Scratch">Scratch</option>
+        <option value="Handicap">Handicap</option>
+      </select>
+    </div>
+    <div>
+      <label class="pit-label" for="pba">PBA Members</label>
+      <select id="pba">
+        <option value="">Show All Events</option>
+        <option value="hideLimit">Hide PBA-Limited Events</option>
+        <option value="onlyLimit">Only PBA-Limited Events</option>
+        <option value="pba">PBA Events Only</option>
+      </select>
+    </div>
+  </div>
+  <label class="opt full" style="margin-top:10px"><span class="pit-toggle"><input type="checkbox" id="unknown"><span></span></span><span>Include Events Without A Known Location<small>Their drive time can't be estimated</small></span></label>
+  <button type="button" class="linkish" id="resetBtn">Reset All Filters</button>
+  <p class="count-note" id="countNote"></p>
+
+  <h2 class="pit-sec">About</h2>
+  <div class="pit-note about">
+    <p><b>Where these come from.</b> A scan twice a week reads tournament listing sites, USBC association pages and PBA schedules across PA, NJ, NY, DE, MD, VA, WV and CT, and adds what it finds here.</p>
+    <p><b>Drive times are estimates</b> from the starting zip code to the bowling center's town, based on distance. Traffic and routes vary, so check a map before you go.</p>
+    <p><b>Always confirm with the organizer.</b> Dates, fees and rules change. Use the Sign Up or Listing link on each tournament.</p>
+    <p><b>PBA Members.</b> When an event's rules bar PBA members or cap how many can be on a team, it's tagged "Limits PBA Members". Many listings don't say, so check the rules if it matters to you.</p>
+    <p><b>Facebook groups</b> can't be scanned, so events posted only there won't show up.</p>
+  </div>
+</aside>
+<main id="listArea">
+  <div class="list" id="list"><div class="msg">Loading tournaments...</div></div>
+</main>
+</div>
+
+<script src="../shared/pureit-shell.js"></script>
+<script>
+'use strict';
+var $ = function (id) { return document.getElementById(id); };
+var ET = 'America/New_York';
+var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+var DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+var DEFAULT_ZIP = '17522', DEFAULT_DRIVE = '120';
+var DEFAULT_DIVS = ['Open', 'Senior', 'Women', 'Mixed', 'PBA'];
+var PREFS = 'pit-tf-prefs';
+var ALL = [], DATA = null, PLACES = null, shown = [], origin = null;
+
+// ---------- Small helpers ----------
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function safeUrl(u) { u = String(u || '').trim(); return /^https?:\/\//i.test(u) ? u : ''; }
+function pad(n) { return (n < 10 ? '0' : '') + n; }
+function todayET() {
+  var p = {}; new Intl.DateTimeFormat('en-US', { timeZone: ET, year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+  return p.year + '-' + pad(+p.month) + '-' + pad(+p.day);
+}
+function parseYMD(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? new Date(+m[1], m[2] - 1, +m[3]) : null; }
+function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+function addDays(s, n) { var d = parseYMD(s); d.setDate(d.getDate() + n); return ymd(d); }
+function daysBetween(a, b) { return Math.round((parseYMD(b) - parseYMD(a)) / 864e5); }
+function shortDate(s) { var d = parseYMD(s); return d ? MON[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear() : s; }
+function dayDate(s) { var d = parseYMD(s); return d ? DOW[d.getDay()] + ', ' + MON[d.getMonth()] + ' ' + d.getDate() : s; }
+function rangeText(t) {
+  var a = parseYMD(t.start), b = parseYMD(t.end);
+  if (!b || t.end === t.start) return dayDate(t.start);
+  if (a.getFullYear() !== b.getFullYear()) return shortDate(t.start) + ' - ' + shortDate(t.end);
+  if (a.getMonth() === b.getMonth()) return MON[a.getMonth()] + ' ' + a.getDate() + '-' + b.getDate();
+  return MON[a.getMonth()] + ' ' + a.getDate() + ' - ' + MON[b.getMonth()] + ' ' + b.getDate();
+}
+function normCity(c) { return String(c || '').toLowerCase().replace(/-/g, ' ').replace(/[.']/g, '').replace(/\s+/g, ' ').trim(); }
+
+// ---------- Distance and drive-time estimate ----------
+function miles(a, b) {
+  var R = 3958.8, r = Math.PI / 180, dLa = (b[0] - a[0]) * r, dLo = (b[1] - a[1]) * r;
+  var h = Math.sin(dLa / 2) * Math.sin(dLa / 2) + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dLo / 2) * Math.sin(dLo / 2);
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+// Straight-line miles to estimated minutes (fit against typical drive times in this region), rounded to 5.
+function driveMin(mi) { return Math.max(5, Math.round((15 + 1.15 * mi) / 5) * 5); }
+function fmtDrive(m) { if (m < 60) return m + ' min'; var h = Math.floor(m / 60), r = m % 60; return r ? h + 'h ' + r + 'm' : h + 'h'; }
+function placeOf(t) {
+  if (typeof t.lat === 'number' && typeof t.lng === 'number') return [t.lat, t.lng];
+  if (!PLACES) return null;
+  if (t.zip && PLACES.z[t.zip]) return PLACES.z[t.zip];
+  if (t.city && t.state) return PLACES.c[normCity(t.city) + '|' + String(t.state).toUpperCase()] || null;
+  return null;
+}
+
+// ---------- Filters ----------
+function divOf(t) {
+  var d = String(t.division || 'Open');
+  if (/^junior[- ]?adult$/i.test(d) || /^youth[- ]?adult$/i.test(d)) return 'Junior-Adult';
+  if (/^(junior|youth)$/i.test(d)) return 'Junior';
+  return ['Open', 'Senior', 'Women', 'Mixed', 'PBA'].indexOf(d) >= 0 ? d : 'Open';
+}
+function lastDay(t) { return t.end && t.end > t.start ? t.end : t.start; }
+function isOngoing(t, today) { return t.start < today && lastDay(t) >= today; }
+function dispDate(t, today) { return isOngoing(t, today) ? today : t.start; }
+function selectedDivs() { return Array.prototype.map.call($('divs').querySelectorAll('input:checked'), function (i) { return i.value; }); }
+function dateWindow(today) {
+  var w = $('when').value;
+  if (w === 'all') return [today, '9999-12-31'];
+  if (w === 'custom') return [$('from').value || today, $('to').value || '9999-12-31'];
+  return [today, addDays(today, +w)];
+}
+
+function render() {
+  var today = todayET(), win = dateWindow(today), max = +$('drive').value, divs = selectedDivs();
+  var sc = $('scoring').value, pba = $('pba').value, q = $('search').value.trim().toLowerCase(), unk = $('unknown').checked;
+  var upcoming = ALL.filter(function (t) { return lastDay(t) >= today && !t.cancelled; });
+  var hiddenFar = 0, hiddenUnknown = 0;
+  shown = upcoming.filter(function (t) {
+    if (lastDay(t) < win[0] || t.start > win[1]) return false;
+    if (divs.indexOf(divOf(t)) < 0) return false;
+    if (sc && t.scoring && t.scoring !== sc && t.scoring !== 'Both') return false;
+    if (sc && !t.scoring) return false;
+    if (pba === 'hideLimit' && t.pbaRule === 'limit') return false;
+    if (pba === 'onlyLimit' && t.pbaRule !== 'limit') return false;
+    if (pba === 'pba' && t.pbaRule !== 'pba' && divOf(t) !== 'PBA') return false;
+    if (q && [t.name, t.center, t.city, t.state, t.format].join(' ').toLowerCase().indexOf(q) < 0) return false;
+    if (t._min == null) { if (!unk) { hiddenUnknown++; return false; } return true; }
+    if (max && t._min > max) { hiddenFar++; return false; }
+    return true;
+  }).sort(function (a, b) {
+    var oa = isOngoing(a, today), ob = isOngoing(b, today);
+    if (oa !== ob) return oa ? 1 : -1;
+    var da = dispDate(a, today), db = dispDate(b, today);
+    return da < db ? -1 : da > db ? 1 : ((a._min == null ? 9999 : a._min) - (b._min == null ? 9999 : b._min)) || a.name.localeCompare(b.name);
+  });
+
+  $('stShown').textContent = shown.length;
+  $('stSoon').textContent = shown.filter(function (t) { if (!t.deadline) return false; var d = daysBetween(today, t.deadline); return d >= 0 && d <= 7; }).length;
+  var bits = [];
+  if (hiddenFar) bits.push(hiddenFar + (hiddenFar === 1 ? ' more is' : ' more are') + ' past the drive time you picked.');
+  if (hiddenUnknown) bits.push(hiddenUnknown + ' without a known location ' + (hiddenUnknown === 1 ? 'is' : 'are') + ' hidden.');
+  $('countNote').textContent = bits.join(' ');
+
+  var list = $('list');
+  if (!origin) { list.innerHTML = '<div class="msg">Enter a 5-digit zip code to see tournaments near it.</div>'; return; }
+  if (!shown.length) {
+    var jr = divs.indexOf('Junior') >= 0 && !ALL.some(function (t) { return divOf(t) === 'Junior'; });
+    list.innerHTML = '<div class="msg">No tournaments match these filters.<br>Try a longer drive time, more divisions or a wider date range.' +
+      (jr ? '<br>Junior events are added by the next scan.' : '') + '</div>';
+    return;
+  }
+  // Dated tournaments by month, then recurring series that are already underway in their own group at the end.
+  var groups = [], byKey = {}, series = [];
+  shown.forEach(function (t) {
+    if (isOngoing(t, today)) { series.push(t); return; }
+    var k = t.start.slice(0, 7);
+    if (!byKey[k]) { var d = parseYMD(k + '-01'); byKey[k] = { title: MONTHS[d.getMonth()] + ' ' + d.getFullYear(), items: [] }; groups.push(byKey[k]); }
+    byKey[k].items.push(t);
+  });
+  if (series.length) groups.push({ title: 'Ongoing Series', items: series });
+  list.innerHTML = groups.map(function (g) {
+    return '<section class="month"><div class="month-head"><h2>' + g.title + '</h2><span>' +
+      g.items.length + (g.items.length === 1 ? ' Tournament' : ' Tournaments') + '</span></div>' +
+      g.items.map(function (t) { return cardHTML(t, today); }).join('') + '</section>';
+  }).join('');
+}
+
+function cardHTML(t, today) {
+  var s = parseYMD(t.start), ongoing = isOngoing(t, today), div = divOf(t), pills = [];
+  if (t.pbaRule === 'limit') pills.push('<span class="pill warn">Limits PBA Members</span>');
+  if (div === 'PBA' || t.pbaRule === 'pba') pills.push('<span class="pill acc">PBA Event</span>');
+  if (div === 'Junior' || div === 'Junior-Adult') pills.push('<span class="pill jr">' + div + '</span>');
+  else if (div !== 'Open' && div !== 'PBA') pills.push('<span class="pill">' + div + '</span>');
+  if (ongoing) pills.push('<span class="pill dash">Ongoing Series</span>');
+  if (t.deadline) {
+    var dl = daysBetween(today, t.deadline);
+    if (dl < 0 && t.start >= today) pills.push('<span class="pill dash">Entries Closed</span>');
+    else if (dl >= 0 && dl <= 7) pills.push('<span class="pill warn">' + (dl === 0 ? 'Entries Close Today' : 'Entries Close In ' + dl + (dl === 1 ? ' Day' : ' Days')) + '</span>');
+  }
+  var multi = t.end && t.end !== t.start;
+  var where = [multi ? rangeText(t) : '', t.center, [t.city, t.state].filter(Boolean).join(', ')].filter(Boolean).join(' · ');
+
+  var dlHtml = '<dd class="nl">Not Listed</dd>';
+  if (t.deadline) {
+    var dd = daysBetween(today, t.deadline);
+    dlHtml = '<dd>' + esc(dayDate(t.deadline)) + (dd < 0 ? '<span class="cd">Closed</span>' : dd <= 7 ? '<span class="cd soon">' + (dd === 0 ? 'Today' : dd + (dd === 1 ? ' day left' : ' days left')) + '</span>' : '<span class="cd">' + dd + ' days left</span>') + '</dd>';
+  }
+  var fmt = [t.format, t.scoring].filter(Boolean).join(' · ');
+  var facts = '<dl class="facts">' +
+    '<div class="fact"><dt>Entry Fee</dt>' + (t.fee ? '<dd>' + esc(t.fee) + '</dd>' : '<dd class="nl">Not Listed</dd>') + '</div>' +
+    '<div class="fact"><dt>Format</dt>' + (fmt ? '<dd>' + esc(fmt) + '</dd>' : '<dd class="nl">Not Listed</dd>') + '</div>' +
+    '<div class="fact"><dt>Enter By</dt>' + dlHtml + '</div>' +
+    (t.squads ? '<div class="fact"><dt>Squad Times</dt><dd>' + esc(t.squads) + '</dd></div>' : '') + '</dl>';
+
+  var notes = [];
+  if (ongoing && !t.notes) notes.push('Recurring listing that runs through ' + esc(shortDate(t.end)) + '. Check the listing for the next date.');
+  if (t.pbaRule === 'limit') notes.push('<b>PBA members:</b> ' + esc(t.pbaNote || 'This event limits PBA members. Check the rules.'));
+  else if (t.pbaRule === 'pba' && t.pbaNote) notes.push('<b>PBA:</b> ' + esc(t.pbaNote));
+  if (t.notes) notes.push(esc(t.notes));
+
+  var reg = safeUrl(t.regLink), src = safeUrl(t.sourceUrl), links = [];
+  if (reg) links.push('<a href="' + esc(reg) + '" target="_blank" rel="noopener noreferrer">Sign Up ↗</a>');
+  if (src && src !== reg) links.push('<a href="' + esc(src) + '" target="_blank" rel="noopener noreferrer">Listing' + (t.source ? ' On ' + esc(t.source) : '') + ' ↗</a>');
+  if (t.contact) links.push('<span class="ct">Contact: ' + esc(t.contact) + '</span>');
+
+  var dt = ongoing
+    ? '<div class="dt series"><span class="dw">SERIES</span><span class="dd">↻</span><span class="mo">ONGOING</span></div>'
+    : '<div class="dt"><span class="dw">' + DOW[s.getDay()].toUpperCase() + '</span><span class="dd">' + s.getDate() + '</span><span class="mo">' + MON[s.getMonth()].toUpperCase() + '</span></div>';
+  var side = t._min == null
+    ? '<div class="drv unk">Location Unknown</div>'
+    : '<div class="drv">' + fmtDrive(t._min) + '<small>Est. drive from ' + esc(origin.zip) + '</small></div>';
+
+  return '<article class="card' + (t.pbaRule === 'limit' ? ' limit' : '') + '">' + dt +
+    '<div class="body"><h3 class="name">' + esc(t.name) + '</h3><div class="where">' + esc(where || 'Location to be confirmed') + '</div>' +
+    (pills.length ? '<div class="pills">' + pills.join('') + '</div>' : '') + facts +
+    (notes.length ? '<div class="notes">' + notes.map(function (n) { return '<div>' + n + '</div>'; }).join('') + '</div>' : '') +
+    (links.length ? '<div class="links">' + links.join('') + '</div>' : '') + '</div>' +
+    '<div class="side">' + side + '</div></article>';
+}
+
+// ---------- Starting zip ----------
+function setOrigin() {
+  var z = $('zip').value.replace(/\D/g, '').slice(0, 5), p = PLACES && PLACES.z[z];
+  if (z.length === 5 && p) {
+    origin = { zip: z, ll: [p[0], p[1]], name: p[2] };
+    $('zipName').textContent = p[2]; $('zipName').className = 'zipname';
+  } else {
+    origin = null;
+    $('zipName').textContent = z.length === 5 ? 'Zip not found. Try a zip in PA, NJ, NY, DE, MD, VA, WV, OH or New England.' : (PLACES ? 'Enter a 5-digit zip code.' : '');
+    $('zipName').className = 'zipname' + (z.length === 5 ? ' bad' : '');
+  }
+  ALL.forEach(function (t) { t._min = origin && t._ll ? driveMin(miles(origin.ll, t._ll)) : null; });
+}
+
+// ---------- Remembered settings (this browser only) ----------
+function savePrefs() {
+  try {
+    localStorage.setItem(PREFS, JSON.stringify({ zip: $('zip').value, drive: $('drive').value, divs: selectedDivs(), scoring: $('scoring').value, pba: $('pba').value, unknown: $('unknown').checked }));
+  } catch (e) {}
+}
+function applyPrefs(p) {
+  p = p || {};
+  $('zip').value = p.zip || DEFAULT_ZIP;
+  $('drive').value = p.drive != null && $('drive').querySelector('option[value="' + p.drive + '"]') ? p.drive : DEFAULT_DRIVE;
+  var divs = Array.isArray(p.divs) ? p.divs : DEFAULT_DIVS;
+  Array.prototype.forEach.call($('divs').querySelectorAll('input'), function (i) { i.checked = divs.indexOf(i.value) >= 0; });
+  $('scoring').value = p.scoring || ''; $('pba').value = p.pba || ''; $('unknown').checked = !!p.unknown;
+}
+try { applyPrefs(JSON.parse(localStorage.getItem(PREFS) || 'null')); } catch (e) { applyPrefs(null); }
+
+function refresh() { savePrefs(); render(); }
+['drive', 'scoring', 'pba', 'from', 'to'].forEach(function (id) { $(id).addEventListener('change', refresh); });
+$('divs').addEventListener('change', refresh);
+$('unknown').addEventListener('change', refresh);
+$('when').addEventListener('change', function () {
+  var c = $('when').value === 'custom';
+  $('customRow').classList.toggle('hidden', !c);
+  if (c && !$('from').value) $('from').value = todayET();
+  render();
+});
+var zipTimer, searchTimer;
+$('zip').addEventListener('input', function () { clearTimeout(zipTimer); zipTimer = setTimeout(function () { setOrigin(); refresh(); }, 150); });
+$('search').addEventListener('input', function () { clearTimeout(searchTimer); searchTimer = setTimeout(render, 90); });
+$('resetBtn').addEventListener('click', function () {
+  try { localStorage.removeItem(PREFS); } catch (e) {}
+  applyPrefs(null); $('when').value = 'all'; $('from').value = ''; $('to').value = ''; $('search').value = '';
+  $('customRow').classList.add('hidden'); setOrigin(); render();
+});
+
+// ---------- Copy List and CSV (what's shown) ----------
+$('copyBtn').addEventListener('click', function () {
+  var btn = this, today = todayET(), lines = ['Tournaments within ' + $('drive').options[$('drive').selectedIndex].text.toLowerCase() + ' of ' + (origin ? origin.zip + ' (' + origin.name + ')' : '?')], last = '';
+  shown.forEach(function (t) {
+    var d = parseYMD(t.start), k = isOngoing(t, today) ? 'Ongoing Series' : MONTHS[d.getMonth()] + ' ' + d.getFullYear();
+    if (k !== last) { lines.push('', k); last = k; }
+    var when = isOngoing(t, today) ? 'Ongoing through ' + shortDate(t.end) : rangeText(t);
+    var bits = [when, t.name, [t.center, [t.city, t.state].filter(Boolean).join(' ')].filter(Boolean).join(', ')];
+    if (t._min != null) bits.push('about ' + fmtDrive(t._min));
+    if (t.fee) bits.push(t.fee);
+    if (t.deadline) bits.push('enter by ' + shortDate(t.deadline));
+    lines.push(bits.join(' - '));
+    var link = safeUrl(t.regLink) || safeUrl(t.sourceUrl);
+    if (link) lines.push('   ' + link);
+  });
+  var text = lines.join('\n');
+  function done(ok) { btn.textContent = ok ? 'Copied' : 'Copy Failed'; setTimeout(function () { btn.textContent = 'Copy List'; }, 1600); }
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+  else done(false);
+});
+$('csvBtn').addEventListener('click', function () {
+  function cell(v) { v = String(v == null ? '' : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+  var head = ['Start Date', 'End Date', 'Tournament', 'Division', 'Bowling Center', 'City', 'State', 'Est. Drive (Min)', 'Format', 'Scoring', 'Entry Fee', 'Enter By', 'PBA Rule', 'Sign Up Link', 'Listing Link', 'Contact', 'Notes'];
+  var PBA = { limit: 'Limits PBA members', pba: 'PBA event', none: 'No limit found' };
+  var rows = [head].concat(shown.map(function (t) {
+    return [t.start, t.end || '', t.name, divOf(t), t.center || '', t.city || '', t.state || '', t._min == null ? '' : t._min, t.format || '', t.scoring || '', t.fee || '', t.deadline || '',
+      PBA[t.pbaRule] || 'Not checked', safeUrl(t.regLink), safeUrl(t.sourceUrl), t.contact || '', [t.pbaNote, t.notes].filter(Boolean).join(' ')];
+  }));
+  var blob = new Blob([rows.map(function (r) { return r.map(cell).join(','); }).join('\r\n')], { type: 'text/csv' });
+  var a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = 'pure-it-tournament-finder-' + (origin ? origin.zip : 'list') + '.csv'; a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+});
+
+// ---------- Last Updated tile ----------
+function showUpdated(iso) {
+  var d = iso ? new Date(iso) : null;
+  if (!d || isNaN(d)) { $('stUpdated').textContent = '-'; $('stUpdatedT').textContent = ''; return; }
+  var p = {}; new Intl.DateTimeFormat('en-US', { timeZone: ET, year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(d).forEach(function (x) { p[x.type] = x.value; });
+  $('stUpdated').textContent = MON[p.month - 1] + ' ' + p.day + ', ' + p.year;
+  $('stUpdatedT').textContent = new Intl.DateTimeFormat('en-US', { timeZone: ET, hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }).format(d);
+  var late = (Date.now() - d) > 6 * 864e5;
+  $('stUpdatedL').textContent = late ? 'Last Updated (the twice-weekly scan is running late)' : 'Last Updated (scanned twice a week)';
+  $('stUpdatedL').className = late ? 'late' : '';
+}
+
+// ---------- Load data ----------
+Promise.all([
+  fetch('tournaments.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
+  fetch('places.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+]).then(function (res) {
+  DATA = res[0]; PLACES = res[1];
+  ALL = (DATA.tournaments || []).filter(function (t) { return t && t.name && parseYMD(t.start); }).map(function (t) {
+    if (t.end && !parseYMD(t.end)) delete t.end;
+    if (t.deadline && !parseYMD(t.deadline)) delete t.deadline;
+    t._ll = placeOf(t); return t;
+  });
+  showUpdated(DATA.lastScan || DATA.updated);
+  setOrigin(); render();
+}).catch(function () {
+  $('list').innerHTML = '<div class="msg">Couldn\'t load the tournament list. Try refreshing in a minute.</div>';
+});
+
+PIT.initToolsMenu({ current: 'TournamentFinder/' });
+</script>
+</body>
+</html>
