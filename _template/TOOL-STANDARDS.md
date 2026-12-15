@@ -2,7 +2,7 @@
 
 Repo: `KRexroth/PureItBowling` (GitHub Pages: https://krexroth.github.io/PureItBowling/).
 Local project folders: `D:\Claude Projects\Pure It Bowling\<Tool>` (one per tool) plus `shared`.
-Shared shell version: **1.4.0** (Dec 14, 2026: phones and tablets). UI accent color: **#55BFE6** (was orange #f58220 until 1.1.0).
+Shared shell version: **1.5.0** (Dec 15, 2026: installable app). UI accent color: **#55BFE6** (was orange #f58220 until 1.1.0).
 
 ## 1. The shared shell (one source for the look)
 Every image tool links two files, and does not copy their rules into itself:
@@ -91,6 +91,8 @@ title, version line, Tools button, panel, download bar and previews against sect
 checks that each tool links the shared files, has no copied shell rules, has the header logo, and that its
 tab title and header are the same name, without the "Pure It Bowling" prefix, and listed on the Tools Menu. Run it after any
 shell change and before shipping a new tool; a tool ships only when it passes.
+It is built for image tools: list tools without a download bar or canvases (New USBC Approved Balls,
+Tournament Finder) fail its markup checks by design, so check those by screenshot instead.
 
 ## 7. Light / Dark Mode (shell 1.3.0, Dec 14, 2026)
 - Kevin's rules: every tool and the Tools Menu has a toggle; **Dark is the default** unless a visitor picks Light;
@@ -129,3 +131,24 @@ shell change and before shipping a new tool; a tool ships only when it passes.
 - A tool's own wide pieces (grids, flyouts, tables) need their own small-screen rule, usually `@media (max-width: 520px)`.
   Check every change at 390px (phone), 820px (tablet, upright) and 1180px (tablet, sideways) as well as on a computer.
 
+## 9. Installable app (shell 1.5.0, Dec 15, 2026)
+- The whole site installs as one app, **Pure It Bowling Tools** (home screen label "Pure It Tools"). Android: Chrome or
+  Samsung Internet menu > Install app. iPhone/iPad: Share > Add to Home Screen. It opens full screen on the Tools Menu,
+  and every tool opens inside the app.
+- Files: top-level `manifest.webmanifest` and `sw.js` (pushed by the Tools Menu project); icons in `shared/`:
+  `pureit-app-192.png`, `pureit-app-512.png`, `pureit-app-maskable-512.png` (P kept inside the safe zone so round and
+  squircle Android icons don't clip it) and `pureit-apple-touch-icon.png` (180px, iPhone). All are the blue P on #0e0f12.
+- Every tool's `<head>` has these four lines just before the theme script (the template already does):
+
+```html
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#0e0f12">
+<link rel="apple-touch-icon" href="../shared/pureit-apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Pure It Tools">
+```
+
+- `pureit-shell.js` registers `../sw.js` on every tool; the Tools Menu registers `./sw.js` itself.
+- `sw.js` caches nothing, on purpose, so every tool always loads its newest version. It only shows a "You're Offline"
+  page when a page can't load. Don't add caching without asking Kevin.
+- Installed on an iPhone there is no address bar or Back button, so every tool must keep the header logo (back to the
+  Tools Menu) and the Pure It Tools dropdown.
