@@ -53,3 +53,5 @@ Outer Region: no fixed list yet; use the state association searches above and ad
 
 ## Added By The Scan
 (The scans may add useful sources they find here, one line each: name, URL, which region.)
+- GOAL Bowling (girls-only Junior Gold qualifiers, scholarship open): https://sites.google.com/view/goalbowling/2026-27-tournaments - Home (MD, DE, VA, PA, NJ)
+- Delaware State USBC youth tournaments and Junior Gold qualifiers: https://www.dsusbca.org/delaware-state-tournaments/de-state-youth-tournaments/ and https://www.dsusbca.org/jr-gold-qualifiers-youth/ - Home (DE)
