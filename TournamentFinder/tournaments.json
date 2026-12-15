@@ -1,9 +1,9 @@
 {
  "tool": "Tournament Finder",
- "updated": "2026-12-15T00:04:44Z",
- "lastScan": "2026-12-15T00:04:44Z",
+ "updated": "2026-12-15T00:29:19Z",
+ "lastScan": "2026-12-15T00:29:19Z",
  "note": "Seeded Dec 14, 2026 from upcoming events already found. The twice-weekly scan adds Junior events and keeps this current.",
- "count": 246,
+ "count": 332,
  "tournaments": [
   {
    "name": "Nova No-Tap",
@@ -76,6 +76,21 @@
    "added": "2026-12-14"
   },
   {
+   "name": "Illinois State Scholarship Tour",
+   "start": "2026-08-02",
+   "end": "2027-04-11",
+   "center": "Joliet Town & Country Lanes",
+   "city": "Joliet",
+   "state": "IL",
+   "division": "Junior",
+   "fee": "$60",
+   "regLink": "https://webapps.bowl.com/USBCFindA/Home/Tournament?TournamentID=156822",
+   "notes": "Youth scholarship series that moves between centers; the Dec 20 stop is at Mardi Gras Lanes in DeKalb.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/7554167f-61ae-5654-b45f-83105d05b042",
+   "added": "2026-12-14"
+  },
+  {
    "name": "King of the Hill",
    "start": "2026-08-02",
    "end": "2026-12-20",
@@ -119,6 +134,20 @@
    "sourceUrl": "https://advancedbowlingtournaments.com/locations/pennsylvania"
   },
   {
+   "name": "Michigan Junior Masters Association",
+   "start": "2026-08-15",
+   "end": "2027-06-13",
+   "center": "Monroe Sport Center",
+   "city": "Monroe",
+   "state": "MI",
+   "division": "Junior",
+   "fee": "$70",
+   "notes": "Youth tournament series that moves between centers. Check the listing for each stop.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/caa3eeff-b33e-5859-8792-f37e4dbc6de9",
+   "added": "2026-12-14"
+  },
+  {
    "name": "5 Game Scratch Sweeper",
    "start": "2026-08-16",
    "end": "2027-07-18",
@@ -131,6 +160,35 @@
    "notes": "Recurring series. Check the listing for individual dates.",
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/locations/virginia"
+  },
+  {
+   "name": "S.I.Y.S.T.",
+   "start": "2026-08-16",
+   "end": "2027-05-09",
+   "center": "St Clair Bowl",
+   "city": "Fairview Heights",
+   "state": "IL",
+   "division": "Junior",
+   "fee": "$70",
+   "regLink": "https://webapps.bowl.com/USBCFindA/Home/Tournament?TournamentID=156595",
+   "notes": "Appears to be a youth scholarship series; confirm the age rules with the center. Check the listing for individual dates.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/b6a8cdd5-e86b-58e2-9c03-114a198b4dab",
+   "added": "2026-12-14"
+  },
+  {
+   "name": "Sunday Sweeper",
+   "start": "2026-08-16",
+   "end": "2027-07-25",
+   "center": "Northwest Lanes",
+   "city": "Fairfield",
+   "state": "OH",
+   "division": "Open",
+   "fee": "$40",
+   "notes": "Recurring Sunday series. Check the listing for individual dates.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/71e822f1-c3ab-5eb0-ba3f-ff9ce8a47d25",
+   "added": "2026-12-14"
   },
   {
    "name": "Mid-Atlantic Bowling Federation Tour Stops",
@@ -190,6 +248,65 @@
    "added": "2026-12-14"
   },
   {
+   "name": "Bowlindy Youth Series",
+   "start": "2026-09-01",
+   "end": "2027-05-02",
+   "center": "Western Bowl",
+   "city": "Indianapolis",
+   "state": "IN",
+   "division": "Junior",
+   "fee": "$45",
+   "notes": "Youth series that moves between centers; the Dec 20 stop is at Championship Lanes in Anderson.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/0dc34a4e-0a2d-5ffe-9b4f-53096e72a517",
+   "added": "2026-12-14"
+  },
+  {
+   "name": "2026-27 DV8 Shootout Series",
+   "start": "2026-09-04",
+   "end": "2027-07-16",
+   "center": "Lodge Lanes",
+   "city": "Belleville",
+   "state": "MI",
+   "division": "Open",
+   "fee": "$40",
+   "notes": "Season series. Check the listing for individual dates.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/c56a2e6e-4083-5835-8628-814489f99e52",
+   "added": "2026-12-14"
+  },
+  {
+   "name": "Vision Lanes Any Combination Doubles",
+   "start": "2026-09-05",
+   "end": "2027-06-05",
+   "center": "Vision Lanes",
+   "city": "Westland",
+   "state": "MI",
+   "division": "Open",
+   "format": "Doubles",
+   "fee": "$100",
+   "notes": "Any combination doubles series. Check the listing for individual dates.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/02a4309b-1975-5055-a630-d913feec1647",
+   "added": "2026-12-14"
+  },
+  {
+   "name": "2026-27 Scratch Elim",
+   "start": "2026-09-06",
+   "end": "2027-05-01",
+   "center": "Lakeside Recreation Center",
+   "city": "Mundelein",
+   "state": "IL",
+   "division": "Open",
+   "scoring": "Scratch",
+   "fee": "$45",
+   "regLink": "https://webapps.bowl.com/USBCFindA/Home/Tournament?TournamentID=157600",
+   "notes": "Scratch eliminator series. Check the listing for individual dates.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/bd5bd81f-b715-5824-9233-86b94c83d99b",
+   "added": "2026-12-14"
+  },
+  {
    "name": "Fall Tournaments at Lucky Strike Sinking Spring",
    "start": "2026-09-06",
    "end": "2027-03-21",
@@ -200,6 +317,64 @@
    "notes": "Series of events. Check the listing for individual dates.",
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/locations/pennsylvania"
+  },
+  {
+   "name": "Fightclub",
+   "start": "2026-09-07",
+   "end": "2027-05-16",
+   "center": "Northway Lanes",
+   "city": "Muskegon",
+   "state": "MI",
+   "division": "Open",
+   "fee": "$35",
+   "notes": "Series. Check the listing for individual dates.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/902d521d-fd39-5a71-9ca6-725d8f68cafc",
+   "added": "2026-12-14"
+  },
+  {
+   "name": "2026-2027 Roving No-Tap",
+   "start": "2026-09-11",
+   "end": "2027-04-16",
+   "center": "HP Lanes",
+   "city": "Columbus",
+   "state": "OH",
+   "division": "Open",
+   "format": "No-Tap",
+   "fee": "$60",
+   "notes": "Roving series that moves between centers. Check the listing for each stop.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/05e738fe-5ad1-5b02-a57e-aa421d8cbafa",
+   "added": "2026-12-14"
+  },
+  {
+   "name": "Roving Fall/Winter No-Tap",
+   "start": "2026-09-11",
+   "end": "2027-05-16",
+   "center": "HP Lanes",
+   "city": "Columbus",
+   "state": "OH",
+   "division": "Open",
+   "format": "No-Tap",
+   "fee": "$30",
+   "notes": "Roving series that moves between centers. Check the listing for each stop.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/fb3074bd-c4e3-546c-9767-693e19ec0b06",
+   "added": "2026-12-14"
+  },
+  {
+   "name": "Interstate Bowling and Bid Whist",
+   "start": "2026-09-12",
+   "end": "2027-04-17",
+   "center": "Spins Bowl Akron",
+   "city": "Akron",
+   "state": "OH",
+   "division": "Open",
+   "fee": "$50",
+   "notes": "Season series. Check the listing for individual dates.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/8a2f6f77-76a6-5e73-add1-fba93b9dde8b",
+   "added": "2026-12-14"
   },
   {
    "name": "Winter Clash Sweeper",
@@ -245,6 +420,35 @@
    "added": "2026-12-14"
   },
   {
+   "name": "Monthly Senior Tournaments",
+   "start": "2026-09-18",
+   "end": "2027-04-16",
+   "center": "Char Lanes",
+   "city": "Charlotte",
+   "state": "MI",
+   "division": "Senior",
+   "fee": "$55",
+   "notes": "Monthly senior series. Check the listing for individual dates.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/4a9475ac-f099-504c-bc69-2e04a54d570f",
+   "added": "2026-12-14"
+  },
+  {
+   "name": "Ebonite Shootouts",
+   "start": "2026-09-19",
+   "end": "2027-04-09",
+   "center": "Twin City Lanes",
+   "city": "Bloomington",
+   "state": "IL",
+   "division": "Open",
+   "fee": "$50",
+   "regLink": "https://webapps.bowl.com/USBCFindA/Home/Tournament?TournamentID=157892",
+   "notes": "Series. No walk-ins. Check the listing for individual dates.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/98b7e36d-c8cd-5fdd-a70e-345f664cf5f2",
+   "added": "2026-12-14"
+  },
+  {
    "name": "ODYBT 2026-2027 Stops",
    "start": "2026-09-19",
    "end": "2027-05-14",
@@ -258,6 +462,36 @@
    "notes": "Old Dominion Youth Bowling Tour stops. Walk-ins allowed.",
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/7760cd2f-0a17-5f52-a806-e43a6b92e678",
+   "added": "2026-12-14"
+  },
+  {
+   "name": "2026-2027 STPS Youth Tournament Series",
+   "start": "2026-09-20",
+   "end": "2027-06-13",
+   "center": "Super Bowl Bellewood Lanes",
+   "city": "Newport",
+   "state": "KY",
+   "division": "Junior",
+   "fee": "$85",
+   "regLink": "https://webapps.bowl.com/USBCFindA/Home/Tournament?TournamentID=157080",
+   "notes": "Youth series. No walk-ins. Check the listing for individual dates.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/317fa39a-cb37-5871-a048-5d507eb99c56",
+   "added": "2026-12-14"
+  },
+  {
+   "name": "50+ Senior King of the Hill",
+   "start": "2026-09-20",
+   "end": "2027-05-23",
+   "center": "Don Carter Lanes",
+   "city": "Rockford",
+   "state": "IL",
+   "division": "Senior",
+   "fee": "$20",
+   "regLink": "https://webapps.bowl.com/USBCFindA/Home/Tournament?TournamentID=157927",
+   "notes": "For bowlers 50 and over. Recurring series.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/f3491c08-961d-5376-ad86-640838dff154",
    "added": "2026-12-14"
   },
   {
@@ -275,6 +509,35 @@
    "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/c6ccbb17-804b-5297-9b9e-432067e429f6"
   },
   {
+   "name": "Michiana Bowlers Association",
+   "start": "2026-09-20",
+   "end": "2027-05-02",
+   "center": "Continental Lanes",
+   "city": "Kalamazoo",
+   "state": "MI",
+   "division": "Open",
+   "fee": "$75",
+   "notes": "Tournament series that moves between centers. Check the listing for each stop.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/cf8893c9-0c66-5830-aac5-2445c597093b",
+   "added": "2026-12-14"
+  },
+  {
+   "name": "Vision Lanes Team Tournaments",
+   "start": "2026-09-20",
+   "end": "2027-06-13",
+   "center": "Vision Lanes",
+   "city": "Westland",
+   "state": "MI",
+   "division": "Open",
+   "format": "Team",
+   "fee": "$40",
+   "notes": "Team tournament series. Check the listing for individual dates.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/553662b8-849b-5221-bd39-d019af701375",
+   "added": "2026-12-14"
+  },
+  {
    "name": "VMSBT Senior Elite Tour",
    "start": "2026-09-26",
    "end": "2027-04-10",
@@ -287,6 +550,21 @@
    "notes": "Remaining stops include Suburban Bowlerama (Jan 16-17), Forest Hill Lanes (Feb 6-7) and Galaxy Strikes, Warrenton VA (Mar 13-14, $100). Confirm stop dates with the tour director.",
    "source": "tourneybowl.com",
    "sourceUrl": "https://tourneybowl.com/tournaments/63780/VMSBT-Senior-Elite-Tour"
+  },
+  {
+   "name": "YR Tireman - 2026",
+   "start": "2026-09-26",
+   "end": "2027-02-27",
+   "center": "Lincoln Lanes",
+   "city": "Danville",
+   "state": "IL",
+   "division": "Open",
+   "fee": "$50",
+   "regLink": "https://webapps.bowl.com/USBCFindA/Home/Tournament?TournamentID=156214",
+   "notes": "Recurring series. Check the listing for individual dates.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/5e785f4e-9f4a-5b5f-a775-ade9ffeb4029",
+   "added": "2026-12-14"
   },
   {
    "name": "60 and Over Senior Tour",
@@ -392,6 +670,21 @@
    "added": "2026-12-14"
   },
   {
+   "name": "Rhode Island Ladies Classic",
+   "start": "2026-10-11",
+   "end": "2027-05-01",
+   "center": "Lang's Bowlarama",
+   "city": "Cranston",
+   "state": "RI",
+   "division": "Women",
+   "fee": "$4.75",
+   "regLink": "https://webapps.bowl.com/USBCFindA/Home/Tournament?TournamentID=158364",
+   "notes": "Recurring women's series. Check the listing for individual dates.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/f0cbac13-4b28-587d-ac68-1b12ab1002dc",
+   "added": "2026-12-14"
+  },
+  {
    "name": "UBA Call Out Match",
    "start": "2026-10-14",
    "end": "2027-06-15",
@@ -403,6 +696,49 @@
    "notes": "Recurring series. Check the listing for individual dates.",
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/locations/maryland"
+  },
+  {
+   "name": "Tri-County Tournament",
+   "start": "2026-10-17",
+   "end": "2027-03-20",
+   "center": "Striker's Bowl",
+   "city": "Saint Joseph",
+   "state": "MI",
+   "division": "Open",
+   "fee": "$30",
+   "notes": "Series. Check the listing for individual dates.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/2b84257b-b1db-5620-a77d-7c924accdec9",
+   "added": "2026-12-14"
+  },
+  {
+   "name": "Team Challenge - Junior Style",
+   "start": "2026-10-18",
+   "end": "2027-04-04",
+   "center": "Freeway Lanes of Warren",
+   "city": "Warren",
+   "state": "OH",
+   "division": "Junior",
+   "format": "Team",
+   "fee": "$12",
+   "notes": "Youth team series. Check the listing for individual dates.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/7c88fb46-d142-5a98-9e2d-0e55e761872c",
+   "added": "2026-12-14"
+  },
+  {
+   "name": "2026-2027 Youth Tournament of Champions",
+   "start": "2026-10-25",
+   "end": "2027-04-11",
+   "center": "Thunder Bowl I",
+   "city": "Fort Wayne",
+   "state": "IN",
+   "division": "Junior",
+   "fee": "$25",
+   "notes": "Youth series. Check the listing for individual dates.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/1e7365f6-4840-599a-a487-9ba976280969",
+   "added": "2026-12-14"
   },
   {
    "name": "16th Annual Lakeview Doubles",
@@ -446,6 +782,34 @@
    "sourceUrl": "https://bowlage.com/forum/index.php"
   },
   {
+   "name": "MDUSBC Men's Series",
+   "start": "2026-11-15",
+   "end": "2027-05-02",
+   "center": "Shelby Lanes",
+   "city": "Utica",
+   "state": "MI",
+   "division": "Open",
+   "fee": "$50",
+   "notes": "Men's series. Check the listing for individual dates.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/8eb7a588-f654-584a-b849-eced493c2142",
+   "added": "2026-12-14"
+  },
+  {
+   "name": "MDUSBC Women's Series",
+   "start": "2026-11-15",
+   "end": "2027-05-02",
+   "center": "Shelby Lanes",
+   "city": "Utica",
+   "state": "MI",
+   "division": "Women",
+   "fee": "$50",
+   "notes": "Women's series. Check the listing for individual dates.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/006c473c-63fb-5343-9975-385df797749c",
+   "added": "2026-12-14"
+  },
+  {
    "name": "16th Annual Mixed Tournament",
    "start": "2026-11-21",
    "end": "2026-12-20",
@@ -464,6 +828,35 @@
    "sourceUrl": "https://www.ncausbca.org/"
   },
   {
+   "name": "Maine Youth Travel",
+   "start": "2026-11-22",
+   "end": "2027-04-04",
+   "center": "Family Fun Bowling Center",
+   "city": "Bangor",
+   "state": "ME",
+   "division": "Junior",
+   "fee": "$25",
+   "regLink": "https://webapps.bowl.com/USBCFindA/Home/Tournament?TournamentID=159402",
+   "notes": "Youth travel series that moves between centers. Check the listing for each stop.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/ff6fa121-7089-589a-be81-0c5c12107ec8",
+   "added": "2026-12-14"
+  },
+  {
+   "name": "Marquette County USBC Association Tournament",
+   "start": "2026-11-22",
+   "end": "2027-01-03",
+   "center": "Superior Lanes Entertainment Center",
+   "city": "Marquette",
+   "state": "MI",
+   "division": "Open",
+   "fee": "$40",
+   "notes": "Local association tournament.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/3f47bc16-c6e1-5df4-a909-672d8618ca84",
+   "added": "2026-12-14"
+  },
+  {
    "name": "Singles No Tap Tournament",
    "start": "2026-11-28",
    "end": "2027-07-24",
@@ -475,6 +868,20 @@
    "notes": "Recurring series. Confirm dates with the center.",
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/d6a09bd0-f386-5f39-a128-854785f604b0",
+   "added": "2026-12-14"
+  },
+  {
+   "name": "LakeShore Youth City Tournament",
+   "start": "2026-11-29",
+   "end": "2026-12-20",
+   "center": "Stardust Bowl Merrillville",
+   "city": "Merrillville",
+   "state": "IN",
+   "division": "Junior",
+   "fee": "$21",
+   "notes": "Youth city tournament.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/e1118aec-5a50-5a47-bbde-00a0bb9c37ff",
    "added": "2026-12-14"
   },
   {
@@ -544,6 +951,21 @@
    "added": "2026-12-14"
   },
   {
+   "name": "Storm No Tap Series",
+   "start": "2026-12-05",
+   "end": "2027-03-12",
+   "center": "Southgate Lanes",
+   "city": "Bluffton",
+   "state": "OH",
+   "division": "Open",
+   "format": "No-Tap",
+   "fee": "$30",
+   "notes": "Series. Check the listing for individual dates.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/85321696-5338-55cf-85cd-53a6d0d58e32",
+   "added": "2026-12-14"
+  },
+  {
    "name": "Staten Island USBC Youth Championships",
    "start": "2026-12-06",
    "end": "2027-01-24",
@@ -554,6 +976,63 @@
    "fee": "$35",
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/1824b243-176a-5a34-95ae-7f2e0d2145c0",
+   "added": "2026-12-14"
+  },
+  {
+   "name": "Rochester USBC Youth",
+   "start": "2026-12-11",
+   "end": "2026-12-19",
+   "center": "Country Lanes",
+   "city": "Rochester",
+   "state": "IN",
+   "division": "Junior",
+   "fee": "$11.50",
+   "notes": "Local youth association tournament.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/fd57fcc9-442d-53b3-b4dd-bceed986bc47",
+   "added": "2026-12-14"
+  },
+  {
+   "name": "2026 City of First Holiday Doubles",
+   "start": "2026-12-12",
+   "end": "2026-12-20",
+   "center": "Heritage Lanes",
+   "city": "Kokomo",
+   "state": "IN",
+   "division": "Open",
+   "format": "Doubles",
+   "fee": "$32",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/8cdb8c48-d1cb-5de4-b06d-fc0651e8cab1",
+   "added": "2026-12-14"
+  },
+  {
+   "name": "2026 Lafayette USBC Youth City Tournament",
+   "start": "2026-12-12",
+   "end": "2026-12-26",
+   "center": "Mike Aulby's Arrowhead Bowl",
+   "city": "Lafayette",
+   "state": "IN",
+   "division": "Junior",
+   "fee": "$15",
+   "notes": "Youth city tournament.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/a5f990cd-7e13-5f84-aac6-123c1734cd0e",
+   "added": "2026-12-14"
+  },
+  {
+   "name": "62st Men's and 58th Women City Singles",
+   "start": "2026-12-12",
+   "end": "2027-01-10",
+   "center": "20th Century Lanes",
+   "city": "Lima",
+   "state": "OH",
+   "division": "Open",
+   "format": "Singles",
+   "fee": "$24",
+   "notes": "Men's and women's city singles.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/29fa8256-d053-518e-bfcf-64e27b1003de",
    "added": "2026-12-14"
   },
   {
@@ -568,6 +1047,52 @@
    "notes": "Bowled Dec 12, 13, 19 and 20. Fee and deadline are on the entry form.",
    "source": "Reading-Pottstown USBC",
    "sourceUrl": "https://www.rpusbc.com/adult"
+  },
+  {
+   "name": "2026-27 LAUSBCA City Tournament",
+   "start": "2026-12-13",
+   "end": "2026-12-20",
+   "center": "Just-In-Time",
+   "city": "Lewiston",
+   "state": "ME",
+   "division": "Open",
+   "fee": "$30",
+   "deadline": "2026-12-20",
+   "regLink": "https://webapps.bowl.com/USBCFindA/Home/Tournament?TournamentID=159024",
+   "notes": "Local association city tournament. Walk-ins allowed.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/28d8211d-7f59-52e0-8f27-3b984043959d",
+   "added": "2026-12-14"
+  },
+  {
+   "name": "BGUSBC City Tournament",
+   "start": "2026-12-13",
+   "end": "2027-01-31",
+   "center": "Al-Mar Lanes",
+   "city": "Bowling Green",
+   "state": "OH",
+   "division": "Open",
+   "fee": "$20",
+   "notes": "Local association city tournament.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/30d796db-d919-540f-964f-ccb7a5491c1b",
+   "added": "2026-12-14"
+  },
+  {
+   "name": "LAUSBCA Women's Tournament",
+   "start": "2026-12-13",
+   "end": "2026-12-20",
+   "center": "Just-In-Time",
+   "city": "Lewiston",
+   "state": "ME",
+   "division": "Women",
+   "fee": "$30",
+   "deadline": "2026-12-20",
+   "regLink": "https://webapps.bowl.com/USBCFindA/Home/Tournament?TournamentID=159025",
+   "notes": "Local association women's tournament. Walk-ins allowed.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/85a91ebd-0605-537a-8b15-3803c9a48d2a",
+   "added": "2026-12-14"
   },
   {
    "name": "Team No Tap Tournament",
@@ -613,6 +1138,20 @@
    "notes": "Check that it's open to adults before entering.",
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/locations/new-jersey"
+  },
+  {
+   "name": "Bishop G 12.19",
+   "start": "2026-12-19",
+   "center": "Lucky Strike Lowell",
+   "city": "Lowell",
+   "state": "MA",
+   "division": "Open",
+   "format": "Doubles",
+   "regLink": "https://www.luckystrikeent.com/join-league/b39d9bd9-6684-4dfc-b6ad-c04a2c04ecc1",
+   "notes": "Squad times, rules and prizes are on the sign-up page. Monthly event; next dates Jan 16 and Feb 13.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/fcf2230b-03cb-539f-ad79-8eda328ec206",
+   "added": "2026-12-14"
   },
   {
    "name": "Clutch 300 Presents 7th Annual Holiday Triples",
@@ -666,6 +1205,19 @@
    "added": "2026-12-14"
   },
   {
+   "name": "Singles Bowling World Sweeper",
+   "start": "2026-12-19",
+   "center": "AMF Arc Lanes",
+   "city": "Evansville",
+   "state": "IN",
+   "division": "Open",
+   "format": "Singles",
+   "notes": "Fee not listed yet; confirm with the center.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/e462f54c-cd61-5835-89f6-2dec06618abd",
+   "added": "2026-12-14"
+  },
+  {
    "name": "Team 4 Zo & Darnell Holiday Tournament",
    "start": "2026-12-19",
    "center": "AMF Capital Plaza Lanes",
@@ -701,6 +1253,45 @@
    "sourceUrl": "https://bowlage.com/forum/index.php"
   },
   {
+   "name": "Bowlindy Youth Tour Stop",
+   "start": "2026-12-20",
+   "center": "Championship Lanes",
+   "city": "Anderson",
+   "state": "IN",
+   "division": "Junior",
+   "notes": "Bowlindy youth tour stop on the PBA Jr. affiliate schedule.",
+   "source": "PBA Jr. affiliate schedule",
+   "sourceUrl": "https://www.pba.com/sites/pba/files/2026-11/2026%20PBAJA%20Schedule%20v1%2011-16-26a.pdf",
+   "added": "2026-12-14"
+  },
+  {
+   "name": "Holiday Sno-Ball 9 Pin Tournament",
+   "start": "2026-12-20",
+   "center": "Bowlero Worcester",
+   "city": "Auburn",
+   "state": "MA",
+   "division": "Open",
+   "format": "9-Pin No-Tap",
+   "scoring": "Handicap",
+   "regLink": "https://www.luckystrikeent.com/join-league/78106f98-50ca-4ee6-b0a1-ce3c764efbfb",
+   "notes": "Singles. Two average divisions (189 and under, 190 and over); handicap 75 percent of average.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/eb17a27c-03ed-5ad4-ae5d-77a19b2c2875",
+   "added": "2026-12-14"
+  },
+  {
+   "name": "Illinois State Scholarship Tour Stop",
+   "start": "2026-12-20",
+   "center": "Mardi Gras Lanes",
+   "city": "DeKalb",
+   "state": "IL",
+   "division": "Junior",
+   "notes": "Youth scholarship tour stop on the PBA Jr. affiliate schedule.",
+   "source": "PBA Jr. affiliate schedule",
+   "sourceUrl": "https://www.pba.com/sites/pba/files/2026-11/2026%20PBAJA%20Schedule%20v1%2011-16-26a.pdf",
+   "added": "2026-12-14"
+  },
+  {
    "name": "Johnny Claus 5-Man Team Sweeper",
    "start": "2026-12-20",
    "center": "Hamilton Lanes & Entertainment",
@@ -724,6 +1315,21 @@
    "notes": "New Jersey Youth Bowlers Tour event.",
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/8e6b49da-39ef-5b69-abfe-20de7b5a6052",
+   "added": "2026-12-14"
+  },
+  {
+   "name": "Northeast Amateur Sweepers",
+   "start": "2026-12-20",
+   "center": "Westgate Lanes",
+   "city": "Brockton",
+   "state": "MA",
+   "division": "Open",
+   "fee": "$80",
+   "deadline": "2026-12-20",
+   "regLink": "https://webapps.bowl.com/USBCFindA/Home/Tournament?TournamentID=157445",
+   "notes": "Amateur sweeper. Walk-ins allowed.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/8f45c0a1-7f57-5612-86d2-5449ba77a488",
    "added": "2026-12-14"
   },
   {
@@ -762,6 +1368,22 @@
    "sourceUrl": "https://bowlage.com/forum/index.php"
   },
   {
+   "name": "Christmas Eve Singles 9-Pin",
+   "start": "2026-12-24",
+   "center": "Lucky Strike Cary",
+   "city": "Cary",
+   "state": "NC",
+   "division": "Open",
+   "format": "9-Pin No-Tap",
+   "fee": "$40 cash",
+   "squads": "Sign-ups 10:30 am, bowling 11 am",
+   "regLink": "https://www.luckystrikeent.com/join-league/fcc11ccd-2c36-44f0-a084-9d03c686d81e",
+   "notes": "Singles 9-pin no-tap; cash payouts to top four.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/20531fb3-9f57-5e60-8a74-bfd2b3c0c56f",
+   "added": "2026-12-14"
+  },
+  {
    "name": "Christmas Eve Sweeper 2026",
    "start": "2026-12-24",
    "center": "Domm's Bowling Center",
@@ -797,6 +1419,23 @@
    "sourceUrl": "https://bowlage.com/forum/index.php"
   },
   {
+   "name": "LDTB Not So New Year's Singles",
+   "start": "2026-12-27",
+   "center": "East Providence Lanes",
+   "city": "East Providence",
+   "state": "RI",
+   "division": "Open",
+   "format": "Singles",
+   "fee": "$75",
+   "deadline": "2026-12-25",
+   "squads": "11 am",
+   "regLink": "https://webapps.bowl.com/USBCFindA/Home/Tournament?TournamentID=157617",
+   "notes": "Walk-ins allowed.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/aa15a978-fbb1-5357-bf5f-556e0965bba6",
+   "added": "2026-12-14"
+  },
+  {
    "name": "The X League Holiday Doubles",
    "start": "2026-12-27",
    "center": "Lucky Strike North Brunswick",
@@ -807,6 +1446,32 @@
    "format": "Doubles",
    "source": "Bowlage",
    "sourceUrl": "https://bowlage.com/forum/index.php"
+  },
+  {
+   "name": "Trios Gutter Tournament",
+   "start": "2026-12-27",
+   "center": "AMF University Lanes",
+   "city": "Charlotte",
+   "state": "NC",
+   "division": "Open",
+   "format": "Trios",
+   "notes": "Fee not listed yet; confirm with the center.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/locations/north-carolina",
+   "added": "2026-12-14"
+  },
+  {
+   "name": "Rochester USBC Open",
+   "start": "2026-12-28",
+   "end": "2027-01-07",
+   "center": "Country Lanes",
+   "city": "Rochester",
+   "state": "IN",
+   "division": "Open",
+   "fee": "$15",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/4ad3ec28-9c46-571c-8698-a5fefcd72b88",
+   "added": "2026-12-14"
   },
   {
    "name": "PJBT WSOB Bonus Payout Event #3 Singles",
@@ -878,6 +1543,35 @@
    "sourceUrl": "https://bowlage.com/forum/index.php"
   },
   {
+   "name": "New Years Day Doubles 2027",
+   "start": "2027-01-01",
+   "center": "AMF Arc Lanes",
+   "city": "Evansville",
+   "state": "IN",
+   "division": "Open",
+   "format": "Doubles",
+   "notes": "Fee not listed yet; confirm with the center.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/3fc6b016-c16a-54b1-92df-7b1d9ada5532",
+   "added": "2026-12-14"
+  },
+  {
+   "name": "Northeast Amateur Sweepers",
+   "start": "2027-01-01",
+   "center": "East Providence Lanes",
+   "city": "East Providence",
+   "state": "RI",
+   "division": "Open",
+   "fee": "$100",
+   "deadline": "2027-01-01",
+   "squads": "11 am",
+   "regLink": "https://webapps.bowl.com/USBCFindA/Home/Tournament?TournamentID=157446",
+   "notes": "Amateur sweeper. Walk-ins allowed.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/7548e786-d6b4-52a0-b8ad-9bd9f7d66848",
+   "added": "2026-12-14"
+  },
+  {
    "name": "Singles Bowlers Discount Cash Cut",
    "start": "2027-01-01",
    "center": "AMF Woodlawn Lanes",
@@ -943,6 +1637,22 @@
    "fee": "$80",
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/4830d6ff-84aa-5ee4-bafa-4ecb7112259d",
+   "added": "2026-12-14"
+  },
+  {
+   "name": "2027 GCUSBC Open Championships",
+   "start": "2027-01-09",
+   "end": "2027-01-17",
+   "center": "Florence Bowling Center",
+   "city": "Florence",
+   "state": "KY",
+   "division": "Open",
+   "fee": "$50",
+   "deadline": "2027-01-17",
+   "regLink": "https://webapps.bowl.com/USBCFindA/Home/Tournament?TournamentID=158806",
+   "notes": "Local association open championships. Walk-ins allowed.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/f2d93835-79de-5854-90a9-95a7a5ec3b81",
    "added": "2026-12-14"
   },
   {
@@ -1087,6 +1797,35 @@
    "sourceUrl": "https://advancedbowlingtournaments.com/locations/new-york"
   },
   {
+   "name": "WNCBA No-Tap",
+   "start": "2027-01-09",
+   "center": "Lightning Strikes Sports Center",
+   "city": "Marion",
+   "state": "NC",
+   "division": "Open",
+   "format": "No-Tap",
+   "fee": "$30",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/locations/north-carolina",
+   "added": "2026-12-14"
+  },
+  {
+   "name": "24th Annual Youth Leaders Doubles Tournament",
+   "start": "2027-01-10",
+   "center": "Wonder Bowl",
+   "city": "New Bedford",
+   "state": "MA",
+   "division": "Junior",
+   "format": "Doubles",
+   "fee": "$30",
+   "deadline": "2026-12-14",
+   "regLink": "https://webapps.bowl.com/USBCFindA/Home/Tournament?TournamentID=159668",
+   "notes": "Late entries accepted for a $10 late fee; walk-ins allowed. Confirm the pairing rules with the organizer.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/e5434416-5c8c-529b-a6b3-a16cbc16bba5",
+   "added": "2026-12-14"
+  },
+  {
    "name": "GOAL Bowling Junior Gold Qualifier Maryland",
    "start": "2027-01-10",
    "center": "Lord Calvert Bowl",
@@ -1117,6 +1856,20 @@
    "notes": "Bowled on weekends Jan 10 to Jan 31. Walk-ins allowed.",
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/54794a26-66f7-5cfd-b646-1ebcf8b56e28",
+   "added": "2026-12-14"
+  },
+  {
+   "name": "UBA Stop",
+   "start": "2027-01-10",
+   "center": "Bowlero South Boulevard",
+   "city": "Charlotte",
+   "state": "NC",
+   "division": "Open",
+   "format": "Trios",
+   "regLink": "https://www.luckystrikeent.com/join-league/e79a8582-a6da-449c-a720-ebca8707f772",
+   "notes": "Tour stop. Squad times and prizes are on the sign-up page.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/ca064fb2-3823-524c-a910-844afc77a151",
    "added": "2026-12-14"
   },
   {
@@ -1191,6 +1944,20 @@
    "sourceUrl": "https://bowlage.com/forum/index.php"
   },
   {
+   "name": "Bishop G 1.16",
+   "start": "2027-01-16",
+   "center": "Lucky Strike Lowell",
+   "city": "Lowell",
+   "state": "MA",
+   "division": "Open",
+   "format": "Doubles",
+   "regLink": "https://www.luckystrikeent.com/join-league/013ac39e-7937-4f7b-9a68-8f3606a950be",
+   "notes": "Squad times, rules and prizes are on the sign-up page.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/384ecfe1-20bd-5df5-b77c-520ec6048b04",
+   "added": "2026-12-14"
+  },
+  {
    "name": "Booster Club 9-Pin No-Tap Adult Child Tournament",
    "start": "2027-01-16",
    "center": "Owego Bowl",
@@ -1212,6 +1979,23 @@
    "format": "Quads",
    "source": "Bowlage",
    "sourceUrl": "https://bowlage.com/forum/index.php"
+  },
+  {
+   "name": "MSUSBC Mixed Doubles Championship",
+   "start": "2027-01-16",
+   "end": "2027-01-24",
+   "center": "Interstate Bowling Center",
+   "city": "Hallowell",
+   "state": "ME",
+   "division": "Mixed",
+   "format": "Doubles",
+   "fee": "$45",
+   "deadline": "2027-01-02",
+   "regLink": "https://webapps.bowl.com/USBCFindA/Home/Tournament?TournamentID=159786",
+   "notes": "State mixed doubles. No walk-ins.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/bdb40b53-af04-5990-aa4f-23bd76a323ea",
+   "added": "2026-12-14"
   },
   {
    "name": "Ultimate Doubles No-Tap Tournament",
@@ -1303,6 +2087,18 @@
    "added": "2026-12-14"
   },
   {
+   "name": "10th Local Open Tournament",
+   "start": "2027-01-18",
+   "center": "Mac Daddy's",
+   "city": "Cape Carteret",
+   "state": "NC",
+   "division": "Open",
+   "fee": "$32",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/locations/north-carolina",
+   "added": "2026-12-14"
+  },
+  {
    "name": "Boss Ladies Productions MLK Day 4 Game Singles Sweeper",
    "start": "2027-01-18",
    "center": "Jersey Lanes",
@@ -1335,6 +2131,22 @@
    "format": "Team (5 bowlers)",
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/locations/richmond-va"
+  },
+  {
+   "name": "2027 Jody Wachter Memorial Tournament",
+   "start": "2027-01-23",
+   "end": "2027-01-31",
+   "center": "Galactic Alley",
+   "city": "Cynthiana",
+   "state": "KY",
+   "division": "Open",
+   "fee": "$35",
+   "deadline": "2027-01-22",
+   "regLink": "https://webapps.bowl.com/USBCFindA/Home/Tournament?TournamentID=159308",
+   "notes": "Walk-ins allowed.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/f55c39c7-36be-5ccc-a4fa-35dd9d20286d",
+   "added": "2026-12-14"
   },
   {
    "name": "65th Annual Masters Tournament",
@@ -1374,6 +2186,20 @@
    "scoring": "Scratch",
    "source": "Bowlage",
    "sourceUrl": "https://bowlage.com/forum/index.php"
+  },
+  {
+   "name": "FUSBCA Mixed Doubles",
+   "start": "2027-01-23",
+   "end": "2027-01-24",
+   "center": "Sandhills Bowling Center",
+   "city": "Aberdeen",
+   "state": "NC",
+   "division": "Mixed",
+   "format": "Doubles",
+   "fee": "$30",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/locations/north-carolina",
+   "added": "2026-12-14"
   },
   {
    "name": "Mid-Maryland Allen Clark Youth Championship",
@@ -1468,6 +2294,19 @@
    "added": "2026-12-14"
   },
   {
+   "name": "CAUSBCA 26/27 Youth Championship",
+   "start": "2027-01-24",
+   "center": "Buffaloe Lanes South",
+   "city": "Raleigh",
+   "state": "NC",
+   "division": "Junior",
+   "fee": "$30",
+   "notes": "Local association youth championship.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/locations/north-carolina",
+   "added": "2026-12-14"
+  },
+  {
    "name": "NEBA Sunday 2027",
    "start": "2027-01-24",
    "center": "AMF Circle Lanes",
@@ -1540,6 +2379,19 @@
    "format": "Singles",
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/530a3300-c75c-5c64-b3dd-d581fe9d5ceb"
+  },
+  {
+   "name": "Singles Women's Only Bowling Invitational",
+   "start": "2027-01-24",
+   "center": "Lucky Strike East Carolina",
+   "city": "Greenville",
+   "state": "NC",
+   "division": "Women",
+   "format": "Singles",
+   "notes": "Fee not listed yet. Confirm entry eligibility with the center.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/locations/north-carolina",
+   "added": "2026-12-14"
   },
   {
    "name": "17th Annual GR USBC Youth/Adult Doubles",
@@ -1662,6 +2514,28 @@
    "sourceUrl": "https://www.monmouthcountybowling.com/monmouth-county-masters",
    "deadline": "2027-01-28",
    "regLink": "https://webapps.bowl.com/USBCFindA/Home/Tournament?TournamentID=157339"
+  },
+  {
+   "name": "Ohio State Women's Queen's Tournament",
+   "start": "2027-01-30",
+   "end": "2027-01-31",
+   "center": "Hall of Fame Lanes",
+   "city": "Canton",
+   "state": "OH",
+   "zip": "44708",
+   "division": "Women",
+   "format": "Match Play",
+   "scoring": "Scratch",
+   "fee": "$125 advance, $145 walk-in",
+   "deadline": "2027-01-22",
+   "squads": "Sat Jan 30: 1 pm qualifying, 5 pm semifinals. Sun Jan 31: double elimination from 9 am, stepladder finals 3 pm.",
+   "regLink": "https://pci.jotform.com/form/233002986699064",
+   "contact": "assocmanager@ohiostateusbc.com, 234-347-0335",
+   "pbaRule": "none",
+   "notes": "Five-game qualifying, then double elimination bracket and stepladder finals. Requires a 170 or higher average.",
+   "source": "Ohio State USBC",
+   "sourceUrl": "https://ohiostateusbc.com/queens/",
+   "added": "2026-12-14"
   },
   {
    "name": "2027 PWBA Regionals",
@@ -1877,6 +2751,20 @@
    "sourceUrl": "https://bowlage.com/forum/index.php"
   },
   {
+   "name": "Bishop G 2.13",
+   "start": "2027-02-13",
+   "center": "Lucky Strike Lowell",
+   "city": "Lowell",
+   "state": "MA",
+   "division": "Open",
+   "format": "Doubles",
+   "regLink": "https://www.luckystrikeent.com/join-league/01209f7e-db31-4640-8b88-66076aed163b",
+   "notes": "Squad times, rules and prizes are on the sign-up page.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/0e974f4e-d6aa-5725-9197-887d00c61454",
+   "added": "2026-12-14"
+  },
+  {
    "name": "Clutch 300 Presents Perfect Pair Mixed Doubles",
    "start": "2027-02-13",
    "center": "Hudson Lanes & Games",
@@ -1946,6 +2834,29 @@
    "sourceUrl": "https://mmusbcba.org/tournaments.html"
   },
   {
+   "name": "Ohio State USBC Open Championships",
+   "start": "2027-02-20",
+   "end": "2027-04-25",
+   "center": "Park Lanes",
+   "city": "Heath",
+   "state": "OH",
+   "zip": "43056",
+   "division": "Open",
+   "format": "Team, Doubles, Singles, All Events",
+   "scoring": "Both",
+   "fee": "$35 per bowler per event",
+   "deadline": "2027-01-19",
+   "squads": "Team at Park Lanes: Sat 9 am and 2 pm, Sun 8 am and 12:30 pm. Doubles and singles at Columbus Square Bowling Palace: Sat 9 am and 2:30 pm, Sun 8 am and 1:30 pm.",
+   "regLink": "https://ohiostateusbc.com/wp-content/uploads/2026/10/openEntry.pdf",
+   "contact": "assocmanager@ohiostateusbc.com, 234-347-0335",
+   "pbaRule": "limit",
+   "pbaNote": "\"All bowlers who are Professional PBA card carriers or PWBA title holders (all titles) at the time of bowling\" are limited to two per five-bowler team and one per doubles team.",
+   "notes": "Team events at Park Lanes in Heath; doubles and singles at Columbus Square Bowling Palace in Columbus. Nine weekends, no bowling Easter weekend.",
+   "source": "Ohio State USBC",
+   "sourceUrl": "https://ohiostateusbc.com/open-championships/",
+   "added": "2026-12-14"
+  },
+  {
    "name": "Delaware Junior Gold Qualifier (February)",
    "start": "2027-02-21",
    "center": "Pleasant Hill Lanes",
@@ -1957,6 +2868,53 @@
    "notes": "Junior Gold membership required. Sunday 1:00 PM.",
    "source": "Delaware State USBCA",
    "sourceUrl": "https://www.dsusbca.org/jr-gold-qualifiers-youth/",
+   "added": "2026-12-14"
+  },
+  {
+   "name": "Hawks Soar Higher Open",
+   "start": "2027-02-26",
+   "end": "2027-02-28",
+   "center": "Yankee Lanes Manchester",
+   "city": "Manchester",
+   "state": "NH",
+   "division": "Open",
+   "deadline": "2027-02-25",
+   "regLink": "https://webapps.bowl.com/USBCFindA/Home/Tournament?TournamentID=157304",
+   "notes": "No walk-ins. Fee not shown on the listing.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/feb32e8f-4f83-5eda-95fe-c82ceabd5e64",
+   "added": "2026-12-14"
+  },
+  {
+   "name": "Ohio District Youth Scratch and Handicap Singles - District 5",
+   "start": "2027-02-26",
+   "end": "2027-03-07",
+   "center": "Southwest Bowl",
+   "state": "OH",
+   "division": "Junior",
+   "format": "Singles",
+   "scoring": "Both",
+   "contact": "Melissa Newton 937-925-1633",
+   "notes": "Separate scratch and handicap singles, boys and girls U8 to U18. Bowled Feb 26-28 and Mar 6-7; open to any certified youth bowler. Confirm the center and city with the district contact.",
+   "source": "Ohio State USBC",
+   "sourceUrl": "https://ohiostateusbc.com/district-youth-scratch/",
+   "added": "2026-12-14"
+  },
+  {
+   "name": "2027 Kentucky USBC Youth Scratch Championships",
+   "start": "2027-02-27",
+   "end": "2027-03-21",
+   "center": "Ken Bowl",
+   "city": "Louisville",
+   "state": "KY",
+   "division": "Junior",
+   "scoring": "Scratch",
+   "fee": "$25",
+   "deadline": "2027-02-28",
+   "regLink": "https://webapps.bowl.com/USBCFindA/Home/Tournament?TournamentID=157586",
+   "notes": "State youth scratch championships. Walk-ins allowed.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/3bfb3c77-2399-55e9-838f-f95065efcaf6",
    "added": "2026-12-14"
   },
   {
@@ -2000,6 +2958,75 @@
    "notes": "Open to Monmouth County USBC bowlers 50+.",
    "source": "Monmouth County USBC",
    "sourceUrl": "https://www.monmouthcountybowling.com/senior-open"
+  },
+  {
+   "name": "Ohio District Youth Scratch and Handicap Singles - District 1",
+   "start": "2027-02-27",
+   "end": "2027-03-07",
+   "center": "Bryan Lanes",
+   "city": "Bryan",
+   "state": "OH",
+   "division": "Junior",
+   "format": "Singles",
+   "scoring": "Both",
+   "regLink": "https://webapps.bowl.com/USBC.Registration/registration?tags=OHSTATEYOUTH1",
+   "contact": "Francisca Melendrez 419-494-3976",
+   "notes": "Separate scratch and handicap singles, boys and girls U8 to U18. Bowled Feb 27-28 and Mar 6-7; open to any certified youth bowler.",
+   "source": "Ohio State USBC",
+   "sourceUrl": "https://ohiostateusbc.com/district-youth-scratch/",
+   "added": "2026-12-14"
+  },
+  {
+   "name": "Ohio District Youth Scratch and Handicap Singles - District 2",
+   "start": "2027-02-27",
+   "end": "2027-03-07",
+   "center": "Freeway Lanes of Warren",
+   "city": "Warren",
+   "state": "OH",
+   "division": "Junior",
+   "format": "Singles",
+   "scoring": "Both",
+   "regLink": "https://webapps.bowl.com/USBC.Registration/registration?tags=OHSTATEYOUTH2",
+   "contact": "Shawntae Sherrell 330-906-2725",
+   "notes": "Separate scratch and handicap singles, boys and girls U8 to U18. Bowled Feb 27-28 and Mar 6-7; open to any certified youth bowler.",
+   "source": "Ohio State USBC",
+   "sourceUrl": "https://ohiostateusbc.com/district-youth-scratch/",
+   "added": "2026-12-14"
+  },
+  {
+   "name": "Ohio District Youth Scratch and Handicap Singles - District 3",
+   "start": "2027-02-27",
+   "end": "2027-03-07",
+   "center": "Colonial City Lanes",
+   "city": "Mount Vernon",
+   "state": "OH",
+   "division": "Junior",
+   "format": "Singles",
+   "scoring": "Both",
+   "regLink": "https://webapps.bowl.com/USBC.Registration/registration?tags=OHSTATEYOUTH3",
+   "contact": "Julie Molenaur 330-858-0631",
+   "notes": "Separate scratch and handicap singles, boys and girls U8 to U18. Bowled Feb 27-28 and Mar 6-7; open to any certified youth bowler.",
+   "source": "Ohio State USBC",
+   "sourceUrl": "https://ohiostateusbc.com/district-youth-scratch/",
+   "added": "2026-12-14"
+  },
+  {
+   "name": "Ohio District Youth Scratch and Handicap Singles - District 4",
+   "start": "2027-02-27",
+   "end": "2027-03-07",
+   "center": "Sequoia Pro Bowl",
+   "city": "Columbus",
+   "state": "OH",
+   "zip": "43229",
+   "division": "Junior",
+   "format": "Singles",
+   "scoring": "Both",
+   "regLink": "https://webapps.bowl.com/USBC.Registration/registration?tags=OHSTATEYOUTH4",
+   "contact": "Starla Harrell 614-353-9643",
+   "notes": "Separate scratch and handicap singles, boys and girls U8 to U18. Bowled Feb 27-28 and Mar 6-7; open to any certified youth bowler.",
+   "source": "Ohio State USBC",
+   "sourceUrl": "https://ohiostateusbc.com/district-youth-scratch/",
+   "added": "2026-12-14"
   },
   {
    "name": "PA Youth Scratch Championships Regional 1",
@@ -2088,6 +3115,22 @@
    "source": "PA State USBC",
    "sourceUrl": "https://bowlpa.com/YouthScratch/youth_scratch.htm",
    "end": "2027-02-28",
+   "added": "2026-12-14"
+  },
+  {
+   "name": "Tri-Lakes Women's Championships",
+   "start": "2027-02-27",
+   "end": "2027-02-28",
+   "center": "Maple and Pine Lanes",
+   "city": "Glasgow",
+   "state": "KY",
+   "division": "Women",
+   "fee": "$35",
+   "deadline": "2027-02-20",
+   "regLink": "https://webapps.bowl.com/USBCFindA/Home/Tournament?TournamentID=158961",
+   "notes": "No walk-ins.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/94ad3421-b647-57f3-9aa4-1abd922bf8f9",
    "added": "2026-12-14"
   },
   {
@@ -2240,6 +3283,19 @@
    "notes": "Bowled Mar 6-7 and 13-14.",
    "source": "NJ State USBC",
    "sourceUrl": "https://www.njusbc.com/tournaments",
+   "added": "2026-12-14"
+  },
+  {
+   "name": "Tri-Lakes Open Championships",
+   "start": "2027-03-06",
+   "end": "2027-03-07",
+   "center": "Maple and Pine Lanes",
+   "city": "Glasgow",
+   "state": "KY",
+   "division": "Open",
+   "fee": "$35",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/locations/kentucky",
    "added": "2026-12-14"
   },
   {
@@ -2542,6 +3598,19 @@
    "sourceUrl": "https://www.monmouthcountybowling.com/bahr-trophy"
   },
   {
+   "name": "FUSBCA Women's City Championship",
+   "start": "2027-03-20",
+   "end": "2027-03-21",
+   "center": "North View Lanes",
+   "city": "Fayetteville",
+   "state": "NC",
+   "division": "Women",
+   "fee": "$30",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/locations/north-carolina",
+   "added": "2026-12-14"
+  },
+  {
    "name": "Red Thread",
    "start": "2027-03-20",
    "center": "Hall of Fame Silver Lanes",
@@ -2551,6 +3620,18 @@
    "format": "Team (5 bowlers)",
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/locations/connecticut"
+  },
+  {
+   "name": "Tri-Lakes Cumberland Clash",
+   "start": "2027-03-20",
+   "center": "Town & Country Lanes",
+   "city": "Burkesville",
+   "state": "KY",
+   "division": "Open",
+   "fee": "$35",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/locations/kentucky",
+   "added": "2026-12-14"
   },
   {
    "name": "Virginia State USBC 26th Annual High School Tournament",
@@ -2601,6 +3682,19 @@
    "sourceUrl": "https://bowlage.com/forum/index.php"
   },
   {
+   "name": "Team 6 UBA Capital District Tour Stop",
+   "start": "2027-03-21",
+   "center": "Lucky Strike East Carolina",
+   "city": "Greenville",
+   "state": "NC",
+   "division": "Open",
+   "format": "Team",
+   "notes": "Tour stop. Fee not listed yet; confirm with the center.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/locations/north-carolina",
+   "added": "2026-12-14"
+  },
+  {
    "name": "Trios X League26",
    "start": "2027-03-21",
    "center": "Hall of Fame Silver Lanes",
@@ -2648,6 +3742,33 @@
    "sourceUrl": "https://bowlage.com/forum/index.php"
   },
   {
+   "name": "2027 Ky Kings & Queens Tournament",
+   "start": "2027-04-03",
+   "end": "2027-04-11",
+   "center": "Super Bowl Bellewood Lanes",
+   "city": "Newport",
+   "state": "KY",
+   "division": "Open",
+   "fee": "$50",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/locations/kentucky",
+   "added": "2026-12-14"
+  },
+  {
+   "name": "2027 Ky State USBC Youth Tournament",
+   "start": "2027-04-03",
+   "end": "2027-04-11",
+   "center": "Super Bowl Bellewood Lanes",
+   "city": "Newport",
+   "state": "KY",
+   "division": "Junior",
+   "fee": "$20",
+   "notes": "State youth tournament.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/locations/kentucky",
+   "added": "2026-12-14"
+  },
+  {
    "name": "23rd PA State USBC Youth Open",
    "start": "2027-04-03",
    "end": "2027-04-18",
@@ -2674,6 +3795,27 @@
    "division": "Open",
    "source": "Bowlage",
    "sourceUrl": "https://bowlage.com/forum/index.php"
+  },
+  {
+   "name": "Buckeye State Youth Championships",
+   "start": "2027-04-03",
+   "end": "2027-04-11",
+   "center": "Sequoia Pro Bowl",
+   "city": "Columbus",
+   "state": "OH",
+   "zip": "43229",
+   "division": "Junior",
+   "format": "Team, Doubles, Singles, All Events",
+   "scoring": "Both",
+   "fee": "$35 per bowler per handicap event, optional actual $5",
+   "squads": "Sat Apr 3 and 10: team 9 am, doubles 11:30 am, singles 1:30 pm. Sun Apr 4 and 11: doubles 9 am, singles 11:30 am, team 1:30 pm.",
+   "regLink": "https://ohiostateusbc.com/wp-content/uploads/2026/10/Buckeye-State-Youth-Entry.pdf",
+   "contact": "directoratlarge7@ohiostateusbc.com",
+   "pbaRule": "none",
+   "notes": "Under 18 as of Aug 1, 2026. Four average divisions per event; scholarship prizes.",
+   "source": "Ohio State USBC",
+   "sourceUrl": "https://ohiostateusbc.com/youth-open-championships/",
+   "added": "2026-12-14"
   },
   {
    "name": "Delaware State USBC Open Championship",
@@ -2741,6 +3883,26 @@
    "added": "2026-12-14"
   },
   {
+   "name": "Ohio State USBC Women's Championships",
+   "start": "2027-04-03",
+   "end": "2027-05-02",
+   "center": "Victory Lanes",
+   "city": "Springfield",
+   "state": "OH",
+   "zip": "45504",
+   "division": "Women",
+   "format": "Team, Doubles, Singles, All Events",
+   "scoring": "Both",
+   "deadline": "2027-03-01",
+   "squads": "Team at Victory Lanes: Sat and Sun 9 am and 2 pm. Doubles and singles at Poelking Woodman Lanes, Kettering: Sat and Sun 8:30 am and 2:30 pm.",
+   "regLink": "https://ohiostateusbc.com/wp-content/uploads/2026/10/womensEntry.pdf",
+   "contact": "womenschamptournmgr@ohiostateusbc.com",
+   "notes": "Team events at Victory Lanes in Springfield; doubles and singles at Poelking Woodman Lanes in Kettering. Five weekends. Check the entry form for fees.",
+   "source": "Ohio State USBC",
+   "sourceUrl": "https://ohiostateusbc.com/womens-championship/",
+   "added": "2026-12-14"
+  },
+  {
    "name": "SEPA USBC Women's Championships",
    "start": "2027-04-03",
    "end": "2027-04-04",
@@ -2780,6 +3942,38 @@
    "source": "Virginia State USBC",
    "sourceUrl": "https://vastateusbc.com/tournaments/",
    "regLink": "https://vastateusbc.com/wp-content/uploads/2026/10/2027-annual-womens-tournament.pdf"
+  },
+  {
+   "name": "21st Adult Youth Scholarship",
+   "start": "2027-04-04",
+   "end": "2027-04-11",
+   "center": "Super Bowl Bellewood Lanes",
+   "city": "Newport",
+   "state": "KY",
+   "division": "Junior-Adult",
+   "fee": "$17.50",
+   "deadline": "2027-04-11",
+   "regLink": "https://webapps.bowl.com/USBCFindA/Home/Tournament?TournamentID=157592",
+   "notes": "Adult and youth bowl together; scholarship prizes. Walk-ins allowed.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/94d57902-5d31-501d-a52d-6a493abc9ebf",
+   "added": "2026-12-14"
+  },
+  {
+   "name": "MA Youth Scratch Championships",
+   "start": "2027-04-04",
+   "center": "AMF Somerset Lanes",
+   "city": "Somerset",
+   "state": "MA",
+   "division": "Junior",
+   "scoring": "Scratch",
+   "fee": "$45",
+   "deadline": "2027-03-02",
+   "regLink": "https://webapps.bowl.com/USBCFindA/Home/Tournament?TournamentID=157768",
+   "notes": "State youth scratch championships. Late fee $10; walk-ins allowed.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/81b12113-ec73-57ca-8fca-f325adc07851",
+   "added": "2026-12-14"
   },
   {
    "name": "87th Altoona District Open Championships",
@@ -2913,6 +4107,21 @@
    "sourceUrl": "https://tourneybowl.com/tournaments/?state=maryland"
   },
   {
+   "name": "RI USBC Association Tournament",
+   "start": "2027-04-17",
+   "end": "2027-04-25",
+   "center": "Bowlero Cranston",
+   "city": "Cranston",
+   "state": "RI",
+   "division": "Open",
+   "format": "Team",
+   "regLink": "https://www.luckystrikeent.com/join-league/40ab7967-e8d4-4829-8fc3-e4ab7755e0fd",
+   "notes": "Squad times, rules and prizes are on the sign-up page.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/259820ef-710e-547b-8000-584a0fcafced",
+   "added": "2026-12-14"
+  },
+  {
    "name": "GOAL Bowling Last Chance Junior Gold Qualifier",
    "start": "2027-04-18",
    "center": "Harford Lanes",
@@ -2926,6 +4135,50 @@
    "notes": "Girls-only Junior Gold qualifier. Limited to 54 bowlers.",
    "source": "GOAL Bowling",
    "sourceUrl": "https://sites.google.com/view/goalbowling/2026-27-tournaments",
+   "added": "2026-12-14"
+  },
+  {
+   "name": "Tri-Lakes Baker Doubles",
+   "start": "2027-04-18",
+   "center": "Ralphie's Fun Center",
+   "city": "Glasgow",
+   "state": "KY",
+   "division": "Open",
+   "format": "Baker",
+   "fee": "$32.50",
+   "notes": "Baker doubles.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/locations/kentucky",
+   "added": "2026-12-14"
+  },
+  {
+   "name": "2027 Kentucky Veterans Tournament",
+   "start": "2027-04-24",
+   "end": "2027-04-25",
+   "center": "Galaxy Bowling Center",
+   "city": "Richmond",
+   "state": "KY",
+   "division": "Open",
+   "fee": "$150",
+   "notes": "Check the eligibility rules with the organizer.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/locations/kentucky",
+   "added": "2026-12-14"
+  },
+  {
+   "name": "60th Annual State Championship",
+   "start": "2027-04-24",
+   "end": "2027-05-02",
+   "center": "Bowlero Chicopee",
+   "city": "Chicopee",
+   "state": "MA",
+   "division": "Open",
+   "fee": "$19.25",
+   "deadline": "2027-05-02",
+   "regLink": "https://webapps.bowl.com/USBCFindA/Home/Tournament?TournamentID=158379",
+   "notes": "Late fee $5; walk-ins allowed.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/982fd9f9-1cc0-5804-8e83-a32fd8396edf",
    "added": "2026-12-14"
   },
   {
@@ -3079,6 +4332,38 @@
    "notes": "Monmouth County USBC members with 21+ league games. Youth bowlers not allowed.",
    "source": "Monmouth County USBC",
    "sourceUrl": "https://www.monmouthcountybowling.com/mixed-doubles"
+  },
+  {
+   "name": "MSUSBC Youth Scratch",
+   "start": "2027-05-02",
+   "center": "Interstate Bowling Center",
+   "city": "Hallowell",
+   "state": "ME",
+   "division": "Junior",
+   "scoring": "Scratch",
+   "fee": "$20",
+   "deadline": "2027-04-17",
+   "regLink": "https://webapps.bowl.com/USBCFindA/Home/Tournament?TournamentID=158267",
+   "notes": "State youth scratch tournament. No walk-ins.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/4366018e-0a95-59b5-a53a-3f971ed963c4",
+   "added": "2026-12-14"
+  },
+  {
+   "name": "2027 PWBA Rhode Island Open",
+   "start": "2027-05-06",
+   "end": "2027-05-08",
+   "center": "East Providence Lanes",
+   "city": "East Providence",
+   "state": "RI",
+   "division": "Women",
+   "fee": "$400",
+   "deadline": "2027-05-04",
+   "regLink": "https://webapps.bowl.com/USBCFindA/Home/Tournament?TournamentID=158424",
+   "notes": "PWBA women's event. No walk-ins.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/545b1f7e-6494-5f33-ae39-7431f71a1ba8",
+   "added": "2026-12-14"
   },
   {
    "name": "Virginia State USBC Open Handicap Tournament",
