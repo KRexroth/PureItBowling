@@ -1,0 +1,17 @@
+{
+  "id": "/PureItBowling/",
+  "name": "Pure It Bowling Tools",
+  "short_name": "Pure It Tools",
+  "description": "Pure It Bowling staff tools: Image Frame Builder, New Release Builder, New USBC Approved Balls and Tournament Finder.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0e0f12",
+  "theme_color": "#0e0f12",
+  "icons": [
+    { "src": "shared/pureit-app-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "shared/pureit-app-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "shared/pureit-app-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
