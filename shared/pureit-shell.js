@@ -1,4 +1,6 @@
 /* Pure It Bowling Tools - Shared Shell JS
+   Shell v1.5.0 (Dec 15, 2026): installable app - registers the site's ../sw.js on every tool (each page also links
+   ../manifest.webmanifest in its <head>; see TOOL-STANDARDS section 9).
    Shell v1.4.0 (Dec 14, 2026): phones and tablets - Edit / Preview tabs under 1000px wide, previews sized for
    small screens, and on phones/tablets downloads open the share sheet (Save Image / Save to Photos).
    v1.3.0 added the Light / Dark Mode toggle (needs pureit-theme.js in <head>). Load with <script src="../shared/pureit-shell.js"></script>
@@ -11,7 +13,7 @@
    so adding a tool there adds it to every tool's dropdown. */
 (function () {
   'use strict';
-  var SHELL_VERSION = '1.4.0';
+  var SHELL_VERSION = '1.5.0';
   var TOOLS_HOME = 'https://krexroth.github.io/PureItBowling/';
   var SHELL_SRC = (document.currentScript && document.currentScript.src) || '';
 
@@ -24,6 +26,15 @@
     document.head.appendChild(l);
   }
   setFavicon();
+
+  // Installable app (shell v1.5.0): register the site-wide service worker (top-level sw.js). It saves nothing,
+  // so every tool always loads its newest version; it only shows a friendly page when there's no signal.
+  function registerAppWorker() {
+    if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol) || !SHELL_SRC) return;
+    var url = new URL('../sw.js', SHELL_SRC).href;
+    window.addEventListener('load', function () { navigator.serviceWorker.register(url).catch(function () {}); });
+  }
+  registerAppWorker();
 
   // Small full Pure It logo at the far left of every tool's header; links to the Tools Menu.
   function addHeaderLogo() {
