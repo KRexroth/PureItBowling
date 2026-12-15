@@ -3,7 +3,7 @@
  "regionSource": "https://www.bowwwl.com/bowling-ball-database ; https://bowlersasylum.com (Overseas / Domestic)",
  "usbcUpdated": "12/8/2026",
  "keepDays": 200,
- "count": 152,
+ "count": 150,
  "balls": [
   {
    "brand": "Roto Grip",
@@ -1208,23 +1208,7 @@
    "approved": "June 02, 2026",
    "added": "2026-06-02T18:56:41Z",
    "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/900 global/900-global-cruise-(pc)-purple-copper-new.jpg"
-  },
-  {
-   "brand": "Roto Grip",
-   "ball": "Transform Pearl",
-   "approved": "May 29, 2026",
-   "added": "2026-05-29T20:49:57Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/roto grip/roto-grip-transform-pearl-new.jpg",
-   "region": "US",
-   "regionSource": "bowwwl"
-  },
-  {
-   "brand": "Roto Grip",
-   "ball": "Attention 78/U",
-   "approved": "May 29, 2026",
-   "added": "2026-05-29T20:49:24Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/roto grip/roto-grip-attention-78-u-new.jpg"
   }
  ],
- "dataUpdated": "2026-12-14T14:51:40Z"
+ "dataUpdated": "2026-12-15T21:23:48Z"
 }
