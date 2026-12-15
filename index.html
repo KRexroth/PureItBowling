@@ -6,6 +6,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PURE IT BOWLING TOOLS</title>
 <link rel="icon" id="favicon" type="image/png" href="./shared/pureit-favicon.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#0e0f12">
+<link rel="apple-touch-icon" href="./shared/pureit-apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Pure It Tools">
 <script src="./shared/pureit-theme.js"></script>
 <link rel="stylesheet" href="./shared/pureit-colors.css">
 <style>
@@ -236,6 +240,12 @@
   // Light / Dark Mode toggle: same saved choice as every tool (shared/pureit-theme.js).
   if (window.PITTheme) window.PITTheme.bindButton(document.getElementById('themeBtn'));
   else document.getElementById('themeBtn').remove();
+
+  // Installable app (Dec 15, 2026): registers ./sw.js, which saves nothing (always the newest tools)
+  // and only shows a friendly page when there's no signal. Manifest: ./manifest.webmanifest.
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js').catch(function () {}); });
+  }
 
   // Each tool's button shows that tool's own version line, read live from its page,
   // so the menu never needs editing when a tool ships. Patterns cover each tool's markup.
