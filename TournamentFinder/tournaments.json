@@ -1,9 +1,9 @@
 {
  "tool": "Tournament Finder",
- "updated": "2026-12-15T00:02:26Z",
- "lastScan": "2026-12-15T00:02:26Z",
+ "updated": "2026-12-15T00:04:44Z",
+ "lastScan": "2026-12-15T00:04:44Z",
  "note": "Seeded Dec 14, 2026 from upcoming events already found. The twice-weekly scan adds Junior events and keeps this current.",
- "count": 241,
+ "count": 246,
  "tournaments": [
   {
    "name": "Nova No-Tap",
@@ -809,6 +809,22 @@
    "sourceUrl": "https://bowlage.com/forum/index.php"
   },
   {
+   "name": "PJBT WSOB Bonus Payout Event #3 Singles",
+   "start": "2026-12-31",
+   "center": "Strike Zone Alleys",
+   "city": "Pottsville",
+   "state": "PA",
+   "division": "Junior",
+   "notes": "21 and under series. Scratch, women's scratch and handicap divisions. Starts 9:30 AM.",
+   "source": "PJBT (Pennsylvania Junior Bowlers Tour)",
+   "sourceUrl": "https://pjbtbowlingseries.com/events/season-24-event-15-new-years-eve-day-classic-event-special-10-a-m-start-time/",
+   "format": "Singles",
+   "scoring": "Both",
+   "fee": "Members $50; non-members $55; walk-in $60",
+   "regLink": "https://pjbtbowlingseries.com/singles-event-registration/",
+   "added": "2026-12-14"
+  },
+  {
    "name": "Trios New Year's Eve Singles",
    "start": "2026-12-31",
    "center": "AMF Woodlawn Lanes",
@@ -1270,6 +1286,23 @@
    "added": "2026-12-14"
   },
   {
+   "name": "PJBT WSOB Bonus Payout Event #4 Singles",
+   "start": "2027-01-17",
+   "center": "Valley Lanes",
+   "city": "Carbondale",
+   "state": "PA",
+   "zip": "18407",
+   "division": "Junior",
+   "notes": "21 and under series. Scratch, women's scratch and handicap divisions. Starts 10:00 AM.",
+   "source": "PJBT (Pennsylvania Junior Bowlers Tour)",
+   "sourceUrl": "https://pjbtbowlingseries.com/events/season-28-event-9-wsob-bowling-event-4-at-valley-lanes/",
+   "format": "Singles",
+   "scoring": "Both",
+   "fee": "Members $50; non-members $55; walk-in $60",
+   "regLink": "https://pjbtbowlingseries.com/singles-event-registration/",
+   "added": "2026-12-14"
+  },
+  {
    "name": "Boss Ladies Productions MLK Day 4 Game Singles Sweeper",
    "start": "2027-01-18",
    "center": "Jersey Lanes",
@@ -1444,6 +1477,22 @@
    "notes": "New England Bowlers Association scratch tour stop.",
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/locations/connecticut"
+  },
+  {
+   "name": "PJBT Doubles Event #1",
+   "start": "2027-01-24",
+   "center": "AMF Reading (Hiester) Lanes",
+   "city": "Reading",
+   "state": "PA",
+   "zip": "19605",
+   "division": "Junior",
+   "format": "Doubles",
+   "fee": "$100 per team with deposit a week ahead; $110 within 6 days; $120 walk-in",
+   "regLink": "https://pjbtbowlingseries.com/doubles-event-registration/",
+   "notes": "Bowlers under 21 as of Aug 1, 2026. Starts 10:00 AM.",
+   "source": "PJBT (Pennsylvania Junior Bowlers Tour)",
+   "sourceUrl": "https://pjbtbowlingseries.com/events/season-28-event-10-doubles-event-1-at-amf-reading-hiester-lanes/",
+   "added": "2026-12-14"
   },
   {
    "name": "Reign Men Presents The A.A.R.P. Tour Senior Handicap Singles",
@@ -2092,6 +2141,23 @@
    "scoring": "Scratch",
    "source": "Mid-Maryland USBC",
    "sourceUrl": "https://mmusbcba.org/tournaments.html",
+   "added": "2026-12-14"
+  },
+  {
+   "name": "PJBT WSOB Event #5 Singles",
+   "start": "2027-02-28",
+   "center": "Trindle Bowl",
+   "city": "Mechanicsburg",
+   "state": "PA",
+   "zip": "17050",
+   "division": "Junior",
+   "notes": "21 and under series. Scratch, women's scratch and handicap divisions. Starts 10:00 AM.",
+   "source": "PJBT (Pennsylvania Junior Bowlers Tour)",
+   "sourceUrl": "https://pjbtbowlingseries.com/events/season-25-event-18-21-under-doubles-trindle-bowl/",
+   "format": "Singles",
+   "scoring": "Both",
+   "fee": "Members $50; non-members $55; walk-in $60",
+   "regLink": "https://pjbtbowlingseries.com/singles-event-registration/",
    "added": "2026-12-14"
   },
   {
@@ -2912,6 +2978,21 @@
    "notes": "Squads Apr 24-25, May 1-2, 8, 15-16 and 22-23. The state calendar lists May 1-23, so confirm dates with the association.",
    "source": "NJ State USBC",
    "sourceUrl": "https://www.njusbc.com/tournaments"
+  },
+  {
+   "name": "USA Bowling Regional - New England",
+   "start": "2027-04-24",
+   "center": "Nutmeg Bowl",
+   "city": "Fairfield",
+   "state": "CT",
+   "zip": "06825",
+   "division": "Junior",
+   "format": "Baker, Team",
+   "regLink": "https://bowl.com/usabowlingregionals",
+   "notes": "Under 12 and Under 15 divisions. Winning team in each division earns a spot at the USBC National Championships.",
+   "source": "USA Bowling (bowl.com)",
+   "sourceUrl": "https://bowl.com/news/usa-bowling-2026-2027-regional-tournament-series-schedule-set",
+   "added": "2026-12-14"
   },
   {
    "name": "ARUSBC Women's Championship Singles",
