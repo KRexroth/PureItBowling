@@ -88,6 +88,29 @@ if os.path.exists(OUT):
     except Exception:
         old = None
 
+# ---------- New-ball phone alert (v1.6.0, replaces the Claude "USBC Approved Ball Watch" tasks) ----------
+# A ball is new when USBC's add time is later than the newest add time already in releases.json, so each
+# ball is reported once. The alert text goes to $ALERT_FILE; the workflow sends it with ntfy only after
+# releases.json is committed and pushed. No alert on the very first run (no earlier file to compare with).
+ALERT_FILE = os.environ.get("ALERT_FILE")
+last_added = max((b.get("added", "") for b in (old or {}).get("balls", [])), default="")
+fresh = sorted((r for r in recent if last_added and r["added"] > last_added),
+               key=lambda r: (r["brand"].lower(), r["ball"].lower()))
+if fresh and ALERT_FILE:
+    days = sorted({r["approved"] for r in fresh if r["approved"]})
+    if len(fresh) > 40:   # USBC probably re-imported its data; don't flood the phone
+        title = f"{len(fresh)} balls added to the USBC list at once"
+        lines = ["Looks like a bulk re-import, not new approvals. First 15:"] + \
+                [f"{r['brand']} - {r['ball']}" for r in fresh[:15]]
+    else:
+        title = f"{len(fresh)} new USBC-approved ball{'s' if len(fresh) != 1 else ''}"
+        if len(days) == 1:
+            title += f" (approved {days[0]})"
+        lines = [f"{r['brand']} - {r['ball']}" for r in fresh]
+    with open(ALERT_FILE, "w", encoding="utf-8") as f:
+        f.write(title + "\n" + "\n".join(lines) + "\n")
+print(f"new since last file: {len(fresh)}")
+
 
 # ---------- Release region: US / International / unknown ----------
 # Source: bowwwl.com ball database (its "US/Overseas Release" column shows a US flag or a globe).
