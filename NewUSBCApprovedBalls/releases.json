@@ -3,29 +3,8 @@
  "regionSource": "https://www.bowwwl.com/bowling-ball-database ; https://bowlersasylum.com (Overseas / Domestic)",
  "usbcUpdated": "12/15/2026",
  "keepDays": 200,
- "count": 153,
+ "count": 150,
  "balls": [
-  {
-   "brand": "Storm",
-   "ball": "Code Burst",
-   "approved": "December 15, 2026",
-   "added": "2026-12-15T22:16:16Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/roto grip/storm-code-burst-new.jpg"
-  },
-  {
-   "brand": "Roto Grip",
-   "ball": "Gremlin (STP) Shadow/Teal/Platinum",
-   "approved": "December 15, 2026",
-   "added": "2026-12-15T22:15:37Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/roto grip/roto-grip-gremlin-(stp)-shadow-teal-platinum-new.jpg"
-  },
-  {
-   "brand": "900 Global",
-   "ball": "Rev Matrix III",
-   "approved": "December 15, 2026",
-   "added": "2026-12-15T22:14:15Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/roto grip/900-global-rev-matrix-iii-new.jpg"
-  },
   {
    "brand": "Roto Grip",
    "ball": "Attention The Way",
