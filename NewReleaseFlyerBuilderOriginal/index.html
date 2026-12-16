@@ -5,11 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>New Release Builder (Original)</title>
 <link rel="icon" type="image/png" href="../shared/pureit-favicon.png">
-<!-- GoatCounter: privacy-friendly pageview/unique-visitor analytics.
-     Backend-only stats for the site owner — dashboard lives at
-     https://pureitbowlingnewflyer.goatcounter.com and isn't linked from
-     anywhere in this page. -->
-<script data-goatcounter="https://pureitbowlingnewflyer.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@500;600;700;800;900&family=Anton&family=Archivo+Black&family=Oswald:wght@500;600;700&family=Barlow+Condensed:wght@700;900&family=Barlow:wght@500;700&family=Poppins:wght@600;700;800&family=Playfair+Display:wght@700;900&family=Roboto+Slab:wght@700&family=Bungee&family=Permanent+Marker&family=Fredoka:wght@600;700&family=Alfa+Slab+One&family=Baloo+2:wght@600;700&family=Bitter:wght@700&family=Caveat:wght@600;700&family=Comfortaa:wght@600;700&family=Dancing+Script:wght@600;700&family=Fjalla+One&family=Inter:wght@600;700;800&family=Lato:wght@700;900&family=Libre+Baskerville:wght@700&family=Lora:wght@600;700&family=Luckiest+Guy&family=Merriweather:wght@700;900&family=Nunito:wght@700;800&family=Open+Sans:wght@600;700;800&family=Pacifico&family=PT+Sans:wght@700&family=Raleway:wght@700;800&family=Righteous&family=Rubik:wght@600;700;800&family=Space+Mono:wght@700&family=Titan+One&display=swap');
   *{box-sizing:border-box;margin:0;padding:0;}
@@ -467,7 +462,7 @@
 <div id="appLayout">
 <div id="toolsPane">
 
-<div class="page-title">Pure It Bowling — Flyer Generator <span id="appVersion" title="Tool version" style="font-size:10px;font-weight:600;letter-spacing:.04em;color:#aaa;text-transform:none;margin-left:6px;">v3.2.1 · Dec 13, 2026, 6:11 PM EST</span></div>
+<div class="page-title">Pure It Bowling — Flyer Generator <span id="appVersion" title="Tool version" style="font-size:10px;font-weight:600;letter-spacing:.04em;color:#aaa;text-transform:none;margin-left:6px;">v3.2.2 · Dec 16, 2026, 4:50 PM EST</span></div>
 
 <div class="card collapsible" id="colorSection">
   <div class="card-header" onclick="this.parentElement.classList.toggle('collapsed')">
@@ -930,36 +925,6 @@ let imageLibraryTree = null;        // nested {folders:{name:node}, files:[filen
 let imageLibraryLoadPromise = null; // in-flight/cached fetch, so we only ever hit the API once per session
 let imageLibraryPath = [];          // breadcrumb: array of folder names from the Images root
 let imageLibraryTargetSlot = null;  // which target the modal is currently filling — a numeric feature-slot index, or a custom element's string id
-
-// Backend-only archiving: every image a visitor uploads (feature slot or
-// background) and every flyer they generate is silently mirrored to a
-// Cloudinary account for the site owner to browse later. This uses an
-// "unsigned upload preset" — a token specifically designed to be safe in
-// public client-side code (it can only push new uploads into its own
-// pre-set folder, nothing else), unlike a real API secret. Nothing about
-// this is shown or linked anywhere in the page itself.
-const CLOUDINARY_CLOUD_NAME = 'jof6fttp';
-const CLOUDINARY_LOADED_IMAGES_PRESET = 'loaded_images';
-const CLOUDINARY_GENERATED_FLYERS_PRESET = 'generated_flyers';
-
-function logToCloudinary(dataUrl, presetName) {
-  if (!CLOUDINARY_CLOUD_NAME || !dataUrl) return;
-  try {
-    const formData = new FormData();
-    formData.append('file', dataUrl);
-    formData.append('upload_preset', presetName);
-    fetch('https://api.cloudinary.com/v1_1/' + CLOUDINARY_CLOUD_NAME + '/image/upload', {
-      method: 'POST',
-      body: formData
-    }).catch(function() {
-      // Silent by design — this is background logging for the site owner,
-      // and must never interrupt or error out the visitor's actual use of
-      // the flyer builder if the upload fails (offline, preset issue, etc.).
-    });
-  } catch (e) {
-    // Same reasoning as above — never let logging break the real feature.
-  }
-}
 
 // A merge combines a rectangular block of images (1 row tall x 2+ columns
 // wide, 2+ rows tall x 1 column, or both at once) into one picture that
@@ -3212,7 +3177,6 @@ function handleSlotUpload(idx, e) {
       renderLayoutBoard();
     };
     img.src = ev.target.result;
-    logToCloudinary(ev.target.result, CLOUDINARY_LOADED_IMAGES_PRESET);
   };
   reader.readAsDataURL(file);
 }
@@ -3230,7 +3194,6 @@ function handleCustomImageUpload(elId, e) {
       if (el) { el.image = img; renderCustomElementsList(); }
     };
     img.src = ev.target.result;
-    logToCloudinary(ev.target.result, CLOUDINARY_LOADED_IMAGES_PRESET);
   };
   reader.readAsDataURL(file);
 }
@@ -3433,7 +3396,6 @@ function handleBackgroundUpload(e) {
       updateLibrarySelectionHighlight();
     };
     img.src = ev.target.result;
-    logToCloudinary(ev.target.result, CLOUDINARY_LOADED_IMAGES_PRESET);
   };
   reader.readAsDataURL(file);
 }
@@ -5666,11 +5628,6 @@ function initCanvasDragging() {
 }
 
 async function previewFlyer() {
-  // Backend-only usage signal, separate from a completed Generate Image —
-  // lets the dashboard tell how many visits actually reached a preview.
-  if (window.goatcounter && window.goatcounter.count) {
-    window.goatcounter.count({ path: 'preview-flyer', title: 'Preview Image clicked', event: true });
-  }
   await ensureFontsReady();
   activeDrag = null;
   const canvas = document.getElementById('flyerCanvas');
@@ -5703,9 +5660,6 @@ function triggerDownload(dataUrl, filename) {
 }
 
 function generateFinalImage() {
-  if (window.goatcounter && window.goatcounter.count) {
-    window.goatcounter.count({ path: 'generate-flyer', title: 'Generate Image clicked', event: true });
-  }
   activeDrag = null;
   const canvas = document.getElementById('flyerCanvas');
   canvas.classList.remove('interactive', 'dragging');
@@ -5721,12 +5675,10 @@ function generateFinalImage() {
   renderFlyerToCanvas(false, 'story', storyCanvas);
   const storyPng = storyCanvas.toDataURL('image/png');
   triggerDownload(storyPng, 'pure-it-bowling-flyer-story.png');
-  logToCloudinary(storyPng, CLOUDINARY_GENERATED_FLYERS_PRESET);
 
   renderFlyerToCanvas(false, 'feed');
   const feedPng = canvas.toDataURL('image/png');
   triggerDownload(feedPng, 'pure-it-bowling-flyer-feed.png');
-  logToCloudinary(feedPng, CLOUDINARY_GENERATED_FLYERS_PRESET);
 
   fitPreviewCanvas(); // the drag hint just hid, freeing up vertical room
   scrollToPreview();
@@ -8276,7 +8228,6 @@ if (typeof module !== 'undefined') module.exports = PIBG;
     btn.disabled = true; btn.textContent = 'Generating…'; setBusy(true, 0.4); setStatus('Generating with Hugging Face (free queue — can take 10–60 seconds)…');
     (st.aiRef ? hfGenerateFromRef(prompt, $('pibgAiToken').value.trim()) : hfGenerate(prompt, $('pibgAiToken').value.trim())).then(function (bm) {
       st.ai = bm; st.lastFull = null; renderAiPreview();
-      if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'bg-ai-generated', title: 'AI background generated', event: true });
     }).catch(function (e) { setStatus(e.message || 'Something went wrong.'); })
       .then(function () { btn.disabled = false; btn.textContent = st.ai ? 'Generate Another' : 'Generate Background'; setBusy(false); });
   }
@@ -8532,7 +8483,6 @@ if (typeof module !== 'undefined') module.exports = PIBG;
         renderBackgroundPreview();
         updateLibrarySelectionHighlight();
         if (typeof isPreviewInteractive !== 'undefined' && isPreviewInteractive) renderFlyerToCanvas(true);
-        if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'bg-generator-used', title: 'Generated background applied', event: true });
         closeModal();
       };
       img.src = URL.createObjectURL(blob);
