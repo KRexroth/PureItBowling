@@ -8,6 +8,12 @@
 # A push, a manual "Run workflow" or the cron (if GitHub ever fires it) checks right away and then
 # joins the chain. The concurrency group keeps at most one run going and one waiting, so extra
 # chains collapse into one. To stop it: disable this workflow on GitHub's Actions page.
+#
+# New-ball phone alerts (Dec 16, 2026): when USBC adds balls, the run sends one push to Kevin's phone
+# through ntfy (free app, ntfy.sh) after releases.json is pushed. The ntfy topic is the repo secret
+# NTFY_TOPIC (kept secret because this repo is public). "Run workflow" with test_alert = true sends a
+# test push right away without touching the hourly chain. This replaced the Claude "USBC Approved Ball
+# Watch" scheduled tasks, so the alerts no longer use Kevin's Claude usage.
 name: New USBC Approved Balls Data
 
 on:
@@ -17,6 +23,10 @@ on:
     inputs:
       chained:
         description: "Started by the previous run (waits ~55 minutes before checking)"
+        required: false
+        default: "false"
+      test_alert:
+        description: "Only send a test push to the phone (skips the check)"
         required: false
         default: "false"
   push:
@@ -29,14 +39,31 @@ permissions:
   contents: write
   actions: write
 
-concurrency:
-  group: new-usbc-approved-balls
-  cancel-in-progress: false
-
 jobs:
+  test-alert:
+    if: github.event_name == 'workflow_dispatch' && inputs.test_alert == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send a test push
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          if [ -z "$NTFY_TOPIC" ]; then echo "::error::The NTFY_TOPIC secret isn't set."; exit 1; fi
+          curl -sS --fail --retry 3 \
+            -H "Title: Test: USBC ball alerts are set up" \
+            -H "Tags: bowling" \
+            -H "Click: https://krexroth.github.io/PureItBowling/NewUSBCApprovedBalls/" \
+            -d "New USBC-approved balls will show up here, checked about every hour." \
+            "https://ntfy.sh/$NTFY_TOPIC" > /dev/null
+          echo "Test push sent."
+
   update:
+    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.test_alert == 'true') }}
     runs-on: ubuntu-latest
     timeout-minutes: 80
+    concurrency:
+      group: new-usbc-approved-balls
+      cancel-in-progress: false
     steps:
       - name: Wait for the next hourly check
         if: github.event_name == 'workflow_dispatch' && inputs.chained == 'true'
@@ -47,6 +74,8 @@ jobs:
           python-version: "3.12"
       - name: Read the USBC list
         id: check
+        env:
+          ALERT_FILE: ${{ runner.temp }}/ball-alert.txt
         run: python3 NewUSBCApprovedBalls/update_releases.py
       - name: Commit if changed
         run: |
@@ -63,6 +92,23 @@ jobs:
             sleep 5
           done
           exit 1
+      - name: Send the new-ball push
+        env:
+          ALERT_FILE: ${{ runner.temp }}/ball-alert.txt
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          if [ ! -s "$ALERT_FILE" ]; then echo "No new balls."; exit 0; fi
+          cat "$ALERT_FILE"
+          if [ -z "$NTFY_TOPIC" ]; then echo "::warning::New balls found, but the NTFY_TOPIC secret isn't set, so no push was sent."; exit 0; fi
+          TITLE=$(head -n 1 "$ALERT_FILE")
+          tail -n +2 "$ALERT_FILE" > "$RUNNER_TEMP/ball-body.txt"
+          curl -sS --retry 3 \
+            -H "Title: $TITLE" \
+            -H "Tags: bowling" \
+            -H "Priority: high" \
+            -H "Click: https://krexroth.github.io/PureItBowling/NewUSBCApprovedBalls/" \
+            --data-binary "@$RUNNER_TEMP/ball-body.txt" \
+            "https://ntfy.sh/$NTFY_TOPIC" > /dev/null || echo "::warning::The push couldn't be sent."
       - name: Start the next hourly run
         if: always()
         env:
