@@ -14,6 +14,10 @@
 # NTFY_TOPIC (kept secret because this repo is public). "Run workflow" with test_alert = true sends a
 # test push right away without touching the hourly chain. This replaced the Claude "USBC Approved Ball
 # Watch" scheduled tasks, so the alerts no longer use Kevin's Claude usage.
+#
+# Region re-checks (Dec 18, 2026): balls still Not Yet Confirmed are looked up again once a day (first run
+# after 8 AM Eastern) until they're 60 days old, then left alone. When a re-check finds or changes a region,
+# a second push goes out ("Release region confirmed"). Still free; nothing here uses Claude.
 name: New USBC Approved Balls Data
 
 on:
@@ -76,6 +80,7 @@ jobs:
         id: check
         env:
           ALERT_FILE: ${{ runner.temp }}/ball-alert.txt
+          REGION_ALERT_FILE: ${{ runner.temp }}/region-alert.txt
         run: python3 NewUSBCApprovedBalls/update_releases.py
       - name: Commit if changed
         run: |
@@ -108,6 +113,22 @@ jobs:
             -H "Priority: high" \
             -H "Click: https://krexroth.github.io/PureItBowling/NewUSBCApprovedBalls/" \
             --data-binary "@$RUNNER_TEMP/ball-body.txt" \
+            "https://ntfy.sh/$NTFY_TOPIC" > /dev/null || echo "::warning::The push couldn't be sent."
+      - name: Send the region push
+        env:
+          ALERT_FILE: ${{ runner.temp }}/region-alert.txt
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          if [ ! -s "$ALERT_FILE" ]; then echo "No region changes."; exit 0; fi
+          cat "$ALERT_FILE"
+          if [ -z "$NTFY_TOPIC" ]; then echo "::warning::Regions changed, but the NTFY_TOPIC secret isn't set, so no push was sent."; exit 0; fi
+          TITLE=$(head -n 1 "$ALERT_FILE")
+          tail -n +2 "$ALERT_FILE" > "$RUNNER_TEMP/region-body.txt"
+          curl -sS --retry 3 \
+            -H "Title: $TITLE" \
+            -H "Tags: globe_with_meridians" \
+            -H "Click: https://krexroth.github.io/PureItBowling/NewUSBCApprovedBalls/" \
+            --data-binary "@$RUNNER_TEMP/region-body.txt" \
             "https://ntfy.sh/$NTFY_TOPIC" > /dev/null || echo "::warning::The push couldn't be sent."
       - name: Start the next hourly run
         if: always()
