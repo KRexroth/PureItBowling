@@ -131,7 +131,7 @@
 <body>
 <header class="top">
   <h1 class="page-title">Image Frame Builder</h1>
-  <div class="tool-version">v2.19.1 · Dec 15, 2026, 6:58 AM EST</div>
+  <div class="tool-version">v2.20.0 · Dec 18, 2026, 8:21 AM EST</div>
   <nav class="toolsNav" id="toolsNav"><button type="button" id="toolsBtn" aria-haspopup="true" aria-expanded="false">Pure It Tools<span class="car">▾</span></button><div class="toolsMenu" id="toolsMenu" role="menu"></div></nav>
 </header>
 <div class="wrap">
@@ -213,6 +213,14 @@
           <div class="fsp-thumb" data-bg="scoreboard_light"><canvas class="fsp-canvas" width="1080" height="1350"></canvas></div>
           <div class="fsp-opt-label">Scoreboard</div>
         </div>
+        <div class="fsp-option" data-value="split_dark" data-base="split" data-variant="dark" onclick="selectFrameStyle('split_dark')">
+          <div class="fsp-thumb" data-bg="split_dark"><canvas class="fsp-canvas" width="1080" height="1350"></canvas></div>
+          <div class="fsp-opt-label">Split</div>
+        </div>
+        <div class="fsp-option" data-value="split_light" data-base="split" data-variant="light" onclick="selectFrameStyle('split_light')">
+          <div class="fsp-thumb" data-bg="split_light"><canvas class="fsp-canvas" width="1080" height="1350"></canvas></div>
+          <div class="fsp-opt-label">Split</div>
+        </div>
       </div>
       <select id="frameStyle" style="display:none;">
         <option value="original_dark" selected>Original (Dark)</option>
@@ -225,6 +233,8 @@
         <option value="pindeck_light">Pin Deck (Light)</option>
         <option value="scoreboard_dark">Scoreboard (Dark)</option>
         <option value="scoreboard_light">Scoreboard (Light)</option>
+        <option value="split_dark">Split (Dark)</option>
+        <option value="split_light">Split (Light)</option>
       </select>
     </div>
   </div>
@@ -617,8 +627,8 @@ function onFrameStyleChange() {
   scheduleRender();
 }
 
-const FRAME_STYLE_LABELS = { original_dark: 'Original (Dark)', original_light: 'Original (Light)', broadcast_dark: 'Broadcast (Dark)', broadcast_light: 'Broadcast (Light)', ticket_dark: 'League Ticket (Dark)', ticket_light: 'League Ticket (Light)', pindeck_dark: 'Pin Deck (Dark)', pindeck_light: 'Pin Deck (Light)', scoreboard_dark: 'Scoreboard (Dark)', scoreboard_light: 'Scoreboard (Light)' };
-const FRAME_STYLE_SWATCH_BG = { original_dark: '#111111', original_light: '#efefef', broadcast_dark: '#0d0d0d', broadcast_light: '#f3f1ee', ticket_dark: '#1e1c1a', ticket_light: '#f5f0eb', pindeck_dark: '#16120f', pindeck_light: '#efe8df', scoreboard_dark: '#07080a', scoreboard_light: '#eceff2' };
+const FRAME_STYLE_LABELS = { original_dark: 'Original (Dark)', original_light: 'Original (Light)', broadcast_dark: 'Broadcast (Dark)', broadcast_light: 'Broadcast (Light)', ticket_dark: 'League Ticket (Dark)', ticket_light: 'League Ticket (Light)', pindeck_dark: 'Pin Deck (Dark)', pindeck_light: 'Pin Deck (Light)', scoreboard_dark: 'Scoreboard (Dark)', scoreboard_light: 'Scoreboard (Light)', split_dark: 'Split (Dark)', split_light: 'Split (Light)' };
+const FRAME_STYLE_SWATCH_BG = { original_dark: '#111111', original_light: '#efefef', broadcast_dark: '#0d0d0d', broadcast_light: '#f3f1ee', ticket_dark: '#1e1c1a', ticket_light: '#f5f0eb', pindeck_dark: '#16120f', pindeck_light: '#efe8df', scoreboard_dark: '#07080a', scoreboard_light: '#eceff2', split_dark: '#111317', split_light: '#f4f5f7' };
 
 function toggleFrameStyleFlyout(e) {
   if (e) e.stopPropagation();
@@ -635,15 +645,18 @@ function toggleFrameStyleFlyout(e) {
   fly.style.left = left + 'px';
   fly.style.top = top + 'px';
   const room = window.innerWidth - left - 12;
-  // One row of 5 when it fits (thumbnails grow up to 260px wide); otherwise as many 190px columns as fit
-  const fiveW = Math.floor((room - 32 - 14 * 4) / 5);
-  if (fiveW >= 170) {
-    fly.style.gridTemplateColumns = 'repeat(5, ' + Math.min(260, fiveW) + 'px)';
+  // One row of every style in the current Dark/Light mode when it fits (thumbnails 160-260px wide);
+  // otherwise as many 190px columns as fit
+  const nShown = Math.max(1, fly.querySelectorAll('.fsp-option[data-variant="dark"]').length);
+  const rowW = Math.floor((room - 32 - 14 * (nShown - 1)) / nShown);
+  if (rowW >= 160) {
+    fly.style.gridTemplateColumns = 'repeat(' + nShown + ', ' + Math.min(260, rowW) + 'px)';
   } else if (room < 440) {
     // Phones: two columns that fill the width
     fly.style.gridTemplateColumns = 'repeat(2, ' + Math.floor((room - 32 - 14) / 2) + 'px)';
   } else {
-    const cols = Math.max(1, Math.floor((room - 32 + 14) / 204));
+    const fit = Math.max(1, Math.floor((room - 32 + 14) / 204));
+    const cols = Math.ceil(nShown / Math.ceil(nShown / fit));   // even rows: 6 styles -> 3 + 3, not 4 + 2
     fly.style.gridTemplateColumns = 'repeat(' + cols + ', 190px)';
   }
   fly.style.maxWidth = room + 'px';
@@ -1277,6 +1290,56 @@ async function generateCard(opts = {}) {
     return { w: dw + pad * 2, h: dh + pad * 2, dw, dh };
   }
 
+  // Photo + stats planner (v2.20.0, Kevin: "the image space is too small, especially in Story").
+  // Tries the style's side-by-side layout (photo left, stats column right) and a stacked one
+  // (photo full width on top, stats in a grid under it) and keeps whichever shows the photo larger.
+  // Side-by-side is kept unless stacking is clearly bigger, so a square photo in Feed looks as before;
+  // Story and wide score sheets stack. With no photo yet, Story stacks and Feed stays side-by-side.
+  //   o: x, y, w, h  - the main area (photo + stats) in design pixels
+  //      n           - number of stat cells that go beside / under the photo
+  //      sideImgMaxW - widest the photo box may be in side-by-side mode
+  //      gapCol      - gap between photo and stats column (side-by-side)
+  //      pad         - inner padding of the photo box (passed to fitImageBox)
+  //      extraH      - extra box height that isn't photo (e.g. Broadcast's 8px accent bar)
+  //      cols, minCellH, maxCellH, cellGap, gapImgToGrid - the stacked stats grid
+  function planImageStats(o) {
+    const extraH = o.extraH || 0;
+    const side = fitImageBox(o.sideImgMaxW, o.h - extraH, o.pad);
+    const rows = o.n > 0 ? Math.ceil(o.n / o.cols) : 0;
+    const gridMin = rows ? rows * o.minCellH + (rows - 1) * o.cellGap : 0;
+    const gapIG = rows ? o.gapImgToGrid : 0;
+    const stack = fitImageBox(o.w, Math.max(120, o.h - gridMin - gapIG) - extraH, o.pad);
+    const area = f => f.dw ? f.dw * f.dh : 0;
+    const useStack = uploadedImg ? area(stack) > area(side) * 1.08 : isStory;
+    if (!useStack) {
+      const boxH = side.h + extraH;
+      return { mode: 'side',
+        img: { x: o.x, y: o.y, w: side.w, h: boxH, fit: side },
+        col: { x: o.x + side.w + o.gapCol, y: o.y, w: o.w - side.w - o.gapCol, h: o.h } };
+    }
+    const boxW = stack.w, boxH = stack.h + extraH;
+    const gridH = o.h - boxH - gapIG;
+    const cellH = rows ? Math.min(o.maxCellH, (gridH - (rows - 1) * o.cellGap) / rows) : 0;
+    const used = boxH + gapIG + (rows ? rows * cellH + (rows - 1) * o.cellGap : 0);
+    const top = o.y + Math.max(0, (o.h - used) / 2);        // center the photo + grid block in the area
+    const img = { x: o.x + (o.w - boxW) / 2, y: top, w: boxW, h: boxH, fit: stack };
+    const cellW = (o.w - (o.cols - 1) * o.cellGap) / o.cols;
+    const cells = [];
+    for (let i = 0; i < o.n; i++) {
+      const row = Math.floor(i / o.cols), col = i % o.cols;
+      const inRow = Math.min(o.cols, o.n - row * o.cols);           // a short last row is centered
+      const rowOff = (o.cols - inRow) * (cellW + o.cellGap) / 2;
+      cells.push({ x: o.x + rowOff + col * (cellW + o.cellGap), y: top + boxH + gapIG + row * (cellH + o.cellGap), w: cellW, h: cellH });
+    }
+    return { mode: 'stack', img, cells };
+  }
+
+  // Draws the photo centered in a box from planImageStats (box already has its frame drawn).
+  function drawPhotoIn(box, padTop) {
+    const f = box.fit, pt = padTop || 0;
+    ctx.drawImage(uploadedImg, box.x + (box.w - f.dw) / 2, box.y + pt + (box.h - pt - f.dh) / 2, f.dw, f.dh);
+  }
+
   function skewStripe(rightX, width, height, opacity, color) {
     const topY = -10, botY = topY + height;
     const dx = height * Math.tan(24 * Math.PI / 180);
@@ -1353,50 +1416,49 @@ async function generateCard(opts = {}) {
     const mainBottom = H - padBot - footerH - gapToFooter - bottomGridH - gapToGrid;
     const mainH = Math.max(80, mainBottom - mainTop);
 
-    const imgColWMax = Math.round(W * 0.62) - padX;
-    const gapCol = 16;
-    const imgFit = fitImageBox(imgColWMax, mainH - 8, 8);
-    const imgColW = imgFit.w;
-    const imgBoxH = imgFit.h + 8; // + orange accent bar
-    const statsColX = padX + imgColW + gapCol;
-    const statsColW = W - padX - statsColX;
-
+    const plan = planImageStats({
+      x: padX, y: mainTop, w: W - padX * 2, h: mainH, n: leftStats.length,
+      sideImgMaxW: Math.round(W * 0.62) - padX, gapCol: 16, pad: 8, extraH: 8,
+      cols: 2, minCellH: isStory ? 118 : 100, maxCellH: isStory ? 230 : 160, cellGap: 8, gapImgToGrid: 16,
+    });
+    const box = plan.img;
     ctx.fillStyle = '#ffffff';
-    ctx.fillRect(padX, mainTop, imgColW, imgBoxH);
-    if (EDGE) { ctx.strokeStyle = EDGE; ctx.lineWidth = 1; ctx.strokeRect(padX + 0.5, mainTop + 0.5, imgColW - 1, imgBoxH - 1); }
+    ctx.fillRect(box.x, box.y, box.w, box.h);
+    if (EDGE) { ctx.strokeStyle = EDGE; ctx.lineWidth = 1; ctx.strokeRect(box.x + 0.5, box.y + 0.5, box.w - 1, box.h - 1); }
     ctx.fillStyle = ORANGE;
-    ctx.fillRect(padX, mainTop, imgColW, 8);
+    ctx.fillRect(box.x, box.y, box.w, 8);
     if (uploadedImg) {
-      ctx.drawImage(uploadedImg, padX + (imgColW - imgFit.dw) / 2, mainTop + 8 + (imgBoxH - 8 - imgFit.dh) / 2, imgFit.dw, imgFit.dh);
+      drawPhotoIn(box, 8);
     } else {
       ctx.fillStyle = '#ebebeb';
-      ctx.fillRect(padX + 8, mainTop + 16, imgColW - 16, imgBoxH - 24);
+      ctx.fillRect(box.x + 8, box.y + 16, box.w - 16, box.h - 24);
     }
 
-    const slabGap = 4;
-    const slabCount = leftStats.length;
-    if (slabCount > 0) {
-      const slabH = (mainH - slabGap * (slabCount - 1)) / slabCount;
-      leftStats.forEach((s, i) => {
-        const sy = mainTop + i * (slabH + slabGap);
-        ctx.fillStyle = SLAB;
-        ctx.fillRect(statsColX, sy, statsColW, slabH);
-        if (EDGE) { ctx.strokeStyle = EDGE; ctx.lineWidth = 1; ctx.strokeRect(statsColX + 0.5, sy + 0.5, statsColW - 1, slabH - 1); }
-        const padIn = 16;
-        const valFont = Math.max(20, Math.min(46, slabH * 0.42));
-        ctx.textAlign = 'left';
-        ctx.fillStyle = ORANGE;
-        fitText(s.pct, statsColX + padIn, sy + slabH * 0.46, statsColW * 0.62, `900 ${valFont}px Anton, Impact, sans-serif`, 14);
-        const frac = statFrac(s);
-        if (frac) {
-          ctx.fillStyle = MUTED;
-          ctx.textAlign = 'right';
-          fitText(frac, statsColX + statsColW - padIn, sy + slabH * 0.46, statsColW * 0.4, "600 30px Inter, sans-serif", 10);
-        }
-        ctx.textAlign = 'left';
-        ctx.fillStyle = TEXT;
-        fitText(s.label, statsColX + padIn, sy + slabH * 0.8, statsColW - padIn * 2, "600 22px Inter, sans-serif", 9);
-      });
+    function drawSlab(sx, sy, sw, sh, s) {
+      ctx.fillStyle = SLAB;
+      ctx.fillRect(sx, sy, sw, sh);
+      if (EDGE) { ctx.strokeStyle = EDGE; ctx.lineWidth = 1; ctx.strokeRect(sx + 0.5, sy + 0.5, sw - 1, sh - 1); }
+      const padIn = 16;
+      const valFont = Math.max(20, Math.min(46, sh * 0.42));
+      ctx.textAlign = 'left';
+      ctx.fillStyle = ORANGE;
+      fitText(s.pct, sx + padIn, sy + sh * 0.46, sw * 0.62, `900 ${valFont}px Anton, Impact, sans-serif`, 14);
+      const frac = statFrac(s);
+      if (frac) {
+        ctx.fillStyle = MUTED;
+        ctx.textAlign = 'right';
+        fitText(frac, sx + sw - padIn, sy + sh * 0.46, sw * 0.4, "600 30px Inter, sans-serif", 10);
+      }
+      ctx.textAlign = 'left';
+      ctx.fillStyle = TEXT;
+      fitText(s.label, sx + padIn, sy + sh * 0.8, sw - padIn * 2, "600 22px Inter, sans-serif", 9);
+    }
+    if (plan.mode === 'stack') {
+      leftStats.forEach((s, i) => { const c = plan.cells[i]; drawSlab(c.x, c.y, c.w, c.h, s); });
+    } else if (leftStats.length > 0) {
+      const slabGap = 4, col = plan.col;
+      const slabH = (col.h - slabGap * (leftStats.length - 1)) / leftStats.length;
+      leftStats.forEach((s, i) => drawSlab(col.x, col.y + i * (slabH + slabGap), col.w, slabH, s));
     }
 
     if (botStats.length > 0) {
@@ -1484,71 +1546,35 @@ async function generateCard(opts = {}) {
     const midH = Math.max(80, midBottom - midTop);
     const midPadX = isStory ? 36 : 28;
 
-    let imgBottom = midTop;
-    let listTop = midTop;
-    if (isStory) {
-      // image centered above a 2-col stat grid
-      const imgBoxWMax = Math.min(820, cardW - midPadX * 2);
-      const imgBoxHMax = Math.round(midH * 0.42);
-      const imgFit = fitImageBox(imgBoxWMax, imgBoxHMax, 10);
-      const imgBoxW = imgFit.w, imgBoxH = imgFit.h;
-      const imgBoxX = cardX + (cardW - imgBoxW) / 2;
-      ctx.strokeStyle = INK;
-      ctx.lineWidth = 3;
-      ctx.setLineDash([8, 7]);
-      roundRectPath(imgBoxX, midTop, imgBoxW, imgBoxH, 14);
-      ctx.fillStyle = '#ffffff';
-      ctx.fill();
-      ctx.stroke();
-      ctx.setLineDash([]);
-      if (uploadedImg) {
-        ctx.drawImage(uploadedImg, imgBoxX + (imgBoxW - imgFit.dw) / 2, midTop + (imgBoxH - imgFit.dh) / 2, imgFit.dw, imgFit.dh);
-      } else {
-        ctx.fillStyle = '#ebebeb';
-        ctx.fillRect(imgBoxX + 10, midTop + 10, imgBoxW - 20, imgBoxH - 20);
-      }
-      imgBottom = midTop + imgBoxH + 20;
-      listTop = imgBottom;
-      const listH = midBottom - listTop;
-      const cols = 2, rows = Math.ceil(leftStats.length / cols);
-      const colGap = 44, rowGap = 18;
-      const colW = (cardW - midPadX * 2 - colGap) / cols;
-      const rowH = rows > 0 ? (listH - rowGap * (rows - 1)) / rows : listH;
-      leftStats.forEach((s, i) => {
-        const col = i % cols, row = Math.floor(i / cols);
-        const lx = cardX + midPadX + col * (colW + colGap);
-        const ly = listTop + row * (rowH + rowGap);
-        drawTicketStatRow(s, lx, ly, colW, rowH);
-      });
+    const plan = planImageStats({
+      x: cardX + midPadX, y: midTop, w: cardW - midPadX * 2, h: midH, n: leftStats.length,
+      sideImgMaxW: Math.min(620, Math.round(cardW * 0.56)), gapCol: 22, pad: 10,
+      cols: 2, minCellH: isStory ? 100 : 92, maxCellH: isStory ? 160 : 124, cellGap: 14, gapImgToGrid: 20,
+    });
+    const box = plan.img;
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 3;
+    ctx.setLineDash([8, 7]);
+    roundRectPath(box.x, box.y, box.w, box.h, 14);
+    ctx.fillStyle = '#ffffff';
+    ctx.fill();
+    ctx.stroke();
+    ctx.setLineDash([]);
+    if (uploadedImg) {
+      drawPhotoIn(box);
     } else {
-      const imgBoxWMax = Math.min(600, Math.round(cardW * 0.52));
-      const imgBoxX = cardX + midPadX;
-      const imgFit = fitImageBox(imgBoxWMax, midH, 10);
-      const imgBoxW = imgFit.w, imgBoxH = imgFit.h;
-      ctx.strokeStyle = INK;
-      ctx.lineWidth = 3;
-      ctx.setLineDash([8, 7]);
-      roundRectPath(imgBoxX, midTop, imgBoxW, imgBoxH, 14);
-      ctx.fillStyle = '#ffffff';
-      ctx.fill();
-      ctx.stroke();
-      ctx.setLineDash([]);
-      if (uploadedImg) {
-        ctx.drawImage(uploadedImg, imgBoxX + (imgBoxW - imgFit.dw) / 2, midTop + (imgBoxH - imgFit.dh) / 2, imgFit.dw, imgFit.dh);
-      } else {
-        ctx.fillStyle = '#ebebeb';
-        ctx.fillRect(imgBoxX + 10, midTop + 10, imgBoxW - 20, imgBoxH - 20);
-      }
-
-      const listX = imgBoxX + imgBoxW + 22;
-      const listW = cardX + cardW - midPadX - listX;
+      ctx.fillStyle = '#ebebeb';
+      ctx.fillRect(box.x + 10, box.y + 10, box.w - 20, box.h - 20);
+    }
+    if (plan.mode === 'stack') {
+      // 2 columns of stat rows under the photo; a 30px column gap keeps the dotted leaders apart
+      leftStats.forEach((s, i) => { const c = plan.cells[i]; drawTicketStatRow(s, c.x + (i % 2 ? 15 : 0), c.y, c.w - 15, c.h); });
+    } else {
+      const col = plan.col;
       const rows = leftStats.length;
       const rowGap = 18;
-      const rowH = rows > 0 ? (midH - rowGap * (rows - 1)) / rows : midH;
-      leftStats.forEach((s, i) => {
-        const ly = midTop + i * (rowH + rowGap);
-        drawTicketStatRow(s, listX, ly, listW, rowH);
-      });
+      const rowH = rows > 0 ? (col.h - rowGap * (rows - 1)) / rows : col.h;
+      leftStats.forEach((s, i) => drawTicketStatRow(s, col.x, col.y + i * (rowH + rowGap), col.w, rowH));
     }
 
     function drawTicketStatRow(s, lx, ly, lw, lh) {
@@ -1688,44 +1714,59 @@ async function generateCard(opts = {}) {
     const mainBottom = H - padBot - footerH - gapToFooter - smallGridH - gapToSmallGrid - bigGridH - gapToBigGrid;
     const mainH = Math.max(80, mainBottom - mainTop);
 
-    const imgColWMax = Math.round(W * 0.6) - padX;
-    const gapCol = 24;
-    const imgFit = fitImageBox(imgColWMax, mainH, 12);
-    const imgColW = imgFit.w;
-    const statsColX = padX + imgColW + gapCol;
-    const statsColW = W - padX - statsColX;
-
-    roundRectPath(padX, mainTop, imgColW, imgFit.h, 18);
+    const plan = planImageStats({
+      x: padX, y: mainTop, w: W - padX * 2, h: mainH, n: botStats.length,
+      sideImgMaxW: Math.round(W * 0.6) - padX, gapCol: 24, pad: 12,
+      cols: Math.max(1, botStats.length), minCellH: isStory ? 130 : 112, maxCellH: isStory ? 220 : 150, cellGap: 12, gapImgToGrid: 22,
+    });
+    const box = plan.img;
+    roundRectPath(box.x, box.y, box.w, box.h, 18);
     ctx.fillStyle = '#ffffff';
     ctx.fill();
     if (light) { ctx.strokeStyle = 'rgba(0,0,0,0.12)'; ctx.lineWidth = 1; ctx.stroke(); }
     ctx.save();
-    roundRectPath(padX, mainTop, imgColW, imgFit.h, 18);
+    roundRectPath(box.x, box.y, box.w, box.h, 18);
     ctx.clip();
     if (uploadedImg) {
-      ctx.drawImage(uploadedImg, padX + (imgColW - imgFit.dw) / 2, mainTop + (imgFit.h - imgFit.dh) / 2, imgFit.dw, imgFit.dh);
+      drawPhotoIn(box);
     } else {
       ctx.fillStyle = '#ebebeb';
-      ctx.fillRect(padX + 12, mainTop + 12, imgColW - 24, imgFit.h - 24);
+      ctx.fillRect(box.x + 12, box.y + 12, box.w - 24, box.h - 24);
     }
     ctx.restore();
 
-    if (botStats.length > 0) {
-      const n = botStats.length;
-      const rowH = (mainH - 18 * (n - 1)) / n;
+    const divider = light ? 'rgba(26,21,18,0.2)' : 'rgba(245,240,235,0.25)';
+    if (plan.mode === 'stack') {
+      // big numbers in one row under the photo, divided like the side column
       botStats.forEach((s, i) => {
-        const sy = mainTop + i * (rowH + 18);
+        const c = plan.cells[i];
         if (i > 0) {
-          ctx.strokeStyle = light ? 'rgba(26,21,18,0.2)' : 'rgba(245,240,235,0.25)';
+          ctx.strokeStyle = divider;
           ctx.lineWidth = 1;
-          ctx.beginPath(); ctx.moveTo(statsColX, sy - 9); ctx.lineTo(statsColX + statsColW, sy - 9); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(c.x - 6, c.y + 10); ctx.lineTo(c.x - 6, c.y + c.h - 10); ctx.stroke();
+        }
+        drawCenteredStack(c.x + c.w / 2, c.y, c.h, [
+          { text: s.value, font: `700 ${isStory ? 66 : 60}px 'Space Grotesk', sans-serif`, color: CREAM, maxW: c.w - 16, min: 18 },
+          { text: s.label, font: "500 24px 'Space Grotesk', sans-serif", color: ORANGE, maxW: c.w - 12, min: 10 },
+        ], 12);
+      });
+    } else if (botStats.length > 0) {
+      const col = plan.col;
+      const n = botStats.length;
+      const rowH = (col.h - 18 * (n - 1)) / n;
+      botStats.forEach((s, i) => {
+        const sy = col.y + i * (rowH + 18);
+        if (i > 0) {
+          ctx.strokeStyle = divider;
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(col.x, sy - 9); ctx.lineTo(col.x + col.w, sy - 9); ctx.stroke();
         }
         ctx.textAlign = 'left';
         ctx.fillStyle = CREAM;
         const valFont = Math.max(28, Math.min(70, rowH * 0.56));
-        fitText(s.value, statsColX, sy + rowH * 0.5, statsColW, `700 ${valFont}px 'Space Grotesk', sans-serif`, 18);
+        fitText(s.value, col.x, sy + rowH * 0.5, col.w, `700 ${valFont}px 'Space Grotesk', sans-serif`, 18);
         ctx.fillStyle = ORANGE;
-        fitText(s.label, statsColX, sy + rowH * 0.5 + 30, statsColW, "500 24px 'Space Grotesk', sans-serif", 10);
+        fitText(s.label, col.x, sy + rowH * 0.5 + 30, col.w, "500 24px 'Space Grotesk', sans-serif", 10);
       });
     }
 
@@ -1799,49 +1840,49 @@ async function generateCard(opts = {}) {
     const mainBottom = H - padBot - footerH - gapToFooter - bottomGridH - gapToGrid;
     const mainH = Math.max(80, mainBottom - mainTop);
 
-    const imgColWMax = Math.round(W * 0.6) - padX;
-    const gapCol = 16;
-    const imgFit = fitImageBox(imgColWMax, mainH, 6);
-    const imgColW = imgFit.w;
-    const statsColX = padX + imgColW + gapCol;
-    const statsColW = W - padX - statsColX;
-
+    const plan = planImageStats({
+      x: padX, y: mainTop, w: W - padX * 2, h: mainH, n: leftStats.length,
+      sideImgMaxW: Math.round(W * 0.6) - padX, gapCol: 16, pad: 6,
+      cols: 2, minCellH: isStory ? 118 : 100, maxCellH: isStory ? 230 : 160, cellGap: 8, gapImgToGrid: 16,
+    });
+    const box = plan.img;
     ctx.strokeStyle = ORANGE;
     ctx.lineWidth = 2;
-    ctx.strokeRect(padX, mainTop, imgColW, imgFit.h);
+    ctx.strokeRect(box.x, box.y, box.w, box.h);
     if (uploadedImg) {
-      ctx.drawImage(uploadedImg, padX + (imgColW - imgFit.dw) / 2, mainTop + (imgFit.h - imgFit.dh) / 2, imgFit.dw, imgFit.dh);
+      drawPhotoIn(box);
     } else {
       ctx.fillStyle = light ? '#dde2e7' : '#16191d';
-      ctx.fillRect(padX + 6, mainTop + 6, imgColW - 12, imgFit.h - 12);
+      ctx.fillRect(box.x + 6, box.y + 6, box.w - 12, box.h - 12);
     }
 
-    const slabGap = 6;
-    const slabCount = leftStats.length;
-    if (slabCount > 0) {
-      const slabH = (mainH - slabGap * (slabCount - 1)) / slabCount;
-      leftStats.forEach((s, i) => {
-        const sy = mainTop + i * (slabH + slabGap);
-        ctx.fillStyle = PANEL;
-        ctx.fillRect(statsColX, sy, statsColW, slabH);
-        ctx.strokeStyle = EDGE;
-        ctx.lineWidth = 1;
-        ctx.strokeRect(statsColX, sy, statsColW, slabH);
-        const padIn = 16;
-        const valFont = Math.max(20, Math.min(44, slabH * 0.4));
-        ctx.textAlign = 'left';
-        ctx.fillStyle = ORANGE;
-        fitText(s.pct, statsColX + padIn, sy + slabH * 0.46, statsColW * 0.62, `700 ${valFont}px 'Share Tech Mono', monospace`, 14);
-        const frac = statFrac(s);
-        if (frac) {
-          ctx.fillStyle = MUTED;
-          ctx.textAlign = 'right';
-          fitText(frac, statsColX + statsColW - padIn, sy + slabH * 0.46, statsColW * 0.4, "400 28px 'Share Tech Mono', monospace", 10);
-        }
-        ctx.textAlign = 'left';
+    function drawSlab(sx, sy, sw, sh, s) {
+      ctx.fillStyle = PANEL;
+      ctx.fillRect(sx, sy, sw, sh);
+      ctx.strokeStyle = EDGE;
+      ctx.lineWidth = 1;
+      ctx.strokeRect(sx, sy, sw, sh);
+      const padIn = 16;
+      const valFont = Math.max(20, Math.min(44, sh * 0.4));
+      ctx.textAlign = 'left';
+      ctx.fillStyle = ORANGE;
+      fitText(s.pct, sx + padIn, sy + sh * 0.46, sw * 0.62, `700 ${valFont}px 'Share Tech Mono', monospace`, 14);
+      const frac = statFrac(s);
+      if (frac) {
         ctx.fillStyle = MUTED;
-        fitText(s.label.toUpperCase(), statsColX + padIn, sy + slabH * 0.8, statsColW - padIn * 2, "400 20px 'Share Tech Mono', monospace", 9);
-      });
+        ctx.textAlign = 'right';
+        fitText(frac, sx + sw - padIn, sy + sh * 0.46, sw * 0.4, "400 28px 'Share Tech Mono', monospace", 10);
+      }
+      ctx.textAlign = 'left';
+      ctx.fillStyle = MUTED;
+      fitText(s.label.toUpperCase(), sx + padIn, sy + sh * 0.8, sw - padIn * 2, "400 20px 'Share Tech Mono', monospace", 9);
+    }
+    if (plan.mode === 'stack') {
+      leftStats.forEach((s, i) => { const c = plan.cells[i]; drawSlab(c.x, c.y, c.w, c.h, s); });
+    } else if (leftStats.length > 0) {
+      const slabGap = 6, col = plan.col;
+      const slabH = (col.h - slabGap * (leftStats.length - 1)) / leftStats.length;
+      leftStats.forEach((s, i) => drawSlab(col.x, col.y + i * (slabH + slabGap), col.w, slabH, s));
     }
 
     if (botStats.length > 0) {
@@ -1867,6 +1908,172 @@ async function generateCard(opts = {}) {
     drawShopFooter(padX, W - padX, footY, light ? deepen(ORANGE, 0.28) : ORANGE, light ? '#1e2329' : '#e8ebee');
   }
 
+  // ---------------------------------------------------------------
+  // STYLE F: SPLIT (v2.20.0, Kevin) - photo fills the top half, every stat in the bottom half.
+  // Top half: a soft, darkened (Dark) or brightened (Light) copy of the photo fills the whole band,
+  // with the sharp photo fitted on top, so any photo shape fills the half without empty bars.
+  // Bottom half: logo + badge + top line, percentage stats grid, big numbers row, shop footer.
+  // ---------------------------------------------------------------
+  function drawSplitStyle(light) {
+    const BG = light ? '#f4f5f7' : '#111317';
+    const CELL = light ? '#ffffff' : '#1b1e23';
+    const EDGE = light ? 'rgba(0,0,0,0.10)' : 'rgba(255,255,255,0.08)';
+    const TEXT = light ? '#14161a' : '#f3f4f6';
+    const MUTED = light ? '#5b6270' : '#a3aab5';
+    const ACC_T = light ? deepen(ORANGE, 0.28) : ORANGE;   // theme color used as text on a light background
+    const LOGO = logoFor(light);
+    const band = 8;                                         // theme-color band across the middle
+    const half = Math.round(H / 2);
+    const topH = half - band / 2;
+    const padX = isStory ? 56 : 44;
+
+    // ---- top half: backdrop ----
+    if (uploadedImg) {
+      // cover-crop the photo, shrink it to a few dozen pixels and scale it back up = soft blur
+      const iw = uploadedImg.naturalWidth, ih = uploadedImg.naturalHeight;
+      const s = Math.max(W / iw, topH / ih);
+      const sw = W / s, sh = topH / s, sx = (iw - sw) / 2, sy = (ih - sh) / 2;
+      const tiny = document.createElement('canvas');
+      tiny.width = 36; tiny.height = Math.max(8, Math.round(36 * topH / W));
+      const tctx = tiny.getContext('2d');
+      tctx.imageSmoothingEnabled = true;
+      tctx.drawImage(uploadedImg, sx, sy, sw, sh, 0, 0, tiny.width, tiny.height);
+      ctx.save();
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(tiny, 0, 0, W, topH);
+      ctx.restore();
+      ctx.fillStyle = light ? 'rgba(244,245,247,0.62)' : 'rgba(10,11,14,0.62)';
+      ctx.fillRect(0, 0, W, topH);
+    } else {
+      const g = ctx.createLinearGradient(0, 0, 0, topH);
+      g.addColorStop(0, light ? '#e7e9ed' : '#1b1e23');
+      g.addColorStop(1, light ? '#d9dde3' : '#0d0f12');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, topH);
+    }
+
+    // ---- top half: the photo, as large as the half allows ----
+    const m = isStory ? 44 : 30;
+    const fit = fitImageBox(W - m * 2, topH - m * 2, 10);
+    const bx = (W - fit.w) / 2, by = (topH - fit.h) / 2;
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,0.35)';
+    ctx.shadowBlur = 24;
+    ctx.shadowOffsetY = 6;
+    roundRectPath(bx, by, fit.w, fit.h, 12);
+    ctx.fillStyle = '#ffffff';
+    ctx.fill();
+    ctx.restore();
+    if (uploadedImg) {
+      ctx.save();
+      roundRectPath(bx, by, fit.w, fit.h, 12);
+      ctx.clip();
+      ctx.drawImage(uploadedImg, bx + (fit.w - fit.dw) / 2, by + (fit.h - fit.dh) / 2, fit.dw, fit.dh);
+      ctx.restore();
+    } else {
+      ctx.fillStyle = '#ebebeb';
+      ctx.fillRect(bx + 10, by + 10, fit.w - 20, fit.h - 20);
+    }
+
+    // ---- the split ----
+    ctx.fillStyle = ORANGE;
+    ctx.fillRect(0, topH, W, band);
+
+    // ---- bottom half ----
+    const botTop = topH + band;
+    ctx.fillStyle = BG;
+    ctx.fillRect(0, botTop, W, H - botTop);
+
+    const padBot = isStory ? 48 : 28;
+    const footerH = isStory ? 46 : 40;
+    const footY = H - padBot - footerH + footerH * 0.64;
+    let y = botTop + (isStory ? 40 : 24);
+
+    // header row: logo, badge, top line
+    const logoSize = isStory ? 112 : 86;
+    if (LOGO) ctx.drawImage(LOGO, padX, y, logoSize, logoSize);
+    const textX = padX + logoSize + (isStory ? 28 : 22);
+    const badgeText = mode === 'tournament' ? 'TOURNAMENT' : 'LEAGUE NIGHT';
+    ctx.font = `800 ${isStory ? 26 : 22}px Inter, sans-serif`;
+    const badgeH = isStory ? 46 : 38, badgePadX = isStory ? 18 : 14;
+    const badgeW = ctx.measureText(badgeText).width + badgePadX * 2;
+    const badgeY = showTop ? y + (isStory ? 10 : 6) : y + (logoSize - badgeH) / 2;
+    roundRectPath(textX, badgeY, badgeW, badgeH, 6);
+    ctx.fillStyle = ORANGE;
+    ctx.fill();
+    ctx.fillStyle = '#111111';
+    ctx.textAlign = 'left';
+    ctx.fillText(badgeText, textX + badgePadX, badgeY + badgeH * 0.69);
+    if (showTop) {
+      ctx.fillStyle = MUTED;
+      fitText(topText, textX, badgeY + badgeH + (isStory ? 40 : 34), W - padX - textX, `600 ${isStory ? 26 : 22}px Inter, sans-serif`, 10);
+    }
+    y += logoSize + (isStory ? 30 : 18);
+
+    // space left for the two stat blocks
+    const gap = isStory ? 16 : 12;
+    const availH = footY - footerH * 0.64 - (isStory ? 26 : 16) - y;
+    const rows = leftStats.length ? Math.ceil(leftStats.length / 3) : 0;
+    let bigH = botStats.length ? Math.max(isStory ? 150 : 108, Math.min(isStory ? 210 : 140, availH * 0.34)) : 0;
+    const gridAvail = availH - bigH - (rows && bigH ? gap : 0);
+    let cellH = rows ? Math.min(isStory ? 200 : 150, (gridAvail - (rows - 1) * gap) / rows) : 0;
+    const used = (rows ? rows * cellH + (rows - 1) * gap : 0) + (rows && bigH ? gap : 0) + bigH;
+    y += Math.max(0, (availH - used) / 2);                  // center both blocks in the space
+
+    // percentage stats: 3 per row, a short last row is centered
+    if (rows) {
+      const cols = 3;
+      const cellW = (W - padX * 2 - gap * (cols - 1)) / cols;
+      leftStats.forEach((st, i) => {
+        const row = Math.floor(i / cols), col = i % cols;
+        const inRow = Math.min(cols, leftStats.length - row * cols);
+        const cx = padX + (cols - inRow) * (cellW + gap) / 2 + col * (cellW + gap);
+        const cy = y + row * (cellH + gap);
+        roundRectPath(cx, cy, cellW, cellH, 12);
+        ctx.fillStyle = CELL;
+        ctx.fill();
+        ctx.strokeStyle = EDGE;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        drawCenteredStack(cx + cellW / 2, cy, cellH, [
+          { text: st.pct, font: `900 ${Math.round(Math.min(isStory ? 76 : 60, cellH * 0.42))}px 'Barlow Condensed', sans-serif`, color: ACC_T, maxW: cellW - 24, min: 18 },
+          { text: statFrac(st), font: `600 ${isStory ? 30 : 26}px Inter, sans-serif`, color: MUTED, maxW: cellW - 24, min: 10 },
+          { text: st.label.toUpperCase(), font: `700 ${isStory ? 21 : 18}px Inter, sans-serif`, color: TEXT, maxW: cellW - 20, min: 9 },
+        ], isStory ? 10 : 7);
+      });
+      y += rows * cellH + (rows - 1) * gap + (bigH ? gap : 0);
+    }
+
+    // big numbers: one row, each in its own cell with a theme-color top edge
+    if (bigH) {
+      const n = botStats.length;
+      const bGap = isStory ? 12 : 10;
+      const cw = (W - padX * 2 - bGap * (n - 1)) / n;
+      botStats.forEach((st, i) => {
+        const cx = padX + i * (cw + bGap);
+        roundRectPath(cx, y, cw, bigH, 12);
+        ctx.fillStyle = CELL;
+        ctx.fill();
+        ctx.strokeStyle = EDGE;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.save();
+        roundRectPath(cx, y, cw, bigH, 12);
+        ctx.clip();
+        ctx.fillStyle = ORANGE;
+        ctx.fillRect(cx, y, cw, 6);
+        ctx.restore();
+        drawCenteredStack(cx + cw / 2, y + 6, bigH - 6, [
+          { text: st.value, font: `900 ${Math.round(Math.min(isStory ? 104 : 84, bigH * 0.56))}px 'Barlow Condensed', sans-serif`, color: TEXT, maxW: cw - 20, min: 18 },
+          { text: st.label.toUpperCase(), font: `800 ${isStory ? 22 : 19}px Inter, sans-serif`, color: ACC_T, maxW: cw - 16, min: 9 },
+        ], isStory ? 14 : 10);
+      });
+    }
+
+    drawShopFooter(padX, W - padX, footY, ACC_T, TEXT);
+  }
+
   const frameStyleEl = document.getElementById('frameStyle');
   const frameStyle = opts.frameStyle || (frameStyleEl ? frameStyleEl.value : 'original_dark');
   // Every style has a (Dark) and a (Light) version: values are '<style>_dark' / '<style>_light'
@@ -1883,6 +2090,8 @@ async function generateCard(opts = {}) {
     drawPinDeckStyle(isLight);
   } else if (baseStyle === 'scoreboard') {
     drawScoreboardStyle(isLight);
+  } else if (baseStyle === 'split') {
+    drawSplitStyle(isLight);
   } else {
     drawOriginalStyle(false);
   }
