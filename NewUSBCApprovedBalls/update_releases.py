@@ -7,6 +7,8 @@ Run by .github/workflows/new-usbc-approved-balls.yml. Only rewrites the file whe
 data changed, so the repo gets a commit only when USBC posts something new.
 Also tags each ball US or International from the bowwwl.com ball database, then from
 Bowlers Asylum's Overseas / Domestic collections (bowlersasylum.com) for balls bowwwl hasn't listed.
+Balls still unconfirmed are re-checked once a day until they're 60 days old (v1.7.0); a region found by a
+re-check is written to $REGION_ALERT_FILE for the workflow's phone push.
 Read-only on bowl.com, bowwwl.com and bowlersasylum.com.
 """
 import base64, difflib, html, json, os, re, sys, time, urllib.parse, urllib.request
@@ -92,23 +94,11 @@ if os.path.exists(OUT):
 # A ball is new when USBC's add time is later than the newest add time already in releases.json, so each
 # ball is reported once. The alert text goes to $ALERT_FILE; the workflow sends it with ntfy only after
 # releases.json is committed and pushed. No alert on the very first run (no earlier file to compare with).
+# (v1.7.0) The alert text is written after the region lookup below, so each line can show the region.
 ALERT_FILE = os.environ.get("ALERT_FILE")
 last_added = max((b.get("added", "") for b in (old or {}).get("balls", [])), default="")
 fresh = sorted((r for r in recent if last_added and r["added"] > last_added),
                key=lambda r: (r["brand"].lower(), r["ball"].lower()))
-if fresh and ALERT_FILE:
-    days = sorted({r["approved"] for r in fresh if r["approved"]})
-    if len(fresh) > 40:   # USBC probably re-imported its data; don't flood the phone
-        title = f"{len(fresh)} balls added to the USBC list at once"
-        lines = ["Looks like a bulk re-import, not new approvals. First 15:"] + \
-                [f"{r['brand']} - {r['ball']}" for r in fresh[:15]]
-    else:
-        title = f"{len(fresh)} new USBC-approved ball{'s' if len(fresh) != 1 else ''}"
-        if len(days) == 1:
-            title += f" (approved {days[0]})"
-        lines = [f"{r['brand']} - {r['ball']}" for r in fresh]
-    with open(ALERT_FILE, "w", encoding="utf-8") as f:
-        f.write(title + "\n" + "\n".join(lines) + "\n")
 print(f"new since last file: {len(fresh)}")
 
 
@@ -219,10 +209,38 @@ if os.path.exists(OVR):
     except Exception as e:
         print("overrides.json unreadable:", e)
 
+# Re-check schedule (v1.7.0, Kevin, Dec 18, 2026): a ball without a confirmed region is looked up right away
+# when USBC adds it, then once a day (first run after 8 AM Eastern) until it's RECHECK_DAYS old. After that
+# it's left as Not Yet Confirmed. Balls tagged from Bowlers Asylum are re-checked the same way, so bowwwl can
+# confirm them later. Any region found or changed by a re-check sends a push (REGION_ALERT_FILE).
+RECHECK_DAYS = 60
+DAILY_HOUR_ET = 8
+NOW = datetime.now(timezone.utc)
+try:
+    from zoneinfo import ZoneInfo
+    ET = ZoneInfo("America/New_York")
+except Exception:
+    ET = timezone(timedelta(hours=-5))
+now_et = NOW.astimezone(ET)
+region_checked = (old or {}).get("regionChecked", "")
+last_check_day = ""
+if region_checked:
+    last_check_day = datetime.strptime(region_checked, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc).astimezone(ET).strftime("%Y-%m-%d")
+daily_due = now_et.hour >= DAILY_HOUR_ET and last_check_day != now_et.strftime("%Y-%m-%d")
+before = {(r["brand"], r["ball"]): r.get("region", "") for r in recent}
+
+
+def age_days(r):
+    return (NOW - datetime.strptime(r["added"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)).days
+
+
 new_balls = old is None or any((r["brand"], r["ball"]) not in prev for r in recent)
-need = [r for r in recent if r.get("regionSource") not in ("bowwwl", "override")]
+need = [r for r in recent if r.get("regionSource") not in ("bowwwl", "override")
+        and (age_days(r) <= RECHECK_DAYS or (r["brand"], r["ball"]) not in prev)]
 first_region_run = "bowlersasylum" not in (old or {}).get("regionSource", "")
-if need and (new_balls or first_region_run or datetime.now(timezone.utc).hour % 6 == 0 or os.environ.get("FORCE_REGIONS")):
+if need and (new_balls or first_region_run or daily_due or os.environ.get("FORCE_REGIONS")):
+    region_checked = NOW.strftime("%Y-%m-%dT%H:%M:%SZ")
+    print(f"region check: {len(need)} balls (new={new_balls}, daily={daily_due})")
     try:
         bw = read_bowwwl()
         print(f"bowwwl: {len(bw)} balls read, {sum(1 for x in bw if x['region'] == 'International')} international")
@@ -260,11 +278,57 @@ for r in recent:
         r["region"], r["regionSource"] = "International", "name"
 print("regions:", {g: sum(1 for r in recent if r.get("region", "") == g) for g in ("US", "International", "")})
 
+SOURCE_NAMES = {"bowwwl": "bowwwl.com", "bowlersasylum": "Bowlers Asylum", "override": "manual override",
+                "brand": "brand rule", "name": "Asian-character name"}
+REGION_TAG = {"US": "US", "International": "International"}
+
+# New-ball push (one per batch). Each line shows the region when it's already known.
+if fresh and ALERT_FILE:
+    fresh_keys = {(r["brand"], r["ball"]) for r in fresh}
+    fresh = [r for r in recent if (r["brand"], r["ball"]) in fresh_keys]
+    fresh.sort(key=lambda r: (r["brand"].lower(), r["ball"].lower()))
+    days = sorted({r["approved"] for r in fresh if r["approved"]})
+    line = lambda r: f"{r['brand']} - {r['ball']}" + (f" ({REGION_TAG[r['region']]})" if r.get("region") in REGION_TAG else "")
+    if len(fresh) > 40:   # USBC probably re-imported its data; don't flood the phone
+        title = f"{len(fresh)} balls added to the USBC list at once"
+        lines = ["Looks like a bulk re-import, not new approvals. First 15:"] + [line(r) for r in fresh[:15]]
+    else:
+        title = f"{len(fresh)} new USBC-approved ball{'s' if len(fresh) != 1 else ''}"
+        if len(days) == 1:
+            title += f" (approved {days[0]})"
+        lines = [line(r) for r in fresh]
+    with open(ALERT_FILE, "w", encoding="utf-8") as f:
+        f.write(title + "\n" + "\n".join(lines) + "\n")
+
+# Region push (v1.7.0): a ball already on the list got a region, or its region changed. New balls are left out
+# (their region rides along in the new-ball push above).
+REGION_ALERT_FILE = os.environ.get("REGION_ALERT_FILE")
+fresh_keys = {(r["brand"], r["ball"]) for r in fresh}
+changed = [r for r in recent if (r["brand"], r["ball"]) in prev and (r["brand"], r["ball"]) not in fresh_keys
+           and r.get("region", "") and r.get("region", "") != before.get((r["brand"], r["ball"]), "")]
+changed.sort(key=lambda r: (r["region"], r["brand"].lower(), r["ball"].lower()))
+print(f"region found or changed: {len(changed)}")
+if changed and REGION_ALERT_FILE and len(changed) <= 40:
+    n_us = sum(1 for r in changed if r["region"] == "US")
+    n_int = len(changed) - n_us
+    parts = ([f"{n_us} US"] if n_us else []) + ([f"{n_int} International"] if n_int else [])
+    title = f"Release region confirmed: {' / '.join(parts)}"
+    lines = []
+    for r in changed:
+        was = before.get((r["brand"], r["ball"]), "")
+        lines.append(f"{r['brand']} - {r['ball']}: {r['region']}"
+                     + (f" (was {was})" if was else "")
+                     + f" - via {SOURCE_NAMES.get(r.get('regionSource', ''), r.get('regionSource', ''))}")
+    with open(REGION_ALERT_FILE, "w", encoding="utf-8") as f:
+        f.write(title + "\n" + "\n".join(lines) + "\n")
+
 data = {
     "source": BASE + "/approved-ball-list",
     "regionSource": "https://www.bowwwl.com/bowling-ball-database ; https://bowlersasylum.com (Overseas / Domestic)",
     "usbcUpdated": usbc_updated,
     "keepDays": KEEP_DAYS,
+    "recheckDays": RECHECK_DAYS,
+    "regionChecked": region_checked,
     "count": len(recent),
     "balls": recent,
 }
