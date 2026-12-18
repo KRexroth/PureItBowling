@@ -30,6 +30,8 @@
   button { background: var(--pit-btn); color: var(--pit-control); border: 1px solid var(--pit-btn-line); border-radius: 6px; padding: 7px 12px; font: inherit; font-size: 12px; cursor: pointer; }
   button:hover { background: var(--pit-btn-hover); } button.pri { background: var(--pit-accent); border-color: var(--pit-accent); color: var(--pit-on-accent); font-weight: 700; }
   button.x { padding: 2px 8px; }
+  .fileRow { display: flex; gap: 6px; align-items: center; } .fileRow input[type=file] { flex: 1; min-width: 0; }
+  button.rm { padding: 4px 10px; flex: none; } button.rm:disabled, input[type=color]:disabled { opacity: .4; cursor: default; }
   .note { font-size: 11px; color: var(--pit-dim); margin-top: 4px; }
   .warn { color: var(--pit-warn); }
   .seg { display: flex; gap: 6px; } .seg button { flex: 1; } .seg button.on { background: var(--pit-accent); color: var(--pit-on-accent); border-color: var(--pit-accent); font-weight: 700; }
@@ -77,6 +79,8 @@
   <h2>6 · Colors</h2>
   <div class="seg" id="colSeg"><button data-v="auto" class="on">Accents from ball</button><button data-v="manual">Pick accents</button></div>
   <div class="row4" style="margin-top:8px"><div class="sw2"><input type="color" id="c1" value="#55bfe6"><span class="note">Accent 1</span></div><div class="sw2"><input type="color" id="c2" value="#7a5cff"><span class="note">Accent 2</span></div></div>
+  <label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="matchAccents"> Match Accent &amp; Logo Mark to Accent Colors</label>
+  <div class="note" id="matchNote" style="display:none;margin-top:2px">Accent follows Accent 1 and Logo Mark follows Accent 2 (lightened only if needed to stay readable).</div>
   <button class="pri" id="autoInk" style="width:100%;margin-top:10px">Auto-colorize text &amp; logo</button>
   <label style="display:flex;gap:8px;align-items:center;color:#ccd"><input type="checkbox" id="autoInkKeep" checked> Keep auto-colorizing as things change</label>
   <div class="row4" style="margin-top:6px"><div class="sw2"><input type="color" id="ik_text" value="#ffffff"><span class="note">Text</span></div><div class="sw2"><input type="color" id="ik_accent" value="#55bfe6"><span class="note">Accent</span></div><div class="sw2"><input type="color" id="ik_mark" value="#55bfe6"><span class="note">Logo mark</span></div><div class="sw2"><input type="color" id="ik_logoText" value="#ffffff"><span class="note">Logo text</span></div></div>
@@ -97,7 +101,7 @@
 <script src="../shared/pureit-shell.js"></script>
 <script>
 'use strict';
-var VERSION = 'v2.7.1 · Dec 15, 2026, 6:58 AM EST';
+var VERSION = 'v2.8.0 · Dec 18, 2026, 1:59 PM EST';
 var $ = function (id) { return document.getElementById(id); };
 $('ver').textContent = VERSION;
 
@@ -106,7 +110,7 @@ var S = {
   layoutFeed: 'poster', layoutStory: 'hero', theme: 'flat', safe: 'tight', brandScale: 1, autoInk: true, inkM: { text: '#ffffff', accent: '#55bfe6', mark: '#55bfe6', logoText: '#ffffff' }, _inkAuto: null, eyebrow: 'NEW RELEASE', date: '', desc: '',
   balls: [], promoLib: [],
   shop: { web: 'www.PureItBowling.com', phone: '(717) 679-8225', addr: '114D East Main Street Ephrata, PA 17522', logoData: null, logoMode: 'orig' },
-  colorMode: 'auto', c1: '#55bfe6', c2: '#7a5cff'
+  colorMode: 'auto', c1: '#55bfe6', c2: '#7a5cff', matchAccents: false
 };
 var INK = { text: [255, 255, 255], accent: [255, 106, 43], mark: [244, 115, 33], logoText: [255, 255, 255] };
 function T(a) { return 'rgba(' + INK.text[0] + ',' + INK.text[1] + ',' + INK.text[2] + ',' + a + ')'; }
@@ -388,6 +392,10 @@ function makeCtx(x, fmt) {
     var ink;
     if (S.autoInk) { if (fmt === 'feed' || !S._inkAuto) S._inkAuto = computeInk(x, c); ink = S._inkAuto; }
     else ink = { text: hex2rgb(S.inkM.text), accent: hex2rgb(S.inkM.accent), mark: hex2rgb(S.inkM.mark), logoText: hex2rgb(S.inkM.logoText) };
+    if (S.matchAccents) {   // v2.8.0: Accent <- Accent 1, Logo Mark <- Accent 2, nudged lighter only if hard to see
+      var mBody = sampleAvg(x, c.M, c.zoneBottom - 280, c.innerW, 280), mLg = sampleAvg(x, c.M, c.footTop + 10, 220, c.fh - 10);
+      ink = { text: ink.text, accent: ensureContrast(c.P.c1, mBody, 3), mark: ensureContrast(c.P.c2, mLg, 2.5), logoText: ink.logoText };
+    }
     INK = ink; c.tc = INK.accent;
   };
   return c;
@@ -608,7 +616,7 @@ function redraw() { clearTimeout(redrawT); redrawT = setTimeout(function () {
   [a, b].forEach(function (i) { if (i.px) msgs.push(i.fmt + ' text ' + i.px + 'px' + (i.trimmed ? ' (TRIMMED - shorten text)' : '')); });
   $('fitNote').innerHTML = msgs.join(' · ').replace(/\(TRIMMED[^)]*\)/g, '<span class="warn">$&</span>');
   if (lastPal && S.colorMode === 'auto') { $('c1').value = rgb2hex(lastPal.c1); $('c2').value = rgb2hex(lastPal.c2); }
-  if (S.autoInk) setInkUI();
+  if (S.autoInk || S.matchAccents) setInkUI();
 }, 90); }
 
 var BRAND_LIB = null, BRAND_MSG = 'loading…', BRAND_WARN = false;
@@ -651,14 +659,15 @@ function renderBalls() {
     var d = document.createElement('div'); d.className = 'card';
     var lib = brandOptions(b.brandLib);
     d.innerHTML = '<div class="hd"><span>Ball ' + (i + 1) + (!anyLineup() && i > 0 ? ' (not used in these layouts)' : '') + '</span>' + (S.balls.length > 1 ? '<button class="x" data-del="' + i + '">✕</button>' : '') + '</div>' +
-      '<div class="row"><div><label>Ball image</label><input type="file" accept="image/*" data-f="img" data-i="' + i + '"></div><div><label>Ball name</label><input type="text" data-f="name" data-i="' + i + '" value="' + esc(b.name) + '" placeholder="e.g. PHAZE II"></div></div>' +
-      '<div class="row"><div><label>Core image <span style="color:var(--pit-dim)">(ball photo showing the core)</span></label><input type="file" accept="image/*" data-f="coreImg" data-i="' + i + '"></div></div>' +
+      '<div class="row"><div><label>Ball image</label><div class="fileRow"><input type="file" accept="image/*" data-f="img" data-i="' + i + '"><button type="button" class="rm" data-rm="img" data-i="' + i + '">Remove</button></div></div><div><label>Ball name</label><input type="text" data-f="name" data-i="' + i + '" value="' + esc(b.name) + '" placeholder="e.g. PHAZE II"></div></div>' +
+      '<div class="row"><div><label>Core image <span style="color:var(--pit-dim)">(ball photo showing the core)</span></label><div class="fileRow"><input type="file" accept="image/*" data-f="coreImg" data-i="' + i + '"><button type="button" class="rm" data-rm="core" data-i="' + i + '">Remove</button></div></div></div>' +
       '<div class="row3"><div><label>Image background</label><select data-f="mode" data-i="' + i + '"><option value="auto">Auto</option><option value="circle">Circle crop</option><option value="remove">Remove it</option><option value="asis">Use as is</option></select></div><div><label>Edge tolerance</label><input type="range" min="8" max="110" value="' + b.tol + '" data-f="tol" data-i="' + i + '"></div></div>' +
       '<div class="row"><div><label>Brand <span class="brandMsg note">' + esc(BRAND_MSG) + '</span></label><select data-f="brandLib" data-i="' + i + '">' + lib + '</select></div></div>' +
-      '<div class="row"><div><label>or upload a logo</label><input type="file" accept="image/*" data-f="brand" data-i="' + i + '"></div><div><label>or brand text</label><input type="text" data-f="brandText" data-i="' + i + '" value="' + esc(b.brandText) + '" placeholder="Storm"></div></div>';
+      '<div class="row"><div><label>or upload a logo</label><div class="fileRow"><input type="file" accept="image/*" data-f="brand" data-i="' + i + '"><button type="button" class="rm" data-rm="brand" data-i="' + i + '" title="Removes the logo, whether uploaded or picked from the Brand list">Remove</button></div></div><div><label>or brand text</label><input type="text" data-f="brandText" data-i="' + i + '" value="' + esc(b.brandText) + '" placeholder="Storm"></div></div>';
     box.appendChild(d);
     d.querySelector('[data-f=mode]').value = b.mode; 
   });
+  updRemoveBtns();
   $('addBall').style.display = S.balls.length >= 4 ? 'none' : '';
   $('ballNote').textContent = !anyLineup() ? 'These layouts use Ball 1. Pick the Lineup layout to show up to 4.' : 'Lineup shows up to 4 balls (other layouts use Ball 1).';
 }
@@ -667,12 +676,21 @@ $('ballList').addEventListener('input', function (e) {
   if (f === 'name' || f === 'brandText') { b[f] = t.value; redraw(); }
   else if (f === 'mode' || f === 'brandTint') { b[f] = t.value; if (f === 'mode') processBall(b); redraw(); }
   else if (f === 'tol') { b.tol = +t.value; clearTimeout(b._tt); b._tt = setTimeout(function () { processBall(b); redraw(); }, 120); }
-  else if (f === 'brandLib') { b.brandLib = t.value; if (!t.value) { b.brandImgData = null; redraw(); } else { var L = (BRAND_LIB || []).filter(function (l) { return l.file === t.value; })[0]; if (L) loadBrandImg(L, function (im) { b.brandImgData = im; redraw(); }); } }
-  else if (f === 'coreImg' && t.files[0]) loadImage(t.files[0], function (im) { b.core.src = im; processBall(b.core); redraw(); });
-  else if (f === 'img' && t.files[0]) loadImage(t.files[0], function (im) { b.src = im; processBall(b); redraw(); });
-  else if (f === 'brand' && t.files[0]) loadImage(t.files[0], function (im) { b.brandImgData = im; redraw(); });
+  else if (f === 'brandLib') { b.brandLib = t.value; if (!t.value) { b.brandImgData = null; updRemoveBtns(); redraw(); } else { var L = (BRAND_LIB || []).filter(function (l) { return l.file === t.value; })[0]; if (L) loadBrandImg(L, function (im) { b.brandImgData = im; updRemoveBtns(); redraw(); }); } }
+  else if (f === 'coreImg' && t.files[0]) loadImage(t.files[0], function (im) { b.core.src = im; processBall(b.core); updRemoveBtns(); redraw(); });
+  else if (f === 'img' && t.files[0]) loadImage(t.files[0], function (im) { b.src = im; processBall(b); updRemoveBtns(); redraw(); });
+  else if (f === 'brand' && t.files[0]) loadImage(t.files[0], function (im) { b.brandImgData = im; updRemoveBtns(); redraw(); });
 });
-$('ballList').addEventListener('click', function (e) { var d = e.target.dataset.del; if (d != null) { S.balls.splice(+d, 1); renderBalls(); redraw(); } });
+$('ballList').addEventListener('click', function (e) {
+  var d = e.target.dataset.del; if (d != null) { S.balls.splice(+d, 1); renderBalls(); redraw(); return; }
+  var r = e.target.dataset.rm; if (!r) return; var i = +e.target.dataset.i, b = S.balls[i], card = e.target.closest('.card'); if (!b) return;
+  if (r === 'img') { b.src = null; b.proc = null; card.querySelector('[data-f=img]').value = ''; }
+  else if (r === 'core') { b.core.src = null; b.core.proc = null; card.querySelector('[data-f=coreImg]').value = ''; }
+  else if (r === 'brand') { b.brandImgData = null; b.brandLib = ''; card.querySelector('[data-f=brand]').value = ''; card.querySelector('[data-f=brandLib]').value = ''; }
+  updRemoveBtns(); redraw();
+});
+// v2.8.0: each Remove button is active only while its image is loaded
+function updRemoveBtns() { Array.prototype.forEach.call(document.querySelectorAll('#ballList button.rm'), function (btn) { var b = S.balls[+btn.dataset.i], r = btn.dataset.rm; btn.disabled = !b || !(r === 'img' ? b.src : r === 'core' ? b.core.src : b.brandImgData); }); }
 $('reloadLogos').addEventListener('click', function () { try { sessionStorage.removeItem('pibBrandLib2'); } catch (e) {} loadBrandLib(); });
 $('logoFolder').addEventListener('change', function (e) {
   var fs = Array.prototype.filter.call(e.target.files, function (f) { return /\.(png|jpe?g|svg|webp|gif)$/i.test(f.name); }), items = [], n = 0;
@@ -726,6 +744,7 @@ $('theme').addEventListener('change', function (e) { S.theme = e.target.value; r
 $('eyebrow').addEventListener('input', function (e) { S.eyebrow = e.target.value; redraw(); });
 $('date').addEventListener('input', function (e) { S.date = e.target.value; redraw(); });
 $('desc').addEventListener('input', function (e) { S.desc = e.target.value; redraw(); });
+$('matchAccents').addEventListener('change', function (e) { S.matchAccents = e.target.checked; $('ik_accent').disabled = $('ik_mark').disabled = S.matchAccents; $('matchNote').style.display = S.matchAccents ? '' : 'none'; redraw(); });
 $('c1').addEventListener('input', function (e) { S.c1 = e.target.value; if (S.colorMode === 'manual') redraw(); });
 $('c2').addEventListener('input', function (e) { S.c2 = e.target.value; if (S.colorMode === 'manual') redraw(); });
 ['web', 'phone', 'addr'].forEach(function (k) { $(k).addEventListener('input', function (e) { S.shop[k] = e.target.value; saveShop(); redraw(); }); });
