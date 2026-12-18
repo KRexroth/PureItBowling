@@ -30,6 +30,13 @@
   button { background: var(--pit-btn); color: var(--pit-control); border: 1px solid var(--pit-btn-line); border-radius: 6px; padding: 7px 12px; font: inherit; font-size: 12px; cursor: pointer; }
   button:hover { background: var(--pit-btn-hover); } button.pri { background: var(--pit-accent); border-color: var(--pit-accent); color: var(--pit-on-accent); font-weight: 700; }
   button.x { padding: 2px 8px; }
+  .bgSw { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .bgSw button.chip { width: 52px; height: 32px; padding: 0; border: 2px solid var(--pit-btn-line); border-radius: 6px; position: relative; }
+  .bgSw button.chip i { position: absolute; right: 4px; bottom: 4px; width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(255,255,255,.5); }
+  .bgSw button.chip.on { border-color: var(--pit-accent); border-style: solid; }
+  .bgSw button.chip.auto { border-color: var(--pit-accent); border-style: dashed; }
+  button.aBtn.on { background: var(--pit-accent); border-color: var(--pit-accent); color: var(--pit-on-accent); font-weight: 700; }
+  .bgRow { display: flex; gap: 8px; align-items: center; } .bgRow input[type=range] { flex: 1; min-width: 0; }
   .fileRow { display: flex; gap: 6px; align-items: center; } .fileRow input[type=file] { flex: 1; min-width: 0; }
   button.rm { padding: 4px 10px; flex: none; } button.rm:disabled, input[type=color]:disabled { opacity: .4; cursor: default; }
   .note { font-size: 11px; color: var(--pit-dim); margin-top: 4px; }
@@ -73,6 +80,11 @@
   <h2>5 · Layout &amp; Look</h2>
   <div class="row"><div><label>Feed layout</label><select id="layoutFeed"><option value="card">Card (ball pops out of a color card)</option><option value="lineup">Lineup (2–4 balls)</option><option value="poster" selected>Poster (giant name)</option><option value="rise">Rise (giant ball rising from below)</option><option value="hero">Spotlight (1 ball, centered)</option><option value="vertical">Vertical (name up the side)</option></select></div><div><label>Story layout</label><select id="layoutStory"><option value="card">Card (ball pops out of a color card)</option><option value="lineup">Lineup (2–4 balls)</option><option value="poster">Poster (giant name)</option><option value="rise">Rise (giant ball rising from below)</option><option value="hero" selected>Spotlight (1 ball, centered)</option><option value="vertical">Vertical (name up the side)</option></select></div></div>
   <label>Theme</label><select id="theme"><option value="grid">Blueprint Grid</option><option value="blocks">Diagonal Blocks</option><option value="flat" selected>Flat Ink (clean)</option><option value="glow">Midnight Glow</option><option value="spot">Studio Spotlight</option></select>
+  <label>Background Color</label>
+  <div class="bgSw" id="bgSw"><button type="button" class="aBtn on" id="bgPickAuto">Auto</button></div>
+  <div class="note" id="bgNote">Load a ball image to get color options from the ball.</div>
+  <label>Background Brightness <span class="note" id="bgBrightVal">(Auto)</span></label>
+  <div class="bgRow"><input type="range" id="bgBright" min="0" max="100" value="6"><button type="button" class="aBtn on" id="bgBrightAuto">Auto</button></div>
   <label>Story safe margins</label>
   <select id="safe"><option value="balanced">Balanced</option><option value="strict">Strict (Meta-recommended, most blank space)</option><option value="tight" selected>Tight (edge-to-edge; app buttons may cover it)</option></select>
 
@@ -101,7 +113,7 @@
 <script src="../shared/pureit-shell.js"></script>
 <script>
 'use strict';
-var VERSION = 'v2.8.0 · Dec 18, 2026, 1:59 PM EST';
+var VERSION = 'v2.9.0 · Dec 18, 2026, 2:18 PM EST';
 var $ = function (id) { return document.getElementById(id); };
 $('ver').textContent = VERSION;
 
@@ -110,7 +122,7 @@ var S = {
   layoutFeed: 'poster', layoutStory: 'hero', theme: 'flat', safe: 'tight', brandScale: 1, autoInk: true, inkM: { text: '#ffffff', accent: '#55bfe6', mark: '#55bfe6', logoText: '#ffffff' }, _inkAuto: null, eyebrow: 'NEW RELEASE', date: '', desc: '',
   balls: [], promoLib: [],
   shop: { web: 'www.PureItBowling.com', phone: '(717) 679-8225', addr: '114D East Main Street Ephrata, PA 17522', logoData: null, logoMode: 'orig' },
-  colorMode: 'auto', c1: '#55bfe6', c2: '#7a5cff', matchAccents: false
+  colorMode: 'auto', c1: '#55bfe6', c2: '#7a5cff', matchAccents: false, bgPick: 'auto', bgBright: null
 };
 var INK = { text: [255, 255, 255], accent: [255, 106, 43], mark: [244, 115, 33], logoText: [255, 255, 255] };
 function T(a) { return 'rgba(' + INK.text[0] + ',' + INK.text[1] + ',' + INK.text[2] + ',' + a + ')'; }
@@ -233,12 +245,55 @@ function grain() {
   for (var i = 0; i < id.data.length; i += 4) { var v = 128 + (Math.random() - 0.5) * 120; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 255; }
   x.putImageData(id, 0, 0); grainTile = c; return c;
 }
+// ---------- background color (v2.9.0) ----------
+// Options come only from the ball: its main colors, plus Neutral when the ball has a lot of black / white / grey.
+// Auto picks the option and brightness that keep white text readable and make the ball stand out most.
+var BG = null, LASTBG = null;
+function bgV(b) { return 0.04 + b * 0.0056; }          // slider 0-100 -> HSV value 0.04-0.60
+function bgSlider(V) { return Math.round((V - 0.04) / 0.0056); }
+function ballHues(balls) {
+  var bins = new Array(24).fill(0), acc = [], px = 0, neu = 0, avg = [0, 0, 0], i;
+  for (i = 0; i < 24; i++) acc.push([0, 0, 0, 0]);
+  balls.forEach(function (b) {
+    if (!b.proc) return; var s = 72, c = document.createElement('canvas'); c.width = s; c.height = s; var x = c.getContext('2d'); x.drawImage(b.proc, 0, 0, s, s); var d = x.getImageData(0, 0, s, s).data;
+    for (var p = 0; p < d.length; p += 4) { if (d[p + 3] < 200) continue; px++; avg[0] += d[p]; avg[1] += d[p + 1]; avg[2] += d[p + 2]; var hsv = rgb2hsv([d[p], d[p + 1], d[p + 2]]); if (hsv[1] < 0.28 || hsv[2] < 0.22) { neu++; continue; } var w = hsv[1] * hsv[2], k = Math.floor(hsv[0] / 15) % 24; bins[k] += w; acc[k][0] += d[p] * w; acc[k][1] += d[p + 1] * w; acc[k][2] += d[p + 2] * w; acc[k][3] += w; }
+  });
+  if (!px) return null;
+  avg = [avg[0] / px, avg[1] / px, avg[2] / px];
+  var order = bins.map(function (v, k) { return [v, k]; }).sort(function (a, b) { return b[0] - a[0]; }), picked = [], opts = [];
+  order.forEach(function (o) { if (picked.length >= 3 || !o[0] || o[0] < order[0][0] * 0.15) return; if (picked.some(function (k) { var dk = Math.abs(k - o[1]); return Math.min(dk, 24 - dk) < 3; })) return; picked.push(o[1]); });
+  picked.forEach(function (k) { var a = acc[k], rgb = [a[0] / a[3], a[1] / a[3], a[2] / a[3]], h = rgb2hsv(rgb); opts.push({ hue: h[0], sat: Math.max(0.35, Math.min(0.7, h[1] * 0.75)), src: rgb, name: 'Color ' + (opts.length + 1) }); });
+  if (neu / px >= 0.2 || !opts.length) opts.push({ hue: 220, sat: 0.08, src: [128, 130, 138], name: 'Neutral' });
+  return { opts: opts, avg: avg };
+}
+function bgAutoV(o, avg) {
+  for (var V = 0.32; V > 0.05; V -= 0.01) { var bg = hsv2rgb(o.hue, o.sat, V); if (contrast([255, 255, 255], bg) >= 8 && (!avg || contrast(avg, bg) >= 1.8)) return V; }
+  return 0.05;
+}
+function bgChoice(balls, P) {
+  var info = ballHues(balls.filter(function (b) { return b.proc; })), out;
+  if (!info) {   // no ball yet: same quiet look as before, brightness still adjustable
+    var V0 = S.bgBright == null ? 0.075 : bgV(S.bgBright), h0 = rgb2hsv(P.c1)[0], s0 = P.neutral ? 0.12 : 0.45;
+    return { opts: [], idx: -1, autoIdx: -1, hue: h0, sat: s0, V: V0, autoV: 0.075, rgb: hsv2rgb(h0, s0, V0) };
+  }
+  var ah = rgb2hsv(info.avg), best = 0, bestScore = -1;
+  info.opts.forEach(function (o, k) {
+    o.autoV = bgAutoV(o, info.avg);
+    var dh = Math.abs(o.hue - ah[0]); dh = Math.min(dh, 360 - dh);
+    var score = contrast(info.avg, hsv2rgb(o.hue, o.sat, o.autoV)) + (o.name === 'Neutral' ? 0 : 0.6 * (dh / 180) * ah[1]) + (k === 0 ? 0.05 : 0);
+    if (score > bestScore + 0.001) { bestScore = score; best = k; }
+  });
+  var idx = (S.bgPick === 'auto' || S.bgPick >= info.opts.length) ? best : S.bgPick, o = info.opts[idx];
+  var V = S.bgBright == null ? o.autoV : bgV(S.bgBright);
+  out = { opts: info.opts, idx: idx, autoIdx: best, hue: o.hue, sat: o.sat, V: V, autoV: o.autoV, rgb: hsv2rgb(o.hue, o.sat, V) };
+  return out;
+}
 function drawBackground(x, W, H, P, theme, focus) {
-  var h1 = rgb2hsv(P.c1)[0], base = hsv2rgb(h1, P.neutral ? 0.12 : 0.45, 0.075);
+  var h1 = BG ? BG.hue : rgb2hsv(P.c1)[0], base = BG ? BG.rgb : hsv2rgb(h1, P.neutral ? 0.12 : 0.45, 0.075), bV = BG ? BG.V : 0.075, bS = BG ? BG.sat : (P.neutral ? 0.12 : 0.45);
   x.fillStyle = rgb2hex(base); x.fillRect(0, 0, W, H);
   if (theme === 'flat' || theme === 'blocks') {
     if (theme === 'blocks') {
-      x.fillStyle = rgb2hex(hsv2rgb(h1, P.neutral ? 0.12 : 0.5, 0.14)); x.beginPath(); x.moveTo(0, H * 0.3); x.lineTo(W, H * 0.14); x.lineTo(W, H); x.lineTo(0, H); x.closePath(); x.fill();
+      x.fillStyle = rgb2hex(hsv2rgb(h1, Math.min(1, bS * 1.1), Math.min(1, bV + 0.065))); x.beginPath(); x.moveTo(0, H * 0.3); x.lineTo(W, H * 0.14); x.lineTo(W, H); x.lineTo(0, H); x.closePath(); x.fill();
       x.fillStyle = rgb2hex(P.c1); x.beginPath(); x.moveTo(0, H * 0.3); x.lineTo(W, H * 0.14); x.lineTo(W, H * 0.14 + 12); x.lineTo(0, H * 0.3 + 12); x.closePath(); x.fill();
       x.fillStyle = rgba(P.c2, 0.8); x.beginPath(); x.moveTo(0, H * 0.3 + 34); x.lineTo(W, H * 0.14 + 34); x.lineTo(W, H * 0.14 + 40); x.lineTo(0, H * 0.3 + 40); x.closePath(); x.fill();
     } else { x.strokeStyle = rgba(P.c1, 0.6); x.lineWidth = 2; x.strokeRect(26, 26, W - 52, H - 52); }
@@ -246,7 +301,7 @@ function drawBackground(x, W, H, P, theme, focus) {
     var vf = x.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.5, W / 2, H / 2, Math.max(W, H) * 0.85); vf.addColorStop(0, 'rgba(0,0,0,0)'); vf.addColorStop(1, 'rgba(0,0,0,0.35)'); x.fillStyle = vf; x.fillRect(0, 0, W, H);
     return base;
   }
-  var g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, rgba(hsv2rgb(h1, 0.4, 0.16), 0.55)); g.addColorStop(0.5, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.45)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  var g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, rgba(hsv2rgb(h1, Math.min(0.9, bS), Math.min(1, bV * 2.1)), 0.55)); g.addColorStop(0.5, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.45)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
   if (theme === 'spot') {
     var cone = x.createLinearGradient(0, 0, 0, focus.y + focus.r); cone.addColorStop(0, 'rgba(255,255,255,0.13)'); cone.addColorStop(1, 'rgba(255,255,255,0)');
     x.fillStyle = cone; x.beginPath(); x.moveTo(W * 0.42, 0); x.lineTo(W * 0.58, 0); x.lineTo(focus.x + focus.r * 1.1, focus.y + focus.r); x.lineTo(focus.x - focus.r * 1.1, focus.y + focus.r); x.closePath(); x.fill();
@@ -387,7 +442,9 @@ function makeCtx(x, fmt) {
   c.fh = footerHeight(); c.footTop = c.H - c.botPad - c.fh; c.promoTop = c.footTop - c.GAP - c.promoH;
   c.headerH = 90; c.zoneTop = c.topPad + c.headerH + c.GAP; c.zoneBottom = (c.promoH ? c.promoTop : c.footTop) - c.GAP; c.ZH = c.zoneBottom - c.zoneTop; c.innerW = c.W - 2 * c.M;
   c.b0 = S.balls[0];
+  c.BG = bgChoice(c.balls, c.P); if (fmt === 'feed') LASTBG = c.BG;
   c.bg = function (focus) {
+    BG = c.BG;
     drawBackground(x, c.W, c.H, c.P, S.theme, focus);
     var ink;
     if (S.autoInk) { if (fmt === 'feed' || !S._inkAuto) S._inkAuto = computeInk(x, c); ink = S._inkAuto; }
@@ -617,6 +674,7 @@ function redraw() { clearTimeout(redrawT); redrawT = setTimeout(function () {
   $('fitNote').innerHTML = msgs.join(' · ').replace(/\(TRIMMED[^)]*\)/g, '<span class="warn">$&</span>');
   if (lastPal && S.colorMode === 'auto') { $('c1').value = rgb2hex(lastPal.c1); $('c2').value = rgb2hex(lastPal.c2); }
   if (S.autoInk || S.matchAccents) setInkUI();
+  updBgUI();
 }, 90); }
 
 var BRAND_LIB = null, BRAND_MSG = 'loading…', BRAND_WARN = false;
@@ -678,13 +736,13 @@ $('ballList').addEventListener('input', function (e) {
   else if (f === 'tol') { b.tol = +t.value; clearTimeout(b._tt); b._tt = setTimeout(function () { processBall(b); redraw(); }, 120); }
   else if (f === 'brandLib') { b.brandLib = t.value; if (!t.value) { b.brandImgData = null; updRemoveBtns(); redraw(); } else { var L = (BRAND_LIB || []).filter(function (l) { return l.file === t.value; })[0]; if (L) loadBrandImg(L, function (im) { b.brandImgData = im; updRemoveBtns(); redraw(); }); } }
   else if (f === 'coreImg' && t.files[0]) loadImage(t.files[0], function (im) { b.core.src = im; processBall(b.core); updRemoveBtns(); redraw(); });
-  else if (f === 'img' && t.files[0]) loadImage(t.files[0], function (im) { b.src = im; processBall(b); updRemoveBtns(); redraw(); });
+  else if (f === 'img' && t.files[0]) loadImage(t.files[0], function (im) { b.src = im; processBall(b); resetBg(); updRemoveBtns(); redraw(); });
   else if (f === 'brand' && t.files[0]) loadImage(t.files[0], function (im) { b.brandImgData = im; updRemoveBtns(); redraw(); });
 });
 $('ballList').addEventListener('click', function (e) {
   var d = e.target.dataset.del; if (d != null) { S.balls.splice(+d, 1); renderBalls(); redraw(); return; }
   var r = e.target.dataset.rm; if (!r) return; var i = +e.target.dataset.i, b = S.balls[i], card = e.target.closest('.card'); if (!b) return;
-  if (r === 'img') { b.src = null; b.proc = null; card.querySelector('[data-f=img]').value = ''; }
+  if (r === 'img') { b.src = null; b.proc = null; card.querySelector('[data-f=img]').value = ''; resetBg(); }
   else if (r === 'core') { b.core.src = null; b.core.proc = null; card.querySelector('[data-f=coreImg]').value = ''; }
   else if (r === 'brand') { b.brandImgData = null; b.brandLib = ''; card.querySelector('[data-f=brand]').value = ''; card.querySelector('[data-f=brandLib]').value = ''; }
   updRemoveBtns(); redraw();
@@ -741,6 +799,24 @@ $('autoInkKeep').addEventListener('change', function (e) { S.autoInk = e.target.
 $('colSeg').addEventListener('click', function (e) { var v = e.target.dataset.v; if (!v) return; S.colorMode = v; Array.prototype.forEach.call($('colSeg').children, function (b) { b.classList.toggle('on', b.dataset.v === v); }); redraw(); });
 $('safe').addEventListener('change', function (e) { S.safe = e.target.value; redraw(); });
 $('theme').addEventListener('change', function (e) { S.theme = e.target.value; redraw(); });
+// v2.9.0: background color swatches (ball colors only) + brightness
+var bgKey = '';
+function updBgUI() {
+  var o = LASTBG; if (!o) return; var box = $('bgSw'), key = o.opts.map(function (p) { return p.name + Math.round(p.hue); }).join('|');
+  if (key !== bgKey) {
+    bgKey = key; Array.prototype.slice.call(box.querySelectorAll('.chip')).forEach(function (n) { n.remove(); });
+    o.opts.forEach(function (p, k) { var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.dataset.k = k; b.title = p.name === 'Neutral' ? 'Neutral (from the black / white / grey in the ball)' : p.name + ' from the ball'; b.innerHTML = '<i></i>'; b.querySelector('i').style.background = rgb2hex(p.src); box.appendChild(b); });
+  }
+  Array.prototype.forEach.call(box.querySelectorAll('.chip'), function (b) { var k = +b.dataset.k, p = o.opts[k]; b.style.background = rgb2hex(hsv2rgb(p.hue, p.sat, o.V)); b.classList.toggle('on', S.bgPick !== 'auto' && k === o.idx); b.classList.toggle('auto', S.bgPick === 'auto' && k === o.autoIdx); });
+  $('bgPickAuto').classList.toggle('on', S.bgPick === 'auto');
+  $('bgNote').textContent = o.opts.length ? (S.bgPick === 'auto' ? 'Auto picked the dashed one. Click a color to use it instead.' : 'Click Auto to let it choose again.') : 'Load a ball image to get color options from the ball.';
+  $('bgBrightAuto').classList.toggle('on', S.bgBright == null);
+  if (S.bgBright == null) { $('bgBright').value = bgSlider(o.V); $('bgBrightVal').textContent = '(Auto)'; } else $('bgBrightVal').textContent = '(' + S.bgBright + ')';
+}
+function resetBg() { S.bgPick = 'auto'; S.bgBright = null; }
+$('bgSw').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; S.bgPick = b.id === 'bgPickAuto' ? 'auto' : +b.dataset.k; redraw(); });
+$('bgBright').addEventListener('input', function (e) { S.bgBright = +e.target.value; redraw(); });
+$('bgBrightAuto').addEventListener('click', function () { S.bgBright = null; redraw(); });
 $('eyebrow').addEventListener('input', function (e) { S.eyebrow = e.target.value; redraw(); });
 $('date').addEventListener('input', function (e) { S.date = e.target.value; redraw(); });
 $('desc').addEventListener('input', function (e) { S.desc = e.target.value; redraw(); });
