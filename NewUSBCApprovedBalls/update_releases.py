@@ -7,7 +7,7 @@ Run by .github/workflows/new-usbc-approved-balls.yml. Only rewrites the file whe
 data changed, so the repo gets a commit only when USBC posts something new.
 Also tags each ball US or International from the bowwwl.com ball database, then from
 Bowlers Asylum's Overseas / Domestic collections (bowlersasylum.com) for balls bowwwl hasn't listed.
-Balls still unconfirmed are re-checked once a day until they're 60 days old (v1.7.0); a region found by a
+Balls still unconfirmed are re-checked once a day for as long as they're in the file (v1.7.1); a region found by a
 re-check is written to $REGION_ALERT_FILE for the workflow's phone push.
 Read-only on bowl.com, bowwwl.com and bowlersasylum.com.
 """
@@ -211,9 +211,10 @@ if os.path.exists(OVR):
 
 # Re-check schedule (v1.7.0, Kevin, Dec 18, 2026): a ball without a confirmed region is looked up right away
 # when USBC adds it, then once a day (first run after 8 AM Eastern) until it's RECHECK_DAYS old. After that
-# it's left as Not Yet Confirmed. Balls tagged from Bowlers Asylum are re-checked the same way, so bowwwl can
+# it's left as Not Yet Confirmed. v1.7.1: RECHECK_DAYS = KEEP_DAYS, so every ball the tool shows (6 months)
+# keeps getting checked, to catch balls that release long after approval. Same cost: the sources are read once. Balls tagged from Bowlers Asylum are re-checked the same way, so bowwwl can
 # confirm them later. Any region found or changed by a re-check sends a push (REGION_ALERT_FILE).
-RECHECK_DAYS = 60
+RECHECK_DAYS = KEEP_DAYS
 DAILY_HOUR_ET = 8
 NOW = datetime.now(timezone.utc)
 try:
@@ -272,7 +273,11 @@ for r in recent:
     o = overrides.get(f'{r["brand"]}|{r["ball"]}'.lower())
     if o in ("US", "International"):
         r["region"], r["regionSource"] = o, "override"
-    elif not r.get("region") and bkey(r["brand"]) in INTL_BRANDS:
+        continue
+    if r.get("regionSource") == "override":    # override removed: back to Not Yet Confirmed until a source confirms it
+        r.pop("region", None)
+        r.pop("regionSource", None)
+    if not r.get("region") and bkey(r["brand"]) in INTL_BRANDS:
         r["region"], r["regionSource"] = "International", "brand"
     elif not r.get("region") and ASIAN.search(r["brand"] + " " + r["ball"]):
         r["region"], r["regionSource"] = "International", "name"
