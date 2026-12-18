@@ -131,7 +131,7 @@
 <body>
 <header class="top">
   <h1 class="page-title">Image Frame Builder</h1>
-  <div class="tool-version">v2.20.0 · Dec 18, 2026, 8:21 AM EST</div>
+  <div class="tool-version">v2.20.1 · Dec 18, 2026, 8:34 AM EST</div>
   <nav class="toolsNav" id="toolsNav"><button type="button" id="toolsBtn" aria-haspopup="true" aria-expanded="false">Pure It Tools<span class="car">▾</span></button><div class="toolsMenu" id="toolsMenu" role="menu"></div></nav>
 </header>
 <div class="wrap">
@@ -1022,7 +1022,7 @@ async function generateCard(opts = {}) {
     .map(s => ({ ...s, value: s.raw || '-' }));
 
   function drawOriginalStyle(light) {
-  // (Dark) = black bars, (Light) = light-gray bars; the photo area is white in both
+  // (Dark) = black bars, (Light) = light-gray bars; the photo sits in a white box on the bar color (v2.20.1)
   const BAR = light ? '#efefef' : BLACK;
   const TXT = light ? '#111111' : WHITE;
   const LBL = light ? '#5f5f5f' : GRAY;
@@ -1048,18 +1048,26 @@ async function generateCard(opts = {}) {
     fitText(topText, W / 2, TOP_H * 0.68, W - 40, "700 22px 'Barlow Condensed', sans-serif", 10);
   }
 
-  // Score image area
+  // Score image area (v2.20.1, Kevin): the area takes the bar color, and the photo sits in a white box
+  // sized to the photo plus an even bleed, as large as fits with a margin, centered - so a photo that
+  // doesn't match the area's shape no longer leaves big white bands around it (worst in Dark).
   const scoreX = LEFT_W, scoreY = TOP_H, scoreW = W - LEFT_W, scoreH = H - FOOT_H - BOT_H - TOP_H;
+  ctx.fillStyle = BAR;
+  ctx.fillRect(scoreX, scoreY, scoreW, scoreH);
+  const frameLW = 5;                                         // theme-color frame lines drawn below
+  const innerX = scoreX + frameLW, innerY = scoreY + (showTop ? frameLW : 0);
+  const innerW = scoreW - frameLW * (showTop ? 2 : 1), innerH = scoreH - frameLW * (showTop ? 2 : 1);
+  const photoMargin = isStory ? 28 : 24, bleed = isStory ? 18 : 16;
+  const pfit = fitImageBox(innerW - photoMargin * 2, innerH - photoMargin * 2, bleed);
+  const pbx = innerX + (innerW - pfit.w) / 2, pby = innerY + (innerH - pfit.h) / 2;
+  ctx.fillStyle = WHITE;
+  ctx.fillRect(pbx, pby, pfit.w, pfit.h);
+  if (light) { ctx.strokeStyle = 'rgba(0,0,0,0.10)'; ctx.lineWidth = 1; ctx.strokeRect(pbx + 0.5, pby + 0.5, pfit.w - 1, pfit.h - 1); }
   if (uploadedImg) {
-    const imgAR = uploadedImg.naturalWidth / uploadedImg.naturalHeight;
-    const boxAR = scoreW / scoreH;
-    let dw, dh;
-    if (imgAR > boxAR) { dw = scoreW * 0.90; dh = dw / imgAR; }
-    else { dh = scoreH * 0.90; dw = dh * imgAR; }
-    ctx.drawImage(uploadedImg, scoreX + (scoreW - dw) / 2, scoreY + (scoreH - dh) / 2, dw, dh);
+    ctx.drawImage(uploadedImg, pbx + bleed, pby + bleed, pfit.dw, pfit.dh);
   } else {
     ctx.fillStyle = '#ebebeb';
-    ctx.fillRect(scoreX, scoreY, scoreW, scoreH);
+    ctx.fillRect(pbx + bleed, pby + bleed, pfit.w - bleed * 2, pfit.h - bleed * 2);
   }
 
   // Orange borders - drawn after image, shifted inward by half lineWidth so they
