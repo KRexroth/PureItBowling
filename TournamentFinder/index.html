@@ -4,9 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- Tournament Finder: bowling tournaments within a chosen drive time of a starting zip code (default 17522,
-     the shop). Data: tournaments.json in this folder, kept current by a twice-weekly Claude scan.
-     Drive times are estimates from places.json (zip and city centers). Not on the Tools Menu yet.
-     Shell: ../shared/pureit-shell.css + .js. Rules: _template/TOOL-STANDARDS.md. -->
+     the shop). Data: tournaments.json in this folder, kept current by Claude scans (twice a week for PA and nearby
+     states, weekly for the rest; see About and scan-sources.md). check_data.py validates the file before a commit.
+     Drive times are estimates from places.json (zip and city centers). Listed on the Tools Menu.
+     Shell: ../shared/pureit-shell.css + .js. Rules: _template/TOOL-STANDARDS.md.
+
+     A list tool (no canvas). Under 1000px the shell's tabs are "Filters | Tournaments", starting on Tournaments.
+     Data files:
+       tournaments.json - { lastScan, count, tournaments: [{ name, start, end?, deadline? (YYYY-MM-DD), division,
+                          center, city, state, zip?, lat?/lng?, scoring?, format?, fee?, squads?, pbaRule?
+                          ("none" | "pba" | "limit"), pbaNote?, notes?, regLink?, sourceUrl?, source?, contact?,
+                          cancelled? }] }
+       places.json      - { z: { "17522": [lat, lng, "Ephrata, PA"] }, c: { "ephrata|PA": [lat, lng] } }
+     Flow: load both files -> each tournament gets _ll (its coordinates) -> setOrigin() computes _min (estimated
+     drive minutes from the starting zip) for every tournament -> render() filters, sorts, groups by month and
+     builds the cards. Filters (except dates and search) are remembered in this browser (localStorage pit-tf-prefs).
+     All dates are plain YYYY-MM-DD strings compared as text, and "today" is today in Eastern time. -->
 <title>Tournament Finder</title>
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#0e0f12">
@@ -16,6 +29,7 @@
 <link rel="stylesheet" href="../shared/pureit-shell.css">
 <style>
   /* Tool-specific styles only. Uses the --pit-* colors from the shared shell. */
+  /* Summary tiles (same pattern as New USBC Approved Balls). */
   .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .stat { background: var(--pit-box); border: 1px solid var(--pit-box-line); border-radius: 8px; padding: 10px; }
   .stat b { display: block; font-size: 20px; line-height: 1.2; color: var(--pit-strong); }
@@ -25,6 +39,7 @@
   .stat .late { color: var(--pit-warn); }
   .zipname { font-size: 12px; color: var(--pit-dim); margin-top: 4px; min-height: 1.2em; }
   .zipname.bad { color: var(--pit-warn); }
+  /* Division switches: 2 per row; .full spans the row. Each .opt is a <label>, so the whole box toggles its switch. */
   .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; }
   .opt { display: flex; align-items: center; gap: 10px; background: var(--pit-box); border: 1px solid var(--pit-box-line); border-radius: 8px; padding: 8px 10px; cursor: pointer; font-size: 13px; color: var(--pit-soft); }
   .opt small { display: block; font-size: 11px; color: var(--pit-dim); }
@@ -36,12 +51,15 @@
   .about p { margin: 0 0 8px; }
   .hidden { display: none !important; }
 
+  /* The shell lays main out as a centered row (for canvases); the list needs a full-width column. */
   #listArea { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0; }
   .list { width: 100%; max-width: 1100px; margin: 0 auto; }
   .month { margin: 0 0 22px; }
   .month-head { display: flex; align-items: baseline; gap: 10px; margin: 0 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--pit-line); }
   .month-head h2 { margin: 0; font-size: 15px; font-weight: 700; color: var(--pit-strong); letter-spacing: .02em; }
   .month-head span { font-size: 12px; color: var(--pit-accent-text); font-weight: 700; }
+  /* Tournament card: 3 columns = date block | details | drive time. .limit adds a warning stripe on the left for
+     events that limit PBA members. */
   .card {
     display: grid; grid-template-columns: 58px minmax(0, 1fr) 132px; gap: 6px 18px;
     background: var(--pit-box); border: 1px solid var(--pit-box-line); border-radius: 10px; padding: 14px 16px; margin-bottom: 10px;
@@ -55,11 +73,13 @@
   .name { margin: 0; font-size: 16px; font-weight: 700; color: var(--pit-strong); line-height: 1.25; }
   .where { margin-top: 3px; font-size: 13px; color: var(--pit-muted); }
   .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  /* Pills (tags): .acc = PBA event, .jr = junior divisions, .warn = PBA limit / entries closing, .dash = closed / ongoing. */
   .pill { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; border-radius: 4px; padding: 2px 7px; line-height: 1.5; background: var(--pit-btn); color: var(--pit-control); border: 1px solid var(--pit-btn-line); }
   .pill.acc { background: var(--pit-accent); border-color: var(--pit-accent); color: var(--pit-on-accent); }
   .pill.jr { background: transparent; color: var(--pit-accent-text); border-color: var(--pit-accent); }
   .pill.warn { background: transparent; color: var(--pit-warn); border-color: var(--pit-warn); }
   .pill.dash { background: transparent; color: var(--pit-dim); border: 1px dashed var(--pit-faint); }
+  /* Facts: Entry Fee, Format, Enter By, Squad Times as a definition list (dt label, dd value). .nl = "Not Listed". */
   .facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px 18px; margin: 10px 0 0; }
   .fact dt { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--pit-dim); font-weight: 700; }
   .fact dd { margin: 2px 0 0; font-size: 13px; color: var(--pit-text); overflow-wrap: anywhere; }
@@ -76,6 +96,7 @@
   .drv small { display: block; margin-top: 5px; font-size: 11px; font-weight: 400; color: var(--pit-dim); }
   .drv.unk { font-size: 13px; color: var(--pit-dim); font-weight: 600; }
   .msg { color: var(--pit-muted); font-size: 14px; padding: 30px 0; text-align: center; line-height: 1.6; }
+  /* Phones: the drive time moves under the details instead of its own column. */
   @media (max-width: 700px) {
     .card { grid-template-columns: 48px minmax(0, 1fr); }
     .side { grid-column: 2; text-align: left; }
@@ -86,7 +107,7 @@
 <body>
 <header class="top">
   <h1>Tournament Finder</h1>
-  <div class="tool-version">v1.2.2 · Dec 16, 2026, 5:05 PM EST</div>
+  <div class="tool-version">v1.2.3 · Dec 18, 2026, 8:24 PM EST</div>
   <nav class="toolsNav" id="toolsNav"><button type="button" id="toolsBtn" aria-haspopup="true" aria-expanded="false">Pure It Tools<span class="car">▾</span></button><div class="toolsMenu" id="toolsMenu" role="menu"></div></nav>
 </header>
 <div class="wrap" data-pit-views="Filters|Tournaments" data-pit-view="2">
@@ -107,11 +128,13 @@
   <div class="pit-row">
     <div>
       <label class="pit-label" for="zip">Starting Zip Code</label>
+      <!-- inputmode="numeric" brings up the number pad on phones; text type (not number) keeps leading zeros. -->
       <input type="text" id="zip" inputmode="numeric" maxlength="5" autocomplete="postal-code" value="17522">
       <div class="zipname" id="zipName"></div>
     </div>
     <div>
       <label class="pit-label" for="drive">Max Drive Time</label>
+      <!-- Values are minutes; 0 = no limit. -->
       <select id="drive">
         <option value="30">30 Minutes</option>
         <option value="60">1 Hour</option>
@@ -130,6 +153,7 @@
   <div class="pit-row">
     <div>
       <label class="pit-label" for="when">Dates</label>
+      <!-- Values are days ahead, "all", or "custom" (shows the From / To row). -->
       <select id="when">
         <option value="all" selected>All Upcoming</option>
         <option value="14">Next 2 Weeks</option>
@@ -150,6 +174,7 @@
   </div>
 
   <h2 class="pit-sec">Divisions</h2>
+  <!-- Each checkbox value is a division name as returned by divOf(). Junior and Junior-Adult start off. -->
   <div class="opts" id="divs">
     <label class="opt"><span class="pit-toggle"><input type="checkbox" value="Open" checked><span></span></span>Open</label>
     <label class="opt"><span class="pit-toggle"><input type="checkbox" value="Senior" checked><span></span></span>Senior</label>
@@ -204,23 +229,34 @@
 <script>
 'use strict';
 var $ = function (id) { return document.getElementById(id); };
+// Eastern time zone (the shop's), used for "today" and the Last Updated tile.
 var ET = 'America/New_York';
 var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 var DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 var DEFAULT_ZIP = '17522', DEFAULT_DRIVE = '120';
 var DEFAULT_DIVS = ['Open', 'Senior', 'Women', 'Mixed', 'PBA'];
+// PREFS = localStorage key for remembered filters. savedState = the remembered State filter, kept aside because the
+// State dropdown's options only exist after the data loads.
 var PREFS = 'pit-tf-prefs', savedState = '';
+// ALL = valid tournaments (with _ll and _min added), DATA = raw tournaments.json, PLACES = places.json,
+// shown = filtered list on screen (used by Copy List / CSV), origin = { zip, ll: [lat, lng], name } or null.
 var ALL = [], DATA = null, PLACES = null, shown = [], origin = null;
 
 // ---------- Small helpers ----------
+// esc: escapes text for innerHTML (cards are built as HTML strings, so every data value goes through this).
+// safeUrl: only http(s) links are allowed, so a bad value like "javascript:..." in the data can never become a link.
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function safeUrl(u) { u = String(u || '').trim(); return /^https?:\/\//i.test(u) ? u : ''; }
 function pad(n) { return (n < 10 ? '0' : '') + n; }
+// Today's date in Eastern time as "YYYY-MM-DD".
 function todayET() {
   var p = {}; new Intl.DateTimeFormat('en-US', { timeZone: ET, year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
   return p.year + '-' + pad(+p.month) + '-' + pad(+p.day);
 }
+// Date helpers on "YYYY-MM-DD" strings. parseYMD builds a LOCAL midnight Date (not UTC), so getDay/getDate never
+// shift by a day. daysBetween rounds, which absorbs the 23/25-hour days at daylight saving changes (864e5 ms = 1 day).
+// shortDate "Dec 8, 2026"; dayDate "Tue, Dec 8"; rangeText formats a start-end span as compactly as possible.
 function parseYMD(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m ? new Date(+m[1], m[2] - 1, +m[3]) : null; }
 function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
 function addDays(s, n) { var d = parseYMD(s); d.setDate(d.getDate() + n); return ymd(d); }
@@ -234,9 +270,12 @@ function rangeText(t) {
   if (a.getMonth() === b.getMonth()) return MON[a.getMonth()] + ' ' + a.getDate() + '-' + b.getDate();
   return MON[a.getMonth()] + ' ' + a.getDate() + ' - ' + MON[b.getMonth()] + ' ' + b.getDate();
 }
+// City key used by places.json: lower-case, hyphens to spaces, periods and apostrophes removed ("St. Mary's" -> "st marys").
 function normCity(c) { return String(c || '').toLowerCase().replace(/-/g, ' ').replace(/[.']/g, '').replace(/\s+/g, ' ').trim(); }
 
 // ---------- Distance and drive-time estimate ----------
+// Great-circle (straight-line) distance in miles between [lat, lng] points, using the haversine formula
+// (R = Earth's radius in miles).
 function miles(a, b) {
   var R = 3958.8, r = Math.PI / 180, dLa = (b[0] - a[0]) * r, dLo = (b[1] - a[1]) * r;
   var h = Math.sin(dLa / 2) * Math.sin(dLa / 2) + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dLo / 2) * Math.sin(dLo / 2);
@@ -244,7 +283,9 @@ function miles(a, b) {
 }
 // Straight-line miles to estimated minutes (fit against typical drive times in this region), rounded to 5.
 function driveMin(mi) { return Math.max(5, Math.round((15 + 1.15 * mi) / 5) * 5); }
+// Minutes as "45 min", "2h" or "2h 15m".
 function fmtDrive(m) { if (m < 60) return m + ' min'; var h = Math.floor(m / 60), r = m % 60; return r ? h + 'h ' + r + 'm' : h + 'h'; }
+// A tournament's coordinates: explicit lat/lng if present, else its zip in places.json, else city + state, else null.
 function placeOf(t) {
   if (typeof t.lat === 'number' && typeof t.lng === 'number') return [t.lat, t.lng];
   if (!PLACES) return null;
@@ -254,16 +295,21 @@ function placeOf(t) {
 }
 
 // ---------- Filters ----------
+// Normalizes a tournament's division to one of the filter values. "Youth" spellings map to Junior / Junior-Adult;
+// anything unrecognized (or missing) counts as Open.
 function divOf(t) {
   var d = String(t.division || 'Open');
   if (/^junior[- ]?adult$/i.test(d) || /^youth[- ]?adult$/i.test(d)) return 'Junior-Adult';
   if (/^(junior|youth)$/i.test(d)) return 'Junior';
   return ['Open', 'Senior', 'Women', 'Mixed', 'PBA'].indexOf(d) >= 0 ? d : 'Open';
 }
+// lastDay: the end date, or the start for one-day events. isOngoing: started before today and still running
+// (multi-week series). dispDate: the date an event sorts by (today for ongoing ones).
 function lastDay(t) { return t.end && t.end > t.start ? t.end : t.start; }
 function isOngoing(t, today) { return t.start < today && lastDay(t) >= today; }
 function dispDate(t, today) { return isOngoing(t, today) ? today : t.start; }
 function selectedDivs() { return Array.prototype.map.call($('divs').querySelectorAll('input:checked'), function (i) { return i.value; }); }
+// [from, to] dates for the Dates filter. "9999-12-31" means no end. Custom From/To fall back to today / no end.
 function dateWindow(today) {
   var w = $('when').value;
   if (w === 'all') return [today, '9999-12-31'];
@@ -271,6 +317,13 @@ function dateWindow(today) {
   return [today, addDays(today, +w)];
 }
 
+// Filters, sorts and draws the list.
+// Filters, in order: still running and not cancelled; overlaps the date window; division ticked; state; scoring
+// ("Both" matches either; events with unknown scoring are hidden once a scoring is picked); PBA option; search text
+// (name, center, city, state, format); then location: unknown locations only with "Include Events Without A Known
+// Location", and anything past the max drive time is hidden. Hidden-for-distance/location counts feed the note.
+// Sort: dated events by date, then nearest first, then name; ongoing series go last.
+// Groups: one section per month ("YYYY-MM" key from the start date), plus an "Ongoing Series" group at the end.
 function render() {
   var today = todayET(), win = dateWindow(today), max = +$('drive').value, divs = selectedDivs();
   var sc = $('scoring').value, pba = $('pba').value, st = $('stateSel').value, q = $('search').value.trim().toLowerCase(), unk = $('unknown').checked;
@@ -327,6 +380,9 @@ function render() {
   }).join('');
 }
 
+// Builds one tournament card as an HTML string. Every value from the data is passed through esc(); links through
+// safeUrl() and esc(). Pills: PBA limit / PBA event / division (Open isn't tagged) / ongoing / entries closed or
+// closing within 7 days. rel="noopener noreferrer" on outside links keeps the opened page from controlling this tab.
 function cardHTML(t, today) {
   var s = parseYMD(t.start), ongoing = isOngoing(t, today), div = divOf(t), pills = [];
   if (t.pbaRule === 'limit') pills.push('<span class="pill warn">Limits PBA Members</span>');
@@ -381,6 +437,8 @@ function cardHTML(t, today) {
 }
 
 // ---------- Starting zip ----------
+// Reads the zip field (digits only, first 5) and looks it up in places.json. On a match, origin is set and every
+// tournament's _min (estimated drive minutes) is recalculated; otherwise origin is null and the list asks for a zip.
 function setOrigin() {
   var z = $('zip').value.replace(/\D/g, '').slice(0, 5), p = PLACES && PLACES.z[z];
   if (z.length === 5 && p) {
@@ -395,11 +453,15 @@ function setOrigin() {
 }
 
 // ---------- Remembered settings (this browser only) ----------
+// Saves zip, drive time, divisions, scoring, PBA option, state and the unknown-location switch. Dates and search
+// are deliberately not remembered. All storage calls are in try/catch (private browsing can block storage).
 function savePrefs() {
   try {
     localStorage.setItem(PREFS, JSON.stringify({ zip: $('zip').value, drive: $('drive').value, divs: selectedDivs(), scoring: $('scoring').value, pba: $('pba').value, state: $('stateSel').value, unknown: $('unknown').checked }));
   } catch (e) {}
 }
+// Puts saved settings (or the defaults when p is null) into the controls. A saved drive time is only used if that
+// option still exists in the dropdown.
 function applyPrefs(p) {
   p = p || {};
   $('zip').value = p.zip || DEFAULT_ZIP;
@@ -411,6 +473,8 @@ function applyPrefs(p) {
 }
 try { applyPrefs(JSON.parse(localStorage.getItem(PREFS) || 'null')); } catch (e) { applyPrefs(null); }
 
+// Control wiring. refresh = save the remembered settings and redraw. The zip waits 150ms after typing stops (it
+// recomputes every drive time); search waits 90ms. Reset clears storage and returns every control to its default.
 function refresh() { savePrefs(); render(); }
 ['drive', 'scoring', 'pba', 'stateSel', 'from', 'to'].forEach(function (id) { $(id).addEventListener('change', refresh); });
 $('divs').addEventListener('change', refresh);
@@ -431,6 +495,7 @@ $('resetBtn').addEventListener('click', function () {
 });
 
 // ---------- Copy List and CSV (what's shown) ----------
+// Copy List: plain text grouped like the page, one line per tournament plus its sign-up (or listing) link.
 $('copyBtn').addEventListener('click', function () {
   var btn = this, today = todayET(), lines = ['Tournaments within ' + $('drive').options[$('drive').selectedIndex].text.toLowerCase() + ' of ' + (origin ? origin.zip + ' (' + origin.name + ')' : '?')], last = '';
   shown.forEach(function (t) {
@@ -450,6 +515,7 @@ $('copyBtn').addEventListener('click', function () {
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
   else done(false);
 });
+// Download CSV: every column of what's shown. cell() quotes values containing commas, quotes or newlines.
 $('csvBtn').addEventListener('click', function () {
   function cell(v) { v = String(v == null ? '' : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
   var head = ['Start Date', 'End Date', 'Tournament', 'Division', 'Bowling Center', 'City', 'State', 'Est. Drive (Min)', 'Format', 'Scoring', 'Entry Fee', 'Enter By', 'PBA Rule', 'Sign Up Link', 'Listing Link', 'Contact', 'Notes'];
@@ -465,6 +531,7 @@ $('csvBtn').addEventListener('click', function () {
 });
 
 // ---------- Last Updated tile ----------
+// Shows when the data was last scanned, in Eastern time. More than 6 days old = warning text (scans are at least weekly).
 function showUpdated(iso) {
   var d = iso ? new Date(iso) : null;
   if (!d || isNaN(d)) { $('stUpdated').textContent = '-'; $('stUpdatedT').textContent = ''; return; }
@@ -477,6 +544,9 @@ function showUpdated(iso) {
 }
 
 // ---------- Load data ----------
+// Both files load in parallel. tournaments.json uses no-cache (it changes often); places.json can be cached.
+// Records without a name or a valid start date are dropped; invalid end / deadline dates are removed rather than
+// breaking the card. Then the State dropdown is filled from the data and the first render runs.
 Promise.all([
   fetch('tournaments.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
   fetch('places.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })

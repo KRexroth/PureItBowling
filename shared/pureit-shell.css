@@ -1,4 +1,5 @@
 /* Pure It Bowling Tools - Shared Shell CSS
+   Shell v1.5.1 (Dec 16, 2026): detailed code comments added throughout (no style changes).
    Shell v1.5.0 (Dec 15, 2026): no style changes; version kept in step with pureit-shell.js (installable app).
    Shell v1.4.0 (Dec 14, 2026): phones and tablets (header wraps, Edit / Preview tabs under 1000px,
    bigger touch targets, 16px fields so phones don't zoom). Desktop is unchanged.
@@ -7,8 +8,27 @@
    download bar, and opt-in "pit-" field classes for new tools.
    Change a value here and every tool picks it up. Rules: see TOOL-STANDARDS.md.
    No em dashes anywhere in the tools: use a regular hyphen.
-   The accent color lives in pureit-colors.css (imported here). */
+   The accent color lives in pureit-colors.css (imported here).
+
+   HOW THIS FILE IS ORGANIZED
+     1. Color variables (--pit-*) for Dark Mode on :root, then Light Mode overrides
+     2. Page basics (box sizing, full-height flex column, no page scroll)
+     3. Header bar, logo, title, version line
+     4. Pure It Tools dropdown and the Light / Dark button
+     5. Two-pane layout (.wrap > aside + main) and previews
+     6. Sticky download bar
+     7. Opt-in pit- field classes for new tools
+     8. Phones and tablets (media queries at 1000px, touch, 700px)
+   Every color is a variable so Light Mode only has to redefine variables, never selectors.
+   Tools must not override these rules for themselves (see the standards doc, section 1). */
+
+/* @import must come before every other rule in a stylesheet, or browsers ignore it. Resolved relative
+   to this file, so it finds shared/pureit-colors.css from any tool folder. */
 @import url('pureit-colors.css');
+
+/* ---------- 1. Color variables ---------- */
+/* Dark Mode values (the default). color-scheme tells the browser to draw its own built-in pieces
+   (scrollbars, date pickers, checkbox defaults) in dark colors too. */
 
 :root {
   color-scheme: dark;
@@ -38,7 +58,9 @@
   --pit-head-btn-hover: #343741;
   --pit-panel-w: 470px;       /* data panel width */
 }
-/* Light Mode: only the colors change; sizes and layout are identical. */
+/* Light Mode: only the colors change; sizes and layout are identical.
+   pureit-theme.js sets data-theme="light" on <html>; this selector is more specific than :root, so these
+   values win. --pit-head and --pit-head-btn* are left out on purpose: the header stays dark in both modes. */
 html[data-theme="light"] {
   color-scheme: light;
   --pit-bg: #e8ecf1;
@@ -62,16 +84,25 @@ html[data-theme="light"] {
   --pit-warn: #a85d00;
 }
 
+/* ---------- 2. Page basics ---------- */
+/* border-box: width/height include padding and border, so a 470px panel with 16px padding is 470px total. */
 *, *::before, *::after { box-sizing: border-box; }
 html, body { height: 100%; }
+/* Stops iOS Safari from enlarging text on its own when the phone is turned sideways. */
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+/* The body is a vertical flex column exactly one screen tall: header (fixed height) on top, .wrap fills the rest.
+   overflow: hidden means the page itself never scrolls; the panel and preview scroll on their own instead.
+   100dvh (dynamic viewport height) follows mobile browsers' address bar as it shows and hides; 100vh is
+   listed first as the fallback for browsers that don't know dvh (they ignore the second line). */
 body {
   margin: 0; font-family: "Segoe UI", Tahoma, Arial, sans-serif;
   background: var(--pit-bg); color: var(--pit-text);
   display: flex; flex-direction: column; height: 100vh; height: 100dvh; overflow: hidden;
 }
 
-/* ---------- Header bar (52px tall with the Tools button) ---------- */
+/* ---------- 3. Header bar (52px tall with the Tools button) ---------- */
+/* flex: none keeps the header from shrinking when the window is short. 12px top/bottom padding + the
+   27px Tools button + its 1px borders = 52px total. */
 header.top {
   display: flex; align-items: center; gap: 14px; flex: none;
   padding: 12px 20px; background: var(--pit-head); border-bottom: 1px solid var(--pit-line);
@@ -79,17 +110,24 @@ header.top {
 /* Small full logo, far left (added by pureit-shell.js). Overlaps the header padding so the bar stays 52px. */
 header.top .pit-logo { display: block; flex: none; height: 44px; margin: -9px 0 -9px -6px; }
 header.top .pit-logo img { display: block; height: 44px; width: auto; }
+/* Title stays white in both modes because the header is always dark. nowrap keeps it on one line on computers. */
 header.top h1 {
   margin: 0; font-size: 16px; font-weight: 700; letter-spacing: .08em;
   text-transform: uppercase; color: #fff; white-space: nowrap;
 }
+/* Version line next to the title, e.g. "v2.0.2 · Dec 13, 2026, 3:45 PM EST". The Tools Menu reads this
+   element's text from each tool's page source, so it must stay plain static text. */
 .tool-version {
   font-size: 12px; font-weight: 700; letter-spacing: .03em;
   color: var(--pit-accent); white-space: nowrap;
 }
 
-/* ---------- Pure It Tools dropdown (header, right side) ---------- */
+/* ---------- 4. Pure It Tools dropdown (header, right side) ---------- */
+/* position: relative makes the nav the anchor for the absolutely positioned menu below it.
+   margin-left: auto pushes it to the far right of the flex header (the theme button takes that role when present). */
 .toolsNav { position: relative; margin-left: auto; }
+/* The Tools button and the Light / Dark button share one look. They use the fixed --pit-head-btn* colors
+   (and #eee text) because they sit on the always-dark header. */
 .toolsNav > button, .pit-theme {
   background: var(--pit-head-btn); color: #eee; border: 1px solid var(--pit-head-btn-line); border-radius: 6px;
   font: inherit; font-size: 12px; cursor: pointer; padding: 5px 12px; font-weight: 600; letter-spacing: .03em;
@@ -97,11 +135,15 @@ header.top h1 {
 .toolsNav > button:hover, .pit-theme:hover { background: var(--pit-head-btn-hover); }
 /* Light / Dark Mode toggle (added by pureit-shell.js just left of the Pure It Tools button) */
 .pit-theme { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; height: 27px; padding: 0 10px; }
-.pit-theme + .toolsNav { margin-left: 0; }
+.pit-theme + .toolsNav { margin-left: 0; }   /* the theme button already pushed both to the right */
 .pit-theme svg { width: 14px; height: 14px; display: block; fill: currentColor; }
+/* :focus-visible shows the ring only for keyboard focus, not after a mouse click. */
 .pit-theme:focus-visible, .toolsNav > button:focus-visible { outline: 2px solid var(--pit-accent); outline-offset: 2px; }
+/* .car is the small caret in the Tools button; it flips upside down while the menu is open. */
 .toolsNav > button .car { display: inline-block; margin-left: 6px; font-size: 10px; transition: transform .15s; }
 .toolsNav.open > button .car { transform: rotate(180deg); }
+/* The dropdown panel: hidden until pureit-shell.js adds .open to the nav. Positioned 6px under the button,
+   aligned to its right edge so it never runs off the right side of the screen. z-index keeps it above the panes. */
 .toolsMenu {
   display: none; position: absolute; right: 0; top: calc(100% + 6px); min-width: 270px;
   background: var(--pit-panel); border: 1px solid var(--pit-btn-line); border-radius: 8px;
@@ -113,17 +155,23 @@ header.top h1 {
   padding: 8px 10px; border-radius: 6px; color: var(--pit-text); text-decoration: none; font-size: 13px;
 }
 .toolsMenu a:hover, .toolsMenu a:focus { background: var(--pit-line); outline: none; }
+/* .cur = the tool you're on (not a link; see fillToolsMenu in pureit-shell.js). */
 .toolsMenu a.cur { color: var(--pit-accent-text); font-weight: 700; cursor: default; }
 .toolsMenu a.cur:hover { background: none; }
 .toolsMenu .tag { font-size: 11px; color: var(--pit-dim); font-weight: 600; }
 .toolsMenu hr { border: 0; border-top: 1px solid var(--pit-line); margin: 6px 4px; }
 
-/* ---------- Two panes: data panel left, live preview right ---------- */
+/* ---------- 5. Two panes: data panel left, live preview right ---------- */
+/* .wrap fills the space under the header (flex: 1). min-height: 0 is required: a flex child's default
+   min-height is its content height, which would stop the panes from scrolling and push the page taller instead. */
 .wrap { display: flex; align-items: stretch; flex: 1; min-height: 0; }
+/* Data panel: fixed width (--pit-panel-w), never shrinks, scrolls vertically on its own. */
 .wrap > aside {
   width: var(--pit-panel-w); flex: none; padding: 16px; background: var(--pit-panel);
   border-right: 1px solid var(--pit-line); overflow-y: auto;
 }
+/* Preview area: takes the remaining width. min-width: 0 lets it shrink below its canvases' width (they're
+   resized by PIT.fitPreviews anyway); overflow: auto scrolls if a preview still doesn't fit. */
 .wrap > main {
   flex: 1; min-width: 0; padding: 20px; display: flex; gap: 28px;
   justify-content: center; align-items: flex-start; overflow: auto;
@@ -132,9 +180,13 @@ header.top h1 {
 /* Preview images: one shared height, sized by PIT.fitPreviews() */
 .pv { text-align: center; flex: none; }
 .pv .cap { font-size: 12px; color: var(--pit-muted); margin-bottom: 6px; letter-spacing: .06em; text-transform: uppercase; }
+/* black background shows while a canvas is still blank; display: block removes the inline-image gap under it. */
 .pv canvas { display: block; background: #000; border-radius: 6px; box-shadow: 0 8px 30px var(--pit-shadow); }
 
-/* ---------- Sticky download bar at the top of the data panel ---------- */
+/* ---------- 6. Sticky download bar at the top of the data panel ---------- */
+/* The bar is the panel's first child. Negative margins (-16px) cancel the panel's 16px padding so the bar spans
+   edge to edge; top: -16px makes it stick flush with the panel's top edge (sticky offsets are measured inside
+   the padding). Its own background hides fields scrolling underneath it. */
 .dlbar {
   display: flex; gap: 8px; position: sticky; top: -16px; margin: -16px -16px 6px;
   padding: 10px 16px; background: var(--pit-panel); border-bottom: 1px solid var(--pit-line); z-index: 20;
@@ -144,10 +196,13 @@ header.top h1 {
   padding: 7px 12px; font: inherit; font-size: 12px; cursor: pointer;
 }
 .dlbar button:hover { background: var(--pit-btn-hover); }
+/* .pri = Download Both: accent colored and stretched to fill the rest of the row. */
 .dlbar button.pri { flex: 1; background: var(--pit-accent); border-color: var(--pit-accent); color: var(--pit-on-accent); font-weight: 700; }
 .dlbar button.pri:hover { background: var(--pit-accent); }
 
-/* ---------- Opt-in field classes for new tools (prefix pit-) ---------- */
+/* ---------- 7. Opt-in field classes for new tools (prefix pit-) ---------- */
+/* Older tools style their own fields; new tools can put class="pit-panel" on the <aside> and use these
+   instead of writing their own, which keeps everything matching section 3 of the standards. */
 /* Section heading. Add .collapsible and wrap the fields in .pit-secbody to fold it. */
 .pit-sec {
   display: flex; align-items: center; gap: 6px; margin: 10px 0 8px; padding: 6px 0;
@@ -155,23 +210,28 @@ header.top h1 {
   letter-spacing: .12em; text-transform: uppercase; color: var(--pit-accent-text);
 }
 .pit-sec.collapsible { cursor: pointer; user-select: none; }
+/* Disclosure triangles as CSS unicode escapes: \25BE = small down triangle (open), \25B8 = small right triangle (shut).
+   A tool toggles .shut on both the heading and its .pit-secbody. */
 .pit-sec.collapsible::before { content: '\25BE'; font-size: 12px; color: var(--pit-dim); width: 12px; }
 .pit-sec.collapsible.shut::before { content: '\25B8'; }
 .pit-secbody.shut { display: none; }
 
 .pit-label { display: block; font-size: 12px; color: var(--pit-muted); margin: 8px 0 3px; }
 
+/* Text-like fields fill their column. min-width: 0 lets them shrink inside grid rows instead of overflowing. */
 .pit-panel input[type=text], .pit-panel input[type=number], .pit-panel input[type=date],
 .pit-panel select, .pit-panel textarea {
   width: 100%; min-width: 0; background: var(--pit-field); color: var(--pit-control); border: 1px solid var(--pit-line2);
   border-radius: 6px; padding: 7px 9px; font: inherit; font-size: 13px;
 }
 .pit-panel input:focus, .pit-panel select:focus, .pit-panel textarea:focus { outline: none; border-color: var(--pit-accent); }
-.pit-panel input[type=date] { color-scheme: inherit; }
+.pit-panel input[type=date] { color-scheme: inherit; }   /* calendar popup follows Light / Dark Mode */
 .pit-panel textarea { min-height: 90px; resize: vertical; }
 .pit-panel input[type=range] { width: 100%; }
 .pit-panel input[type=file] { font-size: 12px; width: 100%; color: var(--pit-muted); }
 
+/* Side-by-side fields: 2 equal columns by default, or 3 / 4 with .cols-3 / .cols-4. Gap is columns only;
+   vertical spacing comes from each label's own margin. */
 .pit-row { display: grid; gap: 0 8px; grid-template-columns: 1fr 1fr; }
 .pit-row > * { min-width: 0; }
 .pit-row.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
@@ -192,7 +252,10 @@ header.top h1 {
 .pit-seg button { flex: 1; background: var(--pit-btn); color: var(--pit-control); border: 1px solid var(--pit-btn-line); border-radius: 6px; padding: 7px 12px; font: inherit; font-size: 12px; cursor: pointer; }
 .pit-seg button.on { background: var(--pit-accent); border-color: var(--pit-accent); color: var(--pit-on-accent); font-weight: 700; }
 
-/* On/off switch: <label class="pit-toggle"><input type="checkbox"><span></span></label> */
+/* On/off switch: <label class="pit-toggle"><input type="checkbox"><span></span></label>
+   The real checkbox is invisible (opacity 0, zero size) but still clickable through its <label>, so keyboard
+   and screen readers work. The <span> is the track and its ::before is the white knob; when the checkbox is
+   checked, the sibling selector (input:checked + span) colors the track and slides the knob 16px right. */
 .pit-toggle { position: relative; display: inline-block; width: 36px; height: 20px; flex-shrink: 0; }
 .pit-toggle input { opacity: 0; width: 0; height: 0; }
 .pit-toggle span { position: absolute; cursor: pointer; inset: 0; background: var(--pit-btn-line); border-radius: 20px; transition: .25s; }
@@ -200,7 +263,7 @@ header.top h1 {
 .pit-toggle input:checked + span { background: var(--pit-accent); }
 .pit-toggle input:checked + span::before { transform: translateX(16px); }
 
-/* ---------- Phones and tablets (shell v1.4.0) ---------- */
+/* ---------- 8. Phones and tablets (shell v1.4.0) ---------- */
 /* Edit / Preview tabs (added by pureit-shell.js under the header). Hidden on computers. */
 .pit-views { display: none; }
 
@@ -217,6 +280,8 @@ header.top h1 {
   }
   .pit-views button[aria-selected="true"] { background: var(--pit-accent); border-color: var(--pit-accent); color: var(--pit-on-accent); }
   .pit-views button:focus-visible { outline: 2px solid var(--pit-accent); outline-offset: 2px; }
+  /* body[data-pit-view] is set by pureit-shell.js once the tabs exist. Each pane then takes the full width,
+     and the one that isn't selected is hidden. */
   body[data-pit-view] .wrap > aside { width: auto; flex: 1; border-right: none; }
   body[data-pit-view] .wrap > main { flex-wrap: wrap; align-content: flex-start; padding: 14px; gap: 18px; }
   body[data-pit-view="1"] .wrap > main { display: none; }
@@ -236,14 +301,18 @@ header.top h1 {
   .wrap select, .wrap textarea { font-size: 16px !important; }
 }
 
-/* Fingers need bigger targets than a mouse */
+/* Fingers need bigger targets than a mouse.
+   (pointer: coarse) = the main pointer is a finger, so this also applies to big tablets held sideways. */
 @media (pointer: coarse) {
   .dlbar button { padding: 10px 14px; font-size: 13px; }
   .toolsMenu a { padding: 12px; font-size: 14px; }
   .pit-btn, .pit-seg button { padding: 10px 14px; font-size: 13px; }
 }
 
-/* Phones: the header wraps onto two lines (title, version under it) so nothing runs off the screen */
+/* Phones: the header wraps onto two lines (title, version under it) so nothing runs off the screen.
+   The flex header becomes a 4-column grid: logo | title/version | theme | tools. The logo, theme and tools
+   areas span both rows; the middle column holds the title (row 1) above the version (row 2).
+   minmax(0, 1fr) lets the title column shrink and wrap instead of pushing the buttons off screen. */
 @media (max-width: 700px) {
   header.top {
     display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto;

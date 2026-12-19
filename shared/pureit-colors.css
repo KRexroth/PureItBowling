@@ -2,7 +2,13 @@
    The one place for the UI accent color used by every Pure It tool and the Tools Menu page:
    section headings, version lines, Download Both, toggles, focus borders, selected items, menu hovers.
    Change --pit-accent (and --pit-accent-rgb to match) here and everything follows.
-   This is the tools' interface color only; colors drawn into the images are set inside each tool. */
+   This is the tools' interface color only; colors drawn into the images are set inside each tool.
+
+   How it's loaded: pureit-shell.css starts with @import of this file, so every tool gets it through the shell;
+   the Tools Menu page links it directly. CSS custom properties cascade, so defining them on :root makes them
+   available to every element on the page. Light Mode overrides only what needs to differ (see below);
+   pureit-theme.js switches modes by setting data-theme on <html>.
+   Comments expanded in shell v1.5.1 (Dec 16, 2026); no values changed. */
 :root {
   --pit-accent: #55BFE6;         /* UI accent (was orange #f58220 before shell v1.1.0) */
   --pit-accent-rgb: 85, 191, 230; /* same color as R, G, B for see-through tints */

@@ -2,7 +2,7 @@
 
 Repo: `KRexroth/PureItBowling` (GitHub Pages: https://krexroth.github.io/PureItBowling/).
 Local project folders: `D:\Claude Projects\Pure It Bowling\<Tool>` (one per tool) plus `shared`.
-Shared shell version: **1.5.0** (Dec 15, 2026: installable app). UI accent color: **#55BFE6** (was orange #f58220 until 1.1.0).
+Shared shell version: **1.5.1** (Dec 18, 2026: detailed code comments; 1.5.0 Dec 15, 2026: installable app). UI accent color: **#55BFE6** (was orange #f58220 until 1.1.0).
 
 ## 1. The shared shell (one source for the look)
 Every image tool links two files, and does not copy their rules into itself:
@@ -76,6 +76,7 @@ header.top > [logo added by the shell] + h1 + .tool-version + nav.toolsNav#tools
   as static text in `<div class="tool-version">` (the Tools Menu reads it from the page source).
   Time from `TZ=America/New_York date "+%b %-d, %Y, %-I:%M %p %Z"`.
 - Claude picks the bump: major = redesign, minor = new features or noticeable layout changes, patch = small fixes and text.
+- Every shipped change also updates the code comments it affects (section 10), in the same push.
 - Every shipped change: bump version + timestamp, push live via the GitHub REST API with the
   token in that project folder's `.env` (never print or commit it), read the file back and confirm
   it matches, save a timestamped copy in that project's `Backups/`, then show Kevin a screenshot
@@ -152,3 +153,18 @@ Tournament Finder) fail its markup checks by design, so check those by screensho
   page when a page can't load. Don't add caching without asking Kevin.
 - Installed on an iPhone there is no address bar or Back button, so every tool must keep the header logo (back to the
   Tools Menu) and the Pure It Tools dropdown.
+
+## 10. Code comments (Dec 18, 2026)
+- Kevin's rule: every tool's code is commented in detail, written for Kevin (CS degree, not a daily developer):
+  technical terms are fine, but say what the code does and why in plain sentences.
+- Every file gets a header comment: what the tool or file does, where its data comes from, what it saves or
+  outputs, and which shared files or other parts of the site depend on it.
+- Every section gets a short intro, every function a comment (what it does, its inputs and outputs, who calls it),
+  and anything non-obvious (math, layout calculations, browser quirks, workarounds) gets a line note.
+- Comments are part of the change: when code changes, update or remove the comments it makes wrong in the same
+  push. A wrong comment is worse than none.
+- No em dashes in comments (section 4). Keep comments out of the strings other code reads: the Tools Menu scans
+  each tool's source for its version line (`class="tool-version"` text, or a `VERSION = '...'` assignment), so a
+  comment must never contain text matching those patterns ahead of the real version line.
+- A comments-only change is a patch bump. Check that it changes no code before shipping, e.g. strip comments from
+  the old and new file and compare, or compare canvas output in a headless browser.

@@ -10,6 +10,20 @@ Bowlers Asylum's Overseas / Domestic collections (bowlersasylum.com) for balls b
 Balls still unconfirmed are re-checked once a day for as long as they're in the file (v1.7.1); a region found by a
 re-check is written to $REGION_ALERT_FILE for the workflow's phone push.
 Read-only on bowl.com, bowwwl.com and bowlersasylum.com.
+
+Flow (the script runs top to bottom; there is no main() function):
+  1. Read the brand dropdown and the "Updated date" from the bowl.com Approved Ball List page.
+  2. Fetch every brand's balls from bowl.com's JSON API, 8 brands at a time. Stop without writing anything
+     if the read looks incomplete (protects the file from a bad or partial read).
+  3. Keep balls whose createdWhen (when USBC added them) is within KEEP_DAYS, newest first.
+  4. Compare with the previous releases.json to find brand-new balls.
+  5. Fill in Release Region: carry over known regions, then (for new balls right away, and once a day for balls
+     still unconfirmed) look up bowwwl.com and Bowlers Asylum, then apply overrides.json and the brand /
+     Asian-characters rules.
+  6. Write the two phone alert texts: new balls ($ALERT_FILE) and regions found or changed ($REGION_ALERT_FILE).
+  7. Write releases.json only if something changed (ignoring the dataUpdated timestamp).
+Standard library only, so the workflow needs no pip install.
+Comments expanded Dec 16, 2026 (no behavior change).
 """
 import base64, difflib, html, json, os, re, sys, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -21,7 +35,11 @@ KEEP_DAYS = 200          # the page shows the last 6 months; keep a little extra
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "releases.json")
 
 
+# ---------- 1. Read the bowl.com page ----------
+
 def get(url, tries=3):
+    """GET a URL and return the body as text. Retries up to `tries` times, waiting 3s then 6s, and re-raises the
+    last error. Invalid UTF-8 bytes are replaced instead of crashing."""
     for i in range(tries):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=40) as r:
@@ -37,6 +55,8 @@ def ts(s):
     return datetime.strptime(str(s)[:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=timezone.utc)
 
 
+# The brand list is the <select id="...ddlApprovedBallList"> on the page. Its option values are brand names
+# ("-1" is the "choose a brand" placeholder). The page's footer text has "Updated date: 12/8/2026".
 page = get(BASE + "/approved-ball-list")
 i = page.find("ddlApprovedBallList")
 seg = page[i:page.find("</select>", i)]
@@ -46,7 +66,12 @@ m = re.search(r"Updated date:\s*([\d/]+)", text)
 usbc_updated = m.group(1) if m else ""
 
 
+# ---------- 2. Fetch every brand ----------
+
 def fetch(b):
+    """Return (brand, list of ball dicts) from bowl.com's API, or (brand, None) on failure.
+    The API expects the brand name base64-encoded (then URL-encoded) in ?brandName=, which is how bowl.com's own
+    page calls it."""
     q = base64.b64encode(b.encode("utf-8")).decode()
     try:
         return b, json.loads(get(BASE + "/api/approvedballs?brandName=" + urllib.parse.quote(q)))
@@ -54,6 +79,7 @@ def fetch(b):
         return b, None
 
 
+# 8 worker threads: the work is waiting on the network, so threads speed it up a lot. ex.map keeps brand order.
 balls, failed = [], []
 with ThreadPoolExecutor(8) as ex:
     for b, res in ex.map(fetch, brands):
@@ -63,9 +89,12 @@ with ThreadPoolExecutor(8) as ex:
             balls.extend(res)
 
 print(f"brands={len(brands)} balls={len(balls)} failed={len(failed)} usbcUpdated={usbc_updated}")
+# Sanity check against a partial read (site changed, outage, blocked): the real list has well over 100 brands and
+# 5,000 balls. sys.exit with a message exits with code 1, which fails the workflow run so it shows in Actions.
 if len(brands) < 100 or len(balls) < 5000 or len(failed) > 10:
     sys.exit("Read looks incomplete; leaving releases.json unchanged.")
 
+# ---------- 3. Keep recent balls ----------
 cutoff = datetime.now(timezone.utc) - timedelta(days=KEEP_DAYS)
 recent = []
 for x in balls:
@@ -81,7 +110,10 @@ for x in balls:
         "added": added.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "image": (x.get("image") or "").strip(),
     })
+# ISO timestamps sort correctly as text. (The page re-sorts A to Z within each day; this order keeps the file stable.)
 recent.sort(key=lambda r: (r["added"], r["brand"].lower(), r["ball"].lower()), reverse=True)
+
+# The previous file (None on the first run or if unreadable). Used for alerts, carried-over regions and "changed?".
 
 old = None
 if os.path.exists(OUT):
@@ -90,7 +122,7 @@ if os.path.exists(OUT):
     except Exception:
         old = None
 
-# ---------- New-ball phone alert (v1.6.0, replaces the Claude "USBC Approved Ball Watch" tasks) ----------
+# ---------- 4. New-ball phone alert (v1.6.0, replaces the Claude "USBC Approved Ball Watch" tasks) ----------
 # A ball is new when USBC's add time is later than the newest add time already in releases.json, so each
 # ball is reported once. The alert text goes to $ALERT_FILE; the workflow sends it with ntfy only after
 # releases.json is committed and pushed. No alert on the very first run (no earlier file to compare with).
@@ -102,7 +134,7 @@ fresh = sorted((r for r in recent if last_added and r["added"] > last_added),
 print(f"new since last file: {len(fresh)}")
 
 
-# ---------- Release region: US / International / unknown ----------
+# ---------- 5. Release region: US / International / unknown ----------
 # Source: bowwwl.com ball database (its "US/Overseas Release" column shows a US flag or a globe).
 # Read every 6 hours, or right away when USBC added balls this run. A ball keeps a region once found.
 # overrides.json (optional, next to this file): {"Brand|Ball Name": "US" | "International"} beats everything.
@@ -115,16 +147,22 @@ ASIAN = re.compile(r"[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af\uf900
 
 
 def bkey(b):
+    """Brand key for matching the same brand across sites: lower-case, drop words that differ between sites
+    ("bowling", "inc.", "(high score products)", a standalone "300"), then keep only letters and digits."""
     b = b.lower().replace("(high score products)", "").replace("bowling", "").replace(" inc.", "")
     b = re.sub(r"\b300\b", "", b)
     return re.sub(r"[^a-z0-9]", "", b)
 
 
 def norm(s):
+    """Keep only a-z and 0-9 (input is already lower-case)."""
     return re.sub(r"[^a-z0-9]", "", s)
 
 
 def variants(n):
+    """Set of normalized spellings of a ball name to compare across sites: as is, "+" spelled "plus", without
+    parenthesized parts, cut after the first ")", and color lists abbreviated to initials. "!Q" becomes "iq"
+    (Storm writes IQ as !Q). Empty results are dropped."""
     n = html.unescape(n).lower().replace("!q", "iq")
     v = {norm(n), norm(n.replace("+", " plus")), norm(re.sub(r"\([^)]*\)", "", n))}
     m = re.match(r"^(.*?\))", n)          # USBC style: "Hustle (SNY) Salmon/Navy/Yellow" -> "Hustle (SNY)"
@@ -137,6 +175,10 @@ def variants(n):
 
 
 def read_bowwwl():
+    """Scrape BWL_PAGES pages of the bowwwl.com database (newest releases first). Each row gives the brand (logo alt
+    text), name variants, release date, and region: a globe icon (fa-globe) = International, a US flag
+    (fa-flag-usa) = US. Rows missing a name, brand or date are skipped. Regex on HTML is fragile; if bowwwl changes
+    its markup this returns nothing useful and regions simply stay as they were."""
     rows = []
     for p in range(BWL_PAGES):
         t = get(BWL.format(p))
@@ -162,6 +204,9 @@ BA_COLLECTIONS = {"overseas-bowling-balls": "International", "overseas-2nds": "I
 
 
 def read_bowlers_asylum():
+    """Read Bowlers Asylum's collections through Shopify's public products.json (up to 4 pages of 250 each).
+    The region comes from which collection a product is in. The vendor prefix is cut off the title, and words that
+    aren't part of the ball name (Pre-Order, weights like "15 lbs", Pro-Pins, X-Comp) are removed."""
     rows = []
     for handle, region in BA_COLLECTIONS.items():
         for p in range(1, 5):
@@ -182,6 +227,8 @@ def read_bowlers_asylum():
 
 
 def fuzzy_hit(names, cands):
+    """Loose name match, used only when there's no exact variant match: first with repeated letters squashed, then a
+    similarity ratio of at least 0.88 (difflib) between names of 5+ characters."""
     squash = lambda x: re.sub(r"(.)\1+", r"\1", x)      # "bizzaro" and "bizarro" -> "bizaro"
     if {squash(a) for a in names} & {squash(b) for b in cands}:
         return True
@@ -193,6 +240,7 @@ def fuzzy_hit(names, cands):
     return best >= 0.88
 
 
+# A ball keeps a region once found: copy region and its source over from the previous file.
 prev = {(b["brand"], b["ball"]): b for b in (old or {}).get("balls", [])}
 for r in recent:
     pb = prev.get((r["brand"], r["ball"]))
@@ -235,6 +283,13 @@ def age_days(r):
     return (NOW - datetime.strptime(r["added"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)).days
 
 
+# Look regions up only when something needs one (not already from bowwwl or an override) AND either new balls
+# arrived, this is the first run since Bowlers Asylum was added, the daily re-check is due (daily_due: the first
+# run after 8 AM Eastern each day), or FORCE_REGIONS is set. This keeps the hourly runs from scraping both sites
+# every time. `need` only includes balls within RECHECK_DAYS of being added (plus any ball new this run).
+# Matching rules: same brand key, a shared name variant, and release dates within 150 days of the USBC add date.
+# A region is only set when all matches agree (exactly one distinct region). bowwwl wins over Bowlers Asylum.
+# Each site is wrapped in try/except, so one site being down never stops the update.
 new_balls = old is None or any((r["brand"], r["ball"]) not in prev for r in recent)
 need = [r for r in recent if r.get("regionSource") not in ("bowwwl", "override")
         and (age_days(r) <= RECHECK_DAYS or (r["brand"], r["ball"]) not in prev)]
@@ -269,6 +324,9 @@ if need and (new_balls or first_region_run or daily_due or os.environ.get("FORCE
     except Exception as e:
         print("bowlersasylum read failed; keeping earlier regions:", e)
 
+# Final rules, in priority order: an overrides.json entry always wins; a ball whose override was removed from the
+# file goes back to Not Yet Confirmed; otherwise, if still unknown, a brand in INTL_BRANDS or a name in
+# Chinese/Japanese/Korean characters means International.
 for r in recent:
     o = overrides.get(f'{r["brand"]}|{r["ball"]}'.lower())
     if o in ("US", "International"):
@@ -283,6 +341,8 @@ for r in recent:
         r["region"], r["regionSource"] = "International", "name"
 print("regions:", {g: sum(1 for r in recent if r.get("region", "") == g) for g in ("US", "International", "")})
 
+# ---------- 6. Phone alert texts ----------
+# SOURCE_NAMES: how each regionSource is described in the region push. REGION_TAG: the region shown after a ball name.
 SOURCE_NAMES = {"bowwwl": "bowwwl.com", "bowlersasylum": "Bowlers Asylum", "override": "manual override",
                 "brand": "brand rule", "name": "Asian-character name"}
 REGION_TAG = {"US": "US", "International": "International"}
@@ -327,6 +387,7 @@ if changed and REGION_ALERT_FILE and len(changed) <= 40:
     with open(REGION_ALERT_FILE, "w", encoding="utf-8") as f:
         f.write(title + "\n" + "\n".join(lines) + "\n")
 
+# ---------- 7. Write releases.json if anything changed ----------
 data = {
     "source": BASE + "/approved-ball-list",
     "regionSource": "https://www.bowwwl.com/bowling-ball-database ; https://bowlersasylum.com (Overseas / Domestic)",
@@ -338,11 +399,15 @@ data = {
     "balls": recent,
 }
 
+# Compare everything except dataUpdated (which would always differ). No change = exit 0 with the file untouched,
+# so the workflow's "Commit if changed" step finds nothing to commit.
 same = old is not None and {k: v for k, v in old.items() if k != "dataUpdated"} == data
 if same:
     print("No change.")
     sys.exit(0)
 data["dataUpdated"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+# ensure_ascii=False keeps names like accented or Asian characters readable in the file; indent=1 keeps git diffs
+# line by line; newline="\n" avoids Windows line endings if it's ever run on Windows.
 with open(OUT, "w", encoding="utf-8", newline="\n") as f:
     json.dump(data, f, ensure_ascii=False, indent=1)
     f.write("\n")

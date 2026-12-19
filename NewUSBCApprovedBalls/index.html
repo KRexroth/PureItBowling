@@ -6,7 +6,16 @@
 <!-- New USBC Approved Balls: every ball added to the USBC Approved Ball List in the last 6 months,
      newest first, with the ball image from bowl.com. Data: releases.json in this folder, refreshed
      every hour by .github/workflows/new-usbc-approved-balls.yml (update_releases.py).
-     Shell: ../shared/pureit-shell.css + .js. Rules: _template/TOOL-STANDARDS.md. -->
+     Shell: ../shared/pureit-shell.css + .js. Rules: _template/TOOL-STANDARDS.md.
+
+     A list tool (no canvas): the left panel holds summary tiles, filters and About; the main area shows ball cards
+     grouped by the day USBC added them (Eastern time). Under 1000px the shell's tabs are renamed Filters | Balls and
+     start on Balls (data-pit-views / data-pit-view on .wrap).
+     Data flow: fetch releases.json -> ALL (sorted, with Date objects) -> render() applies the filters -> shown ->
+     cards. Copy List and Download CSV export exactly what's shown. "Last Checked" asks GitHub's API for the newest
+     successful run of the updater workflow, refreshed every 10 minutes.
+     releases.json fields per ball: brand, ball, approved (USBC's text date), added (ISO UTC time it appeared on the
+     list), image (bowl.com URL), region ("US" | "International" | missing) and regionSource. -->
 <title>New USBC Approved Balls</title>
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#0e0f12">
@@ -16,6 +25,7 @@
 <link rel="stylesheet" href="../shared/pureit-shell.css">
 <style>
   /* Tool-specific styles only. Uses the --pit-* colors from the shared shell. */
+  /* Summary tiles: 2 per row; .wide spans both. <b> = big value, <i> = the time under a date, <span> = caption. */
   .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .stat { background: var(--pit-box); border: 1px solid var(--pit-box-line); border-radius: 8px; padding: 10px; }
   .stat b { display: block; font-size: 20px; line-height: 1.2; color: var(--pit-strong); }
@@ -25,6 +35,7 @@
   .stat .late { color: var(--pit-warn); }
   .count-note { font-size: 12px; color: var(--pit-muted); margin: 10px 0 0; }
 
+  /* The shell lays main out as a centered row (for canvases); a list needs a full-width column instead. */
   #listArea { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0; }
   .list { width: 100%; max-width: 1240px; margin: 0 auto; }
   .day { margin: 0 0 26px; }
@@ -34,6 +45,7 @@
   }
   .day-head h2 { margin: 0; font-size: 15px; font-weight: 700; color: var(--pit-strong); letter-spacing: .02em; }
   .day-head span { font-size: 12px; color: var(--pit-accent-text); font-weight: 700; }
+  /* Cards: as many 178px+ columns as fit, stretched to fill the row. Each card is a <button> so it's keyboard focusable. */
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(178px, 1fr)); gap: 12px; }
   .ball {
     background: var(--pit-box); border: 1px solid var(--pit-box-line); border-radius: 10px; overflow: hidden;
@@ -48,6 +60,7 @@
   .ball .name { font-size: 14px; font-weight: 600; color: var(--pit-strong); line-height: 1.25; }
   .ball .appr { font-size: 11px; color: var(--pit-muted); }
   .ball .img { position: relative; }
+  /* Region tag in the image corner: accent = US, gray = International, dashed = not yet confirmed. */
   .rg { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; border-radius: 4px; padding: 2px 6px; line-height: 1.4; }
   .ball .rg { position: absolute; top: 6px; left: 6px; }
   .rg.us { background: var(--pit-accent); color: var(--pit-on-accent); }
@@ -62,6 +75,8 @@
     .viewer .box { max-width: 100%; }
   }
 
+  /* Larger-image viewer: a full-screen dimmed overlay with a centered box. max-width keeps the square image inside
+     the window height (100vh minus room for the text and padding). */
   .viewer { position: fixed; inset: 0; background: rgba(0,0,0,.78); display: none; align-items: center; justify-content: center; z-index: 200; padding: 30px; }
   .viewer.open { display: flex; }
   .viewer .box { background: var(--pit-panel); border: 1px solid var(--pit-line); border-radius: 12px; padding: 16px; max-width: min(560px, calc(100vh - 140px)); width: 100%; box-shadow: 0 20px 50px var(--pit-shadow); }
@@ -76,11 +91,13 @@
 <body>
 <header class="top">
   <h1>New USBC Approved Balls</h1>
-  <div class="tool-version">v1.7.1 · Dec 18, 2026, 8:26 AM EST</div>
+  <div class="tool-version">v1.7.2 · Dec 18, 2026, 8:24 PM EST</div>
   <nav class="toolsNav" id="toolsNav"><button type="button" id="toolsBtn" aria-haspopup="true" aria-expanded="false">Pure It Tools<span class="car">▾</span></button><div class="toolsMenu" id="toolsMenu" role="menu"></div></nav>
 </header>
+<!-- Tabs under 1000px wide are "Filters | Balls", starting on Balls. -->
 <div class="wrap" data-pit-views="Filters|Balls" data-pit-view="2">
 <aside class="pit-panel" id="controls">
+  <!-- The shell's download bar, reused for this tool's two export buttons. -->
   <div class="dlbar">
     <button type="button" class="pri" id="copyBtn">Copy List</button>
     <button type="button" id="csvBtn">Download CSV</button>
@@ -97,6 +114,7 @@
 
   <h2 class="pit-sec">Filter</h2>
   <label class="pit-label" for="range">Time Range</label>
+  <!-- Values are months (0.5 = two weeks); see cutoffDate(). -->
   <select id="range">
     <option value="6" selected>Last 6 Months</option>
     <option value="3">Last 3 Months</option>
@@ -130,6 +148,7 @@
 </main>
 </div>
 
+<!-- Viewer overlay (hidden until a card is clicked). -->
 <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Ball Image">
   <div class="box">
     <div class="big" id="vImg"></div>
@@ -144,16 +163,23 @@
 <script>
 'use strict';
 var $ = function (id) { return document.getElementById(id); };
+// ALL = every ball from releases.json (sorted, with .date and .day added); DATA = the raw JSON; shown = the
+// filtered list currently on screen (used by Copy List and CSV).
 var ALL = [], DATA = null, shown = [];
+// Every date on this page is shown in Eastern time, wherever the viewer is.
 var ET = 'America/New_York';
 var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
+// ---------- Date helpers (all Eastern time) ----------
+// Splits a Date into Eastern-time parts { year, month, day, weekday } using Intl, which handles daylight saving.
 function etParts(d) {
   var p = {};
   new Intl.DateTimeFormat('en-US', { timeZone: ET, year: 'numeric', month: 'numeric', day: 'numeric', weekday: 'short' })
     .formatToParts(d).forEach(function (x) { p[x.type] = x.value; });
   return p;
 }
+// dayKey: "YYYY-MM-DD" in Eastern time, used to group and sort by day. dayLabel: "Tue, Dec 8, 2026".
+// timeET: "5:25 PM EST".
 function dayKey(d) { var p = etParts(d); return p.year + '-' + ('0' + p.month).slice(-2) + '-' + ('0' + p.day).slice(-2); }
 function dayLabel(d) { var p = etParts(d); return p.weekday + ', ' + MON[p.month - 1] + ' ' + p.day + ', ' + p.year; }
 function timeET(d) {
@@ -172,6 +198,8 @@ function niceApproved(s) {
   var i = MON.indexOf(m[1].slice(0, 3));
   return (i < 0 ? m[1] : MON[i]) + ' ' + parseInt(m[2], 10) + ', ' + m[3];
 }
+// ---------- Release region ----------
+// regionOf: "US", "International" or '' (unknown). regionLabel: the long text. regionTag: the corner badge element.
 function regionOf(b) { return b.region === 'US' || b.region === 'International' ? b.region : ''; }
 function regionLabel(b) { var r = regionOf(b); return r === 'US' ? 'US Release' : r === 'International' ? 'International Release' : 'Region Not Yet Confirmed'; }
 function regionTag(b) {
@@ -181,8 +209,12 @@ function regionTag(b) {
   t.title = regionLabel(b);
   return t;
 }
+// bowl.com image URLs sometimes contain spaces or are already partly encoded. Decoding first and re-encoding gives
+// one consistent, valid URL either way; a malformed % sequence makes decodeURI throw, so then it's just encoded.
 function imgUrl(u) { try { return u ? encodeURI(decodeURI(u)) : ''; } catch (e) { return encodeURI(u); } }
 
+// Fills a card's image box: a lazy-loaded <img> (only downloads when scrolled near), or "No Image" when the ball
+// has no image or the image fails to load.
 function makeImg(box, b) {
   box.className = 'img';
   if (!b.image) { box.classList.add('none'); box.textContent = 'No Image'; return; }
@@ -192,12 +224,21 @@ function makeImg(box, b) {
   box.appendChild(im);
 }
 
+// The earliest date that's still in range. Months under 1 count as 28-day months (0.5 = 14 days);
+// whole months use calendar months (setMonth handles year rollover).
 function cutoffDate(months) {
   var d = new Date();
   if (months < 1) { d.setDate(d.getDate() - Math.round(months * 28)); return d; }
   d.setMonth(d.getMonth() - months); return d;
 }
 
+// Applies the filters and rebuilds the list:
+//   1. inRange = balls added on or after the cutoff
+//   2. shown = inRange that also pass Region, Brand and Search (search matches "brand ball", case-insensitive)
+//   3. update the Balls Shown / Brands tiles and the "Showing X of Y" note
+//   4. group by Eastern day (ALL is already sorted newest day first, so groups come out in order) and build one
+//      section per day with a card per ball. All text goes in with textContent, so names can't inject HTML.
+// Region filter values: '' all, 'hideIntl' everything but International, 'unk' only unknown, or an exact region.
 function render() {
   var months = parseFloat($('range').value), brand = $('brand').value, region = $('region').value, q = $('search').value.trim().toLowerCase();
   var cut = cutoffDate(months);
@@ -244,6 +285,8 @@ function render() {
   });
 }
 
+// Viewer: shows the larger image and details; focus moves to Close for keyboard users. Closes on the Close button,
+// a click on the dark backdrop (but not inside the box), or Escape.
 function openViewer(b) {
   var box = $('vImg'); box.innerHTML = '';
   if (b.image) { var im = document.createElement('img'); im.alt = b.brand + ' ' + b.ball; im.src = imgUrl(b.image); im.onerror = function () { box.textContent = 'No Image'; }; box.appendChild(im); }
@@ -272,6 +315,8 @@ $('copyBtn').addEventListener('click', function () {
 });
 
 // Download CSV of what's shown
+// cell() quotes a value if it contains a comma, quote or newline, doubling any quotes (standard CSV). Rows end in
+// \r\n for Excel. The file is built in memory as a Blob and downloaded through a temporary object URL.
 $('csvBtn').addEventListener('click', function () {
   function cell(v) { v = String(v == null ? '' : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
   var rows = [['Date Added', 'Brand', 'Ball Name', 'Release Region', 'Date Approved', 'Image']].concat(shown.map(function (b) {
@@ -283,10 +328,15 @@ $('csvBtn').addEventListener('click', function () {
   setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
 });
 
+// Filters re-render on change; Search is debounced 90ms so it doesn't rebuild on every keystroke.
 ['range', 'region', 'brand'].forEach(function (id) { $(id).addEventListener('change', render); });
 var searchTimer;
 $('search').addEventListener('input', function () { clearTimeout(searchTimer); searchTimer = setTimeout(render, 90); });
 
+// ---------- Load the data ----------
+// releases.json sits next to this page and is rewritten by the GitHub Action whenever USBC changes. no-cache makes
+// the browser check for a newer copy each visit. Fills the Brand dropdown and the Newest Addition / USBC List Updated
+// tiles, then renders.
 fetch('releases.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
   DATA = d;
   // Newest day first; within the same day (Eastern time), A to Z by brand, then ball name
@@ -301,6 +351,7 @@ fetch('releases.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) thr
   setDateTile('stNewest', newest, true);
   // USBC's footer date is "12/8/2026" (no time): show it as "Dec 8, 2026"
   var um = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(d.usbcUpdated || '');
+  // 17:00 UTC is midday in Eastern time, so the date can't shift to the day before or after when shown in ET.
   setDateTile('stUsbc', um ? new Date(Date.UTC(+um[3], um[1] - 1, +um[2], 17)) : null, false);
   render();
 }).catch(function () {
@@ -308,6 +359,8 @@ fetch('releases.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) thr
 });
 
 // Last Checked: when the hourly updater last read the USBC list successfully (GitHub's public run list).
+// The tile turns to a warning if the newest successful run is more than 3 hours old (the chain normally runs hourly).
+// This is an unauthenticated GitHub API call (60 per hour per IP), which is plenty at one call per 10 minutes.
 var RUNS = 'https://api.github.com/repos/KRexroth/PureItBowling/actions/workflows/new-usbc-approved-balls.yml/runs?status=success&per_page=1';
 function loadChecked() {
   fetch(RUNS, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) {

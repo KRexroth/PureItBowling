@@ -10,7 +10,16 @@
      2. Replace the sample sections and drawPost() with the tool's own fields and drawing.
      3. Add the tool to the top-level Tools Menu (index.html) as one <a> in .menu.
      Leave the header, panel, download bar and preview markup alone: their look comes from
-     ../shared/pureit-shell.css and ../shared/pureit-shell.js. Rules: _template/TOOL-STANDARDS.md. -->
+     ../shared/pureit-shell.css and ../shared/pureit-shell.js. Rules: _template/TOOL-STANDARDS.md.
+     4. Comment the tool the way this file is commented: a header comment saying what the tool does, a short
+        intro per section, a comment on every function (what it does, inputs, outputs, who calls it) and notes
+        on anything non-obvious. Update the comments in the same change whenever the code changes.
+
+     LOAD ORDER (matters):
+       manifest / theme-color / apple-touch-icon lines - make the site installable as one app (standards section 9)
+       pureit-theme.js  - blocking, in <head>, so Light / Dark Mode is applied before the first paint
+       pureit-shell.css - shared look; must come BEFORE the tool's <style> so the tool can add (not override) rules
+       pureit-shell.js  - end of <body>, after the markup it decorates and BEFORE the tool's script (which uses PIT.*) -->
 <title>Tool Name</title>
 <link rel="manifest" href="../manifest.webmanifest">
 <meta name="theme-color" content="#0e0f12">
@@ -24,11 +33,15 @@
 </style>
 </head>
 <body>
+<!-- Header: the shell inserts the logo before the <h1> and the Light / Dark button before the nav.
+     The version line must stay static text: the Tools Menu reads it straight from this page's source. -->
 <header class="top">
   <h1>Tool Name</h1>
-  <div class="tool-version">v1.3.1 · Dec 15, 2026, 6:58 AM EST</div>
+  <div class="tool-version">v1.3.2 · Dec 18, 2026, 8:24 PM EST</div>
   <nav class="toolsNav" id="toolsNav"><button type="button" id="toolsBtn" aria-haspopup="true" aria-expanded="false">Pure It Tools<span class="car">▾</span></button><div class="toolsMenu" id="toolsMenu" role="menu"></div></nav>
 </header>
+<!-- Two panes. aside = data panel (class pit-panel opts into the shared field styles), main = live previews.
+     Under 1000px wide the shell turns these into Edit / Preview tabs. -->
 <div class="wrap">
 <aside class="pit-panel" id="controls">
   <div class="dlbar">
@@ -37,6 +50,7 @@
     <button type="button" id="dlStory">Story</button>
   </div>
 
+  <!-- A collapsible section: the heading toggles .shut on itself and on the .pit-secbody right after it. -->
   <h2 class="pit-sec collapsible">Content</h2>
   <div class="pit-secbody">
     <label class="pit-label" for="headline">Headline</label>
@@ -60,6 +74,8 @@
     <div class="pit-note">Every field updates the preview as you type.</div>
   </div>
 </aside>
+<!-- One .pv per output. Canvas width/height attributes are the real export size; PIT.fitPreviews only
+     changes the on-screen size, so downloads are always full resolution. -->
 <main id="previewArea">
   <div class="pv"><div class="cap">Feed · 1080 × 1350</div><canvas id="feed" width="1080" height="1350"></canvas></div>
   <div class="pv"><div class="cap">Story · 1080 × 1920</div><canvas id="story" width="1080" height="1920"></canvas></div>
@@ -69,10 +85,16 @@
 <script src="../shared/pureit-shell.js"></script>
 <script>
 'use strict';
+// Shorthand for document.getElementById, used everywhere below.
 var $ = function (id) { return document.getElementById(id); };
+// The image theme picked with the Dark / Light buttons in the panel. This is the look of the IMAGE,
+// separate from the tool's own Light / Dark Mode (PITTheme), which only changes the interface.
 var theme = 'dark';
 
 // ---------- Drawing (replace with the tool's own design) ----------
+// Draws the whole post onto one canvas. Called once per output size; everything is positioned from the
+// canvas's own W x H, so the same code lays out both Feed (1080x1350) and Story (1080x1920).
+// Text is centered (textAlign = 'center' at W / 2) and placed at fractions of H so it scales with the format.
 function drawPost(canvas) {
   var ctx = canvas.getContext('2d'), W = canvas.width, H = canvas.height, light = theme === 'light';
   ctx.fillStyle = light ? '#f4f4f6' : '#121317'; ctx.fillRect(0, 0, W, H);
@@ -88,6 +110,11 @@ function drawPost(canvas) {
 }
 
 // ---------- Live preview ----------
+// Every input or change event inside the panel schedules a redraw. scheduleRender debounces: each new
+// keystroke cancels the pending timer and starts a new 90ms one, so typing quickly causes one redraw after
+// a short pause instead of one per key. 'input' fires while typing/dragging; 'change' catches selects,
+// checkboxes and file pickers. Both are listened for on the panel itself (event delegation), so fields added
+// later work automatically.
 var renderTimer;
 function renderPreviews() { drawPost($('feed')); drawPost($('story')); }
 function scheduleRender() { clearTimeout(renderTimer); renderTimer = setTimeout(renderPreviews, 90); }
@@ -95,7 +122,9 @@ function sizePreviews() { PIT.fitPreviews($('previewArea'), [$('feed'), $('story
 $('controls').addEventListener('input', scheduleRender);
 $('controls').addEventListener('change', scheduleRender);
 
-// Theme buttons
+// Theme buttons: a segmented control. Clicking one stores its data-v value, highlights it (.on) and
+// un-highlights the others, then redraws. Array.prototype.forEach.call is used because querySelectorAll
+// returns a NodeList, which older browsers can't forEach directly.
 Array.prototype.forEach.call($('themeSeg').querySelectorAll('button'), function (b) {
   b.addEventListener('click', function () {
     theme = b.dataset.v;
@@ -109,11 +138,14 @@ Array.prototype.forEach.call(document.querySelectorAll('.pit-sec.collapsible'), 
   h.addEventListener('click', function () { h.classList.toggle('shut'); h.nextElementSibling.classList.toggle('shut'); });
 });
 
-// Downloads always save a fresh render
+// Downloads always save a fresh render (renderPreviews runs synchronously first, so a pending debounced
+// redraw can't leave stale pixels in the file). PIT.saveCanvas names the file pure-it-bowling-<name>.png.
 $('dlFeed').onclick = function () { renderPreviews(); PIT.saveCanvas($('feed'), PIT.SIZES.feed.name); };
 $('dlStory').onclick = function () { renderPreviews(); PIT.saveCanvas($('story'), PIT.SIZES.story.name); };
 $('dlBoth').onclick = function () { renderPreviews(); PIT.saveCanvases([[$('feed'), PIT.SIZES.feed.name], [$('story'), PIT.SIZES.story.name]]); }; // one share sheet on phones
 
+// Startup: wire the Pure It Tools dropdown (current = this folder), size the previews to the window and keep
+// them sized on resize, then draw once so the previews aren't blank.
 PIT.initToolsMenu({ current: '_template/' });
 window.addEventListener('resize', sizePreviews);
 sizePreviews();

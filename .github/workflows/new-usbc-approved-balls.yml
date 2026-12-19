@@ -18,7 +18,13 @@
 # Region re-checks (Dec 18, 2026): balls still Not Yet Confirmed are looked up again once a day (first run
 # after 8 AM Eastern) until they're 60 days old, then left alone. When a re-check finds or changes a region,
 # a second push goes out ("Release region confirmed"). Still free; nothing here uses Claude.
+#
+# Note: pushing a change to this file or to update_releases.py triggers a run (see "push" below), which checks
+# right away and joins the chain. Comments expanded Dec 18, 2026 (no behavior change).
 name: New USBC Approved Balls Data
+
+# Triggers: the hourly cron, manual/chained starts (workflow_dispatch with two text inputs), and pushes that change
+# the updater itself (so a fix is tested immediately). Inputs are strings, hence comparing to 'true'.
 
 on:
   schedule:
@@ -39,11 +45,13 @@ on:
       - ".github/workflows/new-usbc-approved-balls.yml"
       - "NewUSBCApprovedBalls/update_releases.py"
 
+# The run's built-in GITHUB_TOKEN may: push releases.json (contents: write) and start the next run (actions: write).
 permissions:
   contents: write
   actions: write
 
 jobs:
+  # Manual test only: sends one ntfy push so Kevin can confirm the phone setup. Runs instead of the update job.
   test-alert:
     if: github.event_name == 'workflow_dispatch' && inputs.test_alert == 'true'
     runs-on: ubuntu-latest
@@ -61,27 +69,35 @@ jobs:
             "https://ntfy.sh/$NTFY_TOPIC" > /dev/null
           echo "Test push sent."
 
+  # The real job: (wait if chained) -> read USBC -> commit releases.json if changed -> send the alerts -> start the
+  # next run. Every step after the check depends on the steps before it except the last, which always runs.
   update:
     if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.test_alert == 'true') }}
     runs-on: ubuntu-latest
-    timeout-minutes: 80
+    timeout-minutes: 80              # 55-minute wait + the check, with room to spare
+    # One group for every run of this job: at most one running and one queued. A newer queued run replaces an
+    # older queued one, which is what stops duplicate chains from piling up.
     concurrency:
       group: new-usbc-approved-balls
       cancel-in-progress: false
     steps:
       - name: Wait for the next hourly check
         if: github.event_name == 'workflow_dispatch' && inputs.chained == 'true'
-        run: sleep 3300
+        run: sleep 3300                 # 55 minutes; the check plus the next run's startup fill out the hour
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      # ALERT_FILE is in the runner's temp folder (never committed). The script writes it only when there are new balls.
       - name: Read the USBC list
         id: check
         env:
           ALERT_FILE: ${{ runner.temp }}/ball-alert.txt
           REGION_ALERT_FILE: ${{ runner.temp }}/region-alert.txt
         run: python3 NewUSBCApprovedBalls/update_releases.py
+      # Skip if releases.json is unchanged and already tracked. Otherwise commit with a message like
+      # "New USBC Approved Balls data: 312 balls, USBC list updated 12/8/2026". The pull --rebase before each push
+      # (3 tries) handles a commit that landed meanwhile, e.g. a tool update pushed by Claude.
       - name: Commit if changed
         run: |
           if git diff --quiet -- NewUSBCApprovedBalls/releases.json && git ls-files --error-unmatch NewUSBCApprovedBalls/releases.json >/dev/null 2>&1; then
@@ -97,6 +113,8 @@ jobs:
             sleep 5
           done
           exit 1
+      # Runs after the commit so the page already shows the new balls when the phone buzzes. Line 1 of the alert
+      # file is the notification title; the rest is the body. A failed push only warns (it never fails the run).
       - name: Send the new-ball push
         env:
           ALERT_FILE: ${{ runner.temp }}/ball-alert.txt
@@ -114,6 +132,7 @@ jobs:
             -H "Click: https://krexroth.github.io/PureItBowling/NewUSBCApprovedBalls/" \
             --data-binary "@$RUNNER_TEMP/ball-body.txt" \
             "https://ntfy.sh/$NTFY_TOPIC" > /dev/null || echo "::warning::The push couldn't be sent."
+      # Same as the new-ball push, for balls already on the list whose region was found or changed by a re-check.
       - name: Send the region push
         env:
           ALERT_FILE: ${{ runner.temp }}/region-alert.txt
@@ -130,6 +149,8 @@ jobs:
             -H "Click: https://krexroth.github.io/PureItBowling/NewUSBCApprovedBalls/" \
             --data-binary "@$RUNNER_TEMP/region-body.txt" \
             "https://ntfy.sh/$NTFY_TOPIC" > /dev/null || echo "::warning::The push couldn't be sent."
+      # always() = even if an earlier step failed, so one bad hour never breaks the chain. Uses the GitHub CLI
+      # (preinstalled on the runner) to dispatch this workflow again with chained=true.
       - name: Start the next hourly run
         if: always()
         env:
