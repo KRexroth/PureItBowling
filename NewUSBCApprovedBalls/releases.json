@@ -5,7 +5,7 @@
  "keepDays": 200,
  "recheckDays": 200,
  "regionChecked": "2026-12-19T13:28:55Z",
- "count": 148,
+ "count": 142,
  "balls": [
   {
    "brand": "Storm",
@@ -1140,61 +1140,7 @@
    "approved": "June 09, 2026",
    "added": "2026-06-09T21:27:06Z",
    "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/general folder/elite-ez.jpg"
-  },
-  {
-   "brand": "Track Inc.",
-   "ball": "Paragon (Fire)",
-   "approved": "June 02, 2026",
-   "added": "2026-06-02T19:05:01Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/track/track-paragon-(fire)-new.jpg",
-   "region": "US",
-   "regionSource": "bowwwl"
-  },
-  {
-   "brand": "Storm",
-   "ball": "PhysiX Burst",
-   "approved": "June 02, 2026",
-   "added": "2026-06-02T19:04:20Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/storm/storm-physix-burst-new.jpg",
-   "region": "International",
-   "regionSource": "bowlersasylum"
-  },
-  {
-   "brand": "Storm",
-   "ball": "Phaze Crimson",
-   "approved": "June 02, 2026",
-   "added": "2026-06-02T19:03:48Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/storm/storm-phaze-crimson-new.jpg",
-   "region": "International",
-   "regionSource": "bowwwl"
-  },
-  {
-   "brand": "Roto Grip",
-   "ball": "Attention (BP) Black/Pink",
-   "approved": "June 02, 2026",
-   "added": "2026-06-02T19:03:10Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/roto grip/roto-grip-attention-(bp)-black-pink-new.jpg",
-   "region": "International",
-   "regionSource": "bowlersasylum"
-  },
-  {
-   "brand": "Radical",
-   "ball": "Guru Oracle Pearl",
-   "approved": "June 02, 2026",
-   "added": "2026-06-02T19:02:32Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/radical/radical-guru-oracle-pearl-new.jpg",
-   "region": "US",
-   "regionSource": "bowwwl"
-  },
-  {
-   "brand": "Hammer",
-   "ball": "Gauntlet Knight Solid",
-   "approved": "June 02, 2026",
-   "added": "2026-06-02T19:01:53Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/hammer/hammer-gauntlet-knight-solid.jpg",
-   "region": "International",
-   "regionSource": "bowlersasylum"
   }
  ],
- "dataUpdated": "2026-12-19T19:01:43Z"
+ "dataUpdated": "2026-12-19T19:57:03Z"
 }
