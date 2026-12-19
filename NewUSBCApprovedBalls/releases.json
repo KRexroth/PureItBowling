@@ -5,7 +5,7 @@
  "keepDays": 200,
  "recheckDays": 200,
  "regionChecked": "2026-12-19T13:28:55Z",
- "count": 153,
+ "count": 148,
  "balls": [
   {
    "brand": "Storm",
@@ -1194,48 +1194,7 @@
    "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/hammer/hammer-gauntlet-knight-solid.jpg",
    "region": "International",
    "regionSource": "bowlersasylum"
-  },
-  {
-   "brand": "Hammer",
-   "ball": "Gauntlet Knight Hybrid",
-   "approved": "June 02, 2026",
-   "added": "2026-06-02T19:01:19Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/hammer/hammer-gauntlet-knight-hybrid.jpg"
-  },
-  {
-   "brand": "DV8",
-   "ball": "Heckler Taunt",
-   "approved": "June 02, 2026",
-   "added": "2026-06-02T19:00:41Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/dv8/dv8-heckler-taunt-new.jpg",
-   "region": "US",
-   "regionSource": "bowwwl"
-  },
-  {
-   "brand": "Brunswick",
-   "ball": "Infinity Quest Pearl",
-   "approved": "June 02, 2026",
-   "added": "2026-06-02T19:00:05Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/brunswick/brunswick-infinity-quest-pearl-new_1.jpg",
-   "region": "US",
-   "regionSource": "bowwwl"
-  },
-  {
-   "brand": "900 Global",
-   "ball": "Vengeance Returns",
-   "approved": "June 02, 2026",
-   "added": "2026-06-02T18:57:20Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/900 global/900-global-vengeance-returns-new.jpg",
-   "region": "US",
-   "regionSource": "bowwwl"
-  },
-  {
-   "brand": "900 Global",
-   "ball": "Cruise (PC) Purple/Copper",
-   "approved": "June 02, 2026",
-   "added": "2026-06-02T18:56:41Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/900 global/900-global-cruise-(pc)-purple-copper-new.jpg"
   }
  ],
- "dataUpdated": "2026-12-19T13:29:00Z"
+ "dataUpdated": "2026-12-19T19:01:43Z"
 }
