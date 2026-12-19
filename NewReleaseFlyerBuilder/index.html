@@ -158,7 +158,7 @@
    ============================================================================================ */
 'use strict';
 // Version line text (shown in the header and read by the Tools Menu). Bump on every shipped change.
-var VERSION = 'v2.9.1 · Dec 18, 2026, 8:24 PM EST';
+var VERSION = 'v2.9.2 · Dec 18, 2026, 8:41 PM EST';
 var $ = function (id) { return document.getElementById(id); };
 $('ver').textContent = VERSION;
 
@@ -963,19 +963,12 @@ $('logoFolder').addEventListener('change', function (e) {
   fs.forEach(function (f) { var im = new Image(); im.onload = function () { items.push({ name: prettyName(f.name), file: f.name, img: im }); if (++n === fs.length) { BRAND_WARN = false; BRAND_LIB = items.sort(function (a, b) { return a.name.localeCompare(b.name); }); BRAND_MSG = BRAND_LIB.length + ' logos loaded from folder'; fillBrandSelects(); } }; im.onerror = function () { if (++n === fs.length) { BRAND_LIB = items; fillBrandSelects(); } }; im.src = URL.createObjectURL(f); });
 });
 $('brandScale').addEventListener('input', function (e) { S.brandScale = +e.target.value / 100; redraw(); });
-// + Add ball (max 4).
-// NOTE (found Dec 16, 2026, not yet fixed): this handler also re-runs the collapsible-sections setup (the same code as
-// the startup block further down). Each click wraps every section again and adds a second click listener to each
-// heading, so the two listeners cancel out and the sections stop collapsing after a ball is added. The setup code
-// should be removed from here, leaving only the push / renderBalls / loadBrandLib / redraw part.
-$('addBall').addEventListener('click', function () { if (S.balls.length < 4) { (function () { var open = { 1: 1, 2: 1, 3: 1, 4: 1 }, saved = null; try { saved = JSON.parse(localStorage.getItem('pibSecs2') || 'null'); } catch (e) {} if (saved) open = saved;
-  Array.prototype.slice.call(document.querySelectorAll('aside h2')).forEach(function (h) {
-    var n = parseInt(h.textContent, 10), body = document.createElement('div'); body.className = 'secBody'; h.parentNode.insertBefore(body, h.nextSibling);
-    while (body.nextSibling && body.nextSibling.nodeName !== 'H2') body.appendChild(body.nextSibling);
-    h.classList.add('sec'); if (!open[n]) { h.classList.add('shut'); body.classList.add('shut'); }
-    h.addEventListener('click', function () { var sh = h.classList.toggle('shut'); body.classList.toggle('shut', sh); open[n] = sh ? 0 : 1; try { localStorage.setItem('pibSecs2', JSON.stringify(open)); } catch (e) {} });
-  }); })();
-S.balls.push(newBall()); renderBalls(); loadBrandLib(); redraw(); } });
+// + Add ball (max 4): adds a blank ball card, rebuilds the cards (which also fills the new card's Brand list from the
+// already-loaded logo library) and redraws. The Add button hides itself at 4 balls (renderBalls).
+// v2.9.2: this handler used to also re-run the collapsible-sections setup, which wrapped every section a second time
+// and gave each heading a second click listener, so the two cancelled out and sections stopped collapsing after a
+// ball was added. That setup now runs only once, at startup (further down).
+$('addBall').addEventListener('click', function () { if (S.balls.length < 4) { S.balls.push(newBall()); renderBalls(); loadBrandLib(); redraw(); } });
 
 // Escapes text for use inside HTML and attribute values.
 function esc(s) { return String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
