@@ -4,7 +4,7 @@
  "usbcUpdated": "12/15/2026",
  "keepDays": 200,
  "recheckDays": 200,
- "regionChecked": "2026-12-22T13:33:04Z",
+ "regionChecked": "2026-12-23T13:34:15Z",
  "count": 142,
  "balls": [
   {
@@ -666,7 +666,7 @@
    "added": "2026-08-25T19:34:11Z",
    "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/storm/storm-lock-axis-new_1.jpg",
    "region": "International",
-   "regionSource": "bowlersasylum"
+   "regionSource": "bowwwl"
   },
   {
    "brand": "Motiv",
@@ -1142,5 +1142,5 @@
    "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/general folder/elite-ez.jpg"
   }
  ],
- "dataUpdated": "2026-12-22T13:33:10Z"
+ "dataUpdated": "2026-12-23T13:34:21Z"
 }
