@@ -57,3 +57,4 @@ Outer Region: no fixed list yet; use the state association searches above and ad
 - Delaware State USBC youth tournaments and Junior Gold qualifiers: https://www.dsusbca.org/delaware-state-tournaments/de-state-youth-tournaments/ and https://www.dsusbca.org/jr-gold-qualifiers-youth/ - Home (DE)
 - Ohio State USBC (state open, women's, Queens, youth and district youth tournaments): https://ohiostateusbc.com/events/ - Outer (OH)
 - PBA Jr. affiliate tournament schedule (youth tour stops by date and center, PDF linked from the page): https://www.pba.com/junior/tournament-schedule - Outer and Home
+- Midwest Scratch Bowling Series (house-shot and scratch challenge events at Michigan and Ohio centers): https://scratchbowling.com/ - Outer (MI, OH)

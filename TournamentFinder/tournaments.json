@@ -1,9 +1,9 @@
 {
  "tool": "Tournament Finder",
- "updated": "2026-12-21T08:25:21Z",
- "lastScan": "2026-12-21T08:25:21Z",
+ "updated": "2026-12-23T08:41:15Z",
+ "lastScan": "2026-12-23T08:41:15Z",
  "note": "Seeded Dec 14, 2026 from upcoming events already found. The twice-weekly scan adds Junior events and keeps this current.",
- "count": 332,
+ "count": 371,
  "tournaments": [
   {
    "name": "Nova No-Tap",
@@ -88,7 +88,9 @@
    "notes": "Youth scholarship series that moves between centers; the Dec 20 stop is at Mardi Gras Lanes in DeKalb.",
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/7554167f-61ae-5654-b45f-83105d05b042",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "zip": "60435",
+   "pbaNote": "Youth event; rules not readable (USBC listing blocked)"
   },
   {
    "name": "King of the Hill",
@@ -145,7 +147,8 @@
    "notes": "Youth tournament series that moves between centers. Check the listing for each stop.",
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/caa3eeff-b33e-5859-8792-f37e4dbc6de9",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "zip": "48161"
   },
   {
    "name": "5 Game Scratch Sweeper",
@@ -174,7 +177,9 @@
    "notes": "Appears to be a youth scholarship series; confirm the age rules with the center. Check the listing for individual dates.",
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/b6a8cdd5-e86b-58e2-9c03-114a198b4dab",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "zip": "62208",
+   "pbaNote": "Youth event; rules not readable (USBC listing blocked)"
   },
   {
    "name": "Sunday Sweeper",
@@ -188,7 +193,8 @@
    "notes": "Recurring Sunday series. Check the listing for individual dates.",
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/71e822f1-c3ab-5eb0-ba3f-ff9ce8a47d25",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "zip": "45014"
   },
   {
    "name": "Mid-Atlantic Bowling Federation Tour Stops",
@@ -259,7 +265,9 @@
    "notes": "Youth series that moves between centers; the Dec 20 stop is at Championship Lanes in Anderson.",
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/0dc34a4e-0a2d-5ffe-9b4f-53096e72a517",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "zip": "46241",
+   "pbaNote": "Youth event; no rules page found"
   },
   {
    "name": "2026-27 DV8 Shootout Series",
@@ -273,7 +281,8 @@
    "notes": "Season series. Check the listing for individual dates.",
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/c56a2e6e-4083-5835-8628-814489f99e52",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "zip": "48111"
   },
   {
    "name": "Vision Lanes Any Combination Doubles",
@@ -288,7 +297,8 @@
    "notes": "Any combination doubles series. Check the listing for individual dates.",
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/02a4309b-1975-5055-a630-d913feec1647",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "zip": "48185"
   },
   {
    "name": "2026-27 Scratch Elim",
@@ -304,7 +314,9 @@
    "notes": "Scratch eliminator series. Check the listing for individual dates.",
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/bd5bd81f-b715-5824-9233-86b94c83d99b",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "zip": "60060",
+   "pbaNote": "Only the 2020-21 flyer was readable (PBA and PWBA welcome); confirm current rules"
   },
   {
    "name": "Fall Tournaments at Lucky Strike Sinking Spring",
@@ -330,7 +342,8 @@
    "notes": "Series. Check the listing for individual dates.",
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/902d521d-fd39-5a71-9ca6-725d8f68cafc",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "zip": "49442"
   },
   {
    "name": "2026-2027 Roving No-Tap",
@@ -345,7 +358,8 @@
    "notes": "Roving series that moves between centers. Check the listing for each stop.",
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/05e738fe-5ad1-5b02-a57e-aa421d8cbafa",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "zip": "43224"
   },
   {
    "name": "Roving Fall/Winter No-Tap",
@@ -360,7 +374,8 @@
    "notes": "Roving series that moves between centers. Check the listing for each stop.",
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/fb3074bd-c4e3-546c-9767-693e19ec0b06",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "zip": "43224"
   },
   {
    "name": "Interstate Bowling and Bid Whist",
@@ -374,7 +389,8 @@
    "notes": "Season series. Check the listing for individual dates.",
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/8a2f6f77-76a6-5e73-add1-fba93b9dde8b",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "zip": "44312"
   },
   {
    "name": "Winter Clash Sweeper",
@@ -431,7 +447,8 @@
    "notes": "Monthly senior series. Check the listing for individual dates.",
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/4a9475ac-f099-504c-bc69-2e04a54d570f",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "zip": "48813"
   },
   {
    "name": "Ebonite Shootouts",
@@ -446,7 +463,8 @@
    "notes": "Series. No walk-ins. Check the listing for individual dates.",
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/98b7e36d-c8cd-5fdd-a70e-345f664cf5f2",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "zip": "61701"
   },
   {
    "name": "ODYBT 2026-2027 Stops",
@@ -477,7 +495,8 @@
    "notes": "Youth series. No walk-ins. Check the listing for individual dates.",
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/317fa39a-cb37-5871-a048-5d507eb99c56",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "zip": "41071"
   },
   {
    "name": "50+ Senior King of the Hill",
@@ -492,7 +511,8 @@
    "notes": "For bowlers 50 and over. Recurring series.",
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/f3491c08-961d-5376-ad86-640838dff154",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "zip": "61108"
   },
   {
    "name": "Fall Tournaments at Lucky Strike Limerick",
@@ -520,7 +540,8 @@
    "notes": "Tournament series that moves between centers. Check the listing for each stop.",
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/cf8893c9-0c66-5830-aac5-2445c597093b",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "zip": "49001"
   },
   {
    "name": "Vision Lanes Team Tournaments",
@@ -535,7 +556,8 @@
    "notes": "Team tournament series. Check the listing for individual dates.",
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/553662b8-849b-5221-bd39-d019af701375",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "zip": "48185"
   },
   {
    "name": "VMSBT Senior Elite Tour",
@@ -564,7 +586,8 @@
    "notes": "Recurring series. Check the listing for individual dates.",
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/5e785f4e-9f4a-5b5f-a775-ade9ffeb4029",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "zip": "61832"
   },
   {
    "name": "60 and Over Senior Tour",
@@ -1368,6 +1391,38 @@
    "sourceUrl": "https://bowlage.com/forum/index.php"
   },
   {
+   "name": "Christmas Eve Classic",
+   "start": "2026-12-24",
+   "center": "4 Seasons Bowling Center",
+   "city": "Freeport",
+   "state": "IL",
+   "zip": "61032",
+   "division": "Open",
+   "format": "Singles, 6 games",
+   "scoring": "Handicap",
+   "contact": "Jared Johnson, jaredjohnson300@gmail.com, center 815-235-6145",
+   "pbaNote": "No rules posted on listing",
+   "notes": "Adult singles; fee not listed. Confirm details with the center.",
+   "source": "iBowlTournaments",
+   "sourceUrl": "https://iruntournaments.com/tournament-info.php?id=5760",
+   "added": "2026-12-23"
+  },
+  {
+   "name": "Christmas Eve Shootout",
+   "start": "2026-12-24",
+   "center": "Joliet Town & Country Lanes",
+   "city": "Joliet",
+   "state": "IL",
+   "zip": "60435",
+   "division": "Open",
+   "contact": "Anthony Gonio, tgonio90@hotmail.com",
+   "pbaNote": "No rules posted on listing",
+   "notes": "Listing has no format or fee. Confirm details with the contact.",
+   "source": "Tourneybowl",
+   "sourceUrl": "https://tourneybowl.com/tournaments/65044/Christmas-Eve-Shootout",
+   "added": "2026-12-23"
+  },
+  {
    "name": "Christmas Eve Singles 9-Pin",
    "start": "2026-12-24",
    "center": "Lucky Strike Cary",
@@ -1474,6 +1529,23 @@
    "added": "2026-12-14"
   },
   {
+   "name": "Marion Challenge (Bluefusion Fun Center)",
+   "start": "2026-12-31",
+   "center": "Bluefusion Fun Center",
+   "city": "Marion",
+   "state": "OH",
+   "zip": "43302",
+   "division": "Open",
+   "format": "Singles",
+   "fee": "$90",
+   "contact": "Brian Regan, 810-240-6175, brian@scratchbowling.com",
+   "pbaNote": "No PBA rules on the event page or the series site",
+   "notes": "Midwest Scratch Bowling Series event on New Year's Eve, 11 am squad. Five qualifying games, then eliminator rounds.",
+   "source": "Midwest Scratch Bowling Series",
+   "sourceUrl": "https://www.scratchbowling.com/tournament/december-31-2026-marion-ohio-challenge",
+   "added": "2026-12-23"
+  },
+  {
    "name": "PJBT WSOB Bonus Payout Event #3 Singles",
    "start": "2026-12-31",
    "center": "Strike Zone Alleys",
@@ -1520,6 +1592,39 @@
    "format": "Singles",
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/locations/maryland"
+  },
+  {
+   "name": "FUSBCA Youth Adult Handicap Doubles Mail-In",
+   "start": "2027-01-01",
+   "end": "2027-02-28",
+   "center": "Mail-in event",
+   "state": "NC",
+   "zipNote": "Mail-in event, no venue listed",
+   "division": "Junior-Adult",
+   "format": "Doubles",
+   "scoring": "Handicap",
+   "regLink": "https://docs.google.com/forms/d/e/1FAIpQLScsC9eHctcdpqLf-GTJVOnKBw5WrGUu7jhfIw2v36085EfsOg/viewform?usp=publish-editor",
+   "pbaNote": "Rules PDF could not be read",
+   "notes": "Adult and youth doubles entered by mail between January 1 and February 28, 2027. Confirm where scores are bowled with the association.",
+   "source": "Fayetteville USBC",
+   "sourceUrl": "https://www.fayettevilleusbc.com/tournaments",
+   "city": "Fayetteville",
+   "added": "2026-12-23"
+  },
+  {
+   "name": "New Year's Day 9-Pin",
+   "start": "2027-01-01",
+   "center": "Joliet Town & Country Lanes",
+   "city": "Joliet",
+   "state": "IL",
+   "zip": "60435",
+   "division": "Open",
+   "contact": "Anthony Gonio, tgonio90@hotmail.com",
+   "pbaNote": "No rules posted on listing",
+   "notes": "Listing has no format or fee. Confirm details with the contact.",
+   "source": "Tourneybowl",
+   "sourceUrl": "https://tourneybowl.com/tournaments/65046/New-Year",
+   "added": "2026-12-23"
   },
   {
    "name": "New Year's Day Dump The Garbage Tournament",
@@ -1594,6 +1699,23 @@
    "sourceUrl": "https://advancedbowlingtournaments.com/locations/richmond-va"
   },
   {
+   "name": "FUSBCA Junior 3-House Challenge",
+   "start": "2027-01-02",
+   "end": "2027-01-03",
+   "center": "Sandhills Bowling Center, B & B Lanes and LaFayette Lanes",
+   "city": "Fayetteville",
+   "state": "NC",
+   "zipNote": "Bowled at three centers in the Fayetteville area, no single venue",
+   "division": "Junior",
+   "format": "9 games over two days",
+   "regLink": "https://docs.google.com/forms/d/e/1FAIpQLScGYByShkbOibfBxW6Yg6eKJ07DmZjqO1DcE8RUsjDa71DL8g/viewform?usp=sharing",
+   "pbaNote": "Rules PDF could not be read",
+   "notes": "Youth event bowled over three houses. Confirm squad times and which center hosts each block with the association.",
+   "source": "Fayetteville USBC",
+   "sourceUrl": "https://www.fayettevilleusbc.com/tournaments",
+   "added": "2026-12-23"
+  },
+  {
    "name": "Reading Pottstown USBC Youth Doubles Tournament",
    "start": "2027-01-02",
    "end": "2027-01-03",
@@ -1607,6 +1729,21 @@
    "source": "Reading-Pottstown USBC",
    "sourceUrl": "https://www.rpusbc.com/youth",
    "added": "2026-12-14"
+  },
+  {
+   "name": "17th Annual King Classic",
+   "start": "2027-01-03",
+   "center": "4 Seasons Bowling Center",
+   "city": "Freeport",
+   "state": "IL",
+   "zip": "61032",
+   "division": "Open",
+   "contact": "Jared Johnson, jaredjohnson300@gmail.com",
+   "pbaNote": "No rules posted on listing",
+   "notes": "Listing has no format or fee. Confirm details with the contact.",
+   "source": "Tourneybowl",
+   "sourceUrl": "https://tourneybowl.com/tournaments/63665/17th-Annual-King-Classic",
+   "added": "2026-12-23"
   },
   {
    "name": "PJBT Adult/Jr Event #4",
@@ -1756,6 +1893,23 @@
    "division": "Women",
    "source": "Bowlage",
    "sourceUrl": "https://bowlage.com/forum/index.php"
+  },
+  {
+   "name": "Mancelona Baker Doubles (8th Annual)",
+   "start": "2027-01-09",
+   "center": "Mancelona Lanes",
+   "city": "Mancelona",
+   "state": "MI",
+   "zip": "49659",
+   "division": "Open",
+   "format": "Baker Doubles",
+   "fee": "$140/team",
+   "contact": "Brian Regan, 810-240-6175, brian@scratchbowling.com",
+   "pbaNote": "No PBA rules on the event page or the series site",
+   "notes": "Midwest Scratch Bowling Series event, noon start. The page shows a conflicting squad date, so confirm the date with the center.",
+   "source": "Midwest Scratch Bowling Series",
+   "sourceUrl": "https://www.scratchbowling.com/tournament/january-9-2027-8th-annual-mancelona-baker-doubles",
+   "added": "2026-12-23"
   },
   {
    "name": "NJ State USBC Senior Masters",
@@ -1981,6 +2135,26 @@
    "sourceUrl": "https://bowlage.com/forum/index.php"
   },
   {
+   "name": "MDUSBC Super Senior Masters Championship (2027)",
+   "start": "2027-01-16",
+   "end": "2027-01-17",
+   "center": "Premier Lanes",
+   "city": "New Baltimore",
+   "state": "MI",
+   "zip": "48047",
+   "division": "Senior",
+   "format": "Singles",
+   "scoring": "Scratch",
+   "fee": "$110",
+   "contact": "Metro Detroit USBC, 248-443-2695",
+   "pbaRule": "limit",
+   "pbaNote": "Rule 2: \"Bowlers who have won a PBA, PBA50 or PBA60 national title in the previous five (5) years are not eligible.\"",
+   "notes": "Five-game qualifier on Jan 16 at 11 am, double-elimination match play Jan 17 at 9 am. For bowlers age 60 and older, limited to 96. Opens to all certified USBC members of age if not full by Dec 26, 2026.",
+   "source": "Metro Detroit USBC",
+   "sourceUrl": "https://mdusbc.com/tournament/2027-mdusbc-super-senior-masters-championship",
+   "added": "2026-12-23"
+  },
+  {
    "name": "MSUSBC Mixed Doubles Championship",
    "start": "2027-01-16",
    "end": "2027-01-24",
@@ -2017,6 +2191,40 @@
    "division": "Mixed",
    "source": "Bowlage",
    "sourceUrl": "https://bowlage.com/forum/index.php"
+  },
+  {
+   "name": "Bay City Open (Monitor Lanes)",
+   "start": "2027-01-17",
+   "center": "Monitor Lanes",
+   "city": "Bay City",
+   "state": "MI",
+   "zip": "48706",
+   "division": "Open",
+   "format": "Singles",
+   "fee": "$90",
+   "contact": "Brian Regan, 810-240-6175, brian@scratchbowling.com",
+   "pbaNote": "No PBA rules on the event page or the series site",
+   "notes": "Midwest Scratch Bowling Series event, 10:30 am squad. Five qualifying games, then an elimination bracket.",
+   "source": "Midwest Scratch Bowling Series",
+   "sourceUrl": "https://www.scratchbowling.com/tournament/january-17-2027-bay-city-challenge",
+   "added": "2026-12-23"
+  },
+  {
+   "name": "Blue Moon Scratch Trios",
+   "start": "2027-01-17",
+   "center": "4 Seasons Bowling Center",
+   "city": "Freeport",
+   "state": "IL",
+   "zip": "61032",
+   "division": "Open",
+   "format": "Trios",
+   "scoring": "Scratch",
+   "contact": "Jared Johnson, jaredjohnson300@gmail.com",
+   "pbaNote": "No rules posted on listing",
+   "notes": "Format and scoring are taken from the event name; fee not listed. Confirm details with the contact.",
+   "source": "Tourneybowl",
+   "sourceUrl": "https://tourneybowl.com/tournaments/63667/Blue-Moon-Scratch-Trios",
+   "added": "2026-12-23"
   },
   {
    "name": "Clutch 300 Presents Annual MLK Eve Any Combo Doubles",
@@ -2188,6 +2396,23 @@
    "sourceUrl": "https://bowlage.com/forum/index.php"
   },
   {
+   "name": "Buddy's On The Beach Challenge",
+   "start": "2027-01-23",
+   "center": "Buddy's on the Beach",
+   "city": "Lake Odessa",
+   "state": "MI",
+   "zip": "48849",
+   "division": "Open",
+   "format": "Singles",
+   "fee": "$100",
+   "contact": "Brian Regan, 810-240-6175, brian@scratchbowling.com",
+   "pbaNote": "No PBA rules on the event page or the series site",
+   "notes": "Midwest Scratch Bowling Series event, 1 pm squad. Five qualifying games, then a two-game final.",
+   "source": "Midwest Scratch Bowling Series",
+   "sourceUrl": "https://www.scratchbowling.com/tournament/january-23-2027-buddys-beach-challenge",
+   "added": "2026-12-23"
+  },
+  {
    "name": "FUSBCA Mixed Doubles",
    "start": "2027-01-23",
    "end": "2027-01-24",
@@ -2200,6 +2425,28 @@
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/locations/north-carolina",
    "added": "2026-12-14"
+  },
+  {
+   "name": "Michigan State USBC Open Championship (124th)",
+   "start": "2027-01-23",
+   "end": "2027-04-25",
+   "center": "Bowlero Battle Creek (team) / M-66 Bowl (doubles and singles)",
+   "city": "Battle Creek",
+   "state": "MI",
+   "zip": "49015",
+   "division": "Open",
+   "format": "Team, Doubles, Singles, All-Events",
+   "scoring": "Both",
+   "fee": "Team $150; doubles $60 per pair; singles $30; All-Events $10",
+   "deadline": "2027-01-08",
+   "regLink": "https://webapps.bowl.com/USBC.Registration/registration?tags=MISTATE86720",
+   "contact": "Michigan State USBC, 616-635-2032, Office@michiganstateusbc.com",
+   "pbaRule": "limit",
+   "pbaNote": "Rule 1 (bowlers who identify as professionals or are members of or apply for membership in a professional or semi-professional organization on or after Aug 1): \"Not more than two such players in a team lineup\"; \"Not more than one such player in a doubles lineup\"; \"Each such player shall be eligible to enter singles and all events.\" Does not name PBA or PWBA.",
+   "notes": "Weekends Jan 23 to Apr 25 (no bowling Feb 13-14 or Mar 27-28). Handicap is 90% of 230 with optional scratch. Online entries close Jan 8; open to Michigan State USBC adult members.",
+   "source": "Michigan State USBC",
+   "sourceUrl": "https://michiganstateusbc.com/open-tournament/",
+   "added": "2026-12-23"
   },
   {
    "name": "Mid-Maryland Allen Clark Youth Championship",
@@ -2305,6 +2552,23 @@
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/locations/north-carolina",
    "added": "2026-12-14"
+  },
+  {
+   "name": "Century Bowl House Shot Baker Doubles",
+   "start": "2027-01-24",
+   "center": "Century Bowl",
+   "city": "Waterford",
+   "state": "MI",
+   "zip": "48327",
+   "division": "Open",
+   "format": "Baker Doubles",
+   "fee": "$140/team",
+   "contact": "Brian Regan, 810-240-6175, brian@scratchbowling.com",
+   "pbaNote": "No PBA rules on the event page or the series site",
+   "notes": "Midwest Scratch Bowling Series event on a house shot, 11 am squad. Eight baker qualifying games, then match play.",
+   "source": "Midwest Scratch Bowling Series",
+   "sourceUrl": "https://www.scratchbowling.com/tournament/january-24-2027-century-bowl-house-shot-baker-doubles",
+   "added": "2026-12-23"
   },
   {
    "name": "NEBA Sunday 2027",
@@ -2584,6 +2848,22 @@
    "added": "2026-12-14"
   },
   {
+   "name": "Indiana Masters",
+   "start": "2027-02-05",
+   "center": "Championship Lanes",
+   "city": "Anderson",
+   "state": "IN",
+   "zip": "46013",
+   "division": "Open",
+   "source": "Indiana State USBC",
+   "sourceUrl": "https://indianastateusbc.org/indiana-masters/",
+   "pbaNote": "2027 entry form could not be read",
+   "end": "2027-02-07",
+   "contact": "Austyn Bragg, Tournament Manager, (317) 721-7558, austyn.bragg@indianastateusbc.org",
+   "notes": "State association tournament; fillable entry form is posted on the Indiana State USBC page and payment is by online store. Confirm eligibility on the entry form.",
+   "added": "2026-12-23"
+  },
+  {
    "name": "2027 GPUSBC Mixed Doubles Tournament",
    "start": "2027-02-06",
    "end": "2027-02-14",
@@ -2619,6 +2899,49 @@
    "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/b8172d36-3b3c-5190-8c1b-4db19acec5ce",
    "deadline": "2027-02-13",
    "regLink": "https://webapps.bowl.com/USBCFindA/Home/Tournament?TournamentID=158858"
+  },
+  {
+   "name": "MDUSBC Open Championship (2027)",
+   "start": "2027-02-06",
+   "end": "2027-03-14",
+   "center": "Bonanza Lanes",
+   "city": "Warren",
+   "state": "MI",
+   "zip": "48089",
+   "division": "Open",
+   "format": "Team, Doubles, Singles, All-Events",
+   "scoring": "Both",
+   "fee": "$30 per person per event; All-Events $10",
+   "deadline": "2027-01-08",
+   "contact": "Metro Detroit USBC, 248-443-2695",
+   "pbaRule": "none",
+   "pbaNote": "Read the entry booklet eligibility rules and found no PBA or professional restriction",
+   "notes": "Weekends Feb 6-7, Feb 20-21, Feb 27-28, Mar 6-7 and Mar 13-14 at 8 am and 12:30 pm. For Metro Detroit USBC members; some collegiate and local non-members may buy a $30 affiliate card. Paper entries only.",
+   "source": "Metro Detroit USBC",
+   "sourceUrl": "https://mdusbc.com/tournament/2027-mdusbc-open-championship",
+   "added": "2026-12-23"
+  },
+  {
+   "name": "Michigan State USBC Women's Tournament",
+   "start": "2027-02-06",
+   "end": "2027-05-02",
+   "center": "Alert Lanes (team) / Monitor Lanes (doubles and singles)",
+   "city": "Essexville",
+   "state": "MI",
+   "zip": "48732",
+   "division": "Women",
+   "format": "Team, Doubles, Singles, All-Events",
+   "scoring": "Both",
+   "fee": "Team $120; doubles $60 per pair; singles $30; All-Events $10",
+   "deadline": "2027-01-22",
+   "regLink": "https://webapps.bowl.com/USBC.Registration/registration?tags=MISTATE86720",
+   "contact": "Michigan State USBC, 616-635-2032, Office@michiganstateusbc.com",
+   "pbaRule": "limit",
+   "pbaNote": "Bowlers who identify as professionals or are members of or apply for membership in a professional or semi-professional organization on or after Aug 1 are limited to one per team lineup and one per doubles lineup, but may enter singles and all events. Does not name PBA or PWBA.",
+   "notes": "Weekends Feb 6 to May 2 (no bowling Mar 27-28). Doubles and singles are at Monitor Lanes in Bay City. Online entries close Jan 22; open to adult female Michigan State USBC members.",
+   "source": "Michigan State USBC",
+   "sourceUrl": "https://michiganstateusbc.com/womens-tournament/",
+   "added": "2026-12-23"
   },
   {
    "name": "NJ State USBC Masters",
@@ -2657,6 +2980,23 @@
    "division": "Women",
    "source": "tourneybowl.com",
    "sourceUrl": "https://tourneybowl.com/tournaments/?state=maryland"
+  },
+  {
+   "name": "Hi-Skore Lanes West Branch Challenge",
+   "start": "2027-02-07",
+   "center": "Hi-Skore Lanes & Bar",
+   "city": "West Branch",
+   "state": "MI",
+   "zip": "48661",
+   "division": "Open",
+   "format": "Singles",
+   "fee": "$90",
+   "contact": "Brian Regan, 810-240-6175, brian@scratchbowling.com",
+   "pbaNote": "No PBA rules on the event page or the series site",
+   "notes": "Midwest Scratch Bowling Series event, 11 am squad. Five qualifying games, then an eliminator.",
+   "source": "Midwest Scratch Bowling Series",
+   "sourceUrl": "https://www.scratchbowling.com/tournament/february-7-2027-hi-skore-west-branch-challenge",
+   "added": "2026-12-23"
   },
   {
    "name": "Maryland State USBC Youth Scratch Regionals (Aberdeen)",
@@ -2812,6 +3152,22 @@
    "sourceUrl": "https://bowlage.com/forum/index.php"
   },
   {
+   "name": "2027 Deloris Webb Adult/Youth",
+   "start": "2027-02-20",
+   "end": "2027-04-18",
+   "center": "Richmond 40 Bowl",
+   "city": "Richmond",
+   "state": "IN",
+   "zip": "47374",
+   "division": "Junior-Adult",
+   "contact": "Melinda Wright, mindy.wright@indianastateusbc.org",
+   "pbaNote": "No rules or entry form posted on the listing",
+   "notes": "Adult and youth event run over several weekends alongside the state youth championships. Confirm pairing rules and fees with the contact.",
+   "source": "Tourneybowl",
+   "sourceUrl": "https://tourneybowl.com/tournaments/63710/2027-Deloris-Webb-Adult/Youth",
+   "added": "2026-12-23"
+  },
+  {
    "name": "2027 Schenectady USBC Open Championship",
    "start": "2027-02-20",
    "center": "Sportsmans Bowl",
@@ -2820,6 +3176,38 @@
    "division": "Open",
    "source": "Bowlage",
    "sourceUrl": "https://bowlage.com/forum/index.php"
+  },
+  {
+   "name": "Indiana Open Championship",
+   "start": "2027-02-20",
+   "center": "Mike Aulby's Arrowhead Bowl",
+   "city": "Lafayette",
+   "state": "IN",
+   "zip": "47909",
+   "division": "Open",
+   "source": "Indiana State USBC",
+   "sourceUrl": "https://indianastateusbc.org/indiana-state-open/",
+   "pbaNote": "2027 entry form could not be read",
+   "end": "2027-05-09",
+   "format": "Team, Doubles, Singles",
+   "contact": "Chip Rott, Tournament Manager, (317) 416-4587, charles.rott@indianastateusbc.org",
+   "notes": "State championship held over weekends with no bowling Easter weekend (March 28). Another listing shows the run ending May 23, so confirm the last date with the center.",
+   "added": "2026-12-23"
+  },
+  {
+   "name": "Indiana State Youth Championships",
+   "start": "2027-02-20",
+   "center": "Richmond 40 Bowl",
+   "city": "Richmond",
+   "state": "IN",
+   "zip": "47374",
+   "division": "Junior",
+   "source": "Indiana State USBC",
+   "sourceUrl": "https://indianastateusbc.org/indiana-state-open/",
+   "pbaNote": "2027 entry form could not be read",
+   "end": "2027-04-18",
+   "notes": "State youth championship run over weekends with no bowling Easter weekend (March 28). Dates and venue come from the Indiana State USBC home page; confirm details with the center.",
+   "added": "2026-12-23"
   },
   {
    "name": "Mid-Maryland Women's Championship",
@@ -3272,6 +3660,74 @@
    "added": "2026-12-14"
   },
   {
+   "name": "Country Lanes Metro Challenge",
+   "start": "2027-03-06",
+   "center": "Country Lanes",
+   "city": "Farmington Hills",
+   "state": "MI",
+   "zip": "48336",
+   "division": "Open",
+   "format": "Singles",
+   "fee": "$90",
+   "contact": "Brian Regan, 810-240-6175, brian@scratchbowling.com",
+   "pbaNote": "No PBA rules on the event page or the series site",
+   "notes": "Midwest Scratch Bowling Series event, 10 am squad. Five qualifying games, then an elimination round.",
+   "source": "Midwest Scratch Bowling Series",
+   "sourceUrl": "https://www.scratchbowling.com/tournament/march-6-2027-country-lanes-metro-challenge",
+   "added": "2026-12-23"
+  },
+  {
+   "name": "Illinois State USBC Open",
+   "start": "2027-03-06",
+   "end": "2027-05-02",
+   "center": "Stardust Bowl",
+   "city": "Addison",
+   "state": "IL",
+   "zip": "60101",
+   "division": "Open",
+   "pbaNote": "Entry form not readable",
+   "notes": "State open championship run over weekends. Confirm eligibility, fees and squad times with the Illinois State USBC.",
+   "source": "Tourneybowl",
+   "sourceUrl": "https://tourneybowl.com/tournaments/63680/Illinois-State-USBC-Open",
+   "added": "2026-12-23"
+  },
+  {
+   "name": "Indiana Queens",
+   "start": "2027-03-06",
+   "center": "Championship Lanes",
+   "city": "Anderson",
+   "state": "IN",
+   "zip": "46013",
+   "division": "Women",
+   "source": "Indiana State USBC",
+   "sourceUrl": "https://indianastateusbc.org/indiana-queens/",
+   "pbaNote": "2027 entry form could not be read",
+   "contact": "Zach Spencer, Tournament Manager, (765) 271-3397, zach.spencer@indianastateusbc.org",
+   "notes": "33rd annual women's state tournament with live-streamed finals. Entry form is posted on the Indiana State USBC page.",
+   "added": "2026-12-23"
+  },
+  {
+   "name": "Michigan State USBC Youth Tournament (44th)",
+   "start": "2027-03-06",
+   "end": "2027-04-11",
+   "center": "Park Center (team) / Station 300 Grandville (doubles and singles)",
+   "city": "Wyoming",
+   "state": "MI",
+   "zip": "49509",
+   "division": "Junior",
+   "format": "Team, Doubles, Singles, All-Events",
+   "scoring": "Both",
+   "fee": "Team $60; doubles $30 per pair; singles $15",
+   "deadline": "2027-02-26",
+   "contact": "Michigan State USBC, 616-635-2032, Office@michiganstateusbc.com",
+   "pbaRule": "none",
+   "pbaNote": "Read the 2027 youth entry form and found no PBA or professional restriction",
+   "notes": "Weekends Mar 6 to Apr 11 (no bowling Mar 27-28). Handicap is 90% of 210. For USBC Youth members in certified programs at Michigan centers; reserved entries are due Jan 29.",
+   "source": "Michigan State USBC",
+   "sourceUrl": "https://michiganstateusbc.com/youth-tournament/",
+   "added": "2026-12-23"
+  },
+  {
    "name": "NJ State USBC Youth Open",
    "start": "2027-03-06",
    "end": "2027-03-14",
@@ -3500,6 +3956,23 @@
    "added": "2026-12-14"
   },
   {
+   "name": "Alpena Challenge (Thunder Bowl)",
+   "start": "2027-03-14",
+   "center": "Thunder Bowl Lanes",
+   "city": "Alpena",
+   "state": "MI",
+   "zip": "49707",
+   "division": "Open",
+   "format": "Singles",
+   "fee": "$80",
+   "contact": "Brian Regan, 810-240-6175, brian@scratchbowling.com",
+   "pbaNote": "No PBA rules on the event page or the series site",
+   "notes": "Midwest Scratch Bowling Series event, noon squad. Five qualifying games, then an eliminator.",
+   "source": "Midwest Scratch Bowling Series",
+   "sourceUrl": "https://www.scratchbowling.com/tournament/march-14-2027-alpena-challenge",
+   "added": "2026-12-23"
+  },
+  {
    "name": "CT State USBC Youth Scratch Championships",
    "start": "2027-03-14",
    "end": "2027-03-21",
@@ -3596,6 +4069,23 @@
    "notes": "For Monmouth County certified bowlers; all team members must bowl in the same center.",
    "source": "Monmouth County USBC",
    "sourceUrl": "https://www.monmouthcountybowling.com/bahr-trophy"
+  },
+  {
+   "name": "Big Rapids Challenge (9th Annual)",
+   "start": "2027-03-20",
+   "center": "Big Rapids Bowling Center",
+   "city": "Big Rapids",
+   "state": "MI",
+   "zip": "49307",
+   "division": "Open",
+   "format": "Singles",
+   "fee": "$80",
+   "contact": "Brian Regan, 810-240-6175, brian@scratchbowling.com",
+   "pbaNote": "No PBA rules on the event page or the series site",
+   "notes": "Midwest Scratch Bowling Series event, 10 am squad. Four qualifying games, then single-elimination match play; field capped at 60.",
+   "source": "Midwest Scratch Bowling Series",
+   "sourceUrl": "https://www.scratchbowling.com/tournament/march-20-2027-9th-annual-big-rapids-challenge",
+   "added": "2026-12-23"
   },
   {
    "name": "FUSBCA Women's City Championship",
@@ -3706,6 +4196,22 @@
    "sourceUrl": "https://advancedbowlingtournaments.com/locations/connecticut"
   },
   {
+   "name": "Indiana Senior Championship",
+   "start": "2027-03-26",
+   "center": "Olympia Lanes",
+   "city": "Michigan City",
+   "state": "IN",
+   "zip": "46360",
+   "division": "Senior",
+   "source": "Indiana State USBC",
+   "sourceUrl": "https://indianastateusbc.org/indiana-senior-championship/",
+   "pbaNote": "2027 entry form could not be read",
+   "end": "2027-05-02",
+   "contact": "Tony Peterson, Tournament Manager, (765) 430-9176, tony.peterson@indianastateusbc.org",
+   "notes": "54th annual state seniors tournament with fillable entry form on the Indiana State USBC page. Confirm age and residency rules on the form.",
+   "added": "2026-12-23"
+  },
+  {
    "name": "Clutch 300 Presents Over/Under 50 Doubles",
    "start": "2027-03-27",
    "center": "Majestic Lanes",
@@ -3718,6 +4224,23 @@
    "sourceUrl": "https://bowlage.com/forum/index.php"
   },
   {
+   "name": "Royal Scot House Shot Baker Doubles",
+   "start": "2027-03-27",
+   "center": "Royal Scot Golf & Bowl",
+   "city": "Lansing",
+   "state": "MI",
+   "zip": "48906",
+   "division": "Open",
+   "format": "Baker Doubles",
+   "fee": "$160/team",
+   "contact": "Brian Regan, 810-240-6175, brian@scratchbowling.com",
+   "pbaNote": "No PBA rules on the event page or the series site",
+   "notes": "Midwest Scratch Bowling Series event on a house shot, 10 am squad. Eight baker qualifying games, then match play.",
+   "source": "Midwest Scratch Bowling Series",
+   "sourceUrl": "https://www.scratchbowling.com/tournament/march-27-2027-royal-scot-lansing-house-shot-baker-doubles",
+   "added": "2026-12-23"
+  },
+  {
    "name": "The Lanes Elite Scratch Open",
    "start": "2027-03-28",
    "center": "The Lanes Fort Meade",
@@ -3728,6 +4251,21 @@
    "scoring": "Scratch",
    "source": "tourneybowl.com",
    "sourceUrl": "https://tourneybowl.com/tournaments/63786/The-Lanes-Elite-Scratch-Open"
+  },
+  {
+   "name": "2027 IL State YSC",
+   "start": "2027-04-02",
+   "end": "2027-04-25",
+   "center": "Nu-Bowl Lanes",
+   "city": "Mount Vernon",
+   "state": "IL",
+   "zip": "62864",
+   "division": "Junior",
+   "pbaNote": "Youth event; entry form not readable",
+   "notes": "Illinois state youth championship. Confirm eligibility and fees with the center or Illinois State USBC.",
+   "source": "Tourneybowl",
+   "sourceUrl": "https://tourneybowl.com/tournaments/63687/2027-IL-State-YSC",
+   "added": "2026-12-23"
   },
   {
    "name": "Bill Rhodman Scratch Mixed Doubles 2027",
@@ -3830,6 +4368,24 @@
    "notes": "Separate entry forms for singles and doubles.",
    "source": "Delaware State USBCA",
    "sourceUrl": "http://www.dsusbca.org/delaware-state-tournaments/de-state-adult-tournaments/"
+  },
+  {
+   "name": "Indiana Women's Championship",
+   "start": "2027-04-03",
+   "center": "Pro Bowl West",
+   "city": "Fort Wayne",
+   "state": "IN",
+   "zip": "46808",
+   "division": "Women",
+   "source": "Indiana State USBC",
+   "sourceUrl": "https://indianastateusbc.org/indiana-women-s-championship/",
+   "pbaNote": "Based on the 2026 entry form (2027 form could not be read): PBA or PWBA members from the previous or current season are limited to 2 per team and 1 in doubles. Confirm on the 2027 form.",
+   "end": "2027-04-25",
+   "deadline": "2027-03-14",
+   "contact": "Lynda Isaacs, Tournament Manager, (765) 994-5124, lynda.isaacs@indianastateusbc.org",
+   "pbaRule": "limit",
+   "notes": "Paper entries only in 2026 and the 2026 form listed Indiana residency and adult USBC membership as requirements. Confirm both on the 2027 form.",
+   "added": "2026-12-23"
   },
   {
    "name": "Mid-Maryland Senior Championship",
@@ -3974,6 +4530,42 @@
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/81b12113-ec73-57ca-8fca-f325adc07851",
    "added": "2026-12-14"
+  },
+  {
+   "name": "Ohio State USBC State Youth Handicap Singles (2027)",
+   "start": "2027-04-09",
+   "end": "2027-04-18",
+   "center": "Beaver-Vu Bowl",
+   "city": "Beavercreek",
+   "state": "OH",
+   "zip": "45432",
+   "division": "Junior",
+   "format": "Singles",
+   "scoring": "Handicap",
+   "contact": "Francisca Melendrez, 419-494-3976, assocmanager@ohiostateusbc.com",
+   "pbaNote": "No entry form or rules posted yet",
+   "notes": "Weekends Apr 9-11 and Apr 16-18, divisions U8 to U18, three games on the same pair. Qualifiers come from the district youth tournaments. Registration is online.",
+   "source": "Ohio State USBC",
+   "sourceUrl": "https://ohiostateusbc.com/state-youth-handicap-championships/",
+   "added": "2026-12-23"
+  },
+  {
+   "name": "Ohio State USBC State Youth Scratch Championships (2027)",
+   "start": "2027-04-09",
+   "end": "2027-04-18",
+   "center": "Beaver-Vu Bowl",
+   "city": "Beavercreek",
+   "state": "OH",
+   "zip": "45432",
+   "division": "Junior",
+   "format": "Singles",
+   "scoring": "Scratch",
+   "contact": "Francisca Melendrez, 419-494-3976, assocmanager@ohiostateusbc.com",
+   "pbaNote": "No entry form or rules posted yet",
+   "notes": "Weekends Apr 9-11 and Apr 16-18, divisions U8 to U18. Qualifiers come from the district youth tournaments; a Junior Gold qualifier runs alongside. Registration is online.",
+   "source": "Ohio State USBC",
+   "sourceUrl": "https://ohiostateusbc.com/state-pepsi/",
+   "added": "2026-12-23"
   },
   {
    "name": "87th Altoona District Open Championships",
@@ -4122,6 +4714,28 @@
    "added": "2026-12-14"
   },
   {
+   "name": "2027 USBC Women's Championships",
+   "start": "2027-04-18",
+   "end": "2027-07-25",
+   "center": "New Victory Lanes",
+   "city": "Mooresville",
+   "state": "NC",
+   "zip": "28117",
+   "division": "Women",
+   "format": "Team, Doubles, Singles",
+   "fee": "Team $220, Doubles $110, Singles $55 per bowler per entry form, plus $20 processing fee per team (bowl.com page lists $55 per event; confirm with tournament office)",
+   "deadline": "2027-04-17",
+   "squads": "Team noon and 8 pm; doubles/singles 7:30 am, 3:30 pm and 8 pm",
+   "regLink": "https://webapps.bowl.com/USBC.Registration/?tags=USBCHQ",
+   "contact": "USBC Women's Championships office 888-910-2695, usbcwomenschampionships@bowl.com",
+   "pbaRule": "limit",
+   "pbaNote": "Rules sec. 21: PBA members under age 60, PBA national tour titlists and top-50 PWBA players \"will be eligible to compete ONLY in the DIAMOND DIVISION\" and \"Not more than ONE bowler [21-A] through [21-D] per team or doubles team.\"",
+   "notes": "Female USBC adult members age 18 and over only. Divisions are set by average; confirm squad dates with the tournament office.",
+   "source": "USBC Women's Championships (bowl.com)",
+   "sourceUrl": "https://bowl.com/tournaments/women-s-championships/information",
+   "added": "2026-12-23"
+  },
+  {
    "name": "GOAL Bowling Last Chance Junior Gold Qualifier",
    "start": "2027-04-18",
    "center": "Harford Lanes",
@@ -4136,6 +4750,23 @@
    "source": "GOAL Bowling",
    "sourceUrl": "https://sites.google.com/view/goalbowling/2026-27-tournaments",
    "added": "2026-12-14"
+  },
+  {
+   "name": "Hudsonville String Pin Challenge",
+   "start": "2027-04-18",
+   "center": "Hudsonville Lanes",
+   "city": "Hudsonville",
+   "state": "MI",
+   "zip": "49426",
+   "division": "Open",
+   "format": "Singles",
+   "fee": "$80",
+   "contact": "Brian Regan, 810-240-6175, brian@scratchbowling.com",
+   "pbaNote": "No PBA rules on the event page or the series site",
+   "notes": "Midwest Scratch Bowling Series event, noon squad. Five qualifying games, then an eliminator.",
+   "source": "Midwest Scratch Bowling Series",
+   "sourceUrl": "https://www.scratchbowling.com/tournament/april-18-2027-hudsonville-string-pin-challenge",
+   "added": "2026-12-23"
   },
   {
    "name": "Tri-Lakes Baker Doubles",
@@ -4192,6 +4823,38 @@
    "format": "Doubles, one bowler 200+ and one under",
    "source": "Bowlage",
    "sourceUrl": "https://bowlage.com/forum/index.php"
+  },
+  {
+   "name": "FUSBCA Open Championship",
+   "start": "2027-04-24",
+   "end": "2027-04-25",
+   "center": "Laurinburg Lanes",
+   "city": "Laurinburg",
+   "state": "NC",
+   "zip": "28352",
+   "division": "Open",
+   "regLink": "https://docs.google.com/forms/d/e/1FAIpQLSeuY92m6NkGT9SSKldkhvq2l1pAHtx5SmyReg4Ay53RM8xqCQ/viewform?usp=publish-editor",
+   "pbaNote": "Rules PDF could not be read",
+   "notes": "Fayetteville USBC association event; rules, entry form and fee calculator are on the association site. Confirm format and fees with the association.",
+   "source": "Fayetteville USBC",
+   "sourceUrl": "https://www.fayettevilleusbc.com/tournaments",
+   "added": "2026-12-23"
+  },
+  {
+   "name": "Indiana Youth Masters and Queens",
+   "start": "2027-04-24",
+   "center": "All Star Bowl 1",
+   "city": "Indianapolis",
+   "state": "IN",
+   "zip": "46219",
+   "division": "Junior",
+   "source": "Indiana State USBC",
+   "sourceUrl": "https://indianastateusbc.org/indiana-youth-masters-and-queens-tournament/",
+   "pbaNote": "2027 entry form could not be read",
+   "end": "2027-04-25",
+   "contact": "Corky Koch, Tournament Manager, (317) 796-0015, Corky.Koch@IndianaStateUSBC.org",
+   "notes": "Qualifying is April 24 and finals are April 25. Entry forms are posted on the Indiana State USBC page.",
+   "added": "2026-12-23"
   },
   {
    "name": "Maryland State USBC Youth Championship",
@@ -4272,6 +4935,23 @@
    "source": "Delaware State USBCA",
    "sourceUrl": "https://www.dsusbca.org/jr-gold-qualifiers-youth/",
    "added": "2026-12-14"
+  },
+  {
+   "name": "USA Bowling Regional Tournament - Heartland",
+   "start": "2027-04-25",
+   "center": "Arlington Lanes",
+   "city": "Arlington Heights",
+   "state": "IL",
+   "zip": "60004",
+   "division": "Junior",
+   "format": "Team (baker style)",
+   "contact": "USBC Youth Tournaments, 817-385-8426",
+   "regLink": "https://bowl.com/youth/usa-bowling/regional-tournaments",
+   "pbaNote": "Youth team event; no PBA rules posted",
+   "notes": "Divisions are U12 and U15. Check-in is 8 AM with a 9 AM start, and a one-time athlete waiver is required.",
+   "source": "USBC",
+   "sourceUrl": "https://bowl.com/news/usa-bowling-2026-2027-regional-tournament-series-schedule-set",
+   "added": "2026-12-23"
   },
   {
    "name": "62nd Annual MD State Women's Championship",
@@ -4404,6 +5084,27 @@
    "format": "No-Tap",
    "source": "Bowlage",
    "sourceUrl": "https://bowlage.com/forum/index.php"
+  },
+  {
+   "name": "Midwest Women's Tournament (14th Annual)",
+   "start": "2027-05-15",
+   "end": "2027-06-27",
+   "center": "Revel & Roll West (team) / Continental Lanes (doubles and singles)",
+   "city": "Kalamazoo",
+   "state": "MI",
+   "zip": "49008",
+   "division": "Women",
+   "format": "Team, Doubles, Singles, All-Events",
+   "scoring": "Both",
+   "fee": "$30 per person per event; All-Events $10",
+   "deadline": "2027-05-01",
+   "contact": "Heather Marlett, 269-598-9584, MWTKazoo2027@gmail.com",
+   "pbaRule": "limit",
+   "pbaNote": "Rule 1B: women who identify as professionals or are members of or apply for membership in a professional or semi-professional organization on or after Aug 1: \"Not more than one such player on a four-woman team lineup\"; \"Not more than one such player on a two-woman doubles lineup\"; \"Each such player shall be eligible to enter singles and all events.\" Does not name PBA or PWBA.",
+   "notes": "Hosted by Greater Kalamazoo USBC. The front page lists a May 1 close and the entry form says May 8; forms and fees are due Feb 1 to keep requested dates. Continental Lanes zip is 49001.",
+   "source": "Midwest Women's Tournament",
+   "sourceUrl": "https://www.midwestwomensbowling.com/wp-content/uploads/2026/05/2027MWT_EntryKalamazooMI.pdf",
+   "added": "2026-12-23"
   },
   {
    "name": "Morris County Mixed Doubles Tournament",
