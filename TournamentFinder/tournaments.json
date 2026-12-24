@@ -1,9 +1,9 @@
 {
  "tool": "Tournament Finder",
- "updated": "2026-12-23T08:41:15Z",
- "lastScan": "2026-12-23T08:41:15Z",
+ "updated": "2026-12-24T12:50:52Z",
+ "lastScan": "2026-12-24T12:50:52Z",
  "note": "Seeded Dec 14, 2026 from upcoming events already found. The twice-weekly scan adds Junior events and keeps this current.",
- "count": 371,
+ "count": 381,
  "tournaments": [
   {
    "name": "Nova No-Tap",
@@ -328,7 +328,8 @@
    "division": "Open",
    "notes": "Series of events. Check the listing for individual dates.",
    "source": "Advanced Bowling Tournaments",
-   "sourceUrl": "https://advancedbowlingtournaments.com/locations/pennsylvania"
+   "sourceUrl": "https://advancedbowlingtournaments.com/locations/pennsylvania",
+   "zip": "19608"
   },
   {
    "name": "Fightclub",
@@ -526,7 +527,8 @@
    "pbaRule": "none",
    "notes": "Series of events. Check the listing for individual dates.",
    "source": "Advanced Bowling Tournaments",
-   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/c6ccbb17-804b-5297-9b9e-432067e429f6"
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/c6ccbb17-804b-5297-9b9e-432067e429f6",
+   "zip": "19468"
   },
   {
    "name": "Michiana Bowlers Association",
@@ -571,7 +573,8 @@
    "contact": "Tony Walton, tw5569@gmail.com",
    "notes": "Remaining stops include Suburban Bowlerama (Jan 16-17), Forest Hill Lanes (Feb 6-7) and Galaxy Strikes, Warrenton VA (Mar 13-14, $100). Confirm stop dates with the tour director.",
    "source": "tourneybowl.com",
-   "sourceUrl": "https://tourneybowl.com/tournaments/63780/VMSBT-Senior-Elite-Tour"
+   "sourceUrl": "https://tourneybowl.com/tournaments/63780/VMSBT-Senior-Elite-Tour",
+   "zip": "21050"
   },
   {
    "name": "YR Tireman - 2026",
@@ -616,7 +619,8 @@
    "scoring": "Handicap",
    "notes": "Recurring series. Check the listing for individual dates.",
    "source": "Advanced Bowling Tournaments",
-   "sourceUrl": "https://advancedbowlingtournaments.com/locations/virginia"
+   "sourceUrl": "https://advancedbowlingtournaments.com/locations/virginia",
+   "zip": "22407"
   },
   {
    "name": "Westchester County Junior Bowling Tour",
@@ -658,7 +662,8 @@
    "regLink": "https://webapps.bowl.com/USBCFindA/Home/Tournament?TournamentID=158155",
    "notes": "Achievement series for women's 600+ and men's 700+ sets. Walk-ins allowed.",
    "source": "Advanced Bowling Tournaments",
-   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/8a1a49b2-0ce1-5e59-8668-888b04f7fc9e"
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/8a1a49b2-0ce1-5e59-8668-888b04f7fc9e",
+   "zip": "19605"
   },
   {
    "name": "Wednesday Night Sweeper Series",
@@ -718,7 +723,8 @@
    "format": "Singles",
    "notes": "Recurring series. Check the listing for individual dates.",
    "source": "Advanced Bowling Tournaments",
-   "sourceUrl": "https://advancedbowlingtournaments.com/locations/maryland"
+   "sourceUrl": "https://advancedbowlingtournaments.com/locations/maryland",
+   "zip": "20784"
   },
   {
    "name": "Tri-County Tournament",
@@ -1069,7 +1075,8 @@
    "format": "Doubles",
    "notes": "Bowled Dec 12, 13, 19 and 20. Fee and deadline are on the entry form.",
    "source": "Reading-Pottstown USBC",
-   "sourceUrl": "https://www.rpusbc.com/adult"
+   "sourceUrl": "https://www.rpusbc.com/adult",
+   "zip": "19605"
   },
   {
    "name": "2026-27 LAUSBCA City Tournament",
@@ -1249,7 +1256,8 @@
    "division": "Open",
    "format": "Team",
    "source": "Advanced Bowling Tournaments",
-   "sourceUrl": "https://advancedbowlingtournaments.com/locations/maryland"
+   "sourceUrl": "https://advancedbowlingtournaments.com/locations/maryland",
+   "zip": "20784"
   },
   {
    "name": "ZDB Xmas Bowling Tournament Trios Any Combination",
@@ -1260,7 +1268,8 @@
    "division": "Open",
    "format": "Trios",
    "source": "Bowlage",
-   "sourceUrl": "https://bowlage.com/forum/index.php"
+   "sourceUrl": "https://bowlage.com/forum/index.php",
+   "zip": "20784"
   },
   {
    "name": "6th Annual Women's Singles Handicap Challenge",
@@ -1377,7 +1386,8 @@
    "format": "Trios",
    "notes": "Charity benefit.",
    "source": "Advanced Bowling Tournaments",
-   "sourceUrl": "https://advancedbowlingtournaments.com/locations/richmond-va"
+   "sourceUrl": "https://advancedbowlingtournaments.com/locations/richmond-va",
+   "zip": "23112"
   },
   {
    "name": "XMas Doubles Any Combo",
@@ -1474,6 +1484,25 @@
    "sourceUrl": "https://bowlage.com/forum/index.php"
   },
   {
+   "name": "Holiday Adult Junior Bowlapalooza",
+   "start": "2026-12-27",
+   "center": "Maple Lanes",
+   "city": "Rockville Centre",
+   "state": "NY",
+   "zip": "11570",
+   "division": "Junior-Adult",
+   "format": "Adult and junior",
+   "fee": "$37.50",
+   "deadline": "2026-12-27",
+   "squads": "9:00 AM",
+   "regLink": "https://webapps.bowl.com/USBCFindA/Home/Tournament?TournamentID=159821",
+   "pbaNote": "Rules on the registration page could not be read",
+   "notes": "Walk-ins allowed. Confirm details with the center.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/71aea133-9dac-5a50-b031-f2849af1bdfa",
+   "added": "2026-12-24"
+  },
+  {
    "name": "LDTB Not So New Year's Singles",
    "start": "2026-12-27",
    "center": "East Providence Lanes",
@@ -1559,7 +1588,8 @@
    "scoring": "Both",
    "fee": "Members $50; non-members $55; walk-in $60",
    "regLink": "https://pjbtbowlingseries.com/singles-event-registration/",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "pbaRule": "none"
   },
   {
    "name": "Trios New Year's Eve Singles",
@@ -1570,7 +1600,8 @@
    "division": "Open",
    "notes": "The listing's format is unclear (trios or singles). Check with the center.",
    "source": "Advanced Bowling Tournaments",
-   "sourceUrl": "https://advancedbowlingtournaments.com/locations/maryland"
+   "sourceUrl": "https://advancedbowlingtournaments.com/locations/maryland",
+   "zip": "21207"
   },
   {
    "name": "15th Annual Hangover 500",
@@ -1591,7 +1622,8 @@
    "division": "Open",
    "format": "Singles",
    "source": "Advanced Bowling Tournaments",
-   "sourceUrl": "https://advancedbowlingtournaments.com/locations/maryland"
+   "sourceUrl": "https://advancedbowlingtournaments.com/locations/maryland",
+   "zip": "21207"
   },
   {
    "name": "FUSBCA Youth Adult Handicap Doubles Mail-In",
@@ -1685,7 +1717,8 @@
    "division": "Open",
    "format": "Singles",
    "source": "Advanced Bowling Tournaments",
-   "sourceUrl": "https://advancedbowlingtournaments.com/locations/maryland"
+   "sourceUrl": "https://advancedbowlingtournaments.com/locations/maryland",
+   "zip": "21207"
   },
   {
    "name": "Team 4 Double D (January)",
@@ -1696,7 +1729,8 @@
    "division": "Open",
    "format": "Team",
    "source": "Advanced Bowling Tournaments",
-   "sourceUrl": "https://advancedbowlingtournaments.com/locations/richmond-va"
+   "sourceUrl": "https://advancedbowlingtournaments.com/locations/richmond-va",
+   "zip": "23294"
   },
   {
    "name": "FUSBCA Junior 3-House Challenge",
@@ -1728,7 +1762,8 @@
    "regLink": "https://cdn.prod.website-files.com/63ea8103560e92d1214bf3f5/6b2035f3bd2048deab11ab63_Youth%20Doubles%20entry%20form%202027.pdf",
    "source": "Reading-Pottstown USBC",
    "sourceUrl": "https://www.rpusbc.com/youth",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "pbaNote": "Entry form PDF has no readable text"
   },
   {
    "name": "17th Annual King Classic",
@@ -1774,7 +1809,25 @@
    "fee": "$80",
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/4830d6ff-84aa-5ee4-bafa-4ecb7112259d",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "zip": "26104"
+  },
+  {
+   "name": "2026 Youth Championship (Dundalk)",
+   "start": "2027-01-09",
+   "end": "2027-01-10",
+   "center": "AMF Dundalk Lanes",
+   "city": "Baltimore",
+   "state": "MD",
+   "zip": "21222",
+   "division": "Junior",
+   "format": "Singles",
+   "regLink": "https://www.luckystrikeent.com/join-league/a6a60303-6924-4f1f-bb8c-c3d8977432f8",
+   "pbaNote": "Rules on the registration page could not be read",
+   "notes": "Youth event. Confirm fee and squad times with the center.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/0cdb1ecb-7958-52cb-ae58-1549dd149ec8",
+   "added": "2026-12-24"
   },
   {
    "name": "2027 GCUSBC Open Championships",
@@ -1861,7 +1914,8 @@
    "notes": "Handicap 90% of 240. Squads Jan 9 and Jan 10.",
    "source": "Bucks County USBC",
    "sourceUrl": "https://bucksbowling.com/annual-youth-open-championship-tournament/",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "pbaRule": "none"
   },
   {
    "name": "Fred Carstetter Memorial Open Tournament",
@@ -1882,7 +1936,8 @@
    "division": "Open",
    "format": "Doubles",
    "source": "Advanced Bowling Tournaments",
-   "sourceUrl": "https://advancedbowlingtournaments.com/locations/maryland"
+   "sourceUrl": "https://advancedbowlingtournaments.com/locations/maryland",
+   "zip": "20784"
   },
   {
    "name": "LIUSBC Queens Tournament",
@@ -1996,6 +2051,23 @@
    "added": "2026-12-14"
   },
   {
+   "name": "GWBS Doubles Tournament Sunday",
+   "start": "2027-01-10",
+   "end": "2027-01-31",
+   "center": "AMF Capital Plaza Lanes",
+   "city": "Hyattsville",
+   "state": "MD",
+   "zip": "20784",
+   "division": "Open",
+   "format": "Doubles",
+   "squads": "1:00 PM and 3:30 PM",
+   "pbaNote": "Rules on the registration page could not be read",
+   "notes": "Series of Sunday dates. Confirm dates with the center.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/5a2af9b9-7362-513d-8eed-3545c757ed62",
+   "added": "2026-12-24"
+  },
+  {
    "name": "Passaic County Open Championship",
    "start": "2027-01-10",
    "end": "2027-01-31",
@@ -2066,7 +2138,8 @@
    "state": "MD",
    "division": "Mixed",
    "source": "tourneybowl.com",
-   "sourceUrl": "https://tourneybowl.com/tournaments/?state=maryland"
+   "sourceUrl": "https://tourneybowl.com/tournaments/?state=maryland",
+   "zip": "21001"
   },
   {
    "name": "Adult Championships",
@@ -2135,6 +2208,23 @@
    "sourceUrl": "https://bowlage.com/forum/index.php"
   },
   {
+   "name": "GWBS Doubles Tournament Saturday 2",
+   "start": "2027-01-16",
+   "end": "2027-01-30",
+   "center": "AMF Capital Plaza Lanes",
+   "city": "Hyattsville",
+   "state": "MD",
+   "zip": "20784",
+   "division": "Open",
+   "format": "Doubles",
+   "squads": "1:00 PM and 3:30 PM",
+   "pbaNote": "Rules on the registration page could not be read",
+   "notes": "Series of Saturday dates. Confirm dates with the center.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/d6f83193-8c12-5d89-aeef-58ba953d48ba",
+   "added": "2026-12-24"
+  },
+  {
    "name": "MDUSBC Super Senior Masters Championship (2027)",
    "start": "2027-01-16",
    "end": "2027-01-17",
@@ -2180,7 +2270,8 @@
    "division": "Open",
    "format": "Doubles, No-Tap",
    "source": "Bowlage",
-   "sourceUrl": "https://bowlage.com/forum/index.php"
+   "sourceUrl": "https://bowlage.com/forum/index.php",
+   "zip": "19605"
   },
   {
    "name": "7th Annual Dr. Martin Luther King Jr. Battle of the Sexes",
@@ -2249,7 +2340,8 @@
    "notes": "Junior Gold membership required. Sunday 1:00 PM.",
    "source": "Delaware State USBCA",
    "sourceUrl": "https://www.dsusbca.org/jr-gold-qualifiers-youth/",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "pbaRule": "none"
   },
   {
    "name": "Dynamic Synergy",
@@ -2292,7 +2384,8 @@
    "scoring": "Both",
    "fee": "Members $50; non-members $55; walk-in $60",
    "regLink": "https://pjbtbowlingseries.com/singles-event-registration/",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "pbaRule": "none"
   },
   {
    "name": "10th Local Open Tournament",
@@ -2338,7 +2431,8 @@
    "division": "Open",
    "format": "Team (5 bowlers)",
    "source": "Advanced Bowling Tournaments",
-   "sourceUrl": "https://advancedbowlingtournaments.com/locations/richmond-va"
+   "sourceUrl": "https://advancedbowlingtournaments.com/locations/richmond-va",
+   "zip": "23112"
   },
   {
    "name": "2027 Jody Wachter Memorial Tournament",
@@ -2470,7 +2564,8 @@
    "division": "Open",
    "notes": "New England Bowlers Association scratch tour stop.",
    "source": "Advanced Bowling Tournaments",
-   "sourceUrl": "https://advancedbowlingtournaments.com/locations/connecticut"
+   "sourceUrl": "https://advancedbowlingtournaments.com/locations/connecticut",
+   "zip": "06512"
   },
   {
    "name": "Strut Your Stuff 3",
@@ -2595,7 +2690,8 @@
    "notes": "Bowlers under 21 as of Aug 1, 2026. Starts 10:00 AM.",
    "source": "PJBT (Pennsylvania Junior Bowlers Tour)",
    "sourceUrl": "https://pjbtbowlingseries.com/events/season-28-event-10-doubles-event-1-at-amf-reading-hiester-lanes/",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "pbaRule": "none"
   },
   {
    "name": "Reign Men Presents The A.A.R.P. Tour Senior Handicap Singles",
@@ -2764,6 +2860,22 @@
    "sourceUrl": "http://www.dsusbca.org/delaware-state-tournaments/de-state-adult-tournaments/"
   },
   {
+   "name": "GRUSBC Youth Singles and Doubles",
+   "start": "2027-01-30",
+   "center": "Bowl America Southwest",
+   "city": "Midlothian",
+   "state": "VA",
+   "zip": "23112",
+   "division": "Junior",
+   "format": "Doubles",
+   "regLink": "https://www.luckystrikeent.com/join-league/47f14f04-12db-407e-a664-a835c4234047",
+   "pbaNote": "Rules on the registration page could not be read",
+   "notes": "Youth event. Confirm fee and squad times with the center.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/dcc609ed-26bd-577c-83a2-e86a52d83438",
+   "added": "2026-12-24"
+  },
+  {
    "name": "Monmouth County Masters",
    "start": "2027-01-30",
    "end": "2027-01-31",
@@ -2845,7 +2957,8 @@
    "notes": "Scholarship awards. Walk-ins allowed.",
    "source": "Delaware State USBCA",
    "sourceUrl": "https://www.dsusbca.org/delaware-state-tournaments/de-state-youth-tournaments/",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "pbaRule": "none"
   },
   {
    "name": "Indiana Masters",
@@ -3141,6 +3254,22 @@
    "sourceUrl": "https://morriscountynjusbc.com/tournaments.htm"
   },
   {
+   "name": "GRUSBC 700 Club 2027",
+   "start": "2027-02-19",
+   "center": "Bowl America Southwest",
+   "city": "Midlothian",
+   "state": "VA",
+   "zip": "23112",
+   "division": "Open",
+   "format": "Singles",
+   "regLink": "https://www.luckystrikeent.com/join-league/a441771a-3688-4876-80b9-080164c0b84f",
+   "pbaNote": "Rules on the registration page could not be read",
+   "notes": "Confirm fee and squad times with the center.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/ebb63795-4246-508a-acca-f14abc333e4e",
+   "added": "2026-12-24"
+  },
+  {
    "name": "Unholy Mixed Doubles",
    "start": "2027-02-19",
    "center": "Mid County Lanes",
@@ -3332,6 +3461,22 @@
    "source": "Delaware State USBCA",
    "sourceUrl": "https://www.dsusbca.org/delaware-state-tournaments/de-state-youth-tournaments/",
    "added": "2026-12-14"
+  },
+  {
+   "name": "Golden Pins Trios 2027",
+   "start": "2027-02-27",
+   "center": "The Lanes Fort Meade",
+   "city": "Fort Meade",
+   "state": "MD",
+   "zip": "20755",
+   "division": "Open",
+   "format": "Trios",
+   "contact": "Carl J. Jeanice, cjjeanice@gmail.com",
+   "pbaNote": "No rules posted on the listing",
+   "notes": "Sign-up is by email. Confirm fee and format with the organizer.",
+   "source": "Tourneybowl",
+   "sourceUrl": "https://tourneybowl.com/tournaments/66066/Golden-Pins-Trios-2027",
+   "added": "2026-12-24"
   },
   {
    "name": "Monmouth County Senior Open",
@@ -4923,6 +5068,21 @@
    "sourceUrl": "https://bowlage.com/forum/index.php"
   },
   {
+   "name": "Beat The Staff",
+   "start": "2027-04-25",
+   "center": "The Lanes Fort Meade",
+   "city": "Fort Meade",
+   "state": "MD",
+   "zip": "20755",
+   "division": "Open",
+   "contact": "Carl J. Jeanice, cjjeanice@gmail.com",
+   "pbaNote": "No rules posted on the listing",
+   "notes": "Sign-up is by email. Confirm fee and format with the organizer.",
+   "source": "Tourneybowl",
+   "sourceUrl": "https://tourneybowl.com/tournaments/66067/Beat-The-Staff",
+   "added": "2026-12-24"
+  },
+  {
    "name": "Delaware Junior Gold Qualifier Last Chance",
    "start": "2027-04-25",
    "center": "Bowlerama",
@@ -5274,6 +5434,21 @@
    "sourceUrl": "https://www.njusbc.com/tournaments"
   },
   {
+   "name": "Dynamic Synergy (June)",
+   "start": "2027-06-19",
+   "center": "The Lanes Fort Meade",
+   "city": "Fort Meade",
+   "state": "MD",
+   "zip": "20755",
+   "division": "Open",
+   "contact": "Carl J. Jeanice, cjjeanice@gmail.com",
+   "pbaNote": "No rules posted on the listing",
+   "notes": "Sign-up is by email. Confirm fee and format with the organizer.",
+   "source": "Tourneybowl",
+   "sourceUrl": "https://tourneybowl.com/tournaments/66068/Dynamic-Synergy",
+   "added": "2026-12-24"
+  },
+  {
    "name": "Virginia State USBC Youth Championship Tournament",
    "start": "2027-06-19",
    "end": "2027-06-27",
@@ -5326,6 +5501,24 @@
    "format": "Trios",
    "source": "tourneybowl.com",
    "sourceUrl": "https://tourneybowl.com/tournaments/63788/Trios-Synergy"
+  },
+  {
+   "name": "GR Charleston USBC City Open",
+   "start": "2027-10-03",
+   "end": "2027-10-04",
+   "center": "Town & Country Lanes",
+   "city": "Nitro",
+   "state": "WV",
+   "zip": "25143",
+   "division": "Open",
+   "fee": "$30",
+   "squads": "Oct 3 10:00 AM to Oct 4 2:00 PM",
+   "regLink": "https://webapps.bowl.com/USBCFindA/Home/Tournament?TournamentID=158300",
+   "pbaNote": "Rules on the registration page could not be read",
+   "notes": "No walk-ins. Confirm the entry deadline with the association.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/102362db-8389-5e61-a91a-b26fca68d084",
+   "added": "2026-12-24"
   }
  ]
 }
