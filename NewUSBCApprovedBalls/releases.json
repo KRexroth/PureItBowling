@@ -5,7 +5,7 @@
  "keepDays": 200,
  "recheckDays": 200,
  "regionChecked": "2026-12-26T13:04:01Z",
- "count": 142,
+ "count": 140,
  "balls": [
   {
    "brand": "Storm",
@@ -1124,23 +1124,7 @@
    "approved": "June 16, 2026",
    "added": "2026-06-16T21:09:31Z",
    "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/brunswick/brunswick-vaporize-se-purple-pearl.jpg"
-  },
-  {
-   "brand": "Motiv",
-   "ball": "Sigma (Tour) Pearl",
-   "approved": "June 09, 2026",
-   "added": "2026-06-09T21:27:34Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/motiv/motiv-sigma-tour-pearl-new.jpg",
-   "region": "US",
-   "regionSource": "bowwwl"
-  },
-  {
-   "brand": "Elite (Bowlers Paradise)",
-   "ball": "EZ Hook",
-   "approved": "June 09, 2026",
-   "added": "2026-06-09T21:27:06Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/general folder/elite-ez.jpg"
   }
  ],
- "dataUpdated": "2026-12-26T13:04:07Z"
+ "dataUpdated": "2026-12-26T22:18:17Z"
 }
