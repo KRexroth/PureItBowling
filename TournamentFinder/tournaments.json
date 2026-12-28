@@ -1,9 +1,9 @@
 {
  "tool": "Tournament Finder",
- "updated": "2026-12-24T12:50:52Z",
- "lastScan": "2026-12-24T12:50:52Z",
+ "updated": "2026-12-28T08:36:49Z",
+ "lastScan": "2026-12-28T08:36:49Z",
  "note": "Seeded Dec 14, 2026 from upcoming events already found. The twice-weekly scan adds Junior events and keeps this current.",
- "count": 381,
+ "count": 407,
  "tournaments": [
   {
    "name": "Nova No-Tap",
@@ -16,7 +16,8 @@
    "format": "No-Tap",
    "notes": "Recurring series. Check the listing for individual dates.",
    "source": "Advanced Bowling Tournaments",
-   "sourceUrl": "https://advancedbowlingtournaments.com/locations/virginia"
+   "sourceUrl": "https://advancedbowlingtournaments.com/locations/virginia",
+   "zip": "20109"
   },
   {
    "name": "Jeff Jefferson Dutchman Group",
@@ -29,7 +30,8 @@
    "fee": "$5",
    "notes": "Long-running recurring series run through TournamentBowl. Check the listing for individual dates.",
    "source": "Advanced Bowling Tournaments",
-   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/de867cf6-263c-5687-99f1-07fadb091eef"
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/de867cf6-263c-5687-99f1-07fadb091eef",
+   "zip": "17078"
   },
   {
    "name": "Money Shot No-Tap Tournament",
@@ -45,7 +47,8 @@
    "pbaRule": "none",
    "notes": "Third Saturday of most months. Payout 1:6 per division with side pots.",
    "source": "Advanced Bowling Tournaments",
-   "sourceUrl": "https://advancedbowlingtournaments.com/locations/virginia"
+   "sourceUrl": "https://advancedbowlingtournaments.com/locations/virginia",
+   "zip": "22191"
   },
   {
    "name": "Central Doubles Tournament",
@@ -59,7 +62,8 @@
    "notes": "Recurring series. Confirm dates with the center.",
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/e04a2fca-a6a7-558c-b850-6cb7772a069d",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "zip": "24502"
   },
   {
    "name": "Singles 9 Pin No Tap",
@@ -73,7 +77,8 @@
    "notes": "Recurring series. Confirm dates with the center.",
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/31b10279-6d52-5d9b-ae68-b6ba76f3b33c",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "zip": "15012"
   },
   {
    "name": "Illinois State Scholarship Tour",
@@ -117,7 +122,8 @@
    "notes": "Recurring series. Confirm dates with the center.",
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/7fea1afa-a1c4-52b9-acb6-2b413deb8de4",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "zip": "15012"
   },
   {
    "name": "Monthly No-Tap 26-27",
@@ -133,7 +139,8 @@
    "pbaRule": "none",
    "notes": "Monthly series. Walk-ins permitted.",
    "source": "Advanced Bowling Tournaments",
-   "sourceUrl": "https://advancedbowlingtournaments.com/locations/pennsylvania"
+   "sourceUrl": "https://advancedbowlingtournaments.com/locations/pennsylvania",
+   "zip": "18326"
   },
   {
    "name": "Michigan Junior Masters Association",
@@ -162,7 +169,8 @@
    "scoring": "Scratch",
    "notes": "Recurring series. Check the listing for individual dates.",
    "source": "Advanced Bowling Tournaments",
-   "sourceUrl": "https://advancedbowlingtournaments.com/locations/virginia"
+   "sourceUrl": "https://advancedbowlingtournaments.com/locations/virginia",
+   "zip": "20109"
   },
   {
    "name": "S.I.Y.S.T.",
@@ -207,7 +215,8 @@
    "fee": "$50",
    "notes": "Multi-stop tour. Check the listing for individual stop dates.",
    "source": "Advanced Bowling Tournaments",
-   "sourceUrl": "https://advancedbowlingtournaments.com/locations/virginia"
+   "sourceUrl": "https://advancedbowlingtournaments.com/locations/virginia",
+   "zip": "23321"
   },
   {
    "name": "Tough Shots Tour",
@@ -221,7 +230,8 @@
    "notes": "Tour series. Confirm eligibility and dates with the organizer.",
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/f53cd893-d851-5499-8b0d-6dda2ce0bec3",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "zip": "24073"
   },
   {
    "name": "Secret Bowling Society",
@@ -235,7 +245,8 @@
    "pbaRule": "none",
    "notes": "Recurring series. Walk-ins permitted.",
    "source": "Advanced Bowling Tournaments",
-   "sourceUrl": "https://advancedbowlingtournaments.com/locations/virginia"
+   "sourceUrl": "https://advancedbowlingtournaments.com/locations/virginia",
+   "zip": "22015"
   },
   {
    "name": "GOAL Bowling Girls-Only Junior Gold Qualifiers",
@@ -604,7 +615,8 @@
    "notes": "For bowlers 60 and over. Tour series.",
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/30f19769-44e9-57c1-8708-3799724e8d98",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "zip": "14221"
   },
   {
    "name": "T&T Dynamite Handicap Doubles",
@@ -634,7 +646,8 @@
    "notes": "Youth tour series.",
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/db391f0c-685b-5942-846b-c5fd3f13c8fd",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "zip": "10567"
   },
   {
    "name": "Team 4 King of the Hill",
@@ -648,7 +661,8 @@
    "notes": "Recurring series. Confirm dates with the center.",
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/ae5aa7e7-664a-5538-8041-e6db6926e43d",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "zip": "15012"
   },
   {
    "name": "Women's 600 / Men's 700",
@@ -678,7 +692,8 @@
    "pbaRule": "none",
    "notes": "Weekly on Wednesdays. Walk-ins permitted.",
    "source": "Advanced Bowling Tournaments",
-   "sourceUrl": "https://advancedbowlingtournaments.com/locations/new-york"
+   "sourceUrl": "https://advancedbowlingtournaments.com/locations/new-york",
+   "zip": "12524"
   },
   {
    "name": "JuniorBowling.com Classic Series",
@@ -781,7 +796,8 @@
    "fee": "$75",
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/26704b49-705f-59a4-b9f0-99a48b42c600",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "zip": "13069"
   },
   {
    "name": "Cortland/Ithaca Bowling Tour",
@@ -795,7 +811,8 @@
    "notes": "Tour series. Confirm eligibility and dates with the organizer.",
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/4b21a400-5dfe-5a17-9463-f3c2fdd7b522",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "zip": "14850"
   },
   {
    "name": "Anchor Bowling Tour - Adult Singles Series",
@@ -897,7 +914,8 @@
    "notes": "Recurring series. Confirm dates with the center.",
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/d6a09bd0-f386-5f39-a128-854785f604b0",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "zip": "14225"
   },
   {
    "name": "LakeShore Youth City Tournament",
@@ -960,7 +978,8 @@
    "scoring": "Handicap",
    "notes": "Recurring series. Check the listing for individual dates.",
    "source": "Bowlage",
-   "sourceUrl": "https://bowlage.com/forum/index.php"
+   "sourceUrl": "https://bowlage.com/forum/index.php",
+   "zip": "12303"
   },
   {
    "name": "25th Annual A/J City Championship",
@@ -1005,7 +1024,8 @@
    "fee": "$35",
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/1824b243-176a-5a34-95ae-7f2e0d2145c0",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "zip": "10305"
   },
   {
    "name": "Rochester USBC Youth",
@@ -1145,7 +1165,8 @@
    "division": "Open",
    "format": "Doubles, No-Tap",
    "source": "Bowlage",
-   "sourceUrl": "https://bowlage.com/forum/index.php"
+   "sourceUrl": "https://bowlage.com/forum/index.php",
+   "zip": "11776"
   },
   {
    "name": "2026 Grinch Classic",
@@ -1192,7 +1213,8 @@
    "division": "Open",
    "format": "Triples",
    "source": "Bowlage",
-   "sourceUrl": "https://bowlage.com/forum/index.php"
+   "sourceUrl": "https://bowlage.com/forum/index.php",
+   "zip": "07644"
   },
   {
    "name": "FT Meade Holiday Singles",
@@ -1398,7 +1420,8 @@
    "division": "Open",
    "format": "Doubles, any combo",
    "source": "Bowlage",
-   "sourceUrl": "https://bowlage.com/forum/index.php"
+   "sourceUrl": "https://bowlage.com/forum/index.php",
+   "zip": "11530"
   },
   {
    "name": "Christmas Eve Classic",
@@ -1589,7 +1612,8 @@
    "fee": "Members $50; non-members $55; walk-in $60",
    "regLink": "https://pjbtbowlingseries.com/singles-event-registration/",
    "added": "2026-12-14",
-   "pbaRule": "none"
+   "pbaRule": "none",
+   "zip": "17901"
   },
   {
    "name": "Trios New Year's Eve Singles",
@@ -1611,7 +1635,8 @@
    "state": "PA",
    "division": "Open",
    "source": "Bowlage",
-   "sourceUrl": "https://bowlage.com/forum/index.php"
+   "sourceUrl": "https://bowlage.com/forum/index.php",
+   "zip": "19067"
   },
   {
    "name": "Bowlers Discount New Year's Day Singles",
@@ -1644,6 +1669,41 @@
    "added": "2026-12-23"
   },
   {
+   "name": "LIGBT Tournament 1/1/2027 Singles Finals",
+   "start": "2027-01-01",
+   "center": "Bowlero East Meadow",
+   "city": "East Meadow",
+   "state": "NY",
+   "zip": "11554",
+   "division": "Open",
+   "fee": "TBD",
+   "regLink": "https://www.luckystrikeent.com/join-league/f23ea140-2e9d-48b0-9a37-9d3a852f26de",
+   "pbaNote": "Lucky Strike registration page not readable here",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/b5167a1c-5ab8-5ced-8eae-aa09fbb48601",
+   "format": "Singles",
+   "notes": "Singles finals at Bowlero East Meadow. Fee, squads and rules are posted on the Lucky Strike registration page.",
+   "added": "2026-12-28"
+  },
+  {
+   "name": "New Year's 9 Pin Shootout",
+   "start": "2027-01-01",
+   "center": "Maple Lanes - RVC",
+   "city": "Rockville Centre",
+   "state": "NY",
+   "zip": "11570",
+   "division": "Open",
+   "fee": "$45",
+   "regLink": "https://webapps.bowl.com/USBCFindA/Home/Tournament?TournamentID=159822",
+   "pbaNote": "Entry form and rules on Bowl.com not readable here",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/0c88bef1-63de-5524-9c50-b9bcc35d858c",
+   "deadline": "2027-01-01",
+   "format": "9-pin",
+   "notes": "One-day 9-pin shootout at Maple Lanes. Walk-ins are allowed per the listing.",
+   "added": "2026-12-28"
+  },
+  {
    "name": "New Year's Day 9-Pin",
    "start": "2027-01-01",
    "center": "Joliet Town & Country Lanes",
@@ -1666,7 +1726,25 @@
    "state": "NY",
    "division": "Open",
    "source": "Bowlage",
-   "sourceUrl": "https://bowlage.com/forum/index.php"
+   "sourceUrl": "https://bowlage.com/forum/index.php",
+   "zip": "11729"
+  },
+  {
+   "name": "New Year's Day Eliminator",
+   "start": "2027-01-01",
+   "center": "ABC Gates Bowl",
+   "city": "Rochester",
+   "state": "NY",
+   "zip": "14606",
+   "division": "Open",
+   "fee": "$55",
+   "regLink": "https://webapps.bowl.com/USBCFindA/Home/Tournament?TournamentID=160113",
+   "pbaNote": "Entry form and rules on Bowl.com not readable here",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/effea7dd-5d12-5afc-a002-efa644c4ba21",
+   "deadline": "2027-01-01",
+   "notes": "One-day eliminator event at ABC Gates Bowl on New Year's Day. Walk-ins are allowed per the listing.",
+   "added": "2026-12-28"
   },
   {
    "name": "New Year's Day Scratch 8 Gamer With Matchplay Finals",
@@ -1677,7 +1755,8 @@
    "division": "Open",
    "scoring": "Scratch",
    "source": "Bowlage",
-   "sourceUrl": "https://bowlage.com/forum/index.php"
+   "sourceUrl": "https://bowlage.com/forum/index.php",
+   "zip": "07644"
   },
   {
    "name": "New Years Day Doubles 2027",
@@ -1731,6 +1810,26 @@
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/locations/richmond-va",
    "zip": "23294"
+  },
+  {
+   "name": "73rd Genesee Region USBC Scratch Memorial",
+   "start": "2027-01-02",
+   "center": "Mancuso Bowling Center",
+   "city": "Batavia",
+   "state": "NY",
+   "zip": "14020",
+   "division": "Open",
+   "fee": "$65",
+   "regLink": "https://webapps.bowl.com/USBCFindA/Home/Tournament?TournamentID=158912",
+   "pbaNote": "Entry form and rules on Bowl.com not readable here",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/ec26da52-3384-51fb-8cb1-d77e434e29f9",
+   "end": "2027-01-03",
+   "deadline": "2027-01-03",
+   "format": "Scratch",
+   "notes": "Two-day scratch tournament in Batavia. Walk-ins are allowed per the listing.",
+   "scoring": "Scratch",
+   "added": "2026-12-28"
   },
   {
    "name": "FUSBCA Junior 3-House Challenge",
@@ -1797,6 +1896,23 @@
    "notes": "Deadline is 7 days before the event.",
    "source": "PJBT Adult-Junior Events",
    "sourceUrl": "https://pjbtbowlingseries.com/adult-junior-events/"
+  },
+  {
+   "name": "The Allen Boyz Youth Bowling Tournament",
+   "start": "2027-01-03",
+   "center": "Maple Lanes - RVC",
+   "city": "Rockville Centre",
+   "state": "NY",
+   "zip": "11570",
+   "division": "Junior",
+   "fee": "$60",
+   "regLink": "https://webapps.bowl.com/USBCFindA/Home/Tournament?TournamentID=159422",
+   "pbaNote": "Entry form and rules on Bowl.com not readable here",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/007a7f46-1736-5c48-8aae-1aa3628651d1",
+   "deadline": "2027-01-03",
+   "notes": "Youth-only tournament at Maple Lanes. Walk-ins are allowed per the listing.",
+   "added": "2026-12-28"
   },
   {
    "name": "Top of the Burg",
@@ -1925,7 +2041,8 @@
    "state": "PA",
    "division": "Open",
    "source": "Bowlage",
-   "sourceUrl": "https://bowlage.com/forum/index.php"
+   "sourceUrl": "https://bowlage.com/forum/index.php",
+   "zip": "16823"
   },
   {
    "name": "GWBS Doubles Tournament Saturday",
@@ -1947,7 +2064,8 @@
    "state": "NY",
    "division": "Women",
    "source": "Bowlage",
-   "sourceUrl": "https://bowlage.com/forum/index.php"
+   "sourceUrl": "https://bowlage.com/forum/index.php",
+   "zip": "11756"
   },
   {
    "name": "Mancelona Baker Doubles (8th Annual)",
@@ -1983,6 +2101,25 @@
    "sourceUrl": "https://www.njusbc.com/tournaments"
   },
   {
+   "name": "Region 3 - 5th A/Y Doubles Scholarship Tournament",
+   "start": "2027-01-09",
+   "center": "Valley Bowling Center",
+   "city": "Waverly",
+   "state": "NY",
+   "zip": "14892",
+   "division": "Junior-Adult",
+   "fee": "$30",
+   "regLink": "https://webapps.bowl.com/USBCFindA/Home/Tournament?TournamentID=156976",
+   "pbaNote": "Entry form and rules on Bowl.com not readable here",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/58646c49-0d3c-585b-bc65-a21771a9a35a",
+   "end": "2027-01-10",
+   "deadline": "2027-01-01",
+   "format": "Adult/Youth Doubles",
+   "notes": "Adult and youth doubles scholarship event over two days in Waverly. Walk-ins are allowed per the listing.",
+   "added": "2026-12-28"
+  },
+  {
    "name": "Team 5 Central Jersey Winter Classic",
    "start": "2027-01-09",
    "center": "Lucky Strike North Brunswick",
@@ -2003,7 +2140,8 @@
    "division": "Open",
    "format": "Doubles",
    "source": "Advanced Bowling Tournaments",
-   "sourceUrl": "https://advancedbowlingtournaments.com/locations/new-york"
+   "sourceUrl": "https://advancedbowlingtournaments.com/locations/new-york",
+   "zip": "11530"
   },
   {
    "name": "WNCBA No-Tap",
@@ -2017,6 +2155,22 @@
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/locations/north-carolina",
    "added": "2026-12-14"
+  },
+  {
+   "name": "2027 ABT Sport Shot Showcase #3",
+   "start": "2027-01-10",
+   "center": "Schneiders Fishkill Bowl",
+   "city": "Fishkill",
+   "state": "NY",
+   "zip": "12524",
+   "division": "Open",
+   "fee": "$90",
+   "regLink": "https://tournamentbowl.com/Open/TournamentHome.cfm?ID_Tournament=35164",
+   "pbaNote": "Entry form and rules on TournamentBowl not readable here",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/1f59b745-c3e7-5424-80a6-f7e46cadf41d",
+   "notes": "Sport shot series stop at Fishkill Bowl. Squads and rules are posted on TournamentBowl.",
+   "added": "2026-12-28"
   },
   {
    "name": "24th Annual Youth Leaders Doubles Tournament",
@@ -2110,6 +2264,24 @@
    "sourceUrl": "https://bowlage.com/forum/index.php"
   },
   {
+   "name": "2026-27 S.A.W. Valley USBC Association Tournament",
+   "start": "2027-01-16",
+   "center": "Valley Bowling Center",
+   "city": "Waverly",
+   "state": "NY",
+   "zip": "14892",
+   "division": "Open",
+   "fee": "$30",
+   "regLink": "https://webapps.bowl.com/USBCFindA/Home/Tournament?TournamentID=159857",
+   "pbaNote": "Entry form and rules on Bowl.com not readable here",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/06471519-1228-570d-83e6-23b3e51c4e35",
+   "end": "2027-01-24",
+   "deadline": "2027-01-24",
+   "notes": "Association tournament running over two weekends in Waverly. Walk-ins are allowed per the listing.",
+   "added": "2026-12-28"
+  },
+  {
    "name": "2027 Greater Pittsburgh USBC Youth Championship",
    "start": "2027-01-16",
    "end": "2027-01-17",
@@ -2139,7 +2311,34 @@
    "division": "Mixed",
    "source": "tourneybowl.com",
    "sourceUrl": "https://tourneybowl.com/tournaments/?state=maryland",
-   "zip": "21001"
+   "zip": "21001",
+   "end": "2027-01-17",
+   "fee": "$35 per person per event (Team $140, Doubles $70); optional All-Events $5",
+   "deadline": "2027-01-07",
+   "squads": "Team Sat 1:00pm, Sun 10:00am; Doubles Sat 4:30pm, Sun 1:30pm",
+   "format": "6 games All-Events: 4-person teams (2 men, 2 women) and mixed doubles",
+   "scoring": "Both",
+   "pbaRule": "none",
+   "pbaNote": "2027 entry form read; no PBA/PWBA restriction stated",
+   "regLink": "https://chusbc.org/wp-content/uploads/2026/12/2027-Mixed-Championship-3.pdf"
+  },
+  {
+   "name": "62nd Annual Westchester Youth County Championship",
+   "start": "2027-01-16",
+   "center": "Jefferson Valley Lanes",
+   "city": "Jefferson Valley",
+   "state": "NY",
+   "zip": "10535",
+   "division": "Junior",
+   "fee": "$20",
+   "regLink": "https://webapps.bowl.com/USBCFindA/Home/Tournament?TournamentID=157266",
+   "pbaNote": "Entry form and rules on Bowl.com not readable here",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/a0f4229c-d762-51f2-ae39-e3f2fafdfb26",
+   "end": "2027-01-24",
+   "deadline": "2027-01-09",
+   "notes": "Youth county championship over two weekends at Jefferson Valley Lanes. Walk-ins are allowed per the listing.",
+   "added": "2026-12-28"
   },
   {
    "name": "Adult Championships",
@@ -2262,6 +2461,24 @@
    "added": "2026-12-14"
   },
   {
+   "name": "Paul Mascari Senior Singles",
+   "start": "2027-01-16",
+   "center": "ABC Gates Bowl",
+   "city": "Rochester",
+   "state": "NY",
+   "zip": "14606",
+   "division": "Senior",
+   "fee": "$40",
+   "regLink": "https://webapps.bowl.com/USBCFindA/Home/Tournament?TournamentID=160076",
+   "pbaNote": "Entry form and rules on Bowl.com not readable here",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/a16c13a2-a926-545b-a22c-04083c7f0cc8",
+   "deadline": "2027-01-16",
+   "format": "Singles",
+   "notes": "Senior singles event at ABC Gates Bowl. Walk-ins are allowed per the listing.",
+   "added": "2026-12-28"
+  },
+  {
    "name": "Ultimate Doubles No-Tap Tournament",
    "start": "2027-01-16",
    "center": "Bowlero Hiester",
@@ -2274,6 +2491,41 @@
    "zip": "19605"
   },
   {
+   "name": "Womens Championships",
+   "start": "2027-01-16",
+   "center": "Ideal Bowling Center",
+   "city": "Endicott",
+   "state": "NY",
+   "zip": "13760",
+   "division": "Women",
+   "fee": "$40",
+   "regLink": "https://webapps.bowl.com/USBCFindA/Home/Tournament?TournamentID=157311",
+   "pbaNote": "Entry form and rules on Bowl.com not readable here",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/a647bb35-22f3-55e1-9f3e-c6c37176ffa8",
+   "end": "2027-01-24",
+   "deadline": "2027-01-24",
+   "notes": "Women's association championship at Ideal Bowling Center, alongside the Adult Championships. Walk-ins are allowed per the listing.",
+   "added": "2026-12-28"
+  },
+  {
+   "name": "2027 HVUSBC Senior Tournament",
+   "start": "2027-01-17",
+   "center": "Schneider's Fishkill Bowl",
+   "city": "Fishkill",
+   "state": "NY",
+   "zip": "12524",
+   "division": "Senior",
+   "fee": "$35",
+   "regLink": "https://webapps.bowl.com/USBCFindA/Home/Tournament?TournamentID=158963",
+   "pbaNote": "Entry form and rules on Bowl.com not readable here",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/972ed8f8-2180-536e-ba07-4d3a206cd02f",
+   "deadline": "2027-01-14",
+   "notes": "Hudson Valley USBC senior tournament at Fishkill Bowl. Walk-ins are not accepted per the listing.",
+   "added": "2026-12-28"
+  },
+  {
    "name": "7th Annual Dr. Martin Luther King Jr. Battle of the Sexes",
    "start": "2027-01-17",
    "center": "Jersey Lanes",
@@ -2281,7 +2533,8 @@
    "state": "NJ",
    "division": "Mixed",
    "source": "Bowlage",
-   "sourceUrl": "https://bowlage.com/forum/index.php"
+   "sourceUrl": "https://bowlage.com/forum/index.php",
+   "zip": "07036"
   },
   {
    "name": "Bay City Open (Monitor Lanes)",
@@ -2408,7 +2661,8 @@
    "division": "Open",
    "format": "Singles, 4 games",
    "source": "Bowlage",
-   "sourceUrl": "https://bowlage.com/forum/index.php"
+   "sourceUrl": "https://bowlage.com/forum/index.php",
+   "zip": "07036"
   },
   {
    "name": "Classic Ladies Mixed Doubles",
@@ -2419,7 +2673,8 @@
    "division": "Mixed",
    "format": "Doubles",
    "source": "Bowlage",
-   "sourceUrl": "https://bowlage.com/forum/index.php"
+   "sourceUrl": "https://bowlage.com/forum/index.php",
+   "zip": "20601"
   },
   {
    "name": "Team 5 CIAA Event 2 2027",
@@ -2433,6 +2688,23 @@
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/locations/richmond-va",
    "zip": "23112"
+  },
+  {
+   "name": "2027 ABT Modified House Series #3",
+   "start": "2027-01-23",
+   "center": "Hudson Lanes and Games",
+   "city": "Cortlandt Manor",
+   "state": "NY",
+   "zip": "10567",
+   "division": "Open",
+   "fee": "$90",
+   "regLink": "https://tournamentbowl.com/Open/TournamentHome.cfm?ID_Tournament=35170",
+   "pbaNote": "Entry form and rules on TournamentBowl not readable here",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/a28b11e9-7c47-5bd8-a516-8960b9a559c4",
+   "notes": "Modified house shot series stop at Hudson Lanes and Games. Squads and rules are posted on TournamentBowl.",
+   "zipNote": "Listing gives a Crompond Rd address in Peekskill; same center as existing Hudson Lanes records (Cortlandt Manor 10567)",
+   "added": "2026-12-28"
   },
   {
    "name": "2027 Jody Wachter Memorial Tournament",
@@ -2619,7 +2891,8 @@
    "division": "Open",
    "fee": "$60",
    "source": "Advanced Bowling Tournaments",
-   "sourceUrl": "https://advancedbowlingtournaments.com/locations/richmond-va"
+   "sourceUrl": "https://advancedbowlingtournaments.com/locations/richmond-va",
+   "zip": "23112"
   },
   {
    "name": "Barracuda Baker Youth Trios",
@@ -2674,7 +2947,8 @@
    "division": "Open",
    "notes": "New England Bowlers Association scratch tour stop.",
    "source": "Advanced Bowling Tournaments",
-   "sourceUrl": "https://advancedbowlingtournaments.com/locations/connecticut"
+   "sourceUrl": "https://advancedbowlingtournaments.com/locations/connecticut",
+   "zip": "06512"
   },
   {
    "name": "PJBT Doubles Event #1",
@@ -2703,7 +2977,8 @@
    "format": "Singles",
    "scoring": "Handicap",
    "source": "Bowlage",
-   "sourceUrl": "https://bowlage.com/forum/index.php"
+   "sourceUrl": "https://bowlage.com/forum/index.php",
+   "zip": "11530"
   },
   {
    "name": "Scratch Doubles Eliminator",
@@ -2715,7 +2990,8 @@
    "format": "Doubles, elimination",
    "scoring": "Scratch",
    "source": "Bowlage",
-   "sourceUrl": "https://bowlage.com/forum/index.php"
+   "sourceUrl": "https://bowlage.com/forum/index.php",
+   "zip": "17202"
   },
   {
    "name": "Singles 800 Club Tournament 2027",
@@ -2726,7 +3002,8 @@
    "division": "Open",
    "format": "Singles",
    "source": "Advanced Bowling Tournaments",
-   "sourceUrl": "https://advancedbowlingtournaments.com/locations/richmond-va"
+   "sourceUrl": "https://advancedbowlingtournaments.com/locations/richmond-va",
+   "zip": "23112"
   },
   {
    "name": "Singles Union County Masters",
@@ -2754,6 +3031,23 @@
    "added": "2026-12-14"
   },
   {
+   "name": "Walter J Hauck Memorial",
+   "start": "2027-01-24",
+   "center": "Spins Bowl Carmel",
+   "city": "Carmel",
+   "state": "NY",
+   "zip": "10512",
+   "division": "Open",
+   "fee": "$275",
+   "regLink": "https://webapps.bowl.com/USBCFindA/Home/Tournament?TournamentID=158044",
+   "pbaNote": "Entry form and rules on Bowl.com not readable here",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/5f84f03b-4f5f-5b04-88c7-3cf53ff53acb",
+   "deadline": "2027-01-24",
+   "notes": "One-day memorial tournament at Spins Bowl Carmel. Walk-ins are not allowed per the listing.",
+   "added": "2026-12-28"
+  },
+  {
    "name": "17th Annual GR USBC Youth/Adult Doubles",
    "start": "2027-01-29",
    "center": "Bowlero West End",
@@ -2764,7 +3058,8 @@
    "format": "Doubles, youth + adult",
    "notes": "Confirm pairing rules with the organizer.",
    "source": "Advanced Bowling Tournaments",
-   "sourceUrl": "https://advancedbowlingtournaments.com/locations/richmond-va"
+   "sourceUrl": "https://advancedbowlingtournaments.com/locations/richmond-va",
+   "zip": "23294"
   },
   {
    "name": "Team 4 Youth/Adult GRUSBC 2027",
@@ -2776,7 +3071,8 @@
    "format": "Team, youth + adult",
    "notes": "Confirm pairing rules with the organizer.",
    "source": "Advanced Bowling Tournaments",
-   "sourceUrl": "https://advancedbowlingtournaments.com/locations/richmond-va"
+   "sourceUrl": "https://advancedbowlingtournaments.com/locations/richmond-va",
+   "zip": "23294"
   },
   {
    "name": "17th Annual GRUSBC Youth Tournament",
@@ -2815,7 +3111,8 @@
    "division": "Senior",
    "notes": "Squads Jan 30-31 and Feb 5-7.",
    "source": "PA State USBC",
-   "sourceUrl": "https://bowlpa.com/"
+   "sourceUrl": "https://bowlpa.com/",
+   "zip": "19605"
   },
   {
    "name": "50th Annual CHUSBC Youth Championship",
@@ -2828,7 +3125,13 @@
    "division": "Junior",
    "source": "tourneybowl.com",
    "sourceUrl": "https://tourneybowl.com/tournaments/65175/50th-Annual-CHUSBC-Youth-Championship",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "fee": "$25 per person per event; optional All-Events $5",
+   "deadline": "2027-01-24",
+   "squads": "Team Sat 4:00pm, Sun 1:00pm; Doubles Sat 2:30pm, Sun 11:30am; Singles Sat 1:00pm, Sun 10:00am",
+   "regLink": "https://chusbc.org/wp-content/uploads/2026/11/2027-Youth-Annual-Championship-Entry-Form-and-Rules.pdf",
+   "pbaRule": "none",
+   "pbaNote": "2027 entry form read; youth members only, no PBA restriction stated"
   },
   {
    "name": "Bucks County Women's Championship",
@@ -2857,7 +3160,8 @@
    "regLink": "https://forms.gle/L5CrKt6wpJ3deTBP7",
    "pbaRule": "none",
    "source": "Delaware State USBCA",
-   "sourceUrl": "http://www.dsusbca.org/delaware-state-tournaments/de-state-adult-tournaments/"
+   "sourceUrl": "http://www.dsusbca.org/delaware-state-tournaments/de-state-adult-tournaments/",
+   "zip": "19963"
   },
   {
    "name": "GRUSBC Youth Singles and Doubles",
@@ -2914,6 +3218,40 @@
    "added": "2026-12-14"
   },
   {
+   "name": "Queens Tournament (Rochester)",
+   "start": "2027-01-30",
+   "center": "AMF Dewey Garden Lanes",
+   "city": "Rochester",
+   "state": "NY",
+   "zip": "14612",
+   "division": "Women",
+   "fee": "$65",
+   "regLink": "https://webapps.bowl.com/USBCFindA/Home/Tournament?TournamentID=160083",
+   "pbaNote": "Entry form and rules on Bowl.com not readable here",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/cbb5c375-723d-5975-8a90-dbd85535dd6b",
+   "deadline": "2027-01-30",
+   "notes": "Rochester USBC Queens singles event at AMF Dewey Garden Lanes. Walk-ins are allowed per the listing.",
+   "added": "2026-12-28"
+  },
+  {
+   "name": "2027 HVUSBC Womens Championship Tournament",
+   "start": "2027-01-31",
+   "center": "Spins Bowl Carmel",
+   "city": "Carmel",
+   "state": "NY",
+   "zip": "10512",
+   "division": "Women",
+   "fee": "$30",
+   "regLink": "https://webapps.bowl.com/USBCFindA/Home/Tournament?TournamentID=159829",
+   "pbaNote": "Entry form and rules on Bowl.com not readable here",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/cd47936e-e52a-583d-a2d6-6b316bbad8d3",
+   "deadline": "2027-01-31",
+   "notes": "Hudson Valley USBC women's championship at Spins Bowl Carmel. Walk-ins are allowed per the listing.",
+   "added": "2026-12-28"
+  },
+  {
    "name": "2027 PWBA Regionals",
    "start": "2027-01-31",
    "center": "The Lanes Fort Meade",
@@ -2924,7 +3262,8 @@
    "notes": "PWBA regional event. Check PWBA entry terms.",
    "source": "tourneybowl.com",
    "sourceUrl": "https://tourneybowl.com/tournaments/65176/2027-PWBA-Regionals",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "pbaNote": "PWBA event for women with 180 average minimum; PBA member terms not stated"
   },
   {
    "name": "City Youth Open Handicap",
@@ -2996,6 +3335,25 @@
    "source": "Greater Pittsburgh USBC",
    "sourceUrl": "https://form.jotform.com/262845238206055",
    "added": "2026-12-14"
+  },
+  {
+   "name": "Empire State Winter Games Bowling Tournament",
+   "start": "2027-02-06",
+   "center": "Lucky Strike Lanes",
+   "city": "Malone",
+   "state": "NY",
+   "zip": "12953",
+   "division": "Open",
+   "format": "6 games; youth U12/U15/U18 and adult age-group divisions",
+   "scoring": "Both",
+   "fee": "$65 ($5 extra for non-USBC members)",
+   "regLink": "https://event.empirestatewintergames.com/eswg-bowling/details",
+   "pbaRule": "none",
+   "pbaNote": "Details page lists age and average based divisions and says USBC rules apply; no PBA restriction stated",
+   "notes": "Winter Games bowling event with youth and adult age divisions at Lucky Strike Lanes in Malone. Adult divisions are handicap and youth divisions are scratch.",
+   "source": "Empire State Winter Games",
+   "sourceUrl": "https://event.empirestatewintergames.com/eswg-bowling/details",
+   "added": "2026-12-28"
   },
   {
    "name": "Guys and Dolls Doubles",
@@ -3082,6 +3440,22 @@
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/23d3b320-db71-553e-96e6-e58413e288c6",
    "added": "2026-12-14"
+  },
+  {
+   "name": "2027 ABT Modified House Series #4",
+   "start": "2027-02-07",
+   "center": "Spins Bowl Carmel",
+   "city": "Carmel",
+   "state": "NY",
+   "zip": "10512",
+   "division": "Open",
+   "fee": "$90",
+   "regLink": "https://tournamentbowl.com/Open/TournamentHome.cfm?ID_Tournament=35171",
+   "pbaNote": "Entry form and rules on TournamentBowl not readable here",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/3b65f0f9-8a4e-5d5c-80f2-2186a231c1fd",
+   "notes": "Modified house shot series stop at Spins Bowl Carmel. Squads and rules are posted on TournamentBowl.",
+   "added": "2026-12-28"
   },
   {
    "name": "27th Annual Ladies Lighthouse",
@@ -3190,7 +3564,8 @@
    "division": "Open",
    "format": "Trios",
    "source": "Advanced Bowling Tournaments",
-   "sourceUrl": "https://advancedbowlingtournaments.com/locations/connecticut"
+   "sourceUrl": "https://advancedbowlingtournaments.com/locations/connecticut",
+   "zip": "06512"
   },
   {
    "name": "8th Annual Pavlinko Pro Shops Bowling Marathon",
@@ -3238,7 +3613,8 @@
    "division": "Open",
    "fee": "$40",
    "source": "Advanced Bowling Tournaments",
-   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/db48b98a-25c9-5550-9a42-0eb9f85b2161"
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/db48b98a-25c9-5550-9a42-0eb9f85b2161",
+   "zip": "08753"
   },
   {
    "name": "Morris County Adult/Youth Roll-Off",
@@ -3247,11 +3623,16 @@
    "city": "Sparta",
    "state": "NJ",
    "division": "Junior-Adult",
-   "format": "Roll-off, adult paired with a youth bowler",
+   "format": "One adult and one youth per team, 3 games each, 100% of 425 team handicap",
    "pbaRule": "none",
    "notes": "Application on the association site.",
    "source": "Morris County NJ USBC",
-   "sourceUrl": "https://morriscountynjusbc.com/tournaments.htm"
+   "sourceUrl": "https://morriscountynjusbc.com/tournaments.htm",
+   "zip": "07871",
+   "fee": "$60 per team ($12 extra for out-of-county bowlers)",
+   "deadline": "2027-02-07",
+   "scoring": "Handicap",
+   "squads": "10:00 AM"
   },
   {
    "name": "GRUSBC 700 Club 2027",
@@ -3493,6 +3874,23 @@
    "sourceUrl": "https://www.monmouthcountybowling.com/senior-open"
   },
   {
+   "name": "Ocean County USBC Adult/Youth Tournament",
+   "start": "2027-02-27",
+   "center": "Ocean Lanes",
+   "city": "Lakewood",
+   "state": "NJ",
+   "zip": "08701",
+   "division": "Junior-Adult",
+   "format": "Team of one adult and one youth",
+   "scoring": "Handicap",
+   "contact": "Karen Chirichello, Karen.Chirichello@yahoo.com",
+   "pbaNote": "Entry form not posted yet",
+   "notes": "Adult and youth teams bowl handicap. Date and location are listed as tentative and the entry form is not yet posted.",
+   "source": "Ocean County USBC",
+   "sourceUrl": "https://ocusbca.org/tournaments/",
+   "added": "2026-12-28"
+  },
+  {
    "name": "Ohio District Youth Scratch and Handicap Singles - District 1",
    "start": "2027-02-27",
    "end": "2027-03-07",
@@ -3678,7 +4076,8 @@
    "fee": "$210",
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/f73c55de-39fd-5100-b739-52ccc4184716",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "zip": "08854"
   },
   {
    "name": "Clutch 300 Presents Hybrid Doubles",
@@ -3689,7 +4088,8 @@
    "division": "Open",
    "format": "Doubles",
    "source": "Bowlage",
-   "sourceUrl": "https://bowlage.com/forum/index.php"
+   "sourceUrl": "https://bowlage.com/forum/index.php",
+   "zip": "11530"
   },
   {
    "name": "GCC Youth Tournament",
@@ -3704,7 +4104,8 @@
    "regLink": "https://www.luckystrikeent.com/join-league/388105c9-87f3-40d7-8509-b516f40246c7",
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/18d70c85-b92c-5eea-accc-ba71f75d1b7f",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "pbaNote": "Entry form and rules not posted yet"
   },
   {
    "name": "Mid-Maryland USBC Youth Scratch Championship State Qualifier",
@@ -3803,6 +4204,27 @@
    "source": "Greater Pittsburgh USBC",
    "sourceUrl": "https://www.jotform.com/form/262845983274067",
    "added": "2026-12-14"
+  },
+  {
+   "name": "80th GPUSBC Women's Championship",
+   "start": "2027-03-06",
+   "end": "2027-03-14",
+   "center": "New Great Valley Lanes",
+   "city": "North Versailles",
+   "state": "PA",
+   "zip": "15137",
+   "division": "Women",
+   "format": "Doubles and singles, optional all-events",
+   "scoring": "Both",
+   "fee": "Doubles $60 per pair; singles $30; all-events $5 each for handicap or scratch, $10 for both",
+   "squads": "Mar 6-7 and 13-14, 10:00 AM and 1:30 PM Eastern",
+   "regLink": "https://form.jotform.com/262845079300053",
+   "pbaRule": "limit",
+   "pbaNote": "\"No more than one member of a professional bowling organization may compete on a Doubles team\" (subject to applicable USBC rules)",
+   "notes": "Open to adult women USBC members; co-association fees are waived. Walk-ins accepted subject to lane availability.",
+   "source": "Greater Pittsburgh USBC entry form (Jotform)",
+   "sourceUrl": "https://form.jotform.com/262845079300053",
+   "added": "2026-12-28"
   },
   {
    "name": "Country Lanes Metro Challenge",
@@ -3928,7 +4350,8 @@
    "pbaRule": "none",
    "source": "Virginia State USBC",
    "sourceUrl": "https://vastateusbc.com/tournaments/",
-   "regLink": "https://vastateusbc.com/wp-content/uploads/2026/10/2027-annual-mixed-handicap-tournament.pdf"
+   "regLink": "https://vastateusbc.com/wp-content/uploads/2026/10/2027-annual-mixed-handicap-tournament.pdf",
+   "zip": "23294"
   },
   {
    "name": "Delaware State Denning-Mullenix-Sammons Youth Championships",
@@ -3991,7 +4414,9 @@
    "division": "Women",
    "pbaRule": "none",
    "source": "tourneybowl.com",
-   "sourceUrl": "https://tourneybowl.com/tournaments/63771/63rd-Cecil-Harford-Women"
+   "sourceUrl": "https://tourneybowl.com/tournaments/63771/63rd-Cecil-Harford-Women",
+   "end": "2027-03-14",
+   "notes": "Rescheduled from October 2026 to March 13-14, 2027 per the association homepage. The posted entry form is dated August 2026, so confirm fees and deadline with the association."
   },
   {
    "name": "Bucks County Open Championship",
@@ -4033,7 +4458,12 @@
    "pbaRule": "none",
    "notes": "Weekends of Mar 13-14 and 20-21.",
    "source": "Morris County NJ USBC",
-   "sourceUrl": "https://morriscountynjusbc.com/tournaments.htm"
+   "sourceUrl": "https://morriscountynjusbc.com/tournaments.htm",
+   "zip": "07871",
+   "fee": "Team $148, Doubles $74, Singles $37",
+   "deadline": "2027-02-20",
+   "format": "Team (4), doubles and singles; Mar 13-14 and 20-21",
+   "scoring": "Both"
   },
   {
    "name": "Northern Delaware Open Championship",
@@ -4159,7 +4589,8 @@
    "division": "Open",
    "format": "Singles",
    "source": "Bowlage",
-   "sourceUrl": "https://bowlage.com/forum/index.php"
+   "sourceUrl": "https://bowlage.com/forum/index.php",
+   "zip": "18017"
   },
   {
    "name": "Morty Mania XII",
@@ -4213,7 +4644,8 @@
    "pbaRule": "none",
    "notes": "For Monmouth County certified bowlers; all team members must bowl in the same center.",
    "source": "Monmouth County USBC",
-   "sourceUrl": "https://www.monmouthcountybowling.com/bahr-trophy"
+   "sourceUrl": "https://www.monmouthcountybowling.com/bahr-trophy",
+   "zip": "07720"
   },
   {
    "name": "Big Rapids Challenge (9th Annual)",
@@ -4254,7 +4686,8 @@
    "division": "Open",
    "format": "Team (5 bowlers)",
    "source": "Advanced Bowling Tournaments",
-   "sourceUrl": "https://advancedbowlingtournaments.com/locations/connecticut"
+   "sourceUrl": "https://advancedbowlingtournaments.com/locations/connecticut",
+   "zip": "06118"
   },
   {
    "name": "Tri-Lakes Cumberland Clash",
@@ -4281,7 +4714,8 @@
    "notes": "High school teams. Entries postmarked by Mar 10.",
    "source": "Virginia State USBC",
    "sourceUrl": "https://vastateusbc.com/tournaments/",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "zip": "20109"
   },
   {
    "name": "3rd Annual Stepladder Mania",
@@ -4291,7 +4725,8 @@
    "state": "PA",
    "division": "Open",
    "source": "Bowlage",
-   "sourceUrl": "https://bowlage.com/forum/index.php"
+   "sourceUrl": "https://bowlage.com/forum/index.php",
+   "zip": "18045"
   },
   {
    "name": "CHUSBC Youth Star of Tomorrow",
@@ -4338,7 +4773,8 @@
    "division": "Open",
    "format": "Trios",
    "source": "Advanced Bowling Tournaments",
-   "sourceUrl": "https://advancedbowlingtournaments.com/locations/connecticut"
+   "sourceUrl": "https://advancedbowlingtournaments.com/locations/connecticut",
+   "zip": "06118"
   },
   {
    "name": "Indiana Senior Championship",
@@ -4422,7 +4858,8 @@
    "format": "Doubles",
    "scoring": "Scratch",
    "source": "Bowlage",
-   "sourceUrl": "https://bowlage.com/forum/index.php"
+   "sourceUrl": "https://bowlage.com/forum/index.php",
+   "pbaNote": "2026 entry form allowed PBA/PWBA members only if they had not won a recent national title; 2027 form not posted yet, confirm before entering"
   },
   {
    "name": "2027 Ky Kings & Queens Tournament",
@@ -4477,7 +4914,8 @@
    "state": "DE",
    "division": "Open",
    "source": "Bowlage",
-   "sourceUrl": "https://bowlage.com/forum/index.php"
+   "sourceUrl": "https://bowlage.com/forum/index.php",
+   "pbaNote": "2026 entry form allowed PBA/PWBA members only if they had not won a recent national title; 2027 form not posted yet, confirm before entering"
   },
   {
    "name": "Buckeye State Youth Championships",
@@ -4554,7 +4992,8 @@
    "pbaRule": "none",
    "notes": "Need 21+ Monmouth County league games this season by Mar 8, 2027.",
    "source": "Monmouth County USBC",
-   "sourceUrl": "https://www.monmouthcountybowling.com/county-open"
+   "sourceUrl": "https://www.monmouthcountybowling.com/county-open",
+   "zip": "07720"
   },
   {
    "name": "Morris County Youth Tournament",
@@ -4567,7 +5006,15 @@
    "regLink": "https://morriscountynjusbc.com/files/2027%20youth%20tournament.pdf",
    "source": "Morris County NJ USBC",
    "sourceUrl": "https://morriscountynjusbc.com/tournaments.htm",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "zip": "07882",
+   "fee": "$30 per bowler per event",
+   "deadline": "2027-03-27",
+   "format": "Team (4), doubles and singles, 3 games per event",
+   "scoring": "Handicap",
+   "squads": "9 am and 12 pm",
+   "pbaRule": "none",
+   "pbaNote": "Entry form read; no PBA restriction stated"
   },
   {
    "name": "NJ State USBC Youth Championships",
@@ -4602,6 +5049,23 @@
    "source": "Ohio State USBC",
    "sourceUrl": "https://ohiostateusbc.com/womens-championship/",
    "added": "2026-12-14"
+  },
+  {
+   "name": "PWBA Eastern Pennsylvania Regional",
+   "start": "2027-04-03",
+   "center": "Steel City Bowl & Brews",
+   "city": "Bethlehem",
+   "state": "PA",
+   "zip": "18017",
+   "division": "PBA",
+   "format": "PWBA Regional Tour event",
+   "scoring": "Scratch",
+   "pbaRule": "pba",
+   "pbaNote": "PWBA Regional Tour event; entry terms for members and non-members not yet posted",
+   "notes": "PWBA Regional Tour stop listed on the 2027 schedule, which is subject to change. Entry details not yet posted.",
+   "source": "PWBA 2027 Regional Tour schedule announcement",
+   "sourceUrl": "https://prod-site.pwba.com/news/2027-pwba-regional-tour-schedule-announcement",
+   "added": "2026-12-28"
   },
   {
    "name": "SEPA USBC Women's Championships",
@@ -4642,7 +5106,8 @@
    "pbaRule": "none",
    "source": "Virginia State USBC",
    "sourceUrl": "https://vastateusbc.com/tournaments/",
-   "regLink": "https://vastateusbc.com/wp-content/uploads/2026/10/2027-annual-womens-tournament.pdf"
+   "regLink": "https://vastateusbc.com/wp-content/uploads/2026/10/2027-annual-womens-tournament.pdf",
+   "zip": "23294"
   },
   {
    "name": "21st Adult Youth Scholarship",
@@ -4725,7 +5190,8 @@
    "notes": "Team event at Bedford Elks; singles and doubles at Holiday Bowl, Altoona. Squads most weekends Apr 10 to Jun 6.",
    "source": "PA State USBC",
    "sourceUrl": "https://bowlpa.com/OpenTourn/opentourn.htm",
-   "regLink": "https://bowlpa.com/OpenTourn/open-online-entry.htm"
+   "regLink": "https://bowlpa.com/OpenTourn/open-online-entry.htm",
+   "zip": "15522"
   },
   {
    "name": "ARUSBC Open Championship Tournament",
@@ -4749,7 +5215,12 @@
    "division": "Open",
    "pbaRule": "none",
    "source": "Morris County NJ USBC",
-   "sourceUrl": "https://morriscountynjusbc.com/tournaments.htm"
+   "sourceUrl": "https://morriscountynjusbc.com/tournaments.htm",
+   "zip": "07005",
+   "fee": "Team $140, Doubles $70, Singles $35",
+   "deadline": "2027-04-01",
+   "format": "Team (4), doubles and singles; Apr 10-11 and 17-18",
+   "scoring": "Both"
   },
   {
    "name": "NJ State USBC Women's Championship",
@@ -4761,7 +5232,8 @@
    "division": "Women",
    "pbaRule": "none",
    "source": "NJ State USBC",
-   "sourceUrl": "https://www.njusbc.com/tournaments"
+   "sourceUrl": "https://www.njusbc.com/tournaments",
+   "zip": "07871"
   },
   {
    "name": "USBC Southeast PA Open Championships",
@@ -4799,7 +5271,45 @@
    "division": "Open",
    "format": "Doubles",
    "source": "Bowlage",
-   "sourceUrl": "https://bowlage.com/forum/index.php"
+   "sourceUrl": "https://bowlage.com/forum/index.php",
+   "zip": "18017"
+  },
+  {
+   "name": "2027 TNBA Eastern Region Junior Tournament (ERJT)",
+   "start": "2027-04-16",
+   "end": "2027-04-18",
+   "center": "Mid County Lanes and Entertainment",
+   "city": "Middletown",
+   "state": "DE",
+   "zip": "19709",
+   "division": "Junior",
+   "format": "Teams, doubles and singles main event; Friday evening 5-game handicap sweeper (scratch option); Saturday evening adult-youth Baker stepladder (2 games). Also a Junior Gold qualifier.",
+   "deadline": "2027-04-02",
+   "contact": "Dr. Sagirah Wheeler, ERJT Director, swheeler.erjt@gmail.com",
+   "regLink": "https://tnbainc.org/youth-tournaments/youth-eastern-region/",
+   "pbaNote": "Entry form and rules not posted yet",
+   "notes": "Youth tournament hosted by The National Bowling Association with an adult-youth Baker event on Saturday evening. Fees, rules and entry forms are listed as coming soon.",
+   "source": "TNBA Inc. youth tournaments page",
+   "sourceUrl": "https://tnbainc.org/youth-tournaments/youth-eastern-region/",
+   "added": "2026-12-28"
+  },
+  {
+   "name": "NYS USBC Open Championship",
+   "start": "2027-04-16",
+   "center": "AMF Airport Lanes",
+   "city": "Cheektowaga",
+   "state": "NY",
+   "zip": "14225",
+   "division": "Open",
+   "fee": "TBD",
+   "regLink": "https://www.luckystrikeent.com/join-league/18df7863-f8dc-4618-ad00-e222918c04d1",
+   "pbaNote": "Lucky Strike registration page not readable here",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/b5e28924-d110-5470-a853-c00a6bc93831",
+   "end": "2027-07-23",
+   "format": "Team of 4",
+   "notes": "New York State USBC Open Championship team event at AMF Airport Lanes over several weeks. Fee and rules are posted on the Lucky Strike registration page.",
+   "added": "2026-12-28"
   },
   {
    "name": "12th Annual Paul Goodwin Memorial Youth",
@@ -5041,6 +5551,23 @@
    "sourceUrl": "https://www.njusbc.com/tournaments"
   },
   {
+   "name": "PA State USBC Youth Scratch Championships State Finals",
+   "start": "2027-04-24",
+   "end": "2027-04-25",
+   "center": "Steel City Bowl & Brews",
+   "city": "Bethlehem",
+   "state": "PA",
+   "zip": "18017",
+   "division": "Junior",
+   "format": "Youth scratch state finals for regional qualifiers",
+   "scoring": "Scratch",
+   "notes": "State finals for bowlers advancing from the ten regionals. Registration reopens after the regionals are completed and results are posted.",
+   "pbaNote": "Youth event; rules not read",
+   "source": "Pennsylvania State USBC",
+   "sourceUrl": "https://bowlpa.com/YouthScratch/youth_scratch-state-finals.htm",
+   "added": "2026-12-28"
+  },
+  {
    "name": "USA Bowling Regional - New England",
    "start": "2027-04-24",
    "center": "Nutmeg Bowl",
@@ -5219,7 +5746,8 @@
    "pbaRule": "none",
    "source": "Virginia State USBC",
    "sourceUrl": "https://vastateusbc.com/tournaments/",
-   "regLink": "https://vastateusbc.com/wp-content/uploads/2026/10/2027-annual-open-handicap-tournament.pdf"
+   "regLink": "https://vastateusbc.com/wp-content/uploads/2026/10/2027-annual-open-handicap-tournament.pdf",
+   "zip": "23112"
   },
   {
    "name": "2027 PWBA Delaware Open",
@@ -5326,7 +5854,25 @@
    "division": "Open",
    "notes": "Charity tournament.",
    "source": "Bowlage",
-   "sourceUrl": "https://bowlage.com/forum/index.php"
+   "sourceUrl": "https://bowlage.com/forum/index.php",
+   "zip": "18017"
+  },
+  {
+   "name": "NJYBT Junior Gold Qualifier",
+   "start": "2027-05-23",
+   "center": "Howell Lanes",
+   "city": "Howell",
+   "state": "NJ",
+   "zip": "07731",
+   "division": "Junior",
+   "format": "Boys Scratch, Girls Scratch, Mixed Handicap",
+   "scoring": "Both",
+   "squads": "9 am",
+   "pbaNote": "Rules not posted yet",
+   "notes": "Youth event for bowlers 21 and under with scholarship and Junior Gold spots. Fee and entry form were not listed; confirm with the organizer.",
+   "source": "BowlRadar",
+   "sourceUrl": "https://bowlradar.com/events/njybt-center-to-be-announced-2027-05-23",
+   "added": "2026-12-28"
   },
   {
    "name": "Bucks County Senior's Open",
@@ -5356,7 +5902,8 @@
    "division": "Open",
    "format": "Doubles, one lefty and one righty",
    "source": "Bowlage",
-   "sourceUrl": "https://bowlage.com/forum/index.php"
+   "sourceUrl": "https://bowlage.com/forum/index.php",
+   "zip": "07644"
   },
   {
    "name": "GOAL Bowling Scholarship Open",
@@ -5397,7 +5944,8 @@
    "division": "Open",
    "format": "Trios",
    "source": "Bowlage",
-   "sourceUrl": "https://bowlage.com/forum/index.php"
+   "sourceUrl": "https://bowlage.com/forum/index.php",
+   "zip": "06512"
   },
   {
    "name": "Monmouth County Queens",
@@ -5421,7 +5969,8 @@
    "division": "Open",
    "scoring": "Scratch",
    "source": "Bowlage",
-   "sourceUrl": "https://bowlage.com/forum/index.php"
+   "sourceUrl": "https://bowlage.com/forum/index.php",
+   "zip": "17202"
   },
   {
    "name": "NJ State USBC Queens Tournament",
@@ -5431,7 +5980,8 @@
    "state": "NJ",
    "division": "Women",
    "source": "NJ State USBC",
-   "sourceUrl": "https://www.njusbc.com/tournaments"
+   "sourceUrl": "https://www.njusbc.com/tournaments",
+   "zip": "07720"
   },
   {
    "name": "Dynamic Synergy (June)",
@@ -5501,6 +6051,25 @@
    "format": "Trios",
    "source": "tourneybowl.com",
    "sourceUrl": "https://tourneybowl.com/tournaments/63788/Trios-Synergy"
+  },
+  {
+   "name": "46th NYS Women's Senior Singles Championships",
+   "start": "2027-08-13",
+   "end": "2027-08-22",
+   "center": "ABC Gates Bowl",
+   "city": "Rochester",
+   "state": "NY",
+   "zip": "14606",
+   "division": "Women",
+   "format": "Singles, 2 squads chosen from 12 time slots across two weekends; age divisions 50 and up",
+   "fee": "$50",
+   "contact": "ABC Gates Bowl (585) 426-9099",
+   "regLink": "https://form.jotform.com/262256166855162",
+   "pbaNote": "Online entry form lists no PBA rule; full rules not seen",
+   "notes": "New York State USBC senior women's singles championship at ABC Gates Bowl over two weekends. Divisions are set by age as of the first day.",
+   "source": "NYSUSBC online entry form",
+   "sourceUrl": "https://form.jotform.com/262256166855162",
+   "added": "2026-12-28"
   },
   {
    "name": "GR Charleston USBC City Open",
