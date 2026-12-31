@@ -1,9 +1,9 @@
 {
  "tool": "Tournament Finder",
- "updated": "2026-12-30T13:06:48Z",
+ "updated": "2026-12-31T08:25:15Z",
  "lastScan": "2026-12-30T13:06:48Z",
  "note": "Seeded Dec 14, 2026 from upcoming events already found. The twice-weekly scan adds Junior events and keeps this current.",
- "count": 422,
+ "count": 421,
  "tournaments": [
   {
    "name": "Nova No-Tap",
@@ -1164,18 +1164,6 @@
    "notes": "Recurring (Jan 10, Jan 24, Feb 14, Feb 28, Mar 14, Mar 21, Apr 18). Location not confirmed.",
    "source": "Bowlage",
    "sourceUrl": "https://bowlage.com/forum/index.php"
-  },
-  {
-   "name": "Adult Doubles No Tap Tournament",
-   "start": "2026-12-15",
-   "center": "Port Jeff Bowl",
-   "city": "Port Jefferson",
-   "state": "NY",
-   "division": "Open",
-   "format": "Doubles, No-Tap",
-   "source": "Bowlage",
-   "sourceUrl": "https://bowlage.com/forum/index.php",
-   "zip": "11776"
   },
   {
    "name": "2026 Grinch Classic",
