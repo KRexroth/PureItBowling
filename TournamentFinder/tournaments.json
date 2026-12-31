@@ -1,9 +1,9 @@
 {
  "tool": "Tournament Finder",
- "updated": "2026-12-31T08:25:15Z",
- "lastScan": "2026-12-30T13:06:48Z",
+ "updated": "2026-12-31T16:04:07Z",
+ "lastScan": "2026-12-31T16:04:07Z",
  "note": "Seeded Dec 14, 2026 from upcoming events already found. The twice-weekly scan adds Junior events and keeps this current.",
- "count": 421,
+ "count": 435,
  "tournaments": [
   {
    "name": "Nova No-Tap",
@@ -1384,6 +1384,23 @@
    "added": "2026-12-14"
   },
   {
+   "name": "Sunday Adult Junior",
+   "start": "2026-12-20",
+   "end": "2027-05-16",
+   "center": "Midway Lanes",
+   "city": "Danville",
+   "state": "PA",
+   "zip": "17821",
+   "division": "Junior-Adult",
+   "fee": "$50",
+   "regLink": "https://webapps.bowl.com/USBCFindA/Home/Tournament?TournamentID=160078",
+   "pbaNote": "Rules are on the Bowl.com page, which could not be read",
+   "notes": "Adult and youth series at Midway Lanes. Confirm dates and pairing rules with the center.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/361e8ec7-6058-55a4-8dd9-35c32638c573",
+   "added": "2026-12-31"
+  },
+  {
    "name": "Trios Breakfast With Santa",
    "start": "2026-12-20",
    "center": "AMF Southwest Lanes",
@@ -2008,6 +2025,22 @@
    "pbaNote": "Entry form PDF has no readable text"
   },
   {
+   "name": "Team 5 Blizzard Bowl 2027",
+   "start": "2027-01-02",
+   "center": "Lucky Strike Sinking Spring",
+   "city": "Sinking Spring",
+   "state": "PA",
+   "zip": "19608",
+   "division": "Open",
+   "format": "Team of 5",
+   "regLink": "https://www.luckystrikeent.com/join-league/62082d83-e0dc-4b5f-874b-aa0ac0d2649a",
+   "pbaNote": "Rules are on the Lucky Strike registration page, which could not be read",
+   "notes": "Squad times, fee and rules are posted on the Lucky Strike registration page.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/d71ec77f-b3e3-553d-be0d-e7ac2a5025b7",
+   "added": "2026-12-31"
+  },
+  {
    "name": "17th Annual King Classic",
    "start": "2027-01-03",
    "center": "4 Seasons Bowling Center",
@@ -2137,6 +2170,24 @@
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/f2d93835-79de-5854-90a9-95a7a5ec3b81",
    "added": "2026-12-14"
+  },
+  {
+   "name": "64th Annual Times-News Open",
+   "start": "2027-01-09",
+   "center": "Eastway Lanes",
+   "city": "Erie",
+   "state": "PA",
+   "zip": "16510",
+   "division": "Open",
+   "fee": "$100",
+   "deadline": "2027-01-09",
+   "squads": "9:00 AM to 1:00 PM on Jan 9",
+   "regLink": "https://webapps.bowl.com/USBCFindA/Home/Tournament?TournamentID=158587",
+   "pbaNote": "Entry form could not be read; listing shows no eligibility wording",
+   "notes": "USBC sanctioned. Walk-ins allowed. Confirm format with the center.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/ad716324-da99-51de-9349-d64bcd60a074",
+   "added": "2026-12-31"
   },
   {
    "name": "Adult 9-Pin No Tap",
@@ -2712,6 +2763,23 @@
    "format": "Singles",
    "notes": "Senior singles event at ABC Gates Bowl. Walk-ins are allowed per the listing.",
    "added": "2026-12-28"
+  },
+  {
+   "name": "SJS Doubles Tournament",
+   "start": "2027-01-16",
+   "center": "King Pin Bowling",
+   "city": "Egg Harbor Township",
+   "state": "NJ",
+   "zip": "08234",
+   "division": "Open",
+   "format": "Doubles",
+   "fee": "$50",
+   "regLink": "https://webapps.bowl.com/USBCFindA/Home/Tournament?TournamentID=160062",
+   "pbaNote": "Rules are on the Bowl.com page, which could not be read",
+   "notes": "Walk-ins allowed. Confirm squad times with the center.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/7156b69f-f002-5ea2-9b40-1b52e34cc9cc",
+   "added": "2026-12-31"
   },
   {
    "name": "Tristate Senior Tour 2027",
@@ -3749,7 +3817,8 @@
    "scoring": "Scratch",
    "source": "tourneybowl.com",
    "sourceUrl": "https://tourneybowl.com/tournaments/63781/Maryland-State-USBC-Youth-Scratch-Regionals",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "zip": "21005"
   },
   {
    "name": "Maryland State USBC Youth Scratch Regionals (Eastern Shore)",
@@ -3859,6 +3928,22 @@
    "sourceUrl": "https://bowlage.com/forum/index.php"
   },
   {
+   "name": "SJS Adult/Youth Tournament",
+   "start": "2027-02-13",
+   "center": "Campanis' Legacy Lanes",
+   "city": "Bridgeton",
+   "state": "NJ",
+   "zip": "08302",
+   "division": "Junior-Adult",
+   "fee": "$15",
+   "regLink": "https://webapps.bowl.com/USBCFindA/Home/Tournament?TournamentID=160063",
+   "pbaNote": "Rules are on the Bowl.com page, which could not be read",
+   "notes": "Adult and youth event. Walk-ins allowed. Confirm pairing rules and squad times with the center.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/2091d6ac-de04-5559-bf1d-f632bfef5e99",
+   "added": "2026-12-31"
+  },
+  {
    "name": "John Kincaid Grandmother/Grandfather Tournament",
    "start": "2027-02-14",
    "center": "Playdrome Toms River",
@@ -3913,7 +3998,8 @@
    "division": "Mixed",
    "format": "Doubles",
    "source": "Bowlage",
-   "sourceUrl": "https://bowlage.com/forum/index.php"
+   "sourceUrl": "https://bowlage.com/forum/index.php",
+   "zip": "19709"
   },
   {
    "name": "2027 Deloris Webb Adult/Youth",
@@ -3981,9 +4067,11 @@
    "city": "Taneytown",
    "state": "MD",
    "division": "Women",
-   "pbaRule": "none",
+   "pbaRule": "limit",
    "source": "Mid-Maryland USBC",
-   "sourceUrl": "https://mmusbcba.org/tournaments.html"
+   "sourceUrl": "https://mmusbcba.org/tournaments.html",
+   "zip": "21787",
+   "pbaNote": "\"e) Members of the PBA are limited to two members on a four-person team and one member on a doubles team.\" (Rule 5e)"
   },
   {
    "name": "Ohio State USBC Open Championships",
@@ -4037,6 +4125,22 @@
    "source": "Delaware State USBCA",
    "sourceUrl": "https://www.dsusbca.org/jr-gold-qualifiers-youth/",
    "added": "2026-12-14"
+  },
+  {
+   "name": "NJYBT February Singles",
+   "start": "2027-02-21",
+   "center": "Lucky Strike North Brunswick",
+   "city": "North Brunswick",
+   "state": "NJ",
+   "zip": "08902",
+   "division": "Junior",
+   "format": "Singles",
+   "regLink": "https://www.luckystrikeent.com/join-league/bf4b9526-f601-4b8e-ae41-ca17319bbde1",
+   "pbaNote": "Rules are on the Lucky Strike registration page, which could not be read",
+   "notes": "Youth scholarship tournament and Junior Gold qualifier.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/d673413e-31b6-525b-a226-f3ffd28ed34d",
+   "added": "2026-12-31"
   },
   {
    "name": "Hawks Soar Higher Open",
@@ -4455,6 +4559,27 @@
    "added": "2026-12-14"
   },
   {
+   "name": "37th NYS Masters Championship",
+   "start": "2027-03-06",
+   "center": "Kingpin's Alley Family Fun Center",
+   "city": "South Glens Falls",
+   "state": "NY",
+   "zip": "12803",
+   "division": "Open",
+   "format": "5-game qualifier, then match play",
+   "scoring": "Scratch",
+   "fee": "$110",
+   "deadline": "2027-03-06",
+   "squads": "9:30 AM and 1:30 PM",
+   "regLink": "https://webapps.bowl.com/USBC.Registration/registration?tags=NYState86389",
+   "contact": "NYS USBC 845-363-1374, bowlnysusbc@gmail.com",
+   "pbaRule": "none",
+   "notes": "Open to USBC, NYS USBC and local association members; a $23 USBC card is available. Entries close at the start of the 1:30 PM squad or when filled.",
+   "source": "New York State USBC",
+   "sourceUrl": "https://www.bowlny.com/36th-new-york-state-masters-championship-1/",
+   "added": "2026-12-31"
+  },
+  {
    "name": "80th GPUSBC Open Championship",
    "start": "2027-03-06",
    "end": "2027-03-14",
@@ -4712,10 +4837,14 @@
    "end": "2027-03-21",
    "state": "MD",
    "division": "Open",
-   "pbaRule": "none",
+   "pbaRule": "limit",
    "notes": "Weekends of Mar 13-14 and 20-21. Venue not listed yet.",
    "source": "Mid-Maryland USBC",
-   "sourceUrl": "https://mmusbcba.org/tournaments.html"
+   "sourceUrl": "https://mmusbcba.org/tournaments.html",
+   "center": "Thunderhead Bowl",
+   "city": "Taneytown",
+   "zip": "21787",
+   "pbaNote": "\"e) Members of the PBA are limited to two members on a four-person team and one member on a doubles team.\" (Rule 5e)"
   },
   {
    "name": "Morris County Women's Tournament",
@@ -5120,6 +5249,29 @@
    "added": "2026-12-23"
   },
   {
+   "name": "90th NYS Women's Championship",
+   "start": "2027-04-02",
+   "end": "2027-05-23",
+   "center": "Bowl-A-Roll Lanes",
+   "city": "Rochester",
+   "state": "NY",
+   "zip": "14623",
+   "division": "Women",
+   "format": "Team, Doubles, Singles, All Events",
+   "scoring": "Handicap",
+   "fee": "$35 per event per bowler",
+   "deadline": "2027-02-01",
+   "squads": "Weekends Apr 2-4, Apr 9-11, May 14-16, May 21-23",
+   "regLink": "https://www.bowlny.com/cmsb/uploads/2027-women-s-entry-form.pdf",
+   "contact": "NYS USBC 845-363-1374, bowlnysusbc@gmail.com; Bowl-A-Roll 585-427-7250",
+   "pbaRule": "limit",
+   "pbaNote": "\"No more than two players who identify themselves as professional bowlers will be allowed on the four-member TEAM;\" and \"no more than one such player on a DOUBLES team.\" Professionals are eligible to enter singles and all-events.",
+   "notes": "Reserve entries paid by Feb 1. Some squads may be sold out; check the event page.",
+   "source": "New York State USBC",
+   "sourceUrl": "https://www.bowlny.com/90th-new-york-state-womens-championship/",
+   "added": "2026-12-31"
+  },
+  {
    "name": "Bill Rhodman Scratch Mixed Doubles 2027",
    "start": "2027-04-02",
    "center": "Bowlerama",
@@ -5130,7 +5282,8 @@
    "scoring": "Scratch",
    "source": "Bowlage",
    "sourceUrl": "https://bowlage.com/forum/index.php",
-   "pbaNote": "2026 entry form allowed PBA/PWBA members only if they had not won a recent national title; 2027 form not posted yet, confirm before entering"
+   "pbaNote": "2026 entry form allowed PBA/PWBA members only if they had not won a recent national title; 2027 form not posted yet, confirm before entering",
+   "zip": "19720"
   },
   {
    "name": "2027 Ky Kings & Queens Tournament",
@@ -5186,7 +5339,8 @@
    "division": "Open",
    "source": "Bowlage",
    "sourceUrl": "https://bowlage.com/forum/index.php",
-   "pbaNote": "2026 entry form allowed PBA/PWBA members only if they had not won a recent national title; 2027 form not posted yet, confirm before entering"
+   "pbaNote": "2026 entry form allowed PBA/PWBA members only if they had not won a recent national title; 2027 form not posted yet, confirm before entering",
+   "zip": "19720"
   },
   {
    "name": "Buckeye State Youth Championships",
@@ -5221,7 +5375,8 @@
    "pbaRule": "none",
    "notes": "Separate entry forms for singles and doubles.",
    "source": "Delaware State USBCA",
-   "sourceUrl": "http://www.dsusbca.org/delaware-state-tournaments/de-state-adult-tournaments/"
+   "sourceUrl": "http://www.dsusbca.org/delaware-state-tournaments/de-state-adult-tournaments/",
+   "zip": "19804"
   },
   {
    "name": "Indiana Women's Championship",
@@ -5362,7 +5517,8 @@
    "division": "Open",
    "scoring": "Both",
    "source": "Bowlage",
-   "sourceUrl": "https://bowlage.com/forum/index.php"
+   "sourceUrl": "https://bowlage.com/forum/index.php",
+   "zip": "06825"
   },
   {
    "name": "Virginia State USBC Women's Tournament",
@@ -5449,6 +5605,27 @@
    "added": "2026-12-23"
   },
   {
+   "name": "55th Annual NYS Queens Championship",
+   "start": "2027-04-10",
+   "center": "ABC Gates Bowl",
+   "city": "Rochester",
+   "state": "NY",
+   "zip": "14606",
+   "division": "Women",
+   "format": "5-game qualifier, semifinals and stepladder",
+   "scoring": "Scratch",
+   "fee": "$110",
+   "deadline": "2027-04-10",
+   "squads": "One squad, 10:30 AM per the entry form",
+   "regLink": "https://webapps.bowl.com/USBC.Registration/registration?tags=NYState86389",
+   "contact": "NYS USBC 845-363-1374, bowlnysusbc@gmail.com",
+   "pbaRule": "none",
+   "notes": "Open division (average 200 and up) and Classified division. Open to women who are USBC members. The event page lists 10:30 PM; confirm the squad time with the host.",
+   "source": "New York State USBC",
+   "sourceUrl": "https://www.bowlny.com/55th-annual-nys-queens-championship/",
+   "added": "2026-12-31"
+  },
+  {
    "name": "87th Altoona District Open Championships",
    "start": "2027-04-10",
    "end": "2027-06-06",
@@ -5475,6 +5652,23 @@
    "division": "Open",
    "source": "Bowlage",
    "sourceUrl": "https://bowlage.com/forum/index.php"
+  },
+  {
+   "name": "Maryland State Youth Scratch Finals",
+   "start": "2027-04-10",
+   "end": "2027-04-11",
+   "center": "Forest Hill Lanes",
+   "city": "Forest Hill",
+   "state": "MD",
+   "zip": "21050",
+   "division": "Junior",
+   "scoring": "Scratch",
+   "contact": "Evie Testerman evietesterman55@gmail.com",
+   "pbaNote": "No rules posted on the listing page",
+   "notes": "Maryland youth scratch finals. Sign up through the contact listed.",
+   "source": "TourneyBowl",
+   "sourceUrl": "https://tourneybowl.com/tournaments/63787/Maryland-State-Youth-Scratch-Finals",
+   "added": "2026-12-31"
   },
   {
    "name": "Morris County Open Championship",
@@ -5519,6 +5713,37 @@
    "pbaRule": "none",
    "source": "SEPA USBC (bowlphilly.com)",
    "sourceUrl": "https://bowlphilly.com/tournaments/"
+  },
+  {
+   "name": "2027 Delaware State Youth Top 15",
+   "start": "2027-04-11",
+   "center": "Mid County Lanes",
+   "city": "Middletown",
+   "state": "DE",
+   "zip": "19709",
+   "division": "Junior",
+   "regLink": "https://forms.gle/iCfYzsG38uf982cp6",
+   "pbaRule": "none",
+   "notes": "Youth event for sanctioned Delaware youth bowlers. Eligibility dates listed are Dec 1, 2026 and Mar 1, 2027.",
+   "source": "Delaware State USBC",
+   "sourceUrl": "https://www.dsusbca.org/delaware-state-tournaments/de-state-youth-tournaments/",
+   "added": "2026-12-31"
+  },
+  {
+   "name": "2027 MTB Pee Wee",
+   "start": "2027-04-11",
+   "center": "Mid County Lanes",
+   "city": "Middletown",
+   "state": "DE",
+   "zip": "19709",
+   "division": "Junior",
+   "scoring": "Handicap",
+   "regLink": "https://forms.gle/94LPorKeFfWEQe338",
+   "pbaRule": "none",
+   "notes": "Pee wee youth event for sanctioned Delaware youth bowlers. Same day and center as the Delaware Youth Top 15.",
+   "source": "Delaware State USBC",
+   "sourceUrl": "https://www.dsusbca.org/delaware-state-tournaments/de-state-youth-tournaments/",
+   "added": "2026-12-31"
   },
   {
    "name": "Bob Bucci Memorial Singles Championship",
@@ -5572,15 +5797,17 @@
    "state": "NY",
    "zip": "14225",
    "division": "Open",
-   "fee": "TBD",
+   "fee": "$250 per team ($50 per bowler); $100 doubles; $50 singles",
    "regLink": "https://www.luckystrikeent.com/join-league/18df7863-f8dc-4618-ad00-e222918c04d1",
-   "pbaNote": "Lucky Strike registration page not readable here",
+   "pbaNote": "\"Only one PBA or PWBA member (Standard, Full, PBA50, National, Regional) per Team and per Doubles set.\"",
    "source": "Advanced Bowling Tournaments",
    "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/b5e28924-d110-5470-a853-c00a6bc93831",
-   "end": "2027-07-23",
+   "end": "2027-06-13",
    "format": "Team of 4",
-   "notes": "New York State USBC Open Championship team event at AMF Airport Lanes over several weeks. Fee and rules are posted on the Lucky Strike registration page.",
-   "added": "2026-12-28"
+   "notes": "New York State USBC Open Championship at AMF Airport Lanes. Weekends Apr 16-18, Apr 23-25, May 28-30 and Jun 11-13. Fully paid entries are due one week before bowling.",
+   "added": "2026-12-28",
+   "pbaRule": "limit",
+   "squads": "Fri 2:30 and 7:00 PM; Sat 9:00 AM, 1:30 and 6:00 PM; Sun 9:00 AM and 1:30 PM"
   },
   {
    "name": "12th Annual Paul Goodwin Memorial Youth",
@@ -5709,6 +5936,26 @@
    "added": "2026-12-14"
   },
   {
+   "name": "WNB Sweepers",
+   "start": "2027-04-21",
+   "center": "Strikers Lanes",
+   "city": "West Seneca",
+   "state": "NY",
+   "zip": "14224",
+   "division": "Open",
+   "format": "3-game sweeper",
+   "scoring": "Handicap",
+   "fee": "$12, pay at the venue",
+   "squads": "Check-in 6:15 PM, squad 6:30 PM",
+   "contact": "Adam Kurkowski, tournament director",
+   "regLink": "https://advancedbowlingtournaments.com/register/dc22f9e6-37ae-4447-a131-49fe4062737d",
+   "pbaNote": "No eligibility rules posted on the event page",
+   "notes": "Handicap base 220 at 90 percent. Final night of the 2026-27 season.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/dc22f9e6-37ae-4447-a131-49fe4062737d",
+   "added": "2026-12-31"
+  },
+  {
    "name": "2027 Kentucky Veterans Tournament",
    "start": "2027-04-24",
    "end": "2027-04-25",
@@ -5805,7 +6052,8 @@
    "division": "Junior",
    "source": "Monmouth County USBC",
    "sourceUrl": "https://www.monmouthcountybowling.com/youth-tournaments",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "zip": "07731"
   },
   {
    "name": "NJ State USBC Open Championship",
@@ -5931,7 +6179,8 @@
    "state": "MD",
    "division": "Open",
    "source": "tourneybowl.com",
-   "sourceUrl": "https://tourneybowl.com/tournaments/?state=maryland"
+   "sourceUrl": "https://tourneybowl.com/tournaments/?state=maryland",
+   "zip": "21001"
   },
   {
    "name": "CT State Masters Tournament",
@@ -6101,7 +6350,8 @@
    "division": "Junior",
    "source": "Monmouth County USBC",
    "sourceUrl": "https://www.monmouthcountybowling.com/youth-tournaments",
-   "added": "2026-12-14"
+   "added": "2026-12-14",
+   "zip": "07726"
   },
   {
    "name": "Veterans Pro Am",
@@ -6114,7 +6364,8 @@
    "pbaRule": "none",
    "notes": "Open to all adult and youth bowlers.",
    "source": "Monmouth County USBC",
-   "sourceUrl": "https://www.monmouthcountybowling.com/veterans-pro-am"
+   "sourceUrl": "https://www.monmouthcountybowling.com/veterans-pro-am",
+   "zip": "07731"
   },
   {
    "name": "2027 Marian Boehm Memorial Bowlers for Sight Tournament",
@@ -6163,6 +6414,25 @@
    "deadline": "2027-05-28",
    "scoring": "Both",
    "regLink": "https://square.link/u/lT5B3LAD"
+  },
+  {
+   "name": "GOAL Bowling Girls-Only Baker",
+   "start": "2027-06-04",
+   "center": "Bowlerama",
+   "city": "New Castle",
+   "state": "DE",
+   "zip": "19720",
+   "division": "Junior",
+   "format": "Baker",
+   "fee": "$25",
+   "deadline": "2027-06-02",
+   "squads": "7:00 PM on Jun 4",
+   "regLink": "https://webapps.bowl.com/USBCFindA/Home/Tournament?TournamentID=160031",
+   "pbaNote": "Rules are on the Bowl.com page, which could not be read",
+   "notes": "Girls-only youth event the evening before the GOAL Scholarship Open. No walk-ins.",
+   "source": "Advanced Bowling Tournaments",
+   "sourceUrl": "https://advancedbowlingtournaments.com/tournaments/be26932a-72cd-56a7-a093-9cfd4abc0b37",
+   "added": "2026-12-31"
   },
   {
    "name": "Clutch 300 Presents 15th Annual Lefty/Righty Doubles",
