@@ -5,7 +5,7 @@
  "keepDays": 200,
  "recheckDays": 200,
  "regionChecked": "2027-01-02T13:07:31Z",
- "count": 140,
+ "count": 132,
  "balls": [
   {
    "brand": "Storm",
@@ -1068,65 +1068,7 @@
    "approved": "June 30, 2026",
    "added": "2026-06-30T20:43:57Z",
    "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/brunswick/brunswick-fury-emerald-black-new.jpg"
-  },
-  {
-   "brand": "Storm",
-   "ball": "X-Out Breast Cancer (Marvel Pearl)",
-   "approved": "June 16, 2026",
-   "added": "2026-06-16T21:14:42Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/storm/storm-x-out-breast-cancer-(marvel-pearl)-new.jpg"
-  },
-  {
-   "brand": "Round1",
-   "ball": "Round1 Vivid Blue",
-   "approved": "June 16, 2026",
-   "added": "2026-06-16T21:13:58Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/general folder/round1-round1-vivid-blue-new.jpg"
-  },
-  {
-   "brand": "Round1",
-   "ball": "Round1 Flare Orange",
-   "approved": "June 16, 2026",
-   "added": "2026-06-16T21:13:25Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/general folder/round1-round1-flare-orange-new.jpg"
-  },
-  {
-   "brand": "Hammer",
-   "ball": "Effect Attack Red Solid",
-   "approved": "June 16, 2026",
-   "added": "2026-06-16T21:12:31Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/hammer/hammer-effect-attack-red-solid.jpg"
-  },
-  {
-   "brand": "Hammer",
-   "ball": "Effect Attack Hybrid",
-   "approved": "June 16, 2026",
-   "added": "2026-06-16T21:12:00Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/hammer/hammer-effect-attack-hybrid.jpg",
-   "region": "International",
-   "regionSource": "bowlersasylum"
-  },
-  {
-   "brand": "Hammer",
-   "ball": "Black Widow Toxin Pearl Red/Black",
-   "approved": "June 16, 2026",
-   "added": "2026-06-16T21:11:19Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/hammer/hammer-black-widow-toxin-pearl-red-black.jpg"
-  },
-  {
-   "brand": "Hammer",
-   "ball": "Black Widow Toxin Hybrid Scarlet/Purple/Black",
-   "approved": "June 16, 2026",
-   "added": "2026-06-16T21:10:29Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/hammer/hammer-black-widow-toxin-hybrid-scarlet-purple-black.jpg"
-  },
-  {
-   "brand": "Brunswick",
-   "ball": "Vaporize SE Purple Pearl",
-   "approved": "June 16, 2026",
-   "added": "2026-06-16T21:09:31Z",
-   "image": "https://images.bowl.com/bowl/media/assets/approvedballlist/brunswick/brunswick-vaporize-se-purple-pearl.jpg"
   }
  ],
- "dataUpdated": "2027-01-02T13:07:38Z"
+ "dataUpdated": "2027-01-02T21:27:00Z"
 }
